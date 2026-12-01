@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { HelmetProvider } from 'react-helmet-async';
 import { MemoryRouter } from 'react-router-dom';
 import App from '../App';
+import i18n from '../i18n';
 
 vi.mock('../config/leadCapture', () => ({
   LEAD_CAPTURE_ENABLED: true,
@@ -14,6 +15,8 @@ vi.mock('../config/leadCapture', () => ({
 // padrão de 5s. O orçamento explícito mantém o gate estável sem mascarar
 // falhas de asserção.
 describe('App partner CTA', () => {
+  beforeEach(async () => { await i18n.changeLanguage('pt-BR'); });
+
   it('links the catalog home to the partner application page for Instagram bio visitors', () => {
     render(
       <HelmetProvider>

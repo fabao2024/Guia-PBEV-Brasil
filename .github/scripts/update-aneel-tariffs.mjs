@@ -3,7 +3,8 @@
  * Fonte oficial: ANEEL Dados Abertos, dataset de tarifas de aplicação.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
-import { createMaintenanceResult, fetchWithRetry } from './maintenance-core.mjs';
+import { createMaintenanceResult } from './maintenance-core.mjs';
+import { fetchAneelJson as fetchJson } from './aneel-http.mjs';
 import { collectorResultPath, writeCollectorResult } from './maintenance-io.mjs';
 import { PROVENANCE_FILE, updateDatasetProvenance } from './provenance-registry.mjs';
 import { runFile } from './security-utils.mjs';
@@ -31,20 +32,6 @@ const STATES = Object.keys(AGENTS_BY_STATE);
 
 function parseBrNumber(value) {
   return Number.parseFloat(String(value ?? '').replace(/\./g, '').replace(',', '.'));
-}
-
-async function fetchJson(url) {
-  const response = await fetchWithRetry(url, {
-    headers: { Accept: 'application/json', 'User-Agent': 'GuiaPBEV-Bot/2.0' },
-  }, {
-    // Give the official API time to recover; never substitute stale data on failure.
-    attempts: 5,
-    retryDelayMs: 5_000,
-  });
-  if (!response.ok) throw new Error(`ANEEL retornou HTTP ${response.status}`);
-  const data = await response.json();
-  if (!data?.success) throw new Error('ANEEL retornou success=false');
-  return data.result;
 }
 
 async function discoverResource() {
