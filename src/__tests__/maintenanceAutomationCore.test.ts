@@ -167,6 +167,67 @@ describe('maintenance automation core', () => {
     }
   });
 
+  it('reports the endpoint, attempts and nested network code without exposing request data', async () => {
+    const cause = Object.assign(new Error('private connection details'), { code: 'UND_ERR_CONNECT_TIMEOUT' });
+    const failure = new TypeError('fetch failed', { cause });
+    const fetchMock = vi.spyOn(globalThis, 'fetch').mockRejectedValue(failure);
+    try {
+      await expect(fetchWithRetry('https://example.com/api/3/action/package_show?token=private', {}, {
+        attempts: 3,
+        retryDelayMs: 0,
+      })).rejects.toThrow(
+        'Falha de rede em https://example.com/api/3/action/package_show após 3 tentativas (UND_ERR_CONNECT_TIMEOUT)',
+      );
+      expect(fetchMock).toHaveBeenCalledTimes(3);
+    } finally {
+      fetchMock.mockRestore();
+    }
+  });
+
+  it('reports timeout failures even when fetch does not provide a cause code', async () => {
+    const fetchMock = vi.spyOn(globalThis, 'fetch')
+      .mockRejectedValue(new DOMException('request timed out', 'TimeoutError'));
+    try {
+      await expect(fetchWithRetry('https://example.com/source', {}, {
+        attempts: 1,
+        retryDelayMs: 0,
+      })).rejects.toThrow('Falha de rede em https://example.com/source após 1 tentativa (TimeoutError)');
+    } finally {
+      fetchMock.mockRestore();
+    }
+  });
+
+  it('extracts connection codes from aggregate failures without copying private messages', async () => {
+    const cause = new AggregateError([
+      Object.assign(new Error('private address'), { code: 'ETIMEDOUT' }),
+    ]);
+    const fetchMock = vi.spyOn(globalThis, 'fetch')
+      .mockRejectedValue(new TypeError('fetch failed', { cause }));
+    try {
+      await expect(fetchWithRetry('https://example.com/source', {}, {
+        attempts: 1,
+      })).rejects.toThrow('(ETIMEDOUT)');
+    } finally {
+      fetchMock.mockRestore();
+    }
+  });
+
+  it('keeps a persistent HTTP failure unsuccessful after exhausting retries', async () => {
+    const fetchMock = vi.spyOn(globalThis, 'fetch')
+      .mockImplementation(async () => new Response('unavailable', { status: 503 }));
+    try {
+      const response = await fetchWithRetry('https://example.com/source', {}, {
+        attempts: 5,
+        retryDelayMs: 0,
+      });
+      expect(response.ok).toBe(false);
+      expect(response.status).toBe(503);
+      expect(fetchMock).toHaveBeenCalledTimes(5);
+    } finally {
+      fetchMock.mockRestore();
+    }
+  });
+
   it('writes a collector result as deterministic JSON for the workflow output step', () => {
     const directory = mkdtempSync(join(tmpdir(), 'pbev-maintenance-'));
     const outputPath = join(directory, 'anp.json');

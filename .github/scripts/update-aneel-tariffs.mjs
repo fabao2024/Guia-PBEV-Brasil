@@ -34,7 +34,13 @@ function parseBrNumber(value) {
 }
 
 async function fetchJson(url) {
-  const response = await fetchWithRetry(url, { headers: { Accept: 'application/json', 'User-Agent': 'GuiaPBEV-Bot/2.0' } });
+  const response = await fetchWithRetry(url, {
+    headers: { Accept: 'application/json', 'User-Agent': 'GuiaPBEV-Bot/2.0' },
+  }, {
+    // Give the official API time to recover; never substitute stale data on failure.
+    attempts: 5,
+    retryDelayMs: 5_000,
+  });
   if (!response.ok) throw new Error(`ANEEL retornou HTTP ${response.status}`);
   const data = await response.json();
   if (!data?.success) throw new Error('ANEEL retornou success=false');

@@ -28,6 +28,21 @@ const NON_BEV_TERMS = [
 
 const VALID_RESULT_STATUSES = new Set(['changed', 'unchanged', 'partial', 'failed']);
 
+function networkErrorCode(error, depth = 0) {
+  if (!error || depth > 4) return null;
+  // Keep diagnostics actionable without copying URLs, addresses or arbitrary cause messages.
+  if (typeof error.code === 'string' && /^[A-Z][A-Z0-9_]{0,63}$/.test(error.code)) return error.code;
+  const nested = networkErrorCode(error.cause, depth + 1);
+  if (nested) return nested;
+  if (Array.isArray(error.errors)) {
+    for (const item of error.errors) {
+      const code = networkErrorCode(item, depth + 1);
+      if (code) return code;
+    }
+  }
+  return null;
+}
+
 export async function fetchWithRetry(url, options = {}, {
   attempts = 3,
   timeoutMs = 30_000,
@@ -48,7 +63,12 @@ export async function fetchWithRetry(url, options = {}, {
       const transientHttp = response.status === 429 || response.status >= 500;
       if (!transientHttp || attempt === attempts) return response;
     } catch (error) {
-      if (attempt === attempts) throw error;
+      if (attempt === attempts) {
+        const code = networkErrorCode(error)
+          ?? (['TimeoutError', 'AbortError', 'TypeError'].includes(error?.name) ? error.name : 'NetworkError');
+        const endpoint = `${parsed.origin}${parsed.pathname}`;
+        throw new Error(`Falha de rede em ${endpoint} após ${attempts} ${attempts === 1 ? 'tentativa' : 'tentativas'} (${code})`, { cause: error });
+      }
     }
     if (retryDelayMs > 0) {
       await new Promise(resolve => setTimeout(resolve, retryDelayMs * attempt));
