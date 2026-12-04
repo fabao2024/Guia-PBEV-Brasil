@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-26T21:18:58.462Z",
-  "total": 204,
-  "announced_total": 1,
+  "generated_at": "2026-12-03T19:48:07.639Z",
+  "total": 205,
+  "announced_total": 2,
   "base_image_url": "https://guiapbev.cloud/car-images",
   "evidence": {
     "official_source": "PBEV/Inmetro",
@@ -944,6 +944,56 @@
       "discontinued": false,
       "slug": "gwm-tank-300",
       "detail_url": "https://guiapbev.cloud/carro/gwm-tank-300"
+    },
+    {
+      "model": "Tank 400 Hi4-T",
+      "brand": "GWM",
+      "price": 389000,
+      "range_km": 71,
+      "powertrain": "PHEV",
+      "electric_range_km": 71,
+      "combined_range_km": 568,
+      "fuel_consumption_kml": 7.1,
+      "fuel_consumption_kml_ethanol": 4.8,
+      "fuel_type_2": "flex",
+      "category": "SUV",
+      "image_url": "https://guiapbev.cloud/car-images/gwm-tank-400.jpg",
+      "traction": "AWD",
+      "power_cv": 394,
+      "power_basis": "combined",
+      "combustion_power_cv": null,
+      "electric_motor_power_cv": null,
+      "combined_power_cv": 394,
+      "torque_kgfm": 76.4,
+      "battery_kwh": 37.1,
+      "charge_ac_kw": 6.6,
+      "charge_dc_kw": 50,
+      "warranty_years": null,
+      "warranty_battery_years": null,
+      "pbe_rating": null,
+      "energy_mj_km": null,
+      "length_mm": 4964,
+      "width_mm": 1970,
+      "height_mm": 1905,
+      "wheelbase_mm": 2850,
+      "ground_clearance_mm": 255,
+      "weight_kg": 2780,
+      "trunk_liters": 789,
+      "features": [
+        "Híbrido plug-in flex Hi4-T, 394 cv / 76,4 kgfm combinados e transmissão de 9 marchas",
+        "Bateria de 37,1 kWh; autonomia elétrica de 71 km Inmetro (105 km WLTP)",
+        "Consumo em sustentação: gasolina 7,1/7,4 km/l e etanol 4,8/5,2 km/l (cidade/estrada, ficha GWM)",
+        "Autonomia total de 568 km estimada: 71 km elétricos + tanque de 70 L × 7,1 km/l; não é homologação de alcance total",
+        "Recarga AC 6,6 kW / DC 50 kW e V2L 6 kW / 220 V",
+        "Tração 4x4 com reduzida, bloqueios de diferenciais, 12 modos de condução e Tank Turn",
+        "6 airbags, ADAS nível 2+ e câmera panorâmica com chassi transparente",
+        "Multimídia 15,6\", HUD 9\", bancos Nappa com massagem e Thermal Box",
+        "Porta-malas declarado de 789 L com cinco lugares; método de medição não informado"
+      ],
+      "is_new": true,
+      "discontinued": false,
+      "slug": "gwm-tank-400-hi4-t",
+      "detail_url": "https://guiapbev.cloud/carro/gwm-tank-400-hi4-t"
     },
     {
       "model": "Wey 07",
@@ -9144,6 +9194,41 @@
       "image_url": "https://guiapbev.cloud/car-images/denza-bao-3.jpg",
       "slug": "denza-bao-3",
       "detail_url": "https://guiapbev.cloud/carro/denza-bao-3"
+    },
+    {
+      "model": "Ora 5 BEV45",
+      "brand": "GWM",
+      "price": 149990,
+      "price_status": "announced",
+      "announced_on": "2026-11-27",
+      "sales_start_month": "2027-01",
+      "reviewed_on": "2026-12-03",
+      "category": "SUV",
+      "powertrain": "BEV",
+      "range_km": null,
+      "battery_kwh": 45.3,
+      "power_cv": 177,
+      "torque_kgfm": 26.5,
+      "supports_dc_charging": false,
+      "specification_note": "Preço anunciado de R$ 149.990; autonomia Inmetro ainda não divulgada. Vendas previstas para janeiro de 2027, sem dia confirmado. Não usar a autonomia, recarga ou equipamentos da versão BEV58.",
+      "sources": [
+        {
+          "label": "GWM Brasil — anúncio oficial do ORA 5 BEV45, 27/11/2026",
+          "url": "https://www.gwmmotors.com.br/pt/media-center/news/2026/gwm-amplia-linha-ora-5-com-nova-versao-bev45",
+          "type": "official_manufacturer"
+        }
+      ],
+      "features": [
+        "SUV 100% elétrico com bateria de 45,3 kWh e motor de 177 cv / 260 Nm (aproximadamente 26,5 kgfm)",
+        "Aceleração de 0 a 100 km/h em 8,8 segundos, segundo a GWM",
+        "Rodas exclusivas de 18 polegadas e nova cor Verde Tijuca com interior Marrom Avelã",
+        "Comprimento de 4.471 mm; equipamentos de conforto e assistência diferentes da versão BEV58",
+        "Preço anunciado de R$ 149.990; início das vendas previsto para janeiro de 2027",
+        "Autonomia Inmetro e lote inicial serão divulgados no início das vendas; fora dos simuladores"
+      ],
+      "image_url": "https://guiapbev.cloud/car-images/gwm-ora-5-bev45.png",
+      "slug": "gwm-ora-5-bev45",
+      "detail_url": "https://guiapbev.cloud/carro/gwm-ora-5-bev45"
     }
   ]
 }

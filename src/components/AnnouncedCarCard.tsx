@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { ArrowUpRight } from 'lucide-react';
 import type { AnnouncedCar } from '../types';
 import { toSlug } from '../utils/slug';
-import { announcedDateLabel } from '../utils/announcedVehicles';
+import { announcedDateLabel, announcedMonthLabel } from '../utils/announcedVehicles';
 import { getCarImageDimensions, resolveCarImageSrcSet, resolveCarImageUrl } from '../utils/imageUrl';
 
 export default function AnnouncedCarCard({ car }: { car: AnnouncedCar }) {
@@ -26,10 +26,14 @@ export default function AnnouncedCarCard({ car }: { car: AnnouncedCar }) {
           </span>
           <h3 className="font-display text-xl font-bold text-white">{car.brand} {car.model}</h3>
           <p className="text-sm text-white/65">
-            {t('announced.presaleDate', { date: announcedDateLabel(car.presaleStartsOn, i18n.language) })}
+            {car.salesStartMonth
+              ? t('announced.salesMonth', { date: announcedMonthLabel(car.salesStartMonth, i18n.language) })
+              : t('announced.presaleDate', { date: announcedDateLabel(car.presaleStartsOn!, i18n.language) })}
           </p>
-          <p className="font-display text-lg font-bold text-[#ff8c52]">{t('announced.price')}</p>
-          <p className="text-xs leading-relaxed text-white/55">{t('announced.cardNote')}</p>
+          <p className="font-display text-lg font-bold text-[#ff8c52]">{car.price === null
+            ? t('announced.price')
+            : t('announced.knownPrice', { price: car.price.toLocaleString(i18n.language, { style: 'currency', currency: 'BRL' }) })}</p>
+          <p className="text-xs leading-relaxed text-white/55">{t(car.price === null ? 'announced.cardNote' : 'announced.pendingRangeCardNote')}</p>
           <Link to={`/carro/${toSlug(car.brand, car.model)}`}
             className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/15 px-4 py-2 text-sm font-semibold text-white hover:bg-white/5">
             {t('announced.viewDetails')} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

@@ -24,7 +24,7 @@ describe('pré-lançamento no catálogo público', () => {
     const user = userEvent.setup();
     openCatalog();
     await user.type(screen.getByRole('searchbox'), 'Bao3');
-    const section = await screen.findByRole('region', { name: /pré-lançamentos sem preço/i });
+    const section = await screen.findByRole('region', { name: /pré-lançamentos e anúncios/i });
     expect(within(section).getByText('DENZA BAO 3')).toBeInTheDocument();
     expect(within(section).getByText('Preço a divulgar')).toBeInTheDocument();
     expect(within(section).queryByRole('button', { name: /comparar/i })).not.toBeInTheDocument();

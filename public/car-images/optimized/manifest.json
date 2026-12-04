@@ -1576,6 +1576,44 @@
       ]
     },
     {
+      "src": "/car-images/gwm-ora-5-bev45.png",
+      "width": 2752,
+      "height": 1536,
+      "alpha": false,
+      "bytes": 7575235,
+      "sha256": "26e213d460c092ffa91f1c121f035c9c218ace5338a5c6a1af795e6993da315e",
+      "variants": [
+        {
+          "src": "/car-images/optimized/gwm-ora-5-bev45.png-320.webp",
+          "width": 320,
+          "height": 179,
+          "bytes": 13578,
+          "sha256": "ea659ae24b863324c5d354fad2dcd2c34c4398c771bd2027b86942489623c027"
+        },
+        {
+          "src": "/car-images/optimized/gwm-ora-5-bev45.png-640.webp",
+          "width": 640,
+          "height": 357,
+          "bytes": 39942,
+          "sha256": "24c6a4a7ba48b2ae5fdf5be609863cd38c0c1e7a129ae05e635137c0854c4eb2"
+        },
+        {
+          "src": "/car-images/optimized/gwm-ora-5-bev45.png-960.webp",
+          "width": 960,
+          "height": 536,
+          "bytes": 72460,
+          "sha256": "5e4a054e0c1ba7ec12613abd86ccc224edca5473f5768dccdf05a1ea3b5188f4"
+        },
+        {
+          "src": "/car-images/optimized/gwm-ora-5-bev45.png-1280.webp",
+          "width": 1280,
+          "height": 714,
+          "bytes": 111912,
+          "sha256": "7214a88cb64dc6ff2ad0f20f662ce458f6109a6aad4e8407b5d50885dbfc0070"
+        }
+      ]
+    },
+    {
       "src": "/car-images/gwm-ora-skin-bev58.jpg",
       "width": 2880,
       "height": 1921,
@@ -1610,6 +1648,44 @@
           "height": 854,
           "bytes": 39754,
           "sha256": "d71d46edd92cf9dd7e23c934e6b5cc088160da0939afe6d55ae2bf0589a17983"
+        }
+      ]
+    },
+    {
+      "src": "/car-images/gwm-tank-400.jpg",
+      "width": 7728,
+      "height": 5152,
+      "alpha": false,
+      "bytes": 25160011,
+      "sha256": "8b4f83b3ef3f5d4621e3276267d416545a434f5b046c84daf8e8073ca335a1b9",
+      "variants": [
+        {
+          "src": "/car-images/optimized/gwm-tank-400.jpg-320.webp",
+          "width": 320,
+          "height": 213,
+          "bytes": 22798,
+          "sha256": "2297e0ca6ed2c8b8d867048018b18c99dc8ae55b1099cd1875e1fa256dc6b2ac"
+        },
+        {
+          "src": "/car-images/optimized/gwm-tank-400.jpg-640.webp",
+          "width": 640,
+          "height": 427,
+          "bytes": 76216,
+          "sha256": "480b72b95ba019c7742f1f39a9d18416280716c5808fff26d73ed8c406a6bd93"
+        },
+        {
+          "src": "/car-images/optimized/gwm-tank-400.jpg-960.webp",
+          "width": 960,
+          "height": 640,
+          "bytes": 146648,
+          "sha256": "8d49209095c0d4691b31c510abfd037d9660b514ce3b064261a82f7775b5ecfa"
+        },
+        {
+          "src": "/car-images/optimized/gwm-tank-400.jpg-1280.webp",
+          "width": 1280,
+          "height": 853,
+          "bytes": 226990,
+          "sha256": "9069945c2e9c7aa8c1412c51e5c9723db3c06bfff6d6a346d8268ca5f52b5594"
         }
       ]
     },

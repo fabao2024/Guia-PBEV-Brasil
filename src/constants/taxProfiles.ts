@@ -78,6 +78,16 @@ export const TAX_PROFILES: Readonly<Record<string, TaxProfile>> = {
     sourceUrl: `${gwm}tank-300/manual-do-proprietario-tank300flex-my27-1.pdf`,
     scope: 'Brasil · Tank 300 Flex MY27 · potência/bateria p. 386; recuperação p. 130', reviewedAt: '2026-11-06',
   },
+  'Tank 400 Hi4-T': {
+    regenerativeBraking: true,
+    sourceUrl: 'https://www.gwmmotors.com.br/content/dam/gwm/pages/br/pt/media-center/modelos/tank-400/fichatecnica-tank400.pdf',
+    scope: 'Brasil · Tank 400 Hi4-T Flex · ficha brasileira (potência elétrica e tensão pendentes)',
+    reviewedAt: '2026-12-03',
+    sources: [{
+      url: 'https://www.gwmmotors.com.br/content/dam/gwm/pages/br/pt/media-center/modelos/tank-400/fichatecnica-tank400.pdf',
+      label: 'Ficha brasileira · regeneração em 3 níveis p. 11; 290 kW p. 9 são combinados, não potência elétrica fiscal',
+    }],
+  },
   'Song Pro GL': song,
   'Song Pro GS': song,
   'Atto 2 GS': {

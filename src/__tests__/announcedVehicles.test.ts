@@ -11,7 +11,7 @@ const filters: FilterState = {
 
 describe('veículos anunciados sem preço', () => {
   it('registra somente o BAO 3 brasileiro sem inventar preço ou usar a versão AWD chinesa', () => {
-    expect(ANNOUNCED_CARS).toHaveLength(1);
+    expect(ANNOUNCED_CARS).toHaveLength(2);
     const car = ANNOUNCED_CARS[0];
     expect(car).toMatchObject({
       model: 'BAO 3', brand: 'DENZA', price: null, priceStatus: 'unannounced',
@@ -43,7 +43,7 @@ describe('veículos anunciados sem preço', () => {
   });
 
   it('não promete adequação a um orçamento nem recomenda um veículo sem preço', () => {
-    expect(selectAnnouncedCars(ANNOUNCED_CARS, { ...filters, maxPrice: 400000 }, '')).toHaveLength(0);
+    expect(selectAnnouncedCars(ANNOUNCED_CARS, { ...filters, maxPrice: 400000 }, 'bao3')).toHaveLength(0);
     expect(selectAnnouncedCars(ANNOUNCED_CARS, filters, 'BAO 3', true, [])).toHaveLength(0);
     expect(selectAnnouncedCars(ANNOUNCED_CARS, filters, 'BAO 3', true, ['BAO 3'])).toHaveLength(1);
   });

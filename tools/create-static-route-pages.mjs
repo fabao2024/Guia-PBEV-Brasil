@@ -94,14 +94,18 @@ for (const car of allCars) {
 
   const brand = String(car.brand);
   const model = String(car.model);
-  const announced = car.price_status === 'unannounced';
+  const announced = ['unannounced', 'announced'].includes(car.price_status);
   if (!announced && (!Number.isFinite(car.price) || car.price <= 0)) {
     throw new Error(`Invalid price for priced catalog car: ${slug}`);
   }
-  if (announced && (car.price !== null || !/^\d{4}-\d{2}-\d{2}$/.test(car.presale_starts_on ?? ''))) {
+  if (announced && (
+    (car.price_status === 'unannounced' ? car.price !== null : !Number.isFinite(car.price) || car.price <= 0)
+    || (!/^\d{4}-\d{2}-\d{2}$/.test(car.presale_starts_on ?? '') && !/^\d{4}-\d{2}$/.test(car.sales_start_month ?? ''))
+  )) {
     throw new Error(`Invalid announced car: ${slug}`);
   }
-  const priceLabel = announced ? 'Preço a divulgar' : Number(car.price).toLocaleString('pt-BR');
+  const priceLabel = car.price === null ? 'Preço a divulgar' : Number(car.price).toLocaleString('pt-BR');
+  const announcedPriceLabel = car.price === null ? priceLabel : `Preço anunciado: R$ ${priceLabel}`;
   const powertrain = car.powertrain ?? 'BEV';
   const propulsionLabel = {
     BEV: 'elétrico', PHEV: 'híbrido plug-in', HEV: 'híbrido sem tomada', REEV: 'elétrico com extensor de autonomia',
@@ -111,7 +115,7 @@ for (const car of allCars) {
     ? `${fuelEconomy} km/l Inmetro`
     : `${car.range_km} km ${powertrain === 'BEV' ? 'PBEV' : 'elétricos PBEV'}`;
   const title = announced
-    ? `${brand} ${model} — Preço a divulgar | Guia PBEV Brasil`
+    ? `${brand} ${model} — ${announcedPriceLabel} | Guia PBEV Brasil`
     : `${brand} ${model} — R$ ${priceLabel} | ${metric} | Guia PBEV Brasil`;
   const batterySegment = car.battery_kwh ? `, bateria ${car.battery_kwh} kWh` : '';
   const rangeSegment = powertrain === 'HEV'
@@ -123,9 +127,11 @@ for (const car of allCars) {
       + (car.combustion_power_cv != null ? `, motor a combustão: ${car.combustion_power_cv} cv` : '')
       + (car.combined_power_cv != null ? `, potência combinada: ${car.combined_power_cv} cv` : ', potência combinada não confirmada')
     : `${car.power_cv} cv${car.power_basis === 'combined' ? ' combinados' : ''}`;
-  const presaleDate = announced ? car.presale_starts_on.split('-').reverse().join('/') : '';
+  const schedule = announced ? (car.sales_start_month
+    ? `Vendas previstas para ${new Date(`${car.sales_start_month}-01T12:00:00Z`).toLocaleDateString('pt-BR', { timeZone: 'UTC', month: 'long', year: 'numeric' })}`
+    : `Pré-venda prevista para ${car.presale_starts_on.split('-').reverse().join('/')}`) : '';
   const description = announced
-    ? `${brand} ${model}: Pré-venda prevista para ${presaleDate}. Preço a divulgar.`
+    ? `${brand} ${model}: ${schedule}. ${announcedPriceLabel}.${car.range_km === null ? ' Autonomia Inmetro ainda não divulgada.' : ''}`
     : `${brand} ${model}: ${rangeSegment}, ${String(car.category).toLowerCase()} ${propulsionLabel}, ${powerSegment}${batterySegment}. Preço estimado R$ ${priceLabel}. Compare com outros ${comparisonLabel} no Guia PBEV Brasil.`;
   const canonicalUrl = `${SITE_ORIGIN}/carro/${slug}`;
   const imageUrl = String(car.image_url);

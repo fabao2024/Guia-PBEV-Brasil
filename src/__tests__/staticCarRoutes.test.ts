@@ -109,6 +109,19 @@ describe('static car route pages', () => {
   const fixtureCars = buildFixtureCars();
   let generatedHtml = '';
 
+  it('gera anúncio BEV45 com preço e mês, sem inventar autonomia nem disponibilidade', () => {
+    const html = runTool(fixtureCars, 'gwm-ora-5-bev45', [{
+      slug: 'gwm-ora-5-bev45', brand: 'GWM', model: 'Ora 5 BEV45',
+      price: 149990, price_status: 'announced', range_km: null,
+      sales_start_month: '2027-01',
+      image_url: 'https://guiapbev.cloud/car-images/gwm-ora-5-bev45.png',
+    }]);
+    expect(html).toContain('Preço anunciado: R$ 149.990');
+    expect(html).toContain('Vendas previstas para janeiro de 2027');
+    expect(html).toContain('Autonomia Inmetro ainda não divulgada');
+    expect(html).not.toMatch(/Preço a divulgar|null km|0 km|01\/01\/2027|InStock|"offers"/);
+  });
+
   it('gera a rota de pré-lançamento sem preço zero nem oferta imediata', () => {
     const html = runTool(fixtureCars, 'denza-bao-3', [{
       slug: 'denza-bao-3', brand: 'DENZA', model: 'BAO 3', price: null,

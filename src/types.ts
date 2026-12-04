@@ -81,12 +81,15 @@ export interface FilterState {
   powertrains: PowertrainType[];
 }
 
-/** Pré-lançamento sem preço: não é um Car elegível para cálculos financeiros. */
-export interface AnnouncedCar extends Omit<Car, 'price' | 'features' | 'url'> {
-  price: null;
-  priceStatus: 'unannounced';
+/** Pré-lançamento com dados pendentes: nunca é elegível para cálculos financeiros. */
+export interface AnnouncedCar extends Omit<Car, 'price' | 'range' | 'features' | 'url'> {
+  price: number | null;
+  priceStatus: 'unannounced' | 'announced';
+  range: number | null;
   announcedOn: string;
-  presaleStartsOn: string;
+  presaleStartsOn?: string;
+  /** Mês previsto de vendas, sem inventar um dia quando a fonte só informa mês. */
+  salesStartMonth?: string;
   reviewedOn: string;
   supportsDcCharging?: boolean;
   features: string[];

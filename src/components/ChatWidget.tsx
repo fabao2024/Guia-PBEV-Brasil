@@ -316,7 +316,7 @@ function buildCarSummary(lang: string): string {
     return `${c.brand} ${c.model}: R$${c.price.toLocaleString('pt-BR')}, [${pt}] ${metrics}, ${c.cat}${hasPowerBreakdown(c) ? `, ${motorPowerSummary(c)}` : c.power ? `, ${c.power}cv (combinados/sistema; não é potência elétrica fiscal)` : ''}${c.torque ? `, ${c.torque}kgfm` : ''}${pt !== 'BEV' ? `, combustível: ${c.fuelType2 ?? 'não informado'}. ${buildCarTaxSummary(c)}` : ''}`;
   }).join('\\n');
   const announcedList = ANNOUNCED_CARS.map(car =>
-    `${car.brand} ${car.model}: ${isEn ? 'price not announced; expected pre-sales' : 'preço a divulgar; pré-venda prevista'} ${car.presaleStartsOn}; ${car.power}cv; ${car.traction}; ${car.range}km/${car.battery}kWh ${isEn ? 'reported to the press, primary specification/label pending' : 'divulgados à imprensa, ficha/etiqueta primária pendente'}. ${car.url}`,
+    `${car.brand} ${car.model}: ${car.price === null ? (isEn ? 'price not announced' : 'preço a divulgar') : `R$ ${car.price.toLocaleString('pt-BR')}`}; ${car.salesStartMonth ?? car.presaleStartsOn}; ${car.power}cv; ${car.battery}kWh. ${car.specificationNote} ${isEn ? 'Excluded from simulations.' : 'Fora dos simuladores.'} ${car.url}`,
   ).join('\\n');
 
   if (isEn) {

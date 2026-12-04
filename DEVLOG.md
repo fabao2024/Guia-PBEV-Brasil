@@ -2,6 +2,17 @@
 
 Notas técnicas selecionadas do produto público. Este documento não registra infraestrutura privada, dashboards administrativos, parceiros individuais, credenciais, dados pessoais ou runbooks operacionais.
 
+## 03/12/2026 — GWM Tank 400 Hi4-T e anúncio ORA 5 BEV45 (validação local)
+
+- Incluído Tank 400 Hi4-T brasileiro PHEV flex por R$ 389.000: 394 cv combinados, bateria de 37,1 kWh, 71 km elétricos Inmetro e recarga AC/DC de 6,6/50 kW. Consumos urbanos de gasolina/etanol 7,1/4,8 km/l na ficha GWM; 105 km são WLTP. Autonomia total de 568 km explicitamente estimada a partir de 71 + 70 × 7,1, não homologação de alcance combinado.
+- ORA 5 BEV45 registrado separadamente como anúncio por R$ 149.990, com 177 cv e bateria de 45,3 kWh. Autonomia Inmetro `null`, sem reutilizar dados do BEV58. Vendas previstas para janeiro/2027, sem inventar dia ou pré-venda. Fora de comparações financeiras e simuladores; preço anunciado pode orientar a descoberta, mas autonomia desconhecida não satisfaz um limite escolhido pelo visitante.
+- Cards, ficha, metadados estáticos, contexto do consultor e JSON distinguem preço anunciado, preço desconhecido e autonomia pendente. BAO 3 preservado; anúncios não geram oferta em estoque. Perfil fiscal do Tank registra regeneração documentada, mantendo potência elétrica e tensão pendentes, sem inferir isenção ou usar potência combinada como elétrica.
+- Duas fotografias oficiais originais, sem corte ou ampliação, e oito variantes WebP adicionadas. Pipeline e `--check` aprovados com Pillow 12.3.0: 90 fontes e 350 variantes. Comparação automatizada preservou integralmente os 204 registros anteriores, o anúncio BAO 3 e as 88 fontes anteriores de imagens.
+- TDD: quatro cenários novos falharam antes da implementação. Validação final direcionada: **141/141 testes em 12 arquivos** aprovados, incluindo catálogo, anúncios, filtros, rotas, contratos públicos, IPVA, proveniência e imagens. TypeScript, build, scanner de segredos e `node .github/scripts/check-catalog-provenance.mjs` após build aprovados (`unchanged`, **1083/2070** campos verificados).
+- Suíte completa final em modo serial: **669/672 testes em 79 arquivos**. Restam timeout da auditoria de acessibilidade do catálogo e dois cenários de `AppPartnersCta.test.tsx` sem localizar o botão do consultor IA, categorias de falhas já documentadas anteriormente. Nenhum teste silenciado ou limite relaxado; não se declara aprovação integral.
+- HTTP local do artifact: ambas as fichas, JSON e variantes de imagem responderam 200; metadados do BEV45 conferidos com preço anunciado, mês previsto e autonomia pendente. Não equivale a revisão visual completa nem deploy. Fontes e limites em `docs/catalogo-gwm-ora-bev45-tank400.md`.
+- Commit e envio à `main` autorizados em 04/12/2026, com as três falhas da suíte completa explicitadas acima. Publicação depende do CI e de verificação da URL canônica; nenhuma validação será contornada.
+
 ## 26/11/2026 — Toyota RAV4 S e SX Hybrid (validação local)
 
 - Incluídas as duas versões HEV brasileiras de 2026: S, com referência de R$ 317.190, e SX, R$ 349.290; gasolina, AWD, 239 cv combinados e bateria declarada de 1,1 kWh. Preços indicativos da rede autorizada, pintura sólida e base Brasília, não confirmação de tabela nacional vigente pela fábrica; exceções de proveniência mantidas.

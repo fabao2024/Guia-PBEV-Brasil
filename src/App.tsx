@@ -181,7 +181,7 @@ export default function App() {
       item: {
         '@type': 'Car', name: `${car.brand} ${car.model}`,
         brand: { '@type': 'Brand', name: car.brand },
-        description: 'Pré-lançamento; preço a divulgar; disponibilidade sujeita a confirmação',
+        description: `Pré-lançamento; ${car.price === null ? 'preço a divulgar' : `preço anunciado R$ ${car.price.toLocaleString('pt-BR')}`}; disponibilidade sujeita a confirmação`,
         url: `https://guiapbev.cloud/carro/${toSlug(car.brand, car.model)}`,
       },
     }))],
@@ -241,7 +241,7 @@ export default function App() {
 
   const helmetDesc = selectedCar
     ? `${carMetaDescription(selectedCar)}. Compare com outros veículos eletrificados no Guia PBEV Brasil.`
-    : `Catálogo público com ${CAR_DB.length} veículos eletrificados e ${ANNOUNCED_CARS.length} pré-lançamento sem preço divulgado. Compare dados disponíveis, com fontes e previsões identificadas.`;
+    : `Catálogo público com ${CAR_DB.length} veículos eletrificados e ${ANNOUNCED_CARS.length} pré-lançamentos com dados pendentes. Compare dados disponíveis, com fontes e previsões identificadas.`;
 
   const helmetImage = selectedCar && selectedCar.img.startsWith('/car-images/')
     ? `https://guiapbev.cloud${selectedCar.img}`

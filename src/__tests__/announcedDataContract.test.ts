@@ -31,4 +31,19 @@ describe('contrato público de anúncios e proveniência', () => {
       expect(provenance.legacyExceptions[`denza-bao-3.${field}`].reviewCondition, field).toBeTruthy();
     }
   });
+
+  it('exporta BEV45 com autonomia null e Tank 400 com fontes brasileiras por campo', () => {
+    const ora = payload.announced_cars.find(car => car.slug === 'gwm-ora-5-bev45');
+    expect(ora).toMatchObject({ price: 149990, price_status: 'announced',
+      range_km: null, sales_start_month: '2027-01', power_cv: 177, battery_kwh: 45.3 });
+    expect(ora).not.toHaveProperty('presale_starts_on');
+    expect(payload.cars.some(car => car.slug === ora.slug)).toBe(false);
+    const tank = payload.cars.find(car => car.slug === 'gwm-tank-400-hi4-t');
+    expect(tank).toMatchObject({ price: 389000, range_km: 71, combined_range_km: 568 });
+    expect(provenance.vehicles[tank.slug].fields.consumption).toMatchObject({
+      verificationStatus: 'verified', sourceType: 'official_manufacturer',
+    });
+    expect(provenance.vehicles[ora.slug].fields.range_km.verifiedAt).toBeNull();
+    expect(provenance.legacyExceptions[`${ora.slug}.range_km`].reviewCondition).toBeTruthy();
+  });
 });

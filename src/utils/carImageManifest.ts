@@ -1069,6 +1069,32 @@ export const optimizedCarImages: Record<string, CarImageMetadata> = {
       }
     ]
   },
+  "/car-images/gwm-ora-5-bev45.png": {
+    "width": 2752,
+    "height": 1536,
+    "variants": [
+      {
+        "src": "/car-images/optimized/gwm-ora-5-bev45.png-320.webp",
+        "width": 320,
+        "height": 179
+      },
+      {
+        "src": "/car-images/optimized/gwm-ora-5-bev45.png-640.webp",
+        "width": 640,
+        "height": 357
+      },
+      {
+        "src": "/car-images/optimized/gwm-ora-5-bev45.png-960.webp",
+        "width": 960,
+        "height": 536
+      },
+      {
+        "src": "/car-images/optimized/gwm-ora-5-bev45.png-1280.webp",
+        "width": 1280,
+        "height": 714
+      }
+    ]
+  },
   "/car-images/gwm-ora-skin-bev58.jpg": {
     "width": 2880,
     "height": 1921,
@@ -1092,6 +1118,32 @@ export const optimizedCarImages: Record<string, CarImageMetadata> = {
         "src": "/car-images/optimized/gwm-ora-skin-bev58.jpg-1280.webp",
         "width": 1280,
         "height": 854
+      }
+    ]
+  },
+  "/car-images/gwm-tank-400.jpg": {
+    "width": 7728,
+    "height": 5152,
+    "variants": [
+      {
+        "src": "/car-images/optimized/gwm-tank-400.jpg-320.webp",
+        "width": 320,
+        "height": 213
+      },
+      {
+        "src": "/car-images/optimized/gwm-tank-400.jpg-640.webp",
+        "width": 640,
+        "height": 427
+      },
+      {
+        "src": "/car-images/optimized/gwm-tank-400.jpg-960.webp",
+        "width": 960,
+        "height": 640
+      },
+      {
+        "src": "/car-images/optimized/gwm-tank-400.jpg-1280.webp",
+        "width": 1280,
+        "height": 853
       }
     ]
   },

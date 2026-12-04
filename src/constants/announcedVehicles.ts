@@ -1,7 +1,7 @@
 import type { AnnouncedCar } from '../types';
 
-// Separados do CAR_DB: preço não divulgado nunca vira zero, estimativa ou base de TCO.
-// Após oferta oficial, revisar os dados e promover explicitamente ao catálogo com preço.
+// Separados do CAR_DB: preço/autonomia pendentes nunca viram zero ou base de TCO.
+// Após oferta oficial e dados suficientes, revisar antes de promover ao catálogo financeiro.
 export const ANNOUNCED_CARS: AnnouncedCar[] = [
   {
     model: 'BAO 3', brand: 'DENZA', cat: 'SUV', powertrain: 'BEV',
@@ -28,5 +28,27 @@ export const ANNOUNCED_CARS: AnnouncedCar[] = [
         type: 'specialist_media',
       },
     ],
+  },
+  {
+    model: 'Ora 5 BEV45', brand: 'GWM', cat: 'SUV', powertrain: 'BEV',
+    price: 149990, priceStatus: 'announced', range: null,
+    announcedOn: '2026-11-27', salesStartMonth: '2027-01', reviewedOn: '2026-12-03',
+    img: '/car-images/gwm-ora-5-bev45.png',
+    url: 'https://www.gwmmotors.com.br/pt/media-center/news/2026/gwm-amplia-linha-ora-5-com-nova-versao-bev45',
+    power: 177, torque: 26.5, battery: 45.3, lengthMm: 4471,
+    specificationNote: 'Preço anunciado de R$ 149.990; autonomia Inmetro ainda não divulgada. Vendas previstas para janeiro de 2027, sem dia confirmado. Não usar a autonomia, recarga ou equipamentos da versão BEV58.',
+    features: [
+      'SUV 100% elétrico com bateria de 45,3 kWh e motor de 177 cv / 260 Nm (aproximadamente 26,5 kgfm)',
+      'Aceleração de 0 a 100 km/h em 8,8 segundos, segundo a GWM',
+      'Rodas exclusivas de 18 polegadas e nova cor Verde Tijuca com interior Marrom Avelã',
+      'Comprimento de 4.471 mm; equipamentos de conforto e assistência diferentes da versão BEV58',
+      'Preço anunciado de R$ 149.990; início das vendas previsto para janeiro de 2027',
+      'Autonomia Inmetro e lote inicial serão divulgados no início das vendas; fora dos simuladores',
+    ],
+    sources: [{
+      label: 'GWM Brasil — anúncio oficial do ORA 5 BEV45, 27/11/2026',
+      url: 'https://www.gwmmotors.com.br/pt/media-center/news/2026/gwm-amplia-linha-ora-5-com-nova-versao-bev45',
+      type: 'official_manufacturer',
+    }],
   },
 ];

@@ -1,8 +1,13 @@
 {
   "announced": {
     "badge": "Upcoming",
-    "section": "Upcoming vehicles — price not announced",
-    "sectionNote": "Excluded from price rankings and financial calculations until an official price is announced.",
+    "section": "Upcoming vehicles and announcements",
+    "sectionNote": "Models with pending prices or technical data, excluded from rankings and financial calculations.",
+    "salesMonth": "Sales expected from {{date}}",
+    "knownPrice": "Announced price: {{price}}",
+    "unknownRange": "Not announced",
+    "pendingRangeCardNote": "Inmetro range has not been announced. Excluded from rankings and financial simulations. Expected sales require confirmation.",
+    "pendingRangeNote": "Inmetro range has not been announced. Excluded from financial comparisons, TCO, IPVA estimates and savings simulations until the data is reviewed. Expected sales do not confirm stock or deliveries.",
     "presaleDate": "Pre-sales expected from {{date}}",
     "price": "Price to be announced",
     "cardNote": "Excluded from price rankings and financial simulations until an official price is announced. The expected date requires confirmation.",

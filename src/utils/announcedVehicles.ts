@@ -8,14 +8,14 @@ export function selectAnnouncedCars(
   favoritesOnly = false, favorites: string[] = [],
 ): AnnouncedCar[] {
   // Um limite escolhido pelo visitante não pode ser satisfeito por preço desconhecido.
-  if (filters.maxPrice < 1500000) return [];
   const terms = normalize(query.trim()).split(/\s+/).filter(Boolean);
   return cars.filter(car => {
+    if (car.price === null ? filters.maxPrice < 1500000 : car.price > filters.maxPrice) return false;
     if (favoritesOnly && !favorites.includes(car.model)) return false;
     if (filters.brands.length && !filters.brands.includes(car.brand)) return false;
     if (filters.categories.length && !filters.categories.includes(car.cat)) return false;
     if (filters.powertrains.length && !filters.powertrains.includes(car.powertrain ?? 'BEV')) return false;
-    if (filters.minRange > DEFAULT_MIN_RANGE && car.range < filters.minRange) return false;
+    if (filters.minRange > DEFAULT_MIN_RANGE && (car.range === null || car.range < filters.minRange)) return false;
     if (filters.fastChargeOnly && !car.supportsDcCharging) return false;
     if (filters.showNew) {
       const cutoff = new Date();
@@ -30,4 +30,10 @@ export function selectAnnouncedCars(
 
 export function announcedDateLabel(date: string, locale = 'pt-BR'): string {
   return new Date(`${date}T12:00:00Z`).toLocaleDateString(locale, { timeZone: 'UTC' });
+}
+
+export function announcedMonthLabel(month: string, locale = 'pt-BR'): string {
+  return new Date(`${month}-01T12:00:00Z`).toLocaleDateString(locale, {
+    timeZone: 'UTC', month: 'long', year: 'numeric',
+  });
 }

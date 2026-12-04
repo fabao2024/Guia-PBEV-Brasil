@@ -125,8 +125,9 @@ const carsJson = {
   })),
   // Contrato aditivo: não inserir null/zero no array de veículos com preço.
   announced_cars: ANNOUNCED_CARS.map(car => ({
-    model: car.model, brand: car.brand, price: null, price_status: car.priceStatus,
+    model: car.model, brand: car.brand, price: car.price, price_status: car.priceStatus,
     announced_on: car.announcedOn, presale_starts_on: car.presaleStartsOn,
+    sales_start_month: car.salesStartMonth,
     reviewed_on: car.reviewedOn, category: car.cat, powertrain: car.powertrain,
     range_km: car.range, battery_kwh: car.battery, power_cv: car.power,
     torque_kgfm: car.torque, traction: car.traction,
@@ -162,8 +163,8 @@ let updatedReadme = readme
       ? `**${CAR_DB.length} vehicles** (BEV + hybrids) registered (${brands} brands)`
       : `**${CAR_DB.length} BEV vehicles** registered (${brands} brands)`
   );
-const announcedPt = `- **${ANNOUNCED_CARS.length} pré-lançamento(s)** sem preço divulgado, separado(s) dos cálculos financeiros`;
-const announcedEn = `- **${ANNOUNCED_CARS.length} upcoming vehicle(s)** without announced prices, excluded from financial calculations`;
+const announcedPt = `- **${ANNOUNCED_CARS.length} pré-lançamento(s)** com preço ou dados técnicos pendentes, separado(s) dos cálculos financeiros`;
+const announcedEn = `- **${ANNOUNCED_CARS.length} upcoming vehicle(s)** with pending prices or technical data, excluded from financial calculations`;
 updatedReadme = /- \*\*\d+ pré-lançamento\(s\)\*\*/.test(updatedReadme)
   ? updatedReadme.replace(/- \*\*\d+ pré-lançamento\(s\)\*\*[^\n]*/, announcedPt)
   : updatedReadme.replace(/(- \*\*\d+ veículos\*\*[^\n]*\n)/, `$1${announcedPt}\n`);

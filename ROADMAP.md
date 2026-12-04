@@ -55,6 +55,8 @@ O frontend envia a candidatura a uma API externa por contrato versionado, inclui
 
 ### Curto prazo
 
+- acompanhar a divulgação da autonomia Inmetro e da ficha brasileira do ORA 5 BEV45, com vendas previstas para janeiro/2027; anúncio com preço separado dos simuladores. Tank 400 Hi4-T cadastrado localmente com fontes brasileiras; publicação ainda não verificada. Ver `docs/catalogo-gwm-ora-bev45-tank400.md`.
+
 - revisar a evidência do RAV4 XSE Plug-in Hybrid brasileiro de 329 cv: consumo de gasolina em sustentação e autonomia total com base rastreável antes de incluí-lo nos simuladores; não reutilizar dados da geração de 306 cv. RAV4 S/SX HEV preparados localmente, com referências regionais de preço e fontes em `docs/catalogo-toyota-rav4.md`; publicação ainda não verificada.
 - concluir a revisão individual das localizações do Mapa EV: 159 legados sem evidência em quarentena; arquivo OCM histórico complementado por 94 fichas adicionais consultadas em novembro e 396 registros do extrato OSM/Geofabrik de 08/11/2026, total local de 1.787 registros. Extrato completo e checksum verificados; campos ausentes e 33 centros de áreas aproximados explícitos. Datas de arquivo, consulta, extrato e atualização não se confundem; fontes podem repetir um local físico. Sincronização OCM nacional depende de chave autorizada e permanece pendente. Abertura independente das APIs, agrupamentos e critérios DC mais restritos nas rotas preservados. Sem publicação; ver `docs/mapa-ev-localizacoes.md`.
 - ampliar testes de acessibilidade das rotas de catálogo, comparação e parceiros;

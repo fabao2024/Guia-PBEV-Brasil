@@ -37,6 +37,98 @@
     }
   },
   "vehicles": {
+    "gwm-tank-400-hi4-t": {
+      "brand": "GWM", "model": "Tank 400 Hi4-T",
+      "notes": "Versão brasileira PHEV flex. Ficha oficial, pp. 9–10, consultada em 03/12/2026. Autonomia total 568 km é estimativa: 71 + 70 × 7,1. 105 km é WLTP, não PBEV. Foto oficial alta-externa-1.jpg em https://www.gwmmotors.com.br/pt/media-center/modelos/tank-400; original JPEG sem corte/ampliação.",
+      "fields": {
+        "price": {
+          "verificationStatus": "verified", "sourceType": "official_press_release",
+          "sourceUrl": "https://www.gwmmotors.com.br/pt/media-center/news/2026/gwm-apresenta-tank-400-um-suv-que-combina-alto-luxo-design-unico-e-tecnologia-plug-in-flex",
+          "sourceUpdatedAt": "2026-11-12", "verifiedAt": "2026-12-03", "notes": "R$ 389.000, preço anunciado no lançamento; sujeito a confirmação comercial."
+        },
+        "range_km": {
+          "verificationStatus": "verified", "sourceType": "official_manufacturer",
+          "sourceUrl": "https://www.gwmmotors.com.br/content/dam/gwm/pages/br/pt/media-center/modelos/tank-400/fichatecnica-tank400.pdf",
+          "sourceUpdatedAt": "2026-12-03", "sourceDateKind": "observed", "verifiedAt": "2026-12-03", "notes": "p. 9: 71 km Inmetro e 105 km WLTP. Não houve conferência independente da etiqueta; combinado estimado 568 km com tanque 70 L, p. 10."
+        },
+        "consumption": {
+          "verificationStatus": "verified", "sourceType": "official_manufacturer",
+          "sourceUrl": "https://www.gwmmotors.com.br/content/dam/gwm/pages/br/pt/media-center/modelos/tank-400/fichatecnica-tank400.pdf",
+          "sourceUpdatedAt": "2026-12-03", "sourceDateKind": "observed", "verifiedAt": "2026-12-03", "notes": "p. 9: híbrido gasolina 7,1/7,4 km/l e etanol 4,8/5,2 cidade/estrada. Não usar equivalentes elétricos 16,7/16,3 ou 11,4/11,5 como consumo de combustível; MJ/km e classificação omitidos."
+        },
+        "power": {
+          "verificationStatus": "verified", "sourceType": "official_manufacturer",
+          "sourceUrl": "https://www.gwmmotors.com.br/content/dam/gwm/pages/br/pt/media-center/modelos/tank-400/fichatecnica-tank400.pdf",
+          "sourceUpdatedAt": "2026-12-03", "sourceDateKind": "observed", "verifiedAt": "2026-12-03", "notes": "p. 9: 394 cv / 290 kW e 750 Nm / 76,4 kgfm combinados. Não são potência elétrica fiscal nem soma dos motores."
+        },
+        "battery": {
+          "verificationStatus": "verified", "sourceType": "official_manufacturer",
+          "sourceUrl": "https://www.gwmmotors.com.br/content/dam/gwm/pages/br/pt/media-center/modelos/tank-400/fichatecnica-tank400.pdf",
+          "sourceUpdatedAt": "2026-12-03", "sourceDateKind": "observed", "verifiedAt": "2026-12-03", "notes": "p. 9: 37,1 kWh."
+        },
+        "charging": {
+          "verificationStatus": "verified", "sourceType": "official_manufacturer",
+          "sourceUrl": "https://www.gwmmotors.com.br/content/dam/gwm/pages/br/pt/media-center/modelos/tank-400/fichatecnica-tank400.pdf",
+          "sourceUpdatedAt": "2026-12-03", "sourceDateKind": "observed", "verifiedAt": "2026-12-03", "notes": "p. 9: AC 6,6 kW / DC 50 kW; V2L 6 kW / 220 V na p. 21."
+        },
+        "availability": {
+          "verificationStatus": "verified", "sourceType": "official_press_release",
+          "sourceUrl": "https://www.gwmmotors.com.br/pt/media-center/news/2026/gwm-apresenta-tank-400-um-suv-que-combina-alto-luxo-design-unico-e-tecnologia-plug-in-flex",
+          "sourceUpdatedAt": "2026-11-12", "verifiedAt": "2026-12-03", "notes": "Comunicado declara disponibilidade na rede e loja oficial. Sem garantia de estoque individual."
+        },
+        "dimensions": {
+          "verificationStatus": "verified", "sourceType": "official_manufacturer",
+          "sourceUrl": "https://www.gwmmotors.com.br/content/dam/gwm/pages/br/pt/media-center/modelos/tank-400/fichatecnica-tank400.pdf",
+          "sourceUpdatedAt": "2026-12-03", "sourceDateKind": "observed", "verifiedAt": "2026-12-03", "notes": "p. 10: 4964 × 1970 × 1905 mm; entre-eixos 2850 mm; vão livre declarado 255 mm."
+        },
+        "trunk": {
+          "verificationStatus": "verified", "sourceType": "official_manufacturer",
+          "sourceUrl": "https://www.gwmmotors.com.br/content/dam/gwm/pages/br/pt/media-center/modelos/tank-400/fichatecnica-tank400.pdf",
+          "sourceUpdatedAt": "2026-12-03", "sourceDateKind": "observed", "verifiedAt": "2026-12-03", "notes": "p. 10: 789 L com cinco lugares; 1750 L rebatido. Método não informado; não declarar VDA."
+        },
+        "weight": {
+          "verificationStatus": "verified", "sourceType": "official_manufacturer",
+          "sourceUrl": "https://www.gwmmotors.com.br/content/dam/gwm/pages/br/pt/media-center/modelos/tank-400/fichatecnica-tank400.pdf",
+          "sourceUpdatedAt": "2026-12-03", "sourceDateKind": "observed", "verifiedAt": "2026-12-03", "notes": "p. 10: peso em ordem de marcha 2780 kg."
+        }
+      }
+    },
+    "gwm-ora-5-bev45": {
+      "brand": "GWM", "model": "Ora 5 BEV45",
+      "notes": "Anúncio oficial de 27/11/2026. Preço divulgado, mas autonomia pendente; separado do CAR_DB e dos simuladores. Nenhuma especificação do BEV58 copiada. Foto do próprio comunicado: /content/dam/gwm/pages/br/pt/media-center/news/2025/ora-5-bev45/ora-5-release-1.png, original sem corte/ampliação.",
+      "fields": {
+        "price": {
+          "verificationStatus": "verified", "sourceType": "official_press_release",
+          "sourceUrl": "https://www.gwmmotors.com.br/pt/media-center/news/2026/gwm-amplia-linha-ora-5-com-nova-versao-bev45",
+          "sourceUpdatedAt": "2026-11-27", "verifiedAt": "2026-12-03", "notes": "R$ 149.990 anunciado; não equivale a oferta em estoque."
+        },
+        "range_km": { "verificationStatus": "pending", "sourceType": null, "sourceUrl": null, "sourceUpdatedAt": null, "verifiedAt": null, "notes": "Fabricante informa divulgação no início das vendas. null, nunca zero ou estimativa." },
+        "consumption": { "verificationStatus": "pending", "sourceType": null, "sourceUrl": null, "sourceUpdatedAt": null, "verifiedAt": null },
+        "power": {
+          "verificationStatus": "verified", "sourceType": "official_press_release",
+          "sourceUrl": "https://www.gwmmotors.com.br/pt/media-center/news/2026/gwm-amplia-linha-ora-5-com-nova-versao-bev45",
+          "sourceUpdatedAt": "2026-11-27", "verifiedAt": "2026-12-03", "notes": "177 cv e 260 Nm; torque convertido e arredondado para 26,5 kgfm."
+        },
+        "battery": {
+          "verificationStatus": "verified", "sourceType": "official_press_release",
+          "sourceUrl": "https://www.gwmmotors.com.br/pt/media-center/news/2026/gwm-amplia-linha-ora-5-com-nova-versao-bev45",
+          "sourceUpdatedAt": "2026-11-27", "verifiedAt": "2026-12-03", "notes": "45,3 kWh; química e capacidade útil/bruta não inferidas."
+        },
+        "charging": { "verificationStatus": "pending", "sourceType": null, "sourceUrl": null, "sourceUpdatedAt": null, "verifiedAt": null },
+        "availability": {
+          "verificationStatus": "verified", "sourceType": "official_press_release",
+          "sourceUrl": "https://www.gwmmotors.com.br/pt/media-center/news/2026/gwm-amplia-linha-ora-5-com-nova-versao-bev45",
+          "sourceUpdatedAt": "2026-11-27", "verifiedAt": "2026-12-03", "notes": "Somente previsão: vendas em janeiro/2027, sem dia. Não é pré-venda nem confirmação de estoque."
+        },
+        "dimensions": {
+          "verificationStatus": "verified", "sourceType": "official_press_release",
+          "sourceUrl": "https://www.gwmmotors.com.br/pt/media-center/news/2026/gwm-amplia-linha-ora-5-com-nova-versao-bev45",
+          "sourceUpdatedAt": "2026-11-27", "verifiedAt": "2026-12-03", "notes": "Apenas comprimento 4471 mm confirmado; demais dimensões omitidas."
+        },
+        "trunk": { "verificationStatus": "pending", "sourceType": null, "sourceUrl": null, "sourceUpdatedAt": null, "verifiedAt": null },
+        "weight": { "verificationStatus": "pending", "sourceType": null, "sourceUrl": null, "sourceUpdatedAt": null, "verifiedAt": null }
+      }
+    },
     "toyota-rav4-s-hybrid": {
       "brand": "Toyota",
       "model": "RAV4 S Hybrid",
@@ -15420,6 +15512,11 @@
     }
   },
   "legacyExceptions": {
+    "gwm-ora-5-bev45.range_km": { "reason": "Autonomia Inmetro ainda não divulgada; ausência explícita, não dado legado.", "reviewCondition": "Obter ficha ou etiqueta brasileira específica BEV45 antes de promover ao catálogo financeiro.", "recordedAt": "2026-12-03" },
+    "gwm-ora-5-bev45.consumption": { "reason": "Consumo e classe energética não divulgados para a versão; não copiar BEV58.", "reviewCondition": "Obter etiqueta brasileira específica BEV45.", "recordedAt": "2026-12-03" },
+    "gwm-ora-5-bev45.charging": { "reason": "Potências AC/DC não confirmadas no comunicado da versão.", "reviewCondition": "Obter ficha brasileira específica BEV45.", "recordedAt": "2026-12-03" },
+    "gwm-ora-5-bev45.trunk": { "reason": "Volume e método não confirmados para a versão.", "reviewCondition": "Obter ficha brasileira específica BEV45.", "recordedAt": "2026-12-03" },
+    "gwm-ora-5-bev45.weight": { "reason": "Peso da versão BEV45 não confirmado; não copiar BEV58.", "reviewCondition": "Obter peso em ordem de marcha da ficha brasileira BEV45.", "recordedAt": "2026-12-03" },
     "toyota-rav4-s-hybrid.price": {
       "reason": "Preço público indicativo da rede autorizada, base Brasília e pintura sólida; confirmação central vigente pela Toyota pendente. legacy_unverified indica pendência primária, não origem histórica.",
       "reviewCondition": "Confirmar preço-base vigente e região/cor diretamente na Toyota antes de promover a verified; não substituir por oferta temporária local.",
