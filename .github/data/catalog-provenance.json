@@ -32,101 +32,187 @@
       "sourceType": "official_regulator",
       "sourceUrl": "https://dadosabertos.aneel.gov.br/dataset/5a583f3e-1646-4f67-bf0f-69db4203e89e/resource/fcf2906c-7c32-4b9b-a637-054e7a5234f4/download/tarifas-homologadas-distribuidoras-energia-eletrica.csv",
       "reference": "tarifas-homologadas-distribuidoras-energia-eletrica.csv",
-      "sourceUpdatedAt": "2026-11-02",
-      "verifiedAt": "2026-11-02"
+      "sourceUpdatedAt": "2026-12-04",
+      "verifiedAt": "2026-12-04"
     }
   },
   "vehicles": {
     "gwm-tank-400-hi4-t": {
-      "brand": "GWM", "model": "Tank 400 Hi4-T",
+      "brand": "GWM",
+      "model": "Tank 400 Hi4-T",
       "notes": "Versão brasileira PHEV flex. Ficha oficial, pp. 9–10, consultada em 03/12/2026. Autonomia total 568 km é estimativa: 71 + 70 × 7,1. 105 km é WLTP, não PBEV. Foto oficial alta-externa-1.jpg em https://www.gwmmotors.com.br/pt/media-center/modelos/tank-400; original JPEG sem corte/ampliação.",
       "fields": {
         "price": {
-          "verificationStatus": "verified", "sourceType": "official_press_release",
+          "verificationStatus": "verified",
+          "sourceType": "official_press_release",
           "sourceUrl": "https://www.gwmmotors.com.br/pt/media-center/news/2026/gwm-apresenta-tank-400-um-suv-que-combina-alto-luxo-design-unico-e-tecnologia-plug-in-flex",
-          "sourceUpdatedAt": "2026-11-12", "verifiedAt": "2026-12-03", "notes": "R$ 389.000, preço anunciado no lançamento; sujeito a confirmação comercial."
+          "sourceUpdatedAt": "2026-11-12",
+          "verifiedAt": "2026-12-03",
+          "notes": "R$ 389.000, preço anunciado no lançamento; sujeito a confirmação comercial."
         },
         "range_km": {
-          "verificationStatus": "verified", "sourceType": "official_manufacturer",
+          "verificationStatus": "verified",
+          "sourceType": "official_manufacturer",
           "sourceUrl": "https://www.gwmmotors.com.br/content/dam/gwm/pages/br/pt/media-center/modelos/tank-400/fichatecnica-tank400.pdf",
-          "sourceUpdatedAt": "2026-12-03", "sourceDateKind": "observed", "verifiedAt": "2026-12-03", "notes": "p. 9: 71 km Inmetro e 105 km WLTP. Não houve conferência independente da etiqueta; combinado estimado 568 km com tanque 70 L, p. 10."
+          "sourceUpdatedAt": "2026-12-03",
+          "sourceDateKind": "observed",
+          "verifiedAt": "2026-12-03",
+          "notes": "p. 9: 71 km Inmetro e 105 km WLTP. Não houve conferência independente da etiqueta; combinado estimado 568 km com tanque 70 L, p. 10."
         },
         "consumption": {
-          "verificationStatus": "verified", "sourceType": "official_manufacturer",
+          "verificationStatus": "verified",
+          "sourceType": "official_manufacturer",
           "sourceUrl": "https://www.gwmmotors.com.br/content/dam/gwm/pages/br/pt/media-center/modelos/tank-400/fichatecnica-tank400.pdf",
-          "sourceUpdatedAt": "2026-12-03", "sourceDateKind": "observed", "verifiedAt": "2026-12-03", "notes": "p. 9: híbrido gasolina 7,1/7,4 km/l e etanol 4,8/5,2 cidade/estrada. Não usar equivalentes elétricos 16,7/16,3 ou 11,4/11,5 como consumo de combustível; MJ/km e classificação omitidos."
+          "sourceUpdatedAt": "2026-12-03",
+          "sourceDateKind": "observed",
+          "verifiedAt": "2026-12-03",
+          "notes": "p. 9: híbrido gasolina 7,1/7,4 km/l e etanol 4,8/5,2 cidade/estrada. Não usar equivalentes elétricos 16,7/16,3 ou 11,4/11,5 como consumo de combustível; MJ/km e classificação omitidos."
         },
         "power": {
-          "verificationStatus": "verified", "sourceType": "official_manufacturer",
+          "verificationStatus": "verified",
+          "sourceType": "official_manufacturer",
           "sourceUrl": "https://www.gwmmotors.com.br/content/dam/gwm/pages/br/pt/media-center/modelos/tank-400/fichatecnica-tank400.pdf",
-          "sourceUpdatedAt": "2026-12-03", "sourceDateKind": "observed", "verifiedAt": "2026-12-03", "notes": "p. 9: 394 cv / 290 kW e 750 Nm / 76,4 kgfm combinados. Não são potência elétrica fiscal nem soma dos motores."
+          "sourceUpdatedAt": "2026-12-03",
+          "sourceDateKind": "observed",
+          "verifiedAt": "2026-12-03",
+          "notes": "p. 9: 394 cv / 290 kW e 750 Nm / 76,4 kgfm combinados. Não são potência elétrica fiscal nem soma dos motores."
         },
         "battery": {
-          "verificationStatus": "verified", "sourceType": "official_manufacturer",
+          "verificationStatus": "verified",
+          "sourceType": "official_manufacturer",
           "sourceUrl": "https://www.gwmmotors.com.br/content/dam/gwm/pages/br/pt/media-center/modelos/tank-400/fichatecnica-tank400.pdf",
-          "sourceUpdatedAt": "2026-12-03", "sourceDateKind": "observed", "verifiedAt": "2026-12-03", "notes": "p. 9: 37,1 kWh."
+          "sourceUpdatedAt": "2026-12-03",
+          "sourceDateKind": "observed",
+          "verifiedAt": "2026-12-03",
+          "notes": "p. 9: 37,1 kWh."
         },
         "charging": {
-          "verificationStatus": "verified", "sourceType": "official_manufacturer",
+          "verificationStatus": "verified",
+          "sourceType": "official_manufacturer",
           "sourceUrl": "https://www.gwmmotors.com.br/content/dam/gwm/pages/br/pt/media-center/modelos/tank-400/fichatecnica-tank400.pdf",
-          "sourceUpdatedAt": "2026-12-03", "sourceDateKind": "observed", "verifiedAt": "2026-12-03", "notes": "p. 9: AC 6,6 kW / DC 50 kW; V2L 6 kW / 220 V na p. 21."
+          "sourceUpdatedAt": "2026-12-03",
+          "sourceDateKind": "observed",
+          "verifiedAt": "2026-12-03",
+          "notes": "p. 9: AC 6,6 kW / DC 50 kW; V2L 6 kW / 220 V na p. 21."
         },
         "availability": {
-          "verificationStatus": "verified", "sourceType": "official_press_release",
+          "verificationStatus": "verified",
+          "sourceType": "official_press_release",
           "sourceUrl": "https://www.gwmmotors.com.br/pt/media-center/news/2026/gwm-apresenta-tank-400-um-suv-que-combina-alto-luxo-design-unico-e-tecnologia-plug-in-flex",
-          "sourceUpdatedAt": "2026-11-12", "verifiedAt": "2026-12-03", "notes": "Comunicado declara disponibilidade na rede e loja oficial. Sem garantia de estoque individual."
+          "sourceUpdatedAt": "2026-11-12",
+          "verifiedAt": "2026-12-03",
+          "notes": "Comunicado declara disponibilidade na rede e loja oficial. Sem garantia de estoque individual."
         },
         "dimensions": {
-          "verificationStatus": "verified", "sourceType": "official_manufacturer",
+          "verificationStatus": "verified",
+          "sourceType": "official_manufacturer",
           "sourceUrl": "https://www.gwmmotors.com.br/content/dam/gwm/pages/br/pt/media-center/modelos/tank-400/fichatecnica-tank400.pdf",
-          "sourceUpdatedAt": "2026-12-03", "sourceDateKind": "observed", "verifiedAt": "2026-12-03", "notes": "p. 10: 4964 × 1970 × 1905 mm; entre-eixos 2850 mm; vão livre declarado 255 mm."
+          "sourceUpdatedAt": "2026-12-03",
+          "sourceDateKind": "observed",
+          "verifiedAt": "2026-12-03",
+          "notes": "p. 10: 4964 × 1970 × 1905 mm; entre-eixos 2850 mm; vão livre declarado 255 mm."
         },
         "trunk": {
-          "verificationStatus": "verified", "sourceType": "official_manufacturer",
+          "verificationStatus": "verified",
+          "sourceType": "official_manufacturer",
           "sourceUrl": "https://www.gwmmotors.com.br/content/dam/gwm/pages/br/pt/media-center/modelos/tank-400/fichatecnica-tank400.pdf",
-          "sourceUpdatedAt": "2026-12-03", "sourceDateKind": "observed", "verifiedAt": "2026-12-03", "notes": "p. 10: 789 L com cinco lugares; 1750 L rebatido. Método não informado; não declarar VDA."
+          "sourceUpdatedAt": "2026-12-03",
+          "sourceDateKind": "observed",
+          "verifiedAt": "2026-12-03",
+          "notes": "p. 10: 789 L com cinco lugares; 1750 L rebatido. Método não informado; não declarar VDA."
         },
         "weight": {
-          "verificationStatus": "verified", "sourceType": "official_manufacturer",
+          "verificationStatus": "verified",
+          "sourceType": "official_manufacturer",
           "sourceUrl": "https://www.gwmmotors.com.br/content/dam/gwm/pages/br/pt/media-center/modelos/tank-400/fichatecnica-tank400.pdf",
-          "sourceUpdatedAt": "2026-12-03", "sourceDateKind": "observed", "verifiedAt": "2026-12-03", "notes": "p. 10: peso em ordem de marcha 2780 kg."
+          "sourceUpdatedAt": "2026-12-03",
+          "sourceDateKind": "observed",
+          "verifiedAt": "2026-12-03",
+          "notes": "p. 10: peso em ordem de marcha 2780 kg."
         }
       }
     },
     "gwm-ora-5-bev45": {
-      "brand": "GWM", "model": "Ora 5 BEV45",
+      "brand": "GWM",
+      "model": "Ora 5 BEV45",
       "notes": "Anúncio oficial de 27/11/2026. Preço divulgado, mas autonomia pendente; separado do CAR_DB e dos simuladores. Nenhuma especificação do BEV58 copiada. Foto do próprio comunicado: /content/dam/gwm/pages/br/pt/media-center/news/2025/ora-5-bev45/ora-5-release-1.png, original sem corte/ampliação.",
       "fields": {
         "price": {
-          "verificationStatus": "verified", "sourceType": "official_press_release",
+          "verificationStatus": "verified",
+          "sourceType": "official_press_release",
           "sourceUrl": "https://www.gwmmotors.com.br/pt/media-center/news/2026/gwm-amplia-linha-ora-5-com-nova-versao-bev45",
-          "sourceUpdatedAt": "2026-11-27", "verifiedAt": "2026-12-03", "notes": "R$ 149.990 anunciado; não equivale a oferta em estoque."
+          "sourceUpdatedAt": "2026-11-27",
+          "verifiedAt": "2026-12-03",
+          "notes": "R$ 149.990 anunciado; não equivale a oferta em estoque."
         },
-        "range_km": { "verificationStatus": "pending", "sourceType": null, "sourceUrl": null, "sourceUpdatedAt": null, "verifiedAt": null, "notes": "Fabricante informa divulgação no início das vendas. null, nunca zero ou estimativa." },
-        "consumption": { "verificationStatus": "pending", "sourceType": null, "sourceUrl": null, "sourceUpdatedAt": null, "verifiedAt": null },
+        "range_km": {
+          "verificationStatus": "pending",
+          "sourceType": null,
+          "sourceUrl": null,
+          "sourceUpdatedAt": null,
+          "verifiedAt": null,
+          "notes": "Fabricante informa divulgação no início das vendas. null, nunca zero ou estimativa."
+        },
+        "consumption": {
+          "verificationStatus": "pending",
+          "sourceType": null,
+          "sourceUrl": null,
+          "sourceUpdatedAt": null,
+          "verifiedAt": null
+        },
         "power": {
-          "verificationStatus": "verified", "sourceType": "official_press_release",
+          "verificationStatus": "verified",
+          "sourceType": "official_press_release",
           "sourceUrl": "https://www.gwmmotors.com.br/pt/media-center/news/2026/gwm-amplia-linha-ora-5-com-nova-versao-bev45",
-          "sourceUpdatedAt": "2026-11-27", "verifiedAt": "2026-12-03", "notes": "177 cv e 260 Nm; torque convertido e arredondado para 26,5 kgfm."
+          "sourceUpdatedAt": "2026-11-27",
+          "verifiedAt": "2026-12-03",
+          "notes": "177 cv e 260 Nm; torque convertido e arredondado para 26,5 kgfm."
         },
         "battery": {
-          "verificationStatus": "verified", "sourceType": "official_press_release",
+          "verificationStatus": "verified",
+          "sourceType": "official_press_release",
           "sourceUrl": "https://www.gwmmotors.com.br/pt/media-center/news/2026/gwm-amplia-linha-ora-5-com-nova-versao-bev45",
-          "sourceUpdatedAt": "2026-11-27", "verifiedAt": "2026-12-03", "notes": "45,3 kWh; química e capacidade útil/bruta não inferidas."
+          "sourceUpdatedAt": "2026-11-27",
+          "verifiedAt": "2026-12-03",
+          "notes": "45,3 kWh; química e capacidade útil/bruta não inferidas."
         },
-        "charging": { "verificationStatus": "pending", "sourceType": null, "sourceUrl": null, "sourceUpdatedAt": null, "verifiedAt": null },
+        "charging": {
+          "verificationStatus": "pending",
+          "sourceType": null,
+          "sourceUrl": null,
+          "sourceUpdatedAt": null,
+          "verifiedAt": null
+        },
         "availability": {
-          "verificationStatus": "verified", "sourceType": "official_press_release",
+          "verificationStatus": "verified",
+          "sourceType": "official_press_release",
           "sourceUrl": "https://www.gwmmotors.com.br/pt/media-center/news/2026/gwm-amplia-linha-ora-5-com-nova-versao-bev45",
-          "sourceUpdatedAt": "2026-11-27", "verifiedAt": "2026-12-03", "notes": "Somente previsão: vendas em janeiro/2027, sem dia. Não é pré-venda nem confirmação de estoque."
+          "sourceUpdatedAt": "2026-11-27",
+          "verifiedAt": "2026-12-03",
+          "notes": "Somente previsão: vendas em janeiro/2027, sem dia. Não é pré-venda nem confirmação de estoque."
         },
         "dimensions": {
-          "verificationStatus": "verified", "sourceType": "official_press_release",
+          "verificationStatus": "verified",
+          "sourceType": "official_press_release",
           "sourceUrl": "https://www.gwmmotors.com.br/pt/media-center/news/2026/gwm-amplia-linha-ora-5-com-nova-versao-bev45",
-          "sourceUpdatedAt": "2026-11-27", "verifiedAt": "2026-12-03", "notes": "Apenas comprimento 4471 mm confirmado; demais dimensões omitidas."
+          "sourceUpdatedAt": "2026-11-27",
+          "verifiedAt": "2026-12-03",
+          "notes": "Apenas comprimento 4471 mm confirmado; demais dimensões omitidas."
         },
-        "trunk": { "verificationStatus": "pending", "sourceType": null, "sourceUrl": null, "sourceUpdatedAt": null, "verifiedAt": null },
-        "weight": { "verificationStatus": "pending", "sourceType": null, "sourceUrl": null, "sourceUpdatedAt": null, "verifiedAt": null }
+        "trunk": {
+          "verificationStatus": "pending",
+          "sourceType": null,
+          "sourceUrl": null,
+          "sourceUpdatedAt": null,
+          "verifiedAt": null
+        },
+        "weight": {
+          "verificationStatus": "pending",
+          "sourceType": null,
+          "sourceUrl": null,
+          "sourceUpdatedAt": null,
+          "verifiedAt": null
+        }
       }
     },
     "toyota-rav4-s-hybrid": {
@@ -135,63 +221,90 @@
       "notes": "Linha brasileira HEV 2026, não S Connect nem XSE PHEV. Fontes, acesso direto Toyota 403, consulta do PDF pela indexação, preço regional e divergências em docs/catalogo-toyota-rav4.md.",
       "fields": {
         "price": {
-          "verificationStatus": "legacy_unverified", "sourceType": null,
+          "verificationStatus": "legacy_unverified",
+          "sourceType": null,
           "sourceUrl": "https://stefanimotors.com.br/novos/rav4",
-          "sourceUpdatedAt": null, "verifiedAt": null,
+          "sourceUpdatedAt": null,
+          "verifiedAt": null,
           "notes": "R$ 317.190 observado em 26/11/2026 na rede autorizada: cor Cinza Titan, pintura sólida, base Brasília, à vista com frete. Não representa preço nacional vigente confirmado pela fábrica. Oferta local R$ 299.990 não adotada."
         },
         "range_km": {
-          "verificationStatus": "verified", "sourceType": "official_manufacturer",
+          "verificationStatus": "verified",
+          "sourceType": "official_manufacturer",
           "sourceUrl": "https://media.toyota.com.br/816f3b05-1ce9-49fc-98cc-935aa1dea606.pdf",
-          "sourceUpdatedAt": "2026-11-26", "verifiedAt": "2026-11-26", "sourceDateKind": "observed",
+          "sourceUpdatedAt": "2026-11-26",
+          "verifiedAt": "2026-11-26",
+          "sourceDateKind": "observed",
           "notes": "Ficha consultada pela indexação pública; acesso direto 403. HEV, autonomia EV N/A: range=0 é convenção interna, não alcance total. Nenhuma autonomia elétrica ou total presumida."
         },
         "consumption": {
-          "verificationStatus": "verified", "sourceType": "official_regulator",
+          "verificationStatus": "verified",
+          "sourceType": "official_regulator",
           "sourceUrl": "https://www.gov.br/inmetro/pt-br/assuntos/regulamentacao/avaliacao-da-conformidade/programa-brasileiro-de-etiquetagem/tabelas-de-eficiencia-energetica/veiculos-automotivos-pbe-veicular/mascara-pbev-2026_19_jan-rev01.pdf/@@download/file",
-          "sourceUpdatedAt": "2026-08-31", "verifiedAt": "2026-11-26",
+          "sourceUpdatedAt": "2026-08-31",
+          "verifiedAt": "2026-11-26",
           "notes": "Tabela 25/08, página 4, linhas S/SX HYBRID: gasolina 16,1 cidade, 13,5 estrada e 14,8 combinado; 1,42 MJ/km e classe B, sem Conpet. CONNECT é outra linha (15,3/14,1 e 1,43). Coluna Combustão no regulador diverge da classificação HEV da Toyota; prevalece fabricante na propulsão."
         },
         "power": {
-          "verificationStatus": "verified", "sourceType": "official_manufacturer",
+          "verificationStatus": "verified",
+          "sourceType": "official_manufacturer",
           "sourceUrl": "https://media.toyota.com.br/816f3b05-1ce9-49fc-98cc-935aa1dea606.pdf",
-          "sourceUpdatedAt": "2026-11-26", "verifiedAt": "2026-11-26", "sourceDateKind": "observed",
+          "sourceUpdatedAt": "2026-11-26",
+          "verifiedAt": "2026-11-26",
+          "sourceDateKind": "observed",
           "notes": "239 cv combinados, não soma dos motores. PDF via indexação (direto 403), corroborado na rede Toyota. Torque térmico não adotado como combinado."
         },
         "battery": {
-          "verificationStatus": "verified", "sourceType": "official_manufacturer",
+          "verificationStatus": "verified",
+          "sourceType": "official_manufacturer",
           "sourceUrl": "https://media.toyota.com.br/816f3b05-1ce9-49fc-98cc-935aa1dea606.pdf",
-          "sourceUpdatedAt": "2026-11-26", "verifiedAt": "2026-11-26", "sourceDateKind": "observed",
+          "sourceUpdatedAt": "2026-11-26",
+          "verifiedAt": "2026-11-26",
+          "sourceDateKind": "observed",
           "notes": "1,1 kWh declarados, íon de lítio; consulta pela indexação, acesso direto 403. Não confundir com 22,7 kWh do XSE; capacidade útil não inferida."
         },
         "charging": {
-          "verificationStatus": "verified", "sourceType": "official_manufacturer",
+          "verificationStatus": "verified",
+          "sourceType": "official_manufacturer",
           "sourceUrl": "https://media.toyota.com.br/816f3b05-1ce9-49fc-98cc-935aa1dea606.pdf",
-          "sourceUpdatedAt": "2026-11-26", "verifiedAt": "2026-11-26", "sourceDateKind": "observed",
+          "sourceUpdatedAt": "2026-11-26",
+          "verifiedAt": "2026-11-26",
+          "sourceDateKind": "observed",
           "notes": "HEV sem recarga externa; campos AC/DC omitidos. Ficha via indexação, acesso direto 403; 11/50 kW pertencem ao XSE PHEV."
         },
         "availability": {
-          "verificationStatus": "verified", "sourceType": "official_press_release",
+          "verificationStatus": "verified",
+          "sourceType": "official_press_release",
           "sourceUrl": "https://www.toyotacomunica.com.br/novo-toyota-rav4-estreia-no-brasil-com-duas-versoes-hibridas-full-maistecnologia-e-preco-a-partir-de-r-317-mil/",
-          "sourceUpdatedAt": "2026-04-14", "verifiedAt": "2026-11-26",
+          "sourceUpdatedAt": "2026-04-14",
+          "verifiedAt": "2026-11-26",
           "notes": "Lançamento brasileiro S/SX, consultado pela indexação (direto 403/503), com oferta pública atual corroborada em https://stefanimotors.com.br/novos/rav4. Não prova estoque ou entrega. Fora da janela editorial de três meses."
         },
         "dimensions": {
-          "verificationStatus": "verified", "sourceType": "official_manufacturer",
+          "verificationStatus": "verified",
+          "sourceType": "official_manufacturer",
           "sourceUrl": "https://media.toyota.com.br/c16025eb-11ec-48b7-86e5-c8dde161ecfc.pdf",
-          "sourceUpdatedAt": "2026-11-26", "verifiedAt": "2026-11-26", "sourceDateKind": "observed",
+          "sourceUpdatedAt": "2026-11-26",
+          "verifiedAt": "2026-11-26",
+          "sourceDateKind": "observed",
           "notes": "Ficha brasileira HEV S/SX: 4600 × 1855 × 1695 mm, entre-eixos 2690 mm; indexação pública (direto 403), corroborada em https://www.toyotasulpar.com.br/novos/toyota-rav4. Vão livre omitido."
         },
         "trunk": {
-          "verificationStatus": "verified", "sourceType": "official_manufacturer",
+          "verificationStatus": "verified",
+          "sourceType": "official_manufacturer",
           "sourceUrl": "https://media.toyota.com.br/816f3b05-1ce9-49fc-98cc-935aa1dea606.pdf",
-          "sourceUpdatedAt": "2026-11-26", "verifiedAt": "2026-11-26", "sourceDateKind": "observed",
+          "sourceUpdatedAt": "2026-11-26",
+          "verifiedAt": "2026-11-26",
+          "sourceDateKind": "observed",
           "notes": "514 L declarados para S, ficha via indexação (direto 403), corroborados na rede Toyota. Não afirmar método VDA."
         },
         "weight": {
-          "verificationStatus": "verified", "sourceType": "official_manufacturer",
+          "verificationStatus": "verified",
+          "sourceType": "official_manufacturer",
           "sourceUrl": "https://media.toyota.com.br/816f3b05-1ce9-49fc-98cc-935aa1dea606.pdf",
-          "sourceUpdatedAt": "2026-11-26", "verifiedAt": "2026-11-26", "sourceDateKind": "observed",
+          "sourceUpdatedAt": "2026-11-26",
+          "verifiedAt": "2026-11-26",
+          "sourceDateKind": "observed",
           "notes": "1755 kg em ordem de marcha para S; ficha via indexação (direto 403), corroborada na rede Toyota."
         }
       }
@@ -202,63 +315,90 @@
       "notes": "Linha brasileira HEV 2026, não SX Connect nem XSE PHEV. Fontes, acesso direto Toyota 403, consulta do PDF pela indexação, preço regional e divergências em docs/catalogo-toyota-rav4.md.",
       "fields": {
         "price": {
-          "verificationStatus": "legacy_unverified", "sourceType": null,
+          "verificationStatus": "legacy_unverified",
+          "sourceType": null,
           "sourceUrl": "https://stefanimotors.com.br/novos/rav4",
-          "sourceUpdatedAt": null, "verifiedAt": null,
+          "sourceUpdatedAt": null,
+          "verifiedAt": null,
           "notes": "R$ 349.290 observado em 26/11/2026 na rede autorizada: cor Cinza Titan, pintura sólida, base Brasília, à vista com frete. Não representa preço nacional vigente confirmado pela fábrica."
         },
         "range_km": {
-          "verificationStatus": "verified", "sourceType": "official_manufacturer",
+          "verificationStatus": "verified",
+          "sourceType": "official_manufacturer",
           "sourceUrl": "https://media.toyota.com.br/816f3b05-1ce9-49fc-98cc-935aa1dea606.pdf",
-          "sourceUpdatedAt": "2026-11-26", "verifiedAt": "2026-11-26", "sourceDateKind": "observed",
+          "sourceUpdatedAt": "2026-11-26",
+          "verifiedAt": "2026-11-26",
+          "sourceDateKind": "observed",
           "notes": "Ficha consultada pela indexação pública; acesso direto 403. HEV, autonomia EV N/A: range=0 é convenção interna, não alcance total. Nenhuma autonomia elétrica ou total presumida."
         },
         "consumption": {
-          "verificationStatus": "verified", "sourceType": "official_regulator",
+          "verificationStatus": "verified",
+          "sourceType": "official_regulator",
           "sourceUrl": "https://www.gov.br/inmetro/pt-br/assuntos/regulamentacao/avaliacao-da-conformidade/programa-brasileiro-de-etiquetagem/tabelas-de-eficiencia-energetica/veiculos-automotivos-pbe-veicular/mascara-pbev-2026_19_jan-rev01.pdf/@@download/file",
-          "sourceUpdatedAt": "2026-08-31", "verifiedAt": "2026-11-26",
+          "sourceUpdatedAt": "2026-08-31",
+          "verifiedAt": "2026-11-26",
           "notes": "Tabela 25/08, página 4, linhas S/SX HYBRID: gasolina 16,1 cidade, 13,5 estrada e 14,8 combinado; 1,42 MJ/km e classe B, sem Conpet. CONNECT é outra linha (15,3/14,1 e 1,43). Coluna Combustão no regulador diverge da classificação HEV da Toyota; prevalece fabricante na propulsão."
         },
         "power": {
-          "verificationStatus": "verified", "sourceType": "official_manufacturer",
+          "verificationStatus": "verified",
+          "sourceType": "official_manufacturer",
           "sourceUrl": "https://media.toyota.com.br/816f3b05-1ce9-49fc-98cc-935aa1dea606.pdf",
-          "sourceUpdatedAt": "2026-11-26", "verifiedAt": "2026-11-26", "sourceDateKind": "observed",
+          "sourceUpdatedAt": "2026-11-26",
+          "verifiedAt": "2026-11-26",
+          "sourceDateKind": "observed",
           "notes": "239 cv combinados, não soma dos motores. PDF via indexação (direto 403), corroborado na rede Toyota. Torque térmico não adotado como combinado."
         },
         "battery": {
-          "verificationStatus": "verified", "sourceType": "official_manufacturer",
+          "verificationStatus": "verified",
+          "sourceType": "official_manufacturer",
           "sourceUrl": "https://media.toyota.com.br/816f3b05-1ce9-49fc-98cc-935aa1dea606.pdf",
-          "sourceUpdatedAt": "2026-11-26", "verifiedAt": "2026-11-26", "sourceDateKind": "observed",
+          "sourceUpdatedAt": "2026-11-26",
+          "verifiedAt": "2026-11-26",
+          "sourceDateKind": "observed",
           "notes": "1,1 kWh declarados, íon de lítio; consulta pela indexação, acesso direto 403. Não confundir com 22,7 kWh do XSE; capacidade útil não inferida."
         },
         "charging": {
-          "verificationStatus": "verified", "sourceType": "official_manufacturer",
+          "verificationStatus": "verified",
+          "sourceType": "official_manufacturer",
           "sourceUrl": "https://media.toyota.com.br/816f3b05-1ce9-49fc-98cc-935aa1dea606.pdf",
-          "sourceUpdatedAt": "2026-11-26", "verifiedAt": "2026-11-26", "sourceDateKind": "observed",
+          "sourceUpdatedAt": "2026-11-26",
+          "verifiedAt": "2026-11-26",
+          "sourceDateKind": "observed",
           "notes": "HEV sem recarga externa; campos AC/DC omitidos. Ficha via indexação, acesso direto 403; 11/50 kW pertencem ao XSE PHEV."
         },
         "availability": {
-          "verificationStatus": "verified", "sourceType": "official_press_release",
+          "verificationStatus": "verified",
+          "sourceType": "official_press_release",
           "sourceUrl": "https://www.toyotacomunica.com.br/novo-toyota-rav4-estreia-no-brasil-com-duas-versoes-hibridas-full-maistecnologia-e-preco-a-partir-de-r-317-mil/",
-          "sourceUpdatedAt": "2026-04-14", "verifiedAt": "2026-11-26",
+          "sourceUpdatedAt": "2026-04-14",
+          "verifiedAt": "2026-11-26",
           "notes": "Lançamento brasileiro S/SX, consultado pela indexação (direto 403/503), com oferta pública atual corroborada em https://stefanimotors.com.br/novos/rav4. Não prova estoque ou entrega. Fora da janela editorial de três meses."
         },
         "dimensions": {
-          "verificationStatus": "verified", "sourceType": "official_manufacturer",
+          "verificationStatus": "verified",
+          "sourceType": "official_manufacturer",
           "sourceUrl": "https://media.toyota.com.br/c16025eb-11ec-48b7-86e5-c8dde161ecfc.pdf",
-          "sourceUpdatedAt": "2026-11-26", "verifiedAt": "2026-11-26", "sourceDateKind": "observed",
+          "sourceUpdatedAt": "2026-11-26",
+          "verifiedAt": "2026-11-26",
+          "sourceDateKind": "observed",
           "notes": "Ficha brasileira HEV S/SX: 4600 × 1855 × 1695 mm, entre-eixos 2690 mm; indexação pública (direto 403), corroborada em https://www.toyotasulpar.com.br/novos/toyota-rav4. Vão livre omitido."
         },
         "trunk": {
-          "verificationStatus": "verified", "sourceType": "official_manufacturer",
+          "verificationStatus": "verified",
+          "sourceType": "official_manufacturer",
           "sourceUrl": "https://media.toyota.com.br/816f3b05-1ce9-49fc-98cc-935aa1dea606.pdf",
-          "sourceUpdatedAt": "2026-11-26", "verifiedAt": "2026-11-26", "sourceDateKind": "observed",
+          "sourceUpdatedAt": "2026-11-26",
+          "verifiedAt": "2026-11-26",
+          "sourceDateKind": "observed",
           "notes": "456 L declarados para SX, ficha via indexação (direto 403), corroborados em https://stefanimotors.com.br/novos/rav4. Ficha HEV anterior e Sulpar informam 489 L; divergência preservada na documentação. Método VDA não confirmado."
         },
         "weight": {
-          "verificationStatus": "verified", "sourceType": "official_manufacturer",
+          "verificationStatus": "verified",
+          "sourceType": "official_manufacturer",
           "sourceUrl": "https://media.toyota.com.br/816f3b05-1ce9-49fc-98cc-935aa1dea606.pdf",
-          "sourceUpdatedAt": "2026-11-26", "verifiedAt": "2026-11-26", "sourceDateKind": "observed",
+          "sourceUpdatedAt": "2026-11-26",
+          "verifiedAt": "2026-11-26",
+          "sourceDateKind": "observed",
           "notes": "1770 kg em ordem de marcha para SX; ficha via indexação (direto 403), corroborada na rede Toyota."
         }
       }
@@ -269,58 +409,84 @@
       "notes": "Pré-lançamento sem preço em announced_cars, separado do catálogo financeiro. Fontes e limites em docs/catalogo-denza-bao3.md. No schema atual, legacy_unverified registra pendência primária, não origem histórica. Página oficial e imagem consultadas em 25/11/2026; previsões não promovem disponibilidade automaticamente.",
       "fields": {
         "price": {
-          "verificationStatus": "legacy_unverified", "sourceType": null,
-          "sourceUrl": null, "sourceUpdatedAt": null, "verifiedAt": null,
+          "verificationStatus": "legacy_unverified",
+          "sourceType": null,
+          "sourceUrl": null,
+          "sourceUpdatedAt": null,
+          "verifiedAt": null,
           "notes": "Não divulgado. price=null; nenhuma estimativa de R$ 350/400 mil adotada."
         },
         "range_km": {
-          "verificationStatus": "legacy_unverified", "sourceType": "specialist_media",
+          "verificationStatus": "legacy_unverified",
+          "sourceType": "specialist_media",
           "sourceUrl": "https://g1.globo.com/carros/noticia/2026/11/25/denza-bao-3-conheca-o-suv-eletrico-de-mais-de-r-400-mil-que-promete-recarga-em-9-minutos.ghtml",
-          "sourceUpdatedAt": "2026-11-25", "verifiedAt": null,
+          "sourceUpdatedAt": "2026-11-25",
+          "verifiedAt": null,
           "notes": "427 km atribuídos ao PBEV pela imprensa na apresentação brasileira; ficha/etiqueta individual primária pendente. UI explicita limite da evidência."
         },
         "consumption": {
-          "verificationStatus": "legacy_unverified", "sourceType": null,
-          "sourceUrl": null, "sourceUpdatedAt": null, "verifiedAt": null,
+          "verificationStatus": "legacy_unverified",
+          "sourceType": null,
+          "sourceUrl": null,
+          "sourceUpdatedAt": null,
+          "verifiedAt": null,
           "notes": "Consumo e classificação PBE ausentes; não calculados dividindo capacidade nominal por autonomia."
         },
         "power": {
-          "verificationStatus": "verified", "sourceType": "official_manufacturer",
+          "verificationStatus": "verified",
+          "sourceType": "official_manufacturer",
           "sourceUrl": "https://www.denza.com/br/denza-bao3.html",
-          "sourceUpdatedAt": "2026-11-25", "verifiedAt": "2026-11-25", "sourceDateKind": "observed",
+          "sourceUpdatedAt": "2026-11-25",
+          "verifiedAt": "2026-11-25",
+          "sourceDateKind": "observed",
           "notes": "Meta description oficial brasileira explicita SUV elétrico de 354 cv. Tração RWD e torque de 270 Nm/27,5 kgfm vêm do g1 e ainda requerem ficha primária. Não usar 510 cv/AWD da versão global."
         },
         "battery": {
-          "verificationStatus": "legacy_unverified", "sourceType": "specialist_media",
+          "verificationStatus": "legacy_unverified",
+          "sourceType": "specialist_media",
           "sourceUrl": "https://g1.globo.com/carros/noticia/2026/11/25/denza-bao-3-conheca-o-suv-eletrico-de-mais-de-r-400-mil-que-promete-recarga-em-9-minutos.ghtml",
-          "sourceUpdatedAt": "2026-11-25", "verifiedAt": null,
+          "sourceUpdatedAt": "2026-11-25",
+          "verifiedAt": null,
           "notes": "86,3 kWh informados à imprensa para a versão brasileira; Blade 2.0 mencionada também na página oficial. Não transferir 75,6 kWh da versão AWD."
         },
         "charging": {
-          "verificationStatus": "legacy_unverified", "sourceType": "official_manufacturer",
+          "verificationStatus": "legacy_unverified",
+          "sourceType": "official_manufacturer",
           "sourceUrl": "https://www.denza.com/br/denza-bao3.html",
-          "sourceUpdatedAt": "2026-11-25", "verifiedAt": null,
+          "sourceUpdatedAt": "2026-11-25",
+          "verifiedAt": null,
           "notes": "Página oficial confirma Flash Charging, mas pico do veículo AC/DC não localizado. supportsDcCharging=true não é potência; nenhum kW ou tempo inferido da estação."
         },
         "availability": {
-          "verificationStatus": "legacy_unverified", "sourceType": "specialist_media",
+          "verificationStatus": "legacy_unverified",
+          "sourceType": "specialist_media",
           "sourceUrl": "https://g1.globo.com/carros/noticia/2026/11/25/denza-bao-3-conheca-o-suv-eletrico-de-mais-de-r-400-mil-que-promete-recarga-em-9-minutos.ghtml",
-          "sourceUpdatedAt": "2026-11-25", "verifiedAt": null,
+          "sourceUpdatedAt": "2026-11-25",
+          "verifiedAt": null,
           "notes": "Apresentação de 24/11 e pré-venda prevista para 01/12/2026; entregas previstas para janeiro de 2027. Página oficial comprova modelo, não oferta com preço nem estoque."
         },
         "dimensions": {
-          "verificationStatus": "legacy_unverified", "sourceType": null,
-          "sourceUrl": null, "sourceUpdatedAt": null, "verifiedAt": null,
+          "verificationStatus": "legacy_unverified",
+          "sourceType": null,
+          "sourceUrl": null,
+          "sourceUpdatedAt": null,
+          "verifiedAt": null,
           "notes": "Dimensões omitidas até ficha brasileira oficial; não copiar medidas globais ou dados divergentes de reportagens."
         },
         "trunk": {
-          "verificationStatus": "legacy_unverified", "sourceType": null,
-          "sourceUrl": null, "sourceUpdatedAt": null, "verifiedAt": null,
+          "verificationStatus": "legacy_unverified",
+          "sourceType": null,
+          "sourceUrl": null,
+          "sourceUpdatedAt": null,
+          "verifiedAt": null,
           "notes": "Volume e método não confirmados em fonte primária; não somar porta-malas, frunk e compartimento externo."
         },
         "weight": {
-          "verificationStatus": "legacy_unverified", "sourceType": null,
-          "sourceUrl": null, "sourceUpdatedAt": null, "verifiedAt": null,
+          "verificationStatus": "legacy_unverified",
+          "sourceType": null,
+          "sourceUrl": null,
+          "sourceUpdatedAt": null,
+          "verifiedAt": null,
           "notes": "Peso brasileiro não localizado em fonte primária; omitido."
         }
       }
@@ -4724,33 +4890,155 @@
       }
     },
     "dfm-box-urban": {
-      "brand": "DFM", "model": "Box Urban",
+      "brand": "DFM",
+      "model": "Box Urban",
       "fields": {
-        "price": { "verificationStatus": "legacy_unverified", "sourceType": null, "sourceUrl": "https://dfm.grupoleauto.com.br/modelos/box", "sourceUpdatedAt": null, "verifiedAt": "2026-11-06" },
-        "range_km": { "verificationStatus": "legacy_unverified", "sourceType": null, "sourceUrl": "https://dfm.grupoleauto.com.br/fichas/dfm-box-urban-ficha-tecnica.pdf", "sourceUpdatedAt": null, "verifiedAt": "2026-11-06" },
-        "consumption": { "verificationStatus": "legacy_unverified", "sourceType": null, "sourceUrl": null, "sourceUpdatedAt": null, "verifiedAt": null },
-        "power": { "verificationStatus": "legacy_unverified", "sourceType": null, "sourceUrl": "https://dfm.grupoleauto.com.br/fichas/dfm-box-urban-ficha-tecnica.pdf", "sourceUpdatedAt": null, "verifiedAt": "2026-11-06" },
-        "battery": { "verificationStatus": "legacy_unverified", "sourceType": null, "sourceUrl": "https://dfm.grupoleauto.com.br/fichas/dfm-box-urban-ficha-tecnica.pdf", "sourceUpdatedAt": null, "verifiedAt": "2026-11-06" },
-        "charging": { "verificationStatus": "legacy_unverified", "sourceType": null, "sourceUrl": "https://dfm.grupoleauto.com.br/fichas/dfm-box-urban-ficha-tecnica.pdf", "sourceUpdatedAt": null, "verifiedAt": "2026-11-06" },
-        "availability": { "verificationStatus": "legacy_unverified", "sourceType": null, "sourceUrl": "https://dfm.grupoleauto.com.br/modelos/box", "sourceUpdatedAt": null, "verifiedAt": "2026-11-06" },
-        "dimensions": { "verificationStatus": "legacy_unverified", "sourceType": null, "sourceUrl": "https://dfm.grupoleauto.com.br/fichas/dfm-box-urban-ficha-tecnica.pdf", "sourceUpdatedAt": null, "verifiedAt": "2026-11-06" },
-        "trunk": { "verificationStatus": "legacy_unverified", "sourceType": null, "sourceUrl": "https://dfm.grupoleauto.com.br/fichas/dfm-box-urban-ficha-tecnica.pdf", "sourceUpdatedAt": null, "verifiedAt": "2026-11-06" },
-        "weight": { "verificationStatus": "legacy_unverified", "sourceType": null, "sourceUrl": "https://dfm.grupoleauto.com.br/fichas/dfm-box-urban-ficha-tecnica.pdf", "sourceUpdatedAt": null, "verifiedAt": "2026-11-06" }
+        "price": {
+          "verificationStatus": "legacy_unverified",
+          "sourceType": null,
+          "sourceUrl": "https://dfm.grupoleauto.com.br/modelos/box",
+          "sourceUpdatedAt": null,
+          "verifiedAt": "2026-11-06"
+        },
+        "range_km": {
+          "verificationStatus": "legacy_unverified",
+          "sourceType": null,
+          "sourceUrl": "https://dfm.grupoleauto.com.br/fichas/dfm-box-urban-ficha-tecnica.pdf",
+          "sourceUpdatedAt": null,
+          "verifiedAt": "2026-11-06"
+        },
+        "consumption": {
+          "verificationStatus": "legacy_unverified",
+          "sourceType": null,
+          "sourceUrl": null,
+          "sourceUpdatedAt": null,
+          "verifiedAt": null
+        },
+        "power": {
+          "verificationStatus": "legacy_unverified",
+          "sourceType": null,
+          "sourceUrl": "https://dfm.grupoleauto.com.br/fichas/dfm-box-urban-ficha-tecnica.pdf",
+          "sourceUpdatedAt": null,
+          "verifiedAt": "2026-11-06"
+        },
+        "battery": {
+          "verificationStatus": "legacy_unverified",
+          "sourceType": null,
+          "sourceUrl": "https://dfm.grupoleauto.com.br/fichas/dfm-box-urban-ficha-tecnica.pdf",
+          "sourceUpdatedAt": null,
+          "verifiedAt": "2026-11-06"
+        },
+        "charging": {
+          "verificationStatus": "legacy_unverified",
+          "sourceType": null,
+          "sourceUrl": "https://dfm.grupoleauto.com.br/fichas/dfm-box-urban-ficha-tecnica.pdf",
+          "sourceUpdatedAt": null,
+          "verifiedAt": "2026-11-06"
+        },
+        "availability": {
+          "verificationStatus": "legacy_unverified",
+          "sourceType": null,
+          "sourceUrl": "https://dfm.grupoleauto.com.br/modelos/box",
+          "sourceUpdatedAt": null,
+          "verifiedAt": "2026-11-06"
+        },
+        "dimensions": {
+          "verificationStatus": "legacy_unverified",
+          "sourceType": null,
+          "sourceUrl": "https://dfm.grupoleauto.com.br/fichas/dfm-box-urban-ficha-tecnica.pdf",
+          "sourceUpdatedAt": null,
+          "verifiedAt": "2026-11-06"
+        },
+        "trunk": {
+          "verificationStatus": "legacy_unverified",
+          "sourceType": null,
+          "sourceUrl": "https://dfm.grupoleauto.com.br/fichas/dfm-box-urban-ficha-tecnica.pdf",
+          "sourceUpdatedAt": null,
+          "verifiedAt": "2026-11-06"
+        },
+        "weight": {
+          "verificationStatus": "legacy_unverified",
+          "sourceType": null,
+          "sourceUrl": "https://dfm.grupoleauto.com.br/fichas/dfm-box-urban-ficha-tecnica.pdf",
+          "sourceUpdatedAt": null,
+          "verifiedAt": "2026-11-06"
+        }
       }
     },
     "dfm-vigo-urban-plus": {
-      "brand": "DFM", "model": "Vigo Urban Plus",
+      "brand": "DFM",
+      "model": "Vigo Urban Plus",
       "fields": {
-        "price": { "verificationStatus": "legacy_unverified", "sourceType": null, "sourceUrl": "https://dfm.grupoleauto.com.br/modelos/vigo", "sourceUpdatedAt": null, "verifiedAt": "2026-11-06" },
-        "range_km": { "verificationStatus": "legacy_unverified", "sourceType": null, "sourceUrl": "https://dfm.grupoleauto.com.br/fichas/dfm-vigo-urban-plus-ficha-tecnica.pdf", "sourceUpdatedAt": null, "verifiedAt": "2026-11-06" },
-        "consumption": { "verificationStatus": "legacy_unverified", "sourceType": null, "sourceUrl": null, "sourceUpdatedAt": null, "verifiedAt": null },
-        "power": { "verificationStatus": "legacy_unverified", "sourceType": null, "sourceUrl": "https://dfm.grupoleauto.com.br/fichas/dfm-vigo-urban-plus-ficha-tecnica.pdf", "sourceUpdatedAt": null, "verifiedAt": "2026-11-06" },
-        "battery": { "verificationStatus": "legacy_unverified", "sourceType": null, "sourceUrl": "https://dfm.grupoleauto.com.br/fichas/dfm-vigo-urban-plus-ficha-tecnica.pdf", "sourceUpdatedAt": null, "verifiedAt": "2026-11-06" },
-        "charging": { "verificationStatus": "legacy_unverified", "sourceType": null, "sourceUrl": "https://dfm.grupoleauto.com.br/fichas/dfm-vigo-urban-plus-ficha-tecnica.pdf", "sourceUpdatedAt": null, "verifiedAt": "2026-11-06" },
-        "availability": { "verificationStatus": "legacy_unverified", "sourceType": null, "sourceUrl": "https://dfm.grupoleauto.com.br/modelos/vigo", "sourceUpdatedAt": null, "verifiedAt": "2026-11-06" },
-        "dimensions": { "verificationStatus": "legacy_unverified", "sourceType": null, "sourceUrl": "https://dfm.grupoleauto.com.br/fichas/dfm-vigo-urban-plus-ficha-tecnica.pdf", "sourceUpdatedAt": null, "verifiedAt": "2026-11-06" },
-        "trunk": { "verificationStatus": "legacy_unverified", "sourceType": null, "sourceUrl": "https://dfm.grupoleauto.com.br/fichas/dfm-vigo-urban-plus-ficha-tecnica.pdf", "sourceUpdatedAt": null, "verifiedAt": "2026-11-06" },
-        "weight": { "verificationStatus": "legacy_unverified", "sourceType": null, "sourceUrl": "https://dfm.grupoleauto.com.br/fichas/dfm-vigo-urban-plus-ficha-tecnica.pdf", "sourceUpdatedAt": null, "verifiedAt": "2026-11-06" }
+        "price": {
+          "verificationStatus": "legacy_unverified",
+          "sourceType": null,
+          "sourceUrl": "https://dfm.grupoleauto.com.br/modelos/vigo",
+          "sourceUpdatedAt": null,
+          "verifiedAt": "2026-11-06"
+        },
+        "range_km": {
+          "verificationStatus": "legacy_unverified",
+          "sourceType": null,
+          "sourceUrl": "https://dfm.grupoleauto.com.br/fichas/dfm-vigo-urban-plus-ficha-tecnica.pdf",
+          "sourceUpdatedAt": null,
+          "verifiedAt": "2026-11-06"
+        },
+        "consumption": {
+          "verificationStatus": "legacy_unverified",
+          "sourceType": null,
+          "sourceUrl": null,
+          "sourceUpdatedAt": null,
+          "verifiedAt": null
+        },
+        "power": {
+          "verificationStatus": "legacy_unverified",
+          "sourceType": null,
+          "sourceUrl": "https://dfm.grupoleauto.com.br/fichas/dfm-vigo-urban-plus-ficha-tecnica.pdf",
+          "sourceUpdatedAt": null,
+          "verifiedAt": "2026-11-06"
+        },
+        "battery": {
+          "verificationStatus": "legacy_unverified",
+          "sourceType": null,
+          "sourceUrl": "https://dfm.grupoleauto.com.br/fichas/dfm-vigo-urban-plus-ficha-tecnica.pdf",
+          "sourceUpdatedAt": null,
+          "verifiedAt": "2026-11-06"
+        },
+        "charging": {
+          "verificationStatus": "legacy_unverified",
+          "sourceType": null,
+          "sourceUrl": "https://dfm.grupoleauto.com.br/fichas/dfm-vigo-urban-plus-ficha-tecnica.pdf",
+          "sourceUpdatedAt": null,
+          "verifiedAt": "2026-11-06"
+        },
+        "availability": {
+          "verificationStatus": "legacy_unverified",
+          "sourceType": null,
+          "sourceUrl": "https://dfm.grupoleauto.com.br/modelos/vigo",
+          "sourceUpdatedAt": null,
+          "verifiedAt": "2026-11-06"
+        },
+        "dimensions": {
+          "verificationStatus": "legacy_unverified",
+          "sourceType": null,
+          "sourceUrl": "https://dfm.grupoleauto.com.br/fichas/dfm-vigo-urban-plus-ficha-tecnica.pdf",
+          "sourceUpdatedAt": null,
+          "verifiedAt": "2026-11-06"
+        },
+        "trunk": {
+          "verificationStatus": "legacy_unverified",
+          "sourceType": null,
+          "sourceUrl": "https://dfm.grupoleauto.com.br/fichas/dfm-vigo-urban-plus-ficha-tecnica.pdf",
+          "sourceUpdatedAt": null,
+          "verifiedAt": "2026-11-06"
+        },
+        "weight": {
+          "verificationStatus": "legacy_unverified",
+          "sourceType": null,
+          "sourceUrl": "https://dfm.grupoleauto.com.br/fichas/dfm-vigo-urban-plus-ficha-tecnica.pdf",
+          "sourceUpdatedAt": null,
+          "verifiedAt": "2026-11-06"
+        }
       }
     },
     "farizon-f3e": {
@@ -13050,32 +13338,152 @@
       "brand": "Omoda",
       "model": "Omoda E5 Elite",
       "fields": {
-        "price": { "verificationStatus": "legacy_unverified", "sourceType": "specialist_media", "sourceUrl": "https://gurudoscarros.com.br/2026/11/04/novo-omoda-e5-chega-por-r-149-990-no-lote-inicial-e-tera-duas-versoes/", "sourceUpdatedAt": "2026-11-04", "verifiedAt": "2026-11-04" },
-        "range_km": { "verificationStatus": "legacy_unverified", "sourceType": "specialist_media", "sourceUrl": "https://gurudoscarros.com.br/2026/11/04/novo-omoda-e5-chega-por-r-149-990-no-lote-inicial-e-tera-duas-versoes/", "sourceUpdatedAt": "2026-11-04", "verifiedAt": "2026-11-04" },
-        "consumption": { "verificationStatus": "legacy_unverified", "sourceType": null, "sourceUrl": null, "sourceUpdatedAt": null, "verifiedAt": null },
-        "power": { "verificationStatus": "verified", "sourceType": "official_manufacturer", "sourceUrl": "https://omodajaecoo.com.br/noticias/novo-omoda-e5-e-apresentado-no-festival-interlagos-com-design-renovado-e-maior-potencia", "sourceUpdatedAt": "2026-08-27", "verifiedAt": "2026-11-04" },
-        "battery": { "verificationStatus": "legacy_unverified", "sourceType": "specialist_media", "sourceUrl": "https://gurudoscarros.com.br/2026/11/04/novo-omoda-e5-chega-por-r-149-990-no-lote-inicial-e-tera-duas-versoes/", "sourceUpdatedAt": "2026-11-04", "verifiedAt": "2026-11-04" },
-        "charging": { "verificationStatus": "legacy_unverified", "sourceType": "specialist_media", "sourceUrl": "https://gurudoscarros.com.br/2026/11/04/novo-omoda-e5-chega-por-r-149-990-no-lote-inicial-e-tera-duas-versoes/", "sourceUpdatedAt": "2026-11-04", "verifiedAt": "2026-11-04" },
-        "availability": { "verificationStatus": "legacy_unverified", "sourceType": "specialist_media", "sourceUrl": "https://gurudoscarros.com.br/2026/11/04/novo-omoda-e5-chega-por-r-149-990-no-lote-inicial-e-tera-duas-versoes/", "sourceUpdatedAt": "2026-11-04", "verifiedAt": "2026-11-04" },
-        "dimensions": { "verificationStatus": "verified", "sourceType": "official_manufacturer", "sourceUrl": "https://cms.omodajaecoo.com.br/manual/pdf/Ficha_Tecnica_Completa_Novo_OMODA_E5.pdf", "sourceUpdatedAt": "2026-10-29", "verifiedAt": "2026-11-04" },
-        "trunk": { "verificationStatus": "verified", "sourceType": "official_manufacturer", "sourceUrl": "https://cms.omodajaecoo.com.br/manual/pdf/Ficha_Tecnica_Completa_Novo_OMODA_E5.pdf", "sourceUpdatedAt": "2026-10-29", "verifiedAt": "2026-11-04" },
-        "weight": { "verificationStatus": "verified", "sourceType": "official_manufacturer", "sourceUrl": "https://cms.omodajaecoo.com.br/manual/pdf/Ficha_Tecnica_Completa_Novo_OMODA_E5.pdf", "sourceUpdatedAt": "2026-10-29", "verifiedAt": "2026-11-04" }
+        "price": {
+          "verificationStatus": "legacy_unverified",
+          "sourceType": "specialist_media",
+          "sourceUrl": "https://gurudoscarros.com.br/2026/11/04/novo-omoda-e5-chega-por-r-149-990-no-lote-inicial-e-tera-duas-versoes/",
+          "sourceUpdatedAt": "2026-11-04",
+          "verifiedAt": "2026-11-04"
+        },
+        "range_km": {
+          "verificationStatus": "legacy_unverified",
+          "sourceType": "specialist_media",
+          "sourceUrl": "https://gurudoscarros.com.br/2026/11/04/novo-omoda-e5-chega-por-r-149-990-no-lote-inicial-e-tera-duas-versoes/",
+          "sourceUpdatedAt": "2026-11-04",
+          "verifiedAt": "2026-11-04"
+        },
+        "consumption": {
+          "verificationStatus": "legacy_unverified",
+          "sourceType": null,
+          "sourceUrl": null,
+          "sourceUpdatedAt": null,
+          "verifiedAt": null
+        },
+        "power": {
+          "verificationStatus": "verified",
+          "sourceType": "official_manufacturer",
+          "sourceUrl": "https://omodajaecoo.com.br/noticias/novo-omoda-e5-e-apresentado-no-festival-interlagos-com-design-renovado-e-maior-potencia",
+          "sourceUpdatedAt": "2026-08-27",
+          "verifiedAt": "2026-11-04"
+        },
+        "battery": {
+          "verificationStatus": "legacy_unverified",
+          "sourceType": "specialist_media",
+          "sourceUrl": "https://gurudoscarros.com.br/2026/11/04/novo-omoda-e5-chega-por-r-149-990-no-lote-inicial-e-tera-duas-versoes/",
+          "sourceUpdatedAt": "2026-11-04",
+          "verifiedAt": "2026-11-04"
+        },
+        "charging": {
+          "verificationStatus": "legacy_unverified",
+          "sourceType": "specialist_media",
+          "sourceUrl": "https://gurudoscarros.com.br/2026/11/04/novo-omoda-e5-chega-por-r-149-990-no-lote-inicial-e-tera-duas-versoes/",
+          "sourceUpdatedAt": "2026-11-04",
+          "verifiedAt": "2026-11-04"
+        },
+        "availability": {
+          "verificationStatus": "legacy_unverified",
+          "sourceType": "specialist_media",
+          "sourceUrl": "https://gurudoscarros.com.br/2026/11/04/novo-omoda-e5-chega-por-r-149-990-no-lote-inicial-e-tera-duas-versoes/",
+          "sourceUpdatedAt": "2026-11-04",
+          "verifiedAt": "2026-11-04"
+        },
+        "dimensions": {
+          "verificationStatus": "verified",
+          "sourceType": "official_manufacturer",
+          "sourceUrl": "https://cms.omodajaecoo.com.br/manual/pdf/Ficha_Tecnica_Completa_Novo_OMODA_E5.pdf",
+          "sourceUpdatedAt": "2026-10-29",
+          "verifiedAt": "2026-11-04"
+        },
+        "trunk": {
+          "verificationStatus": "verified",
+          "sourceType": "official_manufacturer",
+          "sourceUrl": "https://cms.omodajaecoo.com.br/manual/pdf/Ficha_Tecnica_Completa_Novo_OMODA_E5.pdf",
+          "sourceUpdatedAt": "2026-10-29",
+          "verifiedAt": "2026-11-04"
+        },
+        "weight": {
+          "verificationStatus": "verified",
+          "sourceType": "official_manufacturer",
+          "sourceUrl": "https://cms.omodajaecoo.com.br/manual/pdf/Ficha_Tecnica_Completa_Novo_OMODA_E5.pdf",
+          "sourceUpdatedAt": "2026-10-29",
+          "verifiedAt": "2026-11-04"
+        }
       }
     },
     "omoda-omoda-e5-prestige": {
       "brand": "Omoda",
       "model": "Omoda E5 Prestige",
       "fields": {
-        "price": { "verificationStatus": "legacy_unverified", "sourceType": "specialist_media", "sourceUrl": "https://gurudoscarros.com.br/2026/11/04/novo-omoda-e5-chega-por-r-149-990-no-lote-inicial-e-tera-duas-versoes/", "sourceUpdatedAt": "2026-11-04", "verifiedAt": "2026-11-04" },
-        "range_km": { "verificationStatus": "legacy_unverified", "sourceType": "specialist_media", "sourceUrl": "https://gurudoscarros.com.br/2026/11/04/novo-omoda-e5-chega-por-r-149-990-no-lote-inicial-e-tera-duas-versoes/", "sourceUpdatedAt": "2026-11-04", "verifiedAt": "2026-11-04" },
-        "consumption": { "verificationStatus": "legacy_unverified", "sourceType": null, "sourceUrl": null, "sourceUpdatedAt": null, "verifiedAt": null },
-        "power": { "verificationStatus": "verified", "sourceType": "official_manufacturer", "sourceUrl": "https://omodajaecoo.com.br/noticias/novo-omoda-e5-e-apresentado-no-festival-interlagos-com-design-renovado-e-maior-potencia", "sourceUpdatedAt": "2026-08-27", "verifiedAt": "2026-11-04" },
-        "battery": { "verificationStatus": "legacy_unverified", "sourceType": "specialist_media", "sourceUrl": "https://gurudoscarros.com.br/2026/11/04/novo-omoda-e5-chega-por-r-149-990-no-lote-inicial-e-tera-duas-versoes/", "sourceUpdatedAt": "2026-11-04", "verifiedAt": "2026-11-04" },
-        "charging": { "verificationStatus": "legacy_unverified", "sourceType": "specialist_media", "sourceUrl": "https://gurudoscarros.com.br/2026/11/04/novo-omoda-e5-chega-por-r-149-990-no-lote-inicial-e-tera-duas-versoes/", "sourceUpdatedAt": "2026-11-04", "verifiedAt": "2026-11-04" },
-        "availability": { "verificationStatus": "legacy_unverified", "sourceType": "specialist_media", "sourceUrl": "https://gurudoscarros.com.br/2026/11/04/novo-omoda-e5-chega-por-r-149-990-no-lote-inicial-e-tera-duas-versoes/", "sourceUpdatedAt": "2026-11-04", "verifiedAt": "2026-11-04" },
-        "dimensions": { "verificationStatus": "verified", "sourceType": "official_manufacturer", "sourceUrl": "https://cms.omodajaecoo.com.br/manual/pdf/Ficha_Tecnica_Completa_Novo_OMODA_E5.pdf", "sourceUpdatedAt": "2026-10-29", "verifiedAt": "2026-11-04" },
-        "trunk": { "verificationStatus": "verified", "sourceType": "official_manufacturer", "sourceUrl": "https://cms.omodajaecoo.com.br/manual/pdf/Ficha_Tecnica_Completa_Novo_OMODA_E5.pdf", "sourceUpdatedAt": "2026-10-29", "verifiedAt": "2026-11-04" },
-        "weight": { "verificationStatus": "verified", "sourceType": "official_manufacturer", "sourceUrl": "https://cms.omodajaecoo.com.br/manual/pdf/Ficha_Tecnica_Completa_Novo_OMODA_E5.pdf", "sourceUpdatedAt": "2026-10-29", "verifiedAt": "2026-11-04" }
+        "price": {
+          "verificationStatus": "legacy_unverified",
+          "sourceType": "specialist_media",
+          "sourceUrl": "https://gurudoscarros.com.br/2026/11/04/novo-omoda-e5-chega-por-r-149-990-no-lote-inicial-e-tera-duas-versoes/",
+          "sourceUpdatedAt": "2026-11-04",
+          "verifiedAt": "2026-11-04"
+        },
+        "range_km": {
+          "verificationStatus": "legacy_unverified",
+          "sourceType": "specialist_media",
+          "sourceUrl": "https://gurudoscarros.com.br/2026/11/04/novo-omoda-e5-chega-por-r-149-990-no-lote-inicial-e-tera-duas-versoes/",
+          "sourceUpdatedAt": "2026-11-04",
+          "verifiedAt": "2026-11-04"
+        },
+        "consumption": {
+          "verificationStatus": "legacy_unverified",
+          "sourceType": null,
+          "sourceUrl": null,
+          "sourceUpdatedAt": null,
+          "verifiedAt": null
+        },
+        "power": {
+          "verificationStatus": "verified",
+          "sourceType": "official_manufacturer",
+          "sourceUrl": "https://omodajaecoo.com.br/noticias/novo-omoda-e5-e-apresentado-no-festival-interlagos-com-design-renovado-e-maior-potencia",
+          "sourceUpdatedAt": "2026-08-27",
+          "verifiedAt": "2026-11-04"
+        },
+        "battery": {
+          "verificationStatus": "legacy_unverified",
+          "sourceType": "specialist_media",
+          "sourceUrl": "https://gurudoscarros.com.br/2026/11/04/novo-omoda-e5-chega-por-r-149-990-no-lote-inicial-e-tera-duas-versoes/",
+          "sourceUpdatedAt": "2026-11-04",
+          "verifiedAt": "2026-11-04"
+        },
+        "charging": {
+          "verificationStatus": "legacy_unverified",
+          "sourceType": "specialist_media",
+          "sourceUrl": "https://gurudoscarros.com.br/2026/11/04/novo-omoda-e5-chega-por-r-149-990-no-lote-inicial-e-tera-duas-versoes/",
+          "sourceUpdatedAt": "2026-11-04",
+          "verifiedAt": "2026-11-04"
+        },
+        "availability": {
+          "verificationStatus": "legacy_unverified",
+          "sourceType": "specialist_media",
+          "sourceUrl": "https://gurudoscarros.com.br/2026/11/04/novo-omoda-e5-chega-por-r-149-990-no-lote-inicial-e-tera-duas-versoes/",
+          "sourceUpdatedAt": "2026-11-04",
+          "verifiedAt": "2026-11-04"
+        },
+        "dimensions": {
+          "verificationStatus": "verified",
+          "sourceType": "official_manufacturer",
+          "sourceUrl": "https://cms.omodajaecoo.com.br/manual/pdf/Ficha_Tecnica_Completa_Novo_OMODA_E5.pdf",
+          "sourceUpdatedAt": "2026-10-29",
+          "verifiedAt": "2026-11-04"
+        },
+        "trunk": {
+          "verificationStatus": "verified",
+          "sourceType": "official_manufacturer",
+          "sourceUrl": "https://cms.omodajaecoo.com.br/manual/pdf/Ficha_Tecnica_Completa_Novo_OMODA_E5.pdf",
+          "sourceUpdatedAt": "2026-10-29",
+          "verifiedAt": "2026-11-04"
+        },
+        "weight": {
+          "verificationStatus": "verified",
+          "sourceType": "official_manufacturer",
+          "sourceUrl": "https://cms.omodajaecoo.com.br/manual/pdf/Ficha_Tecnica_Completa_Novo_OMODA_E5.pdf",
+          "sourceUpdatedAt": "2026-10-29",
+          "verifiedAt": "2026-11-04"
+        }
       }
     },
     "omoda-omoda-e5": {
@@ -15512,11 +15920,31 @@
     }
   },
   "legacyExceptions": {
-    "gwm-ora-5-bev45.range_km": { "reason": "Autonomia Inmetro ainda não divulgada; ausência explícita, não dado legado.", "reviewCondition": "Obter ficha ou etiqueta brasileira específica BEV45 antes de promover ao catálogo financeiro.", "recordedAt": "2026-12-03" },
-    "gwm-ora-5-bev45.consumption": { "reason": "Consumo e classe energética não divulgados para a versão; não copiar BEV58.", "reviewCondition": "Obter etiqueta brasileira específica BEV45.", "recordedAt": "2026-12-03" },
-    "gwm-ora-5-bev45.charging": { "reason": "Potências AC/DC não confirmadas no comunicado da versão.", "reviewCondition": "Obter ficha brasileira específica BEV45.", "recordedAt": "2026-12-03" },
-    "gwm-ora-5-bev45.trunk": { "reason": "Volume e método não confirmados para a versão.", "reviewCondition": "Obter ficha brasileira específica BEV45.", "recordedAt": "2026-12-03" },
-    "gwm-ora-5-bev45.weight": { "reason": "Peso da versão BEV45 não confirmado; não copiar BEV58.", "reviewCondition": "Obter peso em ordem de marcha da ficha brasileira BEV45.", "recordedAt": "2026-12-03" },
+    "gwm-ora-5-bev45.range_km": {
+      "reason": "Autonomia Inmetro ainda não divulgada; ausência explícita, não dado legado.",
+      "reviewCondition": "Obter ficha ou etiqueta brasileira específica BEV45 antes de promover ao catálogo financeiro.",
+      "recordedAt": "2026-12-03"
+    },
+    "gwm-ora-5-bev45.consumption": {
+      "reason": "Consumo e classe energética não divulgados para a versão; não copiar BEV58.",
+      "reviewCondition": "Obter etiqueta brasileira específica BEV45.",
+      "recordedAt": "2026-12-03"
+    },
+    "gwm-ora-5-bev45.charging": {
+      "reason": "Potências AC/DC não confirmadas no comunicado da versão.",
+      "reviewCondition": "Obter ficha brasileira específica BEV45.",
+      "recordedAt": "2026-12-03"
+    },
+    "gwm-ora-5-bev45.trunk": {
+      "reason": "Volume e método não confirmados para a versão.",
+      "reviewCondition": "Obter ficha brasileira específica BEV45.",
+      "recordedAt": "2026-12-03"
+    },
+    "gwm-ora-5-bev45.weight": {
+      "reason": "Peso da versão BEV45 não confirmado; não copiar BEV58.",
+      "reviewCondition": "Obter peso em ordem de marcha da ficha brasileira BEV45.",
+      "recordedAt": "2026-12-03"
+    },
     "toyota-rav4-s-hybrid.price": {
       "reason": "Preço público indicativo da rede autorizada, base Brasília e pintura sólida; confirmação central vigente pela Toyota pendente. legacy_unverified indica pendência primária, não origem histórica.",
       "reviewCondition": "Confirmar preço-base vigente e região/cor diretamente na Toyota antes de promover a verified; não substituir por oferta temporária local.",
@@ -15529,62 +15957,242 @@
       "recordedAt": "2026-11-26",
       "field": "toyota-rav4-sx-hybrid.price"
     },
-    "denza-bao-3.price": { "reason": "Preço ainda não divulgado; ausência representada por null, sem oferta ou estimativa.", "reviewCondition": "Confirmar preço oficial na abertura da pré-venda e promover manualmente ao catálogo com preço.", "recordedAt": "2026-11-25" },
-    "denza-bao-3.range_km": { "reason": "427 km atribuídos ao PBEV pela imprensa; etiqueta primária pendente.", "reviewCondition": "Conferir ficha/etiqueta ou tabela Inmetro da versão brasileira RWD.", "recordedAt": "2026-11-25" },
-    "denza-bao-3.consumption": { "reason": "Consumo e classificação homologados não localizados; campos omitidos.", "reviewCondition": "Conferir etiqueta Inmetro brasileira antes de preencher.", "recordedAt": "2026-11-25" },
-    "denza-bao-3.battery": { "reason": "86,3 kWh informados à imprensa, sem ficha técnica primária localizada.", "reviewCondition": "Confirmar capacidade e distinção nominal/útil da versão brasileira.", "recordedAt": "2026-11-25" },
-    "denza-bao-3.charging": { "reason": "Compatibilidade Flash oficial não comprova potências máximas AC/DC.", "reviewCondition": "Localizar ficha brasileira com pico aceito pelo veículo, sem usar potência da estação.", "recordedAt": "2026-11-25" },
-    "denza-bao-3.availability": { "reason": "Pré-venda futura de 01/12/2026 divulgada à imprensa; sem preço nem estoque confirmado.", "reviewCondition": "Revalidar condições brasileiras quando a pré-venda for aberta; não alterar status pelo relógio.", "recordedAt": "2026-11-25" },
-    "denza-bao-3.dimensions": { "reason": "Medidas omitidas por ausência de ficha primária brasileira.", "reviewCondition": "Conferir dimensões da versão RWD brasileira em fonte oficial.", "recordedAt": "2026-11-25" },
-    "denza-bao-3.trunk": { "reason": "Bagagem omitida por ausência de fonte primária e método.", "reviewCondition": "Confirmar volume traseiro com bancos em uso, sem soma de compartimentos.", "recordedAt": "2026-11-25" },
-    "denza-bao-3.weight": { "reason": "Massa em ordem de marcha brasileira não confirmada.", "reviewCondition": "Conferir ficha oficial da versão RWD brasileira.", "recordedAt": "2026-11-25" },
-    "baic-arcfox-t5.price": { "reason": "Preço promocional de pré-venda publicado pela imprensa, ainda sem fonte primária localizada.", "reviewCondition": "Confirmar valor, limite de unidades e validade em oferta oficial brasileira.", "recordedAt": "2026-11-12" },
-    "baic-arcfox-t5.range_km": { "reason": "362 km Inmetro informados pela imprensa no lançamento; etiqueta individual não localizada.", "reviewCondition": "Conferir etiqueta ou tabela PBEV da versão brasileira T5.", "recordedAt": "2026-11-12" },
-    "baic-arcfox-t5.consumption": { "reason": "Consumo homologado não localizado e omitido.", "reviewCondition": "Consultar etiqueta ou tabela PBEV brasileira.", "recordedAt": "2026-11-12" },
-    "baic-arcfox-t5.power": { "reason": "Potência e torque informados pela imprensa no lançamento.", "reviewCondition": "Conferir ficha brasileira primária do T5, inclusive torque e tração.", "recordedAt": "2026-11-12" },
-    "baic-arcfox-t5.battery": { "reason": "Capacidade informada pela imprensa no lançamento.", "reviewCondition": "Confirmar capacidade e química da bateria na ficha brasileira primária.", "recordedAt": "2026-11-12" },
-    "baic-arcfox-t5.charging": { "reason": "Pico DC e tempo publicados pela imprensa; AC não confirmado e omitido.", "reviewCondition": "Conferir potências AC/DC e condições de recarga na ficha brasileira primária.", "recordedAt": "2026-11-12" },
-    "baic-arcfox-t5.availability": { "reason": "Pré-venda divulgada pela imprensa; sufixo Max não confirmado em fonte primária e não adotado no catálogo.", "reviewCondition": "Confirmar versão, disponibilidade e condições diretamente com a fabricante.", "recordedAt": "2026-11-12" },
-    "baic-arcfox-t5.trunk": { "reason": "Bagagem omitida por ausência de fonte primária brasileira com método identificado.", "reviewCondition": "Confirmar volume e método na ficha brasileira oficial.", "recordedAt": "2026-11-12" },
-    "baic-arcfox-t5.weight": { "reason": "Massa omitida; não transferir valor da versão global.", "reviewCondition": "Confirmar peso em ordem de marcha da versão brasileira em fonte primária.", "recordedAt": "2026-11-12" },
+    "denza-bao-3.price": {
+      "reason": "Preço ainda não divulgado; ausência representada por null, sem oferta ou estimativa.",
+      "reviewCondition": "Confirmar preço oficial na abertura da pré-venda e promover manualmente ao catálogo com preço.",
+      "recordedAt": "2026-11-25"
+    },
+    "denza-bao-3.range_km": {
+      "reason": "427 km atribuídos ao PBEV pela imprensa; etiqueta primária pendente.",
+      "reviewCondition": "Conferir ficha/etiqueta ou tabela Inmetro da versão brasileira RWD.",
+      "recordedAt": "2026-11-25"
+    },
+    "denza-bao-3.consumption": {
+      "reason": "Consumo e classificação homologados não localizados; campos omitidos.",
+      "reviewCondition": "Conferir etiqueta Inmetro brasileira antes de preencher.",
+      "recordedAt": "2026-11-25"
+    },
+    "denza-bao-3.battery": {
+      "reason": "86,3 kWh informados à imprensa, sem ficha técnica primária localizada.",
+      "reviewCondition": "Confirmar capacidade e distinção nominal/útil da versão brasileira.",
+      "recordedAt": "2026-11-25"
+    },
+    "denza-bao-3.charging": {
+      "reason": "Compatibilidade Flash oficial não comprova potências máximas AC/DC.",
+      "reviewCondition": "Localizar ficha brasileira com pico aceito pelo veículo, sem usar potência da estação.",
+      "recordedAt": "2026-11-25"
+    },
+    "denza-bao-3.availability": {
+      "reason": "Pré-venda futura de 01/12/2026 divulgada à imprensa; sem preço nem estoque confirmado.",
+      "reviewCondition": "Revalidar condições brasileiras quando a pré-venda for aberta; não alterar status pelo relógio.",
+      "recordedAt": "2026-11-25"
+    },
+    "denza-bao-3.dimensions": {
+      "reason": "Medidas omitidas por ausência de ficha primária brasileira.",
+      "reviewCondition": "Conferir dimensões da versão RWD brasileira em fonte oficial.",
+      "recordedAt": "2026-11-25"
+    },
+    "denza-bao-3.trunk": {
+      "reason": "Bagagem omitida por ausência de fonte primária e método.",
+      "reviewCondition": "Confirmar volume traseiro com bancos em uso, sem soma de compartimentos.",
+      "recordedAt": "2026-11-25"
+    },
+    "denza-bao-3.weight": {
+      "reason": "Massa em ordem de marcha brasileira não confirmada.",
+      "reviewCondition": "Conferir ficha oficial da versão RWD brasileira.",
+      "recordedAt": "2026-11-25"
+    },
+    "baic-arcfox-t5.price": {
+      "reason": "Preço promocional de pré-venda publicado pela imprensa, ainda sem fonte primária localizada.",
+      "reviewCondition": "Confirmar valor, limite de unidades e validade em oferta oficial brasileira.",
+      "recordedAt": "2026-11-12"
+    },
+    "baic-arcfox-t5.range_km": {
+      "reason": "362 km Inmetro informados pela imprensa no lançamento; etiqueta individual não localizada.",
+      "reviewCondition": "Conferir etiqueta ou tabela PBEV da versão brasileira T5.",
+      "recordedAt": "2026-11-12"
+    },
+    "baic-arcfox-t5.consumption": {
+      "reason": "Consumo homologado não localizado e omitido.",
+      "reviewCondition": "Consultar etiqueta ou tabela PBEV brasileira.",
+      "recordedAt": "2026-11-12"
+    },
+    "baic-arcfox-t5.power": {
+      "reason": "Potência e torque informados pela imprensa no lançamento.",
+      "reviewCondition": "Conferir ficha brasileira primária do T5, inclusive torque e tração.",
+      "recordedAt": "2026-11-12"
+    },
+    "baic-arcfox-t5.battery": {
+      "reason": "Capacidade informada pela imprensa no lançamento.",
+      "reviewCondition": "Confirmar capacidade e química da bateria na ficha brasileira primária.",
+      "recordedAt": "2026-11-12"
+    },
+    "baic-arcfox-t5.charging": {
+      "reason": "Pico DC e tempo publicados pela imprensa; AC não confirmado e omitido.",
+      "reviewCondition": "Conferir potências AC/DC e condições de recarga na ficha brasileira primária.",
+      "recordedAt": "2026-11-12"
+    },
+    "baic-arcfox-t5.availability": {
+      "reason": "Pré-venda divulgada pela imprensa; sufixo Max não confirmado em fonte primária e não adotado no catálogo.",
+      "reviewCondition": "Confirmar versão, disponibilidade e condições diretamente com a fabricante.",
+      "recordedAt": "2026-11-12"
+    },
+    "baic-arcfox-t5.trunk": {
+      "reason": "Bagagem omitida por ausência de fonte primária brasileira com método identificado.",
+      "reviewCondition": "Confirmar volume e método na ficha brasileira oficial.",
+      "recordedAt": "2026-11-12"
+    },
+    "baic-arcfox-t5.weight": {
+      "reason": "Massa omitida; não transferir valor da versão global.",
+      "reviewCondition": "Confirmar peso em ordem de marcha da versão brasileira em fonte primária.",
+      "recordedAt": "2026-11-12"
+    },
     "denza-d9-ev.consumption": {
       "reason": "Consumo energético do D9 EV brasileiro não localizado na ficha ou em etiqueta individual consultada; energyMJkm permanece ausente. O status legacy_unverified é a categoria de pendência disponível no schema, não uma alegação de dado herdado.",
       "reviewCondition": "Revisar quando a DENZA ou o Inmetro publicar a etiqueta PBEV ou o consumo energético da versão brasileira D9 EV.",
       "recordedAt": "2026-11-10",
       "field": "denza-d9-ev.consumption"
     },
-    "dfm-box-urban.price": { "reason": "Preço de referência preliminar publicado por concessionária.", "reviewCondition": "Confirmar tabela oficial e início da pré-venda." },
-    "dfm-box-urban.range_km": { "reason": "Ficha preliminar da rede de concessionárias informa autonomia Inmetro.", "reviewCondition": "Conferir tabela oficial PBEV." },
-    "dfm-box-urban.consumption": { "reason": "Consumo homologado não localizado e omitido.", "reviewCondition": "Consultar tabela oficial PBEV." },
-    "dfm-box-urban.power": { "reason": "Dado da ficha preliminar da rede de concessionárias.", "reviewCondition": "Confirmar ficha da fabricante para o Brasil." },
-    "dfm-box-urban.battery": { "reason": "Dado da ficha preliminar da rede de concessionárias.", "reviewCondition": "Confirmar ficha da fabricante para o Brasil." },
-    "dfm-box-urban.charging": { "reason": "Dado da ficha preliminar da rede de concessionárias.", "reviewCondition": "Confirmar ficha da fabricante para o Brasil." },
-    "dfm-box-urban.availability": { "reason": "Pré-venda anunciada como prevista pela concessionária.", "reviewCondition": "Confirmar abertura das vendas e entregas." },
-    "dfm-box-urban.dimensions": { "reason": "Dado da ficha preliminar da rede de concessionárias.", "reviewCondition": "Confirmar ficha da fabricante para o Brasil." },
-    "dfm-box-urban.trunk": { "reason": "Capacidade declarada em ficha preliminar da concessionária; método não informado.", "reviewCondition": "Confirmar ficha brasileira da fabricante e método de medição." },
-    "dfm-box-urban.weight": { "reason": "Dado da ficha preliminar da rede de concessionárias.", "reviewCondition": "Confirmar ficha da fabricante para o Brasil." },
-    "dfm-vigo-urban-plus.price": { "reason": "Preço de referência preliminar publicado por concessionária.", "reviewCondition": "Confirmar tabela oficial e início da pré-venda." },
-    "dfm-vigo-urban-plus.range_km": { "reason": "Ficha preliminar da rede de concessionárias informa autonomia Inmetro.", "reviewCondition": "Conferir tabela oficial PBEV." },
-    "dfm-vigo-urban-plus.consumption": { "reason": "Consumo homologado não localizado e omitido.", "reviewCondition": "Consultar tabela oficial PBEV." },
-    "dfm-vigo-urban-plus.power": { "reason": "Dado da ficha preliminar da rede de concessionárias.", "reviewCondition": "Confirmar ficha da fabricante para o Brasil." },
-    "dfm-vigo-urban-plus.battery": { "reason": "Dado da ficha preliminar da rede de concessionárias.", "reviewCondition": "Confirmar ficha da fabricante para o Brasil." },
-    "dfm-vigo-urban-plus.charging": { "reason": "Dado da ficha preliminar da rede de concessionárias.", "reviewCondition": "Confirmar ficha da fabricante para o Brasil." },
-    "dfm-vigo-urban-plus.availability": { "reason": "Pré-venda anunciada como prevista pela concessionária.", "reviewCondition": "Confirmar abertura das vendas e entregas." },
-    "dfm-vigo-urban-plus.dimensions": { "reason": "Dado da ficha preliminar da rede de concessionárias.", "reviewCondition": "Confirmar ficha da fabricante para o Brasil." },
-    "dfm-vigo-urban-plus.trunk": { "reason": "Capacidade declarada em ficha preliminar da concessionária; método não informado.", "reviewCondition": "Confirmar ficha brasileira da fabricante e método de medição." },
-    "dfm-vigo-urban-plus.weight": { "reason": "Dado da ficha preliminar da rede de concessionárias.", "reviewCondition": "Confirmar ficha da fabricante para o Brasil." },
-    "omoda-omoda-e5-elite.price": { "reason": "Preço promocional divulgado por imprensa especializada, sem fonte primária localizada.", "reviewCondition": "Confirmar oferta e prazo com a fabricante.", "recordedAt": "2026-11-04" },
-    "omoda-omoda-e5-elite.range_km": { "reason": "Autonomia Inmetro divulgada por imprensa especializada, sem tabela oficial localizada.", "reviewCondition": "Conferir tabela PBEV ou ficha oficial brasileira.", "recordedAt": "2026-11-04" },
-    "omoda-omoda-e5-elite.consumption": { "reason": "Consumo não informado no catálogo por ausência de fonte oficial.", "reviewCondition": "Consultar próxima tabela PBEV.", "recordedAt": "2026-11-04" },
-    "omoda-omoda-e5-elite.battery": { "reason": "Capacidade por versão informada pela imprensa, sem ficha oficial detalhada localizada.", "reviewCondition": "Conferir ficha oficial da versão Elite.", "recordedAt": "2026-11-04" },
-    "omoda-omoda-e5-elite.charging": { "reason": "Potências por versão informadas pela imprensa especializada.", "reviewCondition": "Conferir ficha oficial da versão Elite.", "recordedAt": "2026-11-04" },
-    "omoda-omoda-e5-elite.availability": { "reason": "Disponibilidade e condições do lote relatadas pela imprensa.", "reviewCondition": "Confirmar disponibilidade junto à fabricante.", "recordedAt": "2026-11-04" },
-    "omoda-omoda-e5-prestige.price": { "reason": "Preço promocional divulgado por imprensa especializada, sem fonte primária localizada.", "reviewCondition": "Confirmar oferta e prazo com a fabricante.", "recordedAt": "2026-11-04" },
-    "omoda-omoda-e5-prestige.range_km": { "reason": "Autonomia Inmetro divulgada por imprensa especializada, sem tabela oficial localizada.", "reviewCondition": "Conferir tabela PBEV ou ficha oficial brasileira.", "recordedAt": "2026-11-04" },
-    "omoda-omoda-e5-prestige.consumption": { "reason": "Consumo não informado no catálogo por ausência de fonte oficial.", "reviewCondition": "Consultar próxima tabela PBEV.", "recordedAt": "2026-11-04" },
-    "omoda-omoda-e5-prestige.battery": { "reason": "Capacidade por versão informada pela imprensa, sem ficha oficial detalhada localizada.", "reviewCondition": "Conferir ficha oficial da versão Prestige.", "recordedAt": "2026-11-04" },
-    "omoda-omoda-e5-prestige.charging": { "reason": "Potências por versão informadas pela imprensa especializada.", "reviewCondition": "Conferir ficha oficial da versão Prestige.", "recordedAt": "2026-11-04" },
-    "omoda-omoda-e5-prestige.availability": { "reason": "Disponibilidade e condições do lote relatadas pela imprensa.", "reviewCondition": "Confirmar disponibilidade junto à fabricante.", "recordedAt": "2026-11-04" },
+    "dfm-box-urban.price": {
+      "reason": "Preço de referência preliminar publicado por concessionária.",
+      "reviewCondition": "Confirmar tabela oficial e início da pré-venda."
+    },
+    "dfm-box-urban.range_km": {
+      "reason": "Ficha preliminar da rede de concessionárias informa autonomia Inmetro.",
+      "reviewCondition": "Conferir tabela oficial PBEV."
+    },
+    "dfm-box-urban.consumption": {
+      "reason": "Consumo homologado não localizado e omitido.",
+      "reviewCondition": "Consultar tabela oficial PBEV."
+    },
+    "dfm-box-urban.power": {
+      "reason": "Dado da ficha preliminar da rede de concessionárias.",
+      "reviewCondition": "Confirmar ficha da fabricante para o Brasil."
+    },
+    "dfm-box-urban.battery": {
+      "reason": "Dado da ficha preliminar da rede de concessionárias.",
+      "reviewCondition": "Confirmar ficha da fabricante para o Brasil."
+    },
+    "dfm-box-urban.charging": {
+      "reason": "Dado da ficha preliminar da rede de concessionárias.",
+      "reviewCondition": "Confirmar ficha da fabricante para o Brasil."
+    },
+    "dfm-box-urban.availability": {
+      "reason": "Pré-venda anunciada como prevista pela concessionária.",
+      "reviewCondition": "Confirmar abertura das vendas e entregas."
+    },
+    "dfm-box-urban.dimensions": {
+      "reason": "Dado da ficha preliminar da rede de concessionárias.",
+      "reviewCondition": "Confirmar ficha da fabricante para o Brasil."
+    },
+    "dfm-box-urban.trunk": {
+      "reason": "Capacidade declarada em ficha preliminar da concessionária; método não informado.",
+      "reviewCondition": "Confirmar ficha brasileira da fabricante e método de medição."
+    },
+    "dfm-box-urban.weight": {
+      "reason": "Dado da ficha preliminar da rede de concessionárias.",
+      "reviewCondition": "Confirmar ficha da fabricante para o Brasil."
+    },
+    "dfm-vigo-urban-plus.price": {
+      "reason": "Preço de referência preliminar publicado por concessionária.",
+      "reviewCondition": "Confirmar tabela oficial e início da pré-venda."
+    },
+    "dfm-vigo-urban-plus.range_km": {
+      "reason": "Ficha preliminar da rede de concessionárias informa autonomia Inmetro.",
+      "reviewCondition": "Conferir tabela oficial PBEV."
+    },
+    "dfm-vigo-urban-plus.consumption": {
+      "reason": "Consumo homologado não localizado e omitido.",
+      "reviewCondition": "Consultar tabela oficial PBEV."
+    },
+    "dfm-vigo-urban-plus.power": {
+      "reason": "Dado da ficha preliminar da rede de concessionárias.",
+      "reviewCondition": "Confirmar ficha da fabricante para o Brasil."
+    },
+    "dfm-vigo-urban-plus.battery": {
+      "reason": "Dado da ficha preliminar da rede de concessionárias.",
+      "reviewCondition": "Confirmar ficha da fabricante para o Brasil."
+    },
+    "dfm-vigo-urban-plus.charging": {
+      "reason": "Dado da ficha preliminar da rede de concessionárias.",
+      "reviewCondition": "Confirmar ficha da fabricante para o Brasil."
+    },
+    "dfm-vigo-urban-plus.availability": {
+      "reason": "Pré-venda anunciada como prevista pela concessionária.",
+      "reviewCondition": "Confirmar abertura das vendas e entregas."
+    },
+    "dfm-vigo-urban-plus.dimensions": {
+      "reason": "Dado da ficha preliminar da rede de concessionárias.",
+      "reviewCondition": "Confirmar ficha da fabricante para o Brasil."
+    },
+    "dfm-vigo-urban-plus.trunk": {
+      "reason": "Capacidade declarada em ficha preliminar da concessionária; método não informado.",
+      "reviewCondition": "Confirmar ficha brasileira da fabricante e método de medição."
+    },
+    "dfm-vigo-urban-plus.weight": {
+      "reason": "Dado da ficha preliminar da rede de concessionárias.",
+      "reviewCondition": "Confirmar ficha da fabricante para o Brasil."
+    },
+    "omoda-omoda-e5-elite.price": {
+      "reason": "Preço promocional divulgado por imprensa especializada, sem fonte primária localizada.",
+      "reviewCondition": "Confirmar oferta e prazo com a fabricante.",
+      "recordedAt": "2026-11-04"
+    },
+    "omoda-omoda-e5-elite.range_km": {
+      "reason": "Autonomia Inmetro divulgada por imprensa especializada, sem tabela oficial localizada.",
+      "reviewCondition": "Conferir tabela PBEV ou ficha oficial brasileira.",
+      "recordedAt": "2026-11-04"
+    },
+    "omoda-omoda-e5-elite.consumption": {
+      "reason": "Consumo não informado no catálogo por ausência de fonte oficial.",
+      "reviewCondition": "Consultar próxima tabela PBEV.",
+      "recordedAt": "2026-11-04"
+    },
+    "omoda-omoda-e5-elite.battery": {
+      "reason": "Capacidade por versão informada pela imprensa, sem ficha oficial detalhada localizada.",
+      "reviewCondition": "Conferir ficha oficial da versão Elite.",
+      "recordedAt": "2026-11-04"
+    },
+    "omoda-omoda-e5-elite.charging": {
+      "reason": "Potências por versão informadas pela imprensa especializada.",
+      "reviewCondition": "Conferir ficha oficial da versão Elite.",
+      "recordedAt": "2026-11-04"
+    },
+    "omoda-omoda-e5-elite.availability": {
+      "reason": "Disponibilidade e condições do lote relatadas pela imprensa.",
+      "reviewCondition": "Confirmar disponibilidade junto à fabricante.",
+      "recordedAt": "2026-11-04"
+    },
+    "omoda-omoda-e5-prestige.price": {
+      "reason": "Preço promocional divulgado por imprensa especializada, sem fonte primária localizada.",
+      "reviewCondition": "Confirmar oferta e prazo com a fabricante.",
+      "recordedAt": "2026-11-04"
+    },
+    "omoda-omoda-e5-prestige.range_km": {
+      "reason": "Autonomia Inmetro divulgada por imprensa especializada, sem tabela oficial localizada.",
+      "reviewCondition": "Conferir tabela PBEV ou ficha oficial brasileira.",
+      "recordedAt": "2026-11-04"
+    },
+    "omoda-omoda-e5-prestige.consumption": {
+      "reason": "Consumo não informado no catálogo por ausência de fonte oficial.",
+      "reviewCondition": "Consultar próxima tabela PBEV.",
+      "recordedAt": "2026-11-04"
+    },
+    "omoda-omoda-e5-prestige.battery": {
+      "reason": "Capacidade por versão informada pela imprensa, sem ficha oficial detalhada localizada.",
+      "reviewCondition": "Conferir ficha oficial da versão Prestige.",
+      "recordedAt": "2026-11-04"
+    },
+    "omoda-omoda-e5-prestige.charging": {
+      "reason": "Potências por versão informadas pela imprensa especializada.",
+      "reviewCondition": "Conferir ficha oficial da versão Prestige.",
+      "recordedAt": "2026-11-04"
+    },
+    "omoda-omoda-e5-prestige.availability": {
+      "reason": "Disponibilidade e condições do lote relatadas pela imprensa.",
+      "reviewCondition": "Confirmar disponibilidade junto à fabricante.",
+      "recordedAt": "2026-11-04"
+    },
     "audi-a6-sportback-e-tron.power": {
       "reason": "Campo herdado do catálogo anterior sem evidência histórica registrada no repositório.",
       "reviewCondition": "Revisar com fonte oficial do fabricante, regulador ou comunicado oficial antes de alterar o valor.",

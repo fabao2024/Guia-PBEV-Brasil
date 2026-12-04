@@ -1,9 +1,9 @@
 // Tarifas residenciais B1 (TE + TUSD, sem ICMS, sem bandeira tarifária)
 // Fonte: dadosabertos.aneel.gov.br — tarifas-homologadas-distribuidoras-energia-eletrica.csv · recurso fcf2906c-7c32-4b9b-a637-054e7a5234f4
 // Referência: distribuidora principal por estado (maior cobertura populacional)
-// Atualizado em: 2026-11-02
+// Atualizado em: 2026-12-04
 
-export const ELECTRICITY_PRICES_UPDATED = 'nov de 2026';
+export const ELECTRICITY_PRICES_UPDATED = 'dez de 2026';
 
 export const ELECTRICITY_PRICES_BY_STATE: Record<string, number> = {
   AC: 0.83, // Energisa Acre
@@ -14,7 +14,7 @@ export const ELECTRICITY_PRICES_BY_STATE: Record<string, number> = {
   CE: 0.70, // Enel CE (+4.30% abr/2026)
   DF: 0.83, // Neoenergia Brasília
   ES: 0.84, // EDP ES
-  GO: 0.89, // Equatorial GO + CHESP (média)
+  GO: 0.87, // Equatorial GO + CHESP (média)
   MA: 0.89, // Equatorial MA
   MG: 0.90, // CEMIG-D (~95% do estado)
   MS: 0.99, // Energisa MS (+11.75% abr/2026)
@@ -22,13 +22,13 @@ export const ELECTRICITY_PRICES_BY_STATE: Record<string, number> = {
   PA: 1.04, // Equatorial PA
   PB: 0.71, // Energisa PB
   PE: 0.80, // Neoenergia PE
-  PI: 0.95, // Equatorial PI
+  PI: 1.01, // Equatorial PI
   PR: 0.77, // COPEL-DIS (~75% do estado)
   RJ: 0.97, // Enel RJ + Light (média pós-reajuste mar/2026)
   RN: 0.78, // COSERN (+3.74% abr/2026)
   RO: 0.76, // Energisa RO + Eletrobras RO (média)
   RR: 0.79, // Boa Vista Energia (+22,90% jan/2026)
-  RS: 0.88, // CEEE-D + RGE (~60% do estado)
+  RS: 0.97, // CEEE-D + RGE (~60% do estado)
   SC: 0.76, // CELESC (~95% do estado)
   SE: 0.74, // Energisa SE + Sulgipe (média, +5% abr/2026)
   SP: 0.80, // Média de 7 distribuidoras (Enel SP +9,02% jul/2026, EDP, CPFL, Elektro…)
