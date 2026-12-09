@@ -1,4 +1,4 @@
-import { BRAND_URLS, CAR_DB, isCarNew } from '../constants';
+import { BRAND_URLS, CAR_DB, isCarNew, AFFILIATE_DISCLOSURE, PRODUCT_AFFILIATE_LINKS } from '../constants';
 import type { Car } from '../types';
 import { ALL_POWERTRAINS, DEFAULT_MIN_RANGE } from '../types';
 
@@ -313,5 +313,181 @@ describe('CAR_DB data integrity', () => {
         expect(car.img, `${car.model}: img com URL morta conhecida`).not.toContain('1678122393858');
       }
     });
+  });
+});
+
+describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
+  const categories = ['carregador-portatil', 'wallbox-fixo', 'cabo', 'v2l', 'kit-porta-malas'];
+
+  it('has the approved shortlist with unique ids and valid categories', () => {
+    expect(PRODUCT_AFFILIATE_LINKS).toHaveLength(22);
+    const ids = PRODUCT_AFFILIATE_LINKS.map((p) => p.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const product of PRODUCT_AFFILIATE_LINKS) {
+      expect(categories, `${product.id}: categoria inválida`).toContain(product.category);
+      expect(product.name.length, `${product.id}: sem nome`).toBeGreaterThan(0);
+      expect(product.note.length, `${product.id}: sem nota`).toBeGreaterThan(0);
+    }
+  });
+
+  it('has price reference and date for every product', () => {
+    for (const product of PRODUCT_AFFILIATE_LINKS) {
+      expect(product.priceRef, `${product.id}: sem preço de referência`).toMatch(/^R\$ /);
+      expect(product.priceRefDate, `${product.id}: sem data da referência`).toBe('09/12/2026');
+      expect(typeof product.url).toBe('string');
+    }
+  });
+
+  it('marks fixed wallboxes so the install CTA rule can be enforced', () => {
+    const wallboxes = PRODUCT_AFFILIATE_LINKS.filter((p) => p.fixedWallbox);
+    expect(wallboxes.map((p) => p.id).sort()).toEqual(['enelx-waybox-t2', 'intelbras-home-74kw', 'livoltek-atom-22kw', 'mfpower-wallbox-7kw', 'neocharge-nc22b-22kw', 'tramontina-wallbox-74kw', 'weg-wemob-parking-g2-22kw', 'weg-wemob-wall-g2']);
+    for (const wallbox of wallboxes) {
+      expect(wallbox.category).toBe('wallbox-fixo');
+    }
+  });
+
+  it('fills Mercado Livre affiliate links (meli.la) for the 16 ML products', () => {
+    // Links gerados 09/12/2026 na Central de Afiliados e Criadores do ML
+    // (etiqueta gf20261209162042740), preços conferidos ao vivo na sessão.
+    const expected: Record<string, { url: string; priceRef: string }> = {
+      'vigomot-portatil-7kw': { url: 'https://meli.la/2h4aiEe', priceRef: 'R$ 481' },
+      'bravebull-portatil-7kw': { url: 'https://meli.la/1Cta2sm', priceRef: 'R$ 508' },
+      'intelbras-mini-eve-3kw': { url: 'https://meli.la/2wGsA8j', priceRef: 'R$ 2.199' },
+      'intelbras-home-74kw': { url: 'https://meli.la/21Wt4Xj', priceRef: 'R$ 2.809' },
+      'weg-wemob-wall-g2': { url: 'https://meli.la/2CJnFwC', priceRef: 'R$ 4.399' },
+      'tramontina-wallbox-74kw': { url: 'https://meli.la/1Jhppv4', priceRef: 'R$ 3.999' },
+      'extensor-tipo2-5m': { url: 'https://meli.la/1TY65cy', priceRef: 'R$ 799' },
+      'adaptador-soprano-16a': { url: 'https://meli.la/1ywqRhb', priceRef: 'R$ 107' },
+      'v2l-evsplugs': { url: 'https://meli.la/14xrJoP', priceRef: 'R$ 265' },
+      'v2l-auxom-4kw': { url: 'https://meli.la/1RskXZR', priceRef: 'R$ 370' },
+      'vonder-cav126': { url: 'https://meli.la/1VapTgi', priceRef: 'R$ 165' },
+      'mini-compressor-usbc': { url: 'https://meli.la/1ezMRUz', priceRef: 'R$ 75' },
+      'enelx-waybox-t2': { url: 'https://meli.la/1yVSU9p', priceRef: 'R$ 4.354' },
+      'livoltek-atom-22kw': { url: 'https://meli.la/2gTgeWj', priceRef: 'R$ 4.329' },
+      'weg-wemob-parking-g2-22kw': { url: 'https://meli.la/1ggkAYN', priceRef: 'R$ 5.699' },
+      'neocharge-nc22b-22kw': { url: 'https://meli.la/2eUENTv', priceRef: 'R$ 3.932' },
+    };
+    expect(Object.keys(expected)).toHaveLength(16);
+    for (const [id, { url, priceRef }] of Object.entries(expected)) {
+      const product = PRODUCT_AFFILIATE_LINKS.find((p) => p.id === id);
+      expect(product, `falta o produto ${id}`).toBeDefined();
+      expect(product!.url).toBe(url);
+      expect(product!.url).toMatch(/^https:\/\/meli\.la\//);
+      expect(product!.priceRef).toBe(priceRef);
+    }
+  });
+
+  it('keeps buy URLs as empty placeholders for the 6 Amazon-only products', () => {
+    // Loja da Amazon bloqueada no navegador em 09/12/2026 — links pendentes.
+    // Regra de renderização: url === '' => sem botão de compra.
+    const amazonOnly = [
+      'tayniu-portatil-7kw',
+      'vedo-portatil-76kw',
+      'mfpower-portatil-35kw',
+      'feyree-portatil-35kw',
+      'feyree-portatil-76kw',
+      'mfpower-wallbox-7kw',
+    ];
+    for (const id of amazonOnly) {
+      const product = PRODUCT_AFFILIATE_LINKS.find((p) => p.id === id)!;
+      expect(product.url, `${id}: URL deveria ser placeholder vazio`).toBe('');
+    }
+    expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.url !== '')).toHaveLength(16);
+  });
+
+  it('keeps image URLs as empty placeholders until Amazon SiteStripe images are generated', () => {
+    // Regra de renderização: imageUrl vazio => sem <img>, layout só-texto.
+    for (const product of PRODUCT_AFFILIATE_LINKS) {
+      expect(typeof product.imageUrl, `${product.id}: imageUrl deve ser string`).toBe('string');
+      expect(product.imageUrl, `${product.id}: imageUrl deveria ser placeholder vazio`).toBe('');
+    }
+  });
+
+  it('includes the two Feyree portables with the seller-support notice', () => {
+    // Decisão de Fabio em 09/12/2026: marca importada sem assistência
+    // local clara — a nota informa o suporte via vendedor e deve ficar
+    // visível na página (a nota é exibida no card do produto).
+    const feyree = PRODUCT_AFFILIATE_LINKS.filter((p) => p.id.startsWith('feyree-'));
+    expect(feyree.map((p) => p.id).sort()).toEqual(['feyree-portatil-35kw', 'feyree-portatil-76kw']);
+    for (const product of feyree) {
+      expect(product.category).toBe('carregador-portatil');
+      expect(product.fixedWallbox).toBe(false);
+      expect(product.url).toBe('');
+      expect(product.imageUrl).toBe('');
+      expect(product.note).toContain('suporte via vendedor');
+    }
+    expect(feyree.find((p) => p.id === 'feyree-portatil-35kw')!.priceRef).toBe('R$ 649');
+    expect(feyree.find((p) => p.id === 'feyree-portatil-76kw')!.priceRef).toBe('R$ 1.600');
+  });
+
+  it('includes the seven remaining products of the revised shortlist (22 total)', () => {
+    // Shortlist revisada 09/12/2026 (critério novo: melhores e mais vendidos,
+    // independente de assistência no Brasil): VIGOMOT, Brave Bull, Intelbras
+    // Mini EVE, WEG WEMOB Wall G2 e Tramontina, mais os 2 acessórios da §6
+    // que nunca tinham entrado no código (adaptador EVSPLUGS e mini compressor
+    // USB-C). Links ML preenchidos 09/12/2026 com preços conferidos ao vivo.
+    const expected: Array<{ id: string; category: string; priceRef: string; url: string; fixedWallbox: boolean }> = [
+      { id: 'vigomot-portatil-7kw', category: 'carregador-portatil', priceRef: 'R$ 481', url: 'https://meli.la/2h4aiEe', fixedWallbox: false },
+      { id: 'bravebull-portatil-7kw', category: 'carregador-portatil', priceRef: 'R$ 508', url: 'https://meli.la/1Cta2sm', fixedWallbox: false },
+      { id: 'intelbras-mini-eve-3kw', category: 'carregador-portatil', priceRef: 'R$ 2.199', url: 'https://meli.la/2wGsA8j', fixedWallbox: false },
+      { id: 'weg-wemob-wall-g2', category: 'wallbox-fixo', priceRef: 'R$ 4.399', url: 'https://meli.la/2CJnFwC', fixedWallbox: true },
+      { id: 'tramontina-wallbox-74kw', category: 'wallbox-fixo', priceRef: 'R$ 3.999', url: 'https://meli.la/1Jhppv4', fixedWallbox: true },
+      { id: 'adaptador-soprano-16a', category: 'cabo', priceRef: 'R$ 107', url: 'https://meli.la/1ywqRhb', fixedWallbox: false },
+      { id: 'mini-compressor-usbc', category: 'kit-porta-malas', priceRef: 'R$ 75', url: 'https://meli.la/1ezMRUz', fixedWallbox: false },
+    ];
+    for (const { id, category, priceRef, url, fixedWallbox } of expected) {
+      const product = PRODUCT_AFFILIATE_LINKS.find((p) => p.id === id);
+      expect(product, `falta o produto ${id}`).toBeDefined();
+      expect(product!.category).toBe(category);
+      expect(product!.priceRef).toBe(priceRef);
+      expect(product!.priceRefDate).toBe('09/12/2026');
+      expect(product!.fixedWallbox).toBe(fixedWallbox);
+      expect(product!.url).toBe(url);
+      expect(product!.imageUrl).toBe('');
+      expect(product!.note.length, `${id}: sem nota`).toBeGreaterThan(0);
+    }
+    expect(PRODUCT_AFFILIATE_LINKS).toHaveLength(22);
+    const vigomot = PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'vigomot-portatil-7kw')!;
+    expect(vigomot.note).toContain('mais vendido');
+    expect(vigomot.note).toContain('tomada 20 A');
+  });
+
+  it('updates the VEDO price reference to the revised shortlist value', () => {
+    // Shortlist revisada §9.3: R$ 1.280 (avaliação original) → R$ 1.100
+    // (página da Amazon, captura antiga) — reconfirmar ao vivo na sessão de links.
+    expect(PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'vedo-portatil-76kw')!.priceRef).toBe('R$ 1.100');
+  });
+
+  it('includes the four 11/22 kW wallboxes with ML links and the three-phase warning', () => {
+    // Pesquisa 09/12/2026 (shortlist-wallbox-11-22kw.md): 82 carros do
+    // catálogo aceitam 11 kW ou mais em AC. Links ML gerados e preços
+    // conferidos ao vivo em 09/12/2026 (o Waybox está R$ 4.354 no anúncio
+    // correto 7,2–22 kW, não R$ 3.299 da referência da pesquisa).
+    const expected: Array<{ id: string; priceRef: string; url: string }> = [
+      { id: 'enelx-waybox-t2', priceRef: 'R$ 4.354', url: 'https://meli.la/1yVSU9p' },
+      { id: 'livoltek-atom-22kw', priceRef: 'R$ 4.329', url: 'https://meli.la/2gTgeWj' },
+      { id: 'weg-wemob-parking-g2-22kw', priceRef: 'R$ 5.699', url: 'https://meli.la/1ggkAYN' },
+      { id: 'neocharge-nc22b-22kw', priceRef: 'R$ 3.932', url: 'https://meli.la/2eUENTv' },
+    ];
+    for (const { id, priceRef, url } of expected) {
+      const product = PRODUCT_AFFILIATE_LINKS.find((p) => p.id === id);
+      expect(product, `falta o produto ${id}`).toBeDefined();
+      expect(product!.category).toBe('wallbox-fixo');
+      expect(product!.fixedWallbox).toBe(true);
+      expect(product!.priceRef).toBe(priceRef);
+      expect(product!.priceRefDate).toBe('09/12/2026');
+      expect(product!.url).toBe(url);
+      expect(product!.url).toMatch(/^https:\/\/meli\.la\//);
+      expect(product!.imageUrl).toBe('');
+      // 11/22 kW só existem em rede trifásica 380 V — o aviso é obrigatório.
+      expect(product!.note).toContain('trifásica');
+      expect(product!.note).toContain('7,4 kW carrega mais rápido');
+    }
+    expect(PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'enelx-waybox-t2')!.note).toContain('flexível');
+  });
+
+  it('has the approved affiliate disclosure text', () => {
+    expect(AFFILIATE_DISCLOSURE).toContain('Links de afiliado');
+    expect(AFFILIATE_DISCLOSURE).toContain('sem custo extra para você');
   });
 });

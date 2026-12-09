@@ -18,6 +18,7 @@ import { resolveCarImageUrl } from '../utils/imageUrl';
 import { hasDimensions, dimensionProperties } from '../utils/dimensions';
 import { carMetaDescription, combinedRangeOf, powertrainLabel, powertrainOf, primaryCarMetric } from '../utils/powertrain';
 import DimensionsSpec from '../components/DimensionsSpec';
+import AffiliateProductBox from '../components/AffiliateProductBox';
 import DataEvidence from '../components/DataEvidence';
 import MotorPowerDetails from '../components/MotorPowerDetails';
 import { powerLabelKey, powerProperties } from '../utils/power';
@@ -629,6 +630,7 @@ export default function CarDetailPage() {
               <Shield className="w-4 h-4" />
               {t('details.insuranceBtn')} <ArrowUpRight className="w-3.5 h-3.5 opacity-60" />
             </a>
+            <AffiliateProductBox car={car} placement="vehicle-page" />
             <p className="text-center text-xs" style={{ color: 'rgba(255,255,255,0.25)' }}>
               ℹ️ {t('details.notASeller')}
             </p>

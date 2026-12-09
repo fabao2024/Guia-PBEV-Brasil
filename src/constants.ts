@@ -32,6 +32,49 @@ export const isCarNew = (car: Car): boolean => NEW_MODELS.has(car.model);
 // TODO: replace with Trendseg affiliate link when approved
 export const INSURANCE_AFFILIATE_URL = 'https://www.portoseguro.com.br/seguro%20auto/';
 
+// Links de afiliado de produtos de eletromobilidade (Amazon Associados, ID
+// guiapbevbrasi-20; Mercado Livre Afiliados, etiqueta gf20261209162042740).
+// Enquanto url === '', os componentes NÃO renderizam o botão de compra.
+export const AFFILIATE_DISCLOSURE =
+  'Links de afiliado: se você comprar por este link, o Guia PBEV pode receber uma comissão, sem custo extra para você.';
+
+export interface ProductAffiliateLink {
+  id: string;                 // slug estável, ex.: 'tayniu-portatil-7kw'
+  name: string;               // ex.: 'TAYNIU Carregador Portátil 7 kW'
+  category: 'carregador-portatil' | 'wallbox-fixo' | 'cabo' | 'v2l' | 'kit-porta-malas';
+  priceRef: string;           // referência 09/12/2026, ex.: 'R$ 1.536'
+  priceRefDate: string;       // '09/12/2026'
+  url: string;                // '' = placeholder (Amazon pendente); links ML preenchidos 09/12/2026
+  imageUrl?: string;          // '' = placeholder; TODO Amazon SiteStripe (imagem do afiliado)
+  note: string;               // compatibilidade / por que recomendamos
+  fixedWallbox: boolean;      // true => sempre acompanhar do CTA de instalação
+}
+
+export const PRODUCT_AFFILIATE_LINKS: ProductAffiliateLink[] = [
+  { id: 'tayniu-portatil-7kw', name: 'TAYNIU Carregador Portátil 7 kW', category: 'carregador-portatil', priceRef: 'R$ 1.536', priceRefDate: '09/12/2026', url: '', imageUrl: '', note: 'Portátil 8–32 A com app; não precisa de obra — para quem aluga ou viaja.', fixedWallbox: false },
+  { id: 'vedo-portatil-76kw', name: 'VEDO Carregador Portátil 7,6 kW', category: 'carregador-portatil', priceRef: 'R$ 1.100', priceRefDate: '09/12/2026', url: '', imageUrl: '', note: 'Portátil 8–32 A, IP65, cabo de 5 m.', fixedWallbox: false },
+  { id: 'mfpower-portatil-35kw', name: 'MF Power Carregador Portátil 3,5 kW', category: 'carregador-portatil', priceRef: 'R$ 636', priceRefDate: '09/12/2026', url: '', imageUrl: '', note: 'Entrada 16 A em tomada 20 A, sem obra; para PHEV e uso eventual.', fixedWallbox: false },
+  { id: 'feyree-portatil-35kw', name: 'Feyree Carregador Portátil 3,5 kW', category: 'carregador-portatil', priceRef: 'R$ 649', priceRefDate: '09/12/2026', url: '', imageUrl: '', note: 'Entrada 16–20 A em tomada 20 A; marca importada sem assistência local clara no Brasil — suporte via vendedor.', fixedWallbox: false },
+  { id: 'feyree-portatil-76kw', name: 'Feyree Carregador Portátil 7,6 kW', category: 'carregador-portatil', priceRef: 'R$ 1.600', priceRefDate: '09/12/2026', url: '', imageUrl: '', note: 'Portátil 8–32 A, corrente ajustável e tela; marca importada sem assistência local clara no Brasil — suporte via vendedor.', fixedWallbox: false },
+  { id: 'vigomot-portatil-7kw', name: 'VIGOMOT Carregador Portátil 7 kW', category: 'carregador-portatil', priceRef: 'R$ 481', priceRefDate: '09/12/2026', url: 'https://meli.la/2h4aiEe', imageUrl: '', note: 'O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada.', fixedWallbox: false },
+  { id: 'bravebull-portatil-7kw', name: 'Brave Bull Carregador Portátil 7 kW', category: 'carregador-portatil', priceRef: 'R$ 508', priceRefDate: '09/12/2026', url: 'https://meli.la/1Cta2sm', imageUrl: '', note: 'O 7 kW mais barato do ML; mesmo hardware genérico do VIGOMOT. Suporte só via vendedor.', fixedWallbox: false },
+  { id: 'intelbras-mini-eve-3kw', name: 'Intelbras Mini EVE 3 kW (CVE 3000P)', category: 'carregador-portatil', priceRef: 'R$ 2.199', priceRefDate: '09/12/2026', url: 'https://meli.la/2wGsA8j', imageUrl: '', note: 'Marca nacional com assistência no Brasil; corta a energia se o plugue aquecer. Pick de segurança, não de preço.', fixedWallbox: false },
+  { id: 'mfpower-wallbox-7kw', name: 'MF Power Wallbox 7 kW', category: 'wallbox-fixo', priceRef: 'R$ 1.656', priceRefDate: '09/12/2026', url: '', imageUrl: '', note: 'Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação.', fixedWallbox: true },
+  { id: 'intelbras-home-74kw', name: 'Intelbras Home 7,4 kW (EVE 0074H)', category: 'wallbox-fixo', priceRef: 'R$ 2.809', priceRefDate: '09/12/2026', url: 'https://meli.la/21Wt4Xj', imageUrl: '', note: 'Marca nacional com assistência no Brasil. Requer instalação.', fixedWallbox: true },
+  { id: 'weg-wemob-wall-g2', name: 'WEG WEMOB Wall G2 7,4 kW', category: 'wallbox-fixo', priceRef: 'R$ 4.399', priceRefDate: '09/12/2026', url: 'https://meli.la/2CJnFwC', imageUrl: '', note: 'O wallbox mais bem avaliado (94 avaliações, maioria 5★); Inmetro, OCPP e medição de energia. Premium/condomínio. Requer instalação.', fixedWallbox: true },
+  { id: 'tramontina-wallbox-74kw', name: 'Tramontina Wallbox 7,4 kW', category: 'wallbox-fixo', priceRef: 'R$ 3.999', priceRefDate: '09/12/2026', url: 'https://meli.la/1Jhppv4', imageUrl: '', note: 'Marca nacional com assistência no Brasil; volume de vendas não confirmado. Requer instalação.', fixedWallbox: true },
+  { id: 'enelx-waybox-t2', name: 'Enel X Waybox T2 (7,2–22 kW)', category: 'wallbox-fixo', priceRef: 'R$ 4.354', priceRefDate: '09/12/2026', url: 'https://meli.la/1yVSU9p', imageUrl: '', note: 'O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação.', fixedWallbox: true },
+  { id: 'livoltek-atom-22kw', name: 'Livoltek ATOM 22 kW', category: 'wallbox-fixo', priceRef: 'R$ 4.329', priceRefDate: '09/12/2026', url: 'https://meli.la/2gTgeWj', imageUrl: '', note: 'Trifásico 380 V, loja oficial SGV (MercadoLíder Platinum). Só entrega 11/22 kW com rede trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação.', fixedWallbox: true },
+  { id: 'weg-wemob-parking-g2-22kw', name: 'WEG WEMOB Parking G2 22 kW', category: 'wallbox-fixo', priceRef: 'R$ 5.699', priceRefDate: '09/12/2026', url: 'https://meli.la/1ggkAYN', imageUrl: '', note: 'O melhor wallbox 22 kW avaliado; marca nacional, Inmetro, RFID/Wi-Fi, RCD integrado. Só entrega 22 kW com rede trifásica 380 V — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação.', fixedWallbox: true },
+  { id: 'neocharge-nc22b-22kw', name: 'NeoCharge NC22-b 22 kW', category: 'wallbox-fixo', priceRef: 'R$ 3.932', priceRefDate: '09/12/2026', url: 'https://meli.la/2eUENTv', imageUrl: '', note: 'Marca brasileira, OCPP, garantia 2 anos; o 22 kW de melhor custo-benefício. Só entrega 22 kW com rede trifásica 380 V — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação.', fixedWallbox: true },
+  { id: 'extensor-tipo2-5m', name: 'Cabo extensor Tipo 2 — 5 m, 7 kW, 32 A', category: 'cabo', priceRef: 'R$ 799', priceRefDate: '09/12/2026', url: 'https://meli.la/1TY65cy', imageUrl: '', note: 'Para quando o cabo do carregador não alcança a tomada.', fixedWallbox: false },
+  { id: 'adaptador-soprano-16a', name: 'Adaptador 16 A industrial → NBR 20 A EVSPLUGS', category: 'cabo', priceRef: 'R$ 107', priceRefDate: '09/12/2026', url: 'https://meli.la/1ywqRhb', imageUrl: '', note: 'Barato, mas útil — só como item de lista, não de post.', fixedWallbox: false },
+  { id: 'v2l-evsplugs', name: 'Plugue V2L EVSPLUGS (Tipo 2 → tomada 20 A)', category: 'v2l', priceRef: 'R$ 265', priceRefDate: '09/12/2026', url: 'https://meli.la/14xrJoP', imageUrl: '', note: 'Usa a bateria do carro como tomada; 1.000+ vendidos, nota 4,9. Versão Geely; há variantes por marca.', fixedWallbox: false },
+  { id: 'v2l-auxom-4kw', name: 'Cabo V2L Auxom 4.000 W — 5 m', category: 'v2l', priceRef: 'R$ 370', priceRefDate: '09/12/2026', url: 'https://meli.la/1RskXZR', imageUrl: '', note: 'Alternativa de cabo V2L para uso externo.', fixedWallbox: false },
+  { id: 'vonder-cav126', name: 'Compressor de pneu Vonder CAV126 12 V', category: 'kit-porta-malas', priceRef: 'R$ 165', priceRefDate: '09/12/2026', url: 'https://meli.la/1VapTgi', imageUrl: '', note: 'Marca nacional; item de kit porta-malas.', fixedWallbox: false },
+  { id: 'mini-compressor-usbc', name: 'Mini compressor USB-C recarregável 150 PSI', category: 'kit-porta-malas', priceRef: 'R$ 75', priceRefDate: '09/12/2026', url: 'https://meli.la/1ezMRUz', imageUrl: '', note: 'Só em lista — comissão irrisória sozinho.', fixedWallbox: false },
+];
+
 export const BRAND_URLS: Record<string, string> = {
   "Renault": "https://www.renault.com.br",
   "CAOA Chery": "https://caoachery.com.br",

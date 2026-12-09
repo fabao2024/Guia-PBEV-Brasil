@@ -1,0 +1,276 @@
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import AffiliateProductBox, {
+  AffiliateProductItem,
+  FE_YR_EE_IDS,
+  V2L_SUPPORTED_MODELS,
+  buildAffiliateUrl,
+  selectProductsForCar,
+  supportsV2L,
+} from '../AffiliateProductBox';
+import { AFFILIATE_DISCLOSURE, CAR_DB, PRODUCT_AFFILIATE_LINKS, type ProductAffiliateLink } from '../../constants';
+import { powertrainOf } from '../../types';
+import { findCarBySlug } from '../../utils/slug';
+
+vi.mock('react-i18next', () => ({
+  useTranslation: () => ({ t: (key: string, fallback?: string) => fallback ?? key }),
+}));
+
+vi.mock('react-router-dom', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('react-router-dom')>();
+  return {
+    ...actual,
+    Link: ({ to, children, ...props }: { to: string; children: React.ReactNode }) => (
+      <a href={typeof to === 'string' ? to : ''} {...props}>
+        {children}
+      </a>
+    ),
+  };
+});
+
+const carKwid = CAR_DB.find((car) => car.model === 'Kwid E-Tech')!;
+const carMG4Urban = CAR_DB.find((car) => car.model === 'MG4 Urban Comfort')!;
+const carZeekrX = CAR_DB.find((car) => car.model === 'X Flagship')!;
+const carKingGL = CAR_DB.find((car) => car.model === 'King GL')!;
+const carCorollaCrossHEV = CAR_DB.find((car) => car.model === 'Corolla Cross Hybrid')!;
+const carDolphinMiniGL = CAR_DB.find((car) => car.model === 'Dolphin Mini GL')!;
+const carDolphinPlus = CAR_DB.find((car) => car.model === 'Dolphin Plus')!;
+const carSongPlusPremium = CAR_DB.find((car) => car.model === 'Song Plus Premium')!;
+const carGS9 = CAR_DB.find((car) => car.model === 'GS9 Ultra')!;
+
+describe('selectProductsForCar — estratégia por propulsão + AC (revisão 09/12/2026)', () => {
+  it('returns nothing for HEV (sem plugue, sem box)', () => {
+    expect(powertrainOf(carCorollaCrossHEV)).toBe('HEV');
+    expect(selectProductsForCar(carCorollaCrossHEV)).toEqual([]);
+  });
+
+  it('picks the 3.5 kW portable and no wallbox for a 3.3 kW PHEV', () => {
+    expect(powertrainOf(carKingGL)).toBe('PHEV');
+    expect(carKingGL.chargeAC).toBe(3.3);
+    expect(selectProductsForCar(carKingGL).map((p) => p.id)).toEqual([
+      'mfpower-portatil-35kw',
+    ]);
+  });
+
+  it('picks the 7 kW portable, no wallbox and V2L for a 6.6 kW PHEV with V2L', () => {
+    expect(selectProductsForCar(carSongPlusPremium).map((p) => p.id)).toEqual([
+      'vigomot-portatil-7kw',
+      'v2l-evsplugs',
+    ]);
+  });
+
+  it('picks the 7 kW portable and the 7.4 kW wallbox for a 7 kW BEV without V2L', () => {
+    expect(selectProductsForCar(carKwid).map((p) => p.id)).toEqual([
+      'vigomot-portatil-7kw',
+      'mfpower-wallbox-7kw',
+    ]);
+  });
+
+  it('picks the Waybox for an 11 kW BEV', () => {
+    expect(carMG4Urban.chargeAC).toBe(11);
+    expect(selectProductsForCar(carMG4Urban).map((p) => p.id)).toEqual([
+      'vigomot-portatil-7kw',
+      'enelx-waybox-t2',
+      'v2l-evsplugs',
+    ]);
+  });
+
+  it('picks the WEG Parking 22 kW for a 22 kW BEV', () => {
+    expect(carZeekrX.chargeAC).toBe(22);
+    expect(selectProductsForCar(carZeekrX).map((p) => p.id)).toEqual([
+      'vigomot-portatil-7kw',
+      'weg-wemob-parking-g2-22kw',
+      'v2l-evsplugs',
+    ]);
+  });
+
+  it('picks the 7 kW portable for a REEV with 6 kW AC and no wallbox', () => {
+    expect(powertrainOf(carGS9)).toBe('REEV');
+    expect(carGS9.chargeAC).toBe(6);
+    expect(selectProductsForCar(carGS9).map((p) => p.id)).toEqual([
+      'vigomot-portatil-7kw',
+    ]);
+  });
+
+  it('shows V2L only for allowlisted models — Dolphin Mini GL in, Kwid E-Tech out', () => {
+    expect(supportsV2L(carDolphinMiniGL)).toBe(true);
+    expect(supportsV2L(carKwid)).toBe(false);
+    expect(selectProductsForCar(carDolphinMiniGL).map((p) => p.id)).toContain('v2l-evsplugs');
+    expect(selectProductsForCar(carKwid).map((p) => p.id)).not.toContain('v2l-evsplugs');
+  });
+
+  it('every V2L allowlist slug maps to a real car in the catalog', () => {
+    for (const slug of V2L_SUPPORTED_MODELS) {
+      expect(findCarBySlug(slug, CAR_DB), slug).toBeDefined();
+    }
+  });
+});
+
+describe('selectProductsForCar — shortlist revisada (critério novo)', () => {
+  // Os produtos são placeholders (url === '') até os links existirem; os
+  // testes abaixo simulam links gerados mutando a constante e restaurando.
+  const urlsBefore = new Map(PRODUCT_AFFILIATE_LINKS.map((p) => [p.id, p.url]));
+  afterEach(() => {
+    for (const product of PRODUCT_AFFILIATE_LINKS) {
+      product.url = urlsBefore.get(product.id) ?? '';
+    }
+  });
+
+  it('selects VIGOMOT, the best seller, now that its ML link is live', () => {
+    const ids = selectProductsForCar(carKwid).map((p) => p.id);
+    expect(ids[0]).toBe('vigomot-portatil-7kw');
+    expect(ids).not.toContain('bravebull-portatil-7kw');
+  });
+
+  it('falls back to TAYNIU (Em breve) if VIGOMOT loses its link — never Brave Bull', () => {
+    PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'vigomot-portatil-7kw')!.url = '';
+    const ids = selectProductsForCar(carKwid).map((p) => p.id);
+    expect(ids[0]).toBe('tayniu-portatil-7kw');
+    expect(ids).not.toContain('bravebull-portatil-7kw');
+  });
+
+  it('selects Feyree 3,5 kW for a 3.3 kW PHEV once it has a link, else MF Power 3,5 kW', () => {
+    expect(selectProductsForCar(carKingGL).map((p) => p.id)).toEqual([
+      'mfpower-portatil-35kw',
+    ]);
+    PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'feyree-portatil-35kw')!.url =
+      'https://www.amazon.com.br/dp/EXAMPLE';
+    expect(selectProductsForCar(carKingGL).map((p) => p.id)).toEqual([
+      'feyree-portatil-35kw',
+    ]);
+  });
+
+  it('never shows two labels of the Fe-yr-ee family together in one box', () => {
+    // Feyree, VEDO/KINGSTER são o mesmo hardware OEM (shortlist revisada §2).
+    for (const car of CAR_DB) {
+      const selected = selectProductsForCar(car).map((p) => p.id);
+      const family = selected.filter((id) => FE_YR_EE_IDS.includes(id));
+      expect(family.length, `${car.brand} ${car.model}: ${family.join(', ')}`).toBeLessThanOrEqual(1);
+    }
+  });
+});
+
+
+describe('buildAffiliateUrl', () => {
+  it('returns empty for placeholder products without a URL', () => {
+    expect(buildAffiliateUrl(PRODUCT_AFFILIATE_LINKS[0])).toBe('');
+  });
+
+  it('appends UTM with ? or & depending on existing query params', () => {
+    const plain: ProductAffiliateLink = { ...PRODUCT_AFFILIATE_LINKS[0], url: 'https://www.amazon.com.br/dp/EXAMPLE' };
+    expect(buildAffiliateUrl(plain)).toContain('?utm_source=guiapbev&utm_medium=referral&utm_campaign=affiliate&utm_content=tayniu-portatil-7kw');
+    const withTag: ProductAffiliateLink = { ...plain, url: 'https://www.amazon.com.br/dp/EXAMPLE?tag=guiapbevbrasi-20' };
+    expect(buildAffiliateUrl(withTag)).toContain('tag=guiapbevbrasi-20&utm_source=guiapbev');
+  });
+});
+
+describe('AffiliateProductBox', () => {
+  it('renders buy buttons for linked products and "Em breve" for the wallbox without install CTA', () => {
+    render(<AffiliateProductBox car={carDolphinPlus} placement="vehicle-page" />);
+
+    expect(screen.getByText('Para carregar em casa')).toBeInTheDocument();
+    expect(screen.getByText('VIGOMOT Carregador Portátil 7 kW')).toBeInTheDocument();
+    expect(screen.getByText('Enel X Waybox T2 (7,2–22 kW)')).toBeInTheDocument();
+    expect(screen.getByText('Plugue V2L EVSPLUGS (Tipo 2 → tomada 20 A)')).toBeInTheDocument();
+    // VIGOMOT e V2L já têm link ML; o wallbox tem link, mas sem CTA de
+    // instalação neste render o botão de compra não aparece ("Em breve").
+    expect(screen.getAllByRole('link', { name: /comprar/i })).toHaveLength(2);
+    expect(screen.getAllByText('Em breve')).toHaveLength(1);
+    expect(screen.queryByRole('img')).not.toBeInTheDocument();
+    expect(screen.getByText(AFFILIATE_DISCLOSURE)).toBeInTheDocument();
+  });
+
+  it('renders nothing for HEV (sem plugue, sem box)', () => {
+    const { container } = render(
+      <AffiliateProductBox car={carCorollaCrossHEV} placement="vehicle-page" />,
+    );
+    expect(screen.queryByText('Para carregar em casa')).not.toBeInTheDocument();
+    expect(container).toBeEmptyDOMElement();
+  });
+
+  it('renders the install CTA for the fixed wallbox when the lead handler is provided', async () => {
+    const onInstallRequest = vi.fn();
+    const user = userEvent.setup();
+    render(
+      <AffiliateProductBox car={carDolphinPlus} placement="vehicle-page" onInstallRequest={onInstallRequest} />,
+    );
+
+    const installCta = screen.getByRole('button', { name: /solicitar instalação do wallbox/i });
+    await user.click(installCta);
+    expect(onInstallRequest).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('AffiliateProductItem', () => {
+  const withUrl = (id: string, url: string): ProductAffiliateLink => ({
+    ...PRODUCT_AFFILIATE_LINKS.find((p) => p.id === id)!,
+    url,
+  });
+
+  it('renders the buy link with UTM and fires affiliate_click with the right props', async () => {
+    const plausible = vi.fn();
+    window.plausible = plausible;
+    const user = userEvent.setup();
+    const product = withUrl('tayniu-portatil-7kw', 'https://www.amazon.com.br/dp/EXAMPLE');
+
+    render(<AffiliateProductItem product={product} vehicle="BYD Dolphin Mini" placement="vehicle-page" />);
+
+    const buyLink = screen.getByRole('link', { name: /comprar/i });
+    expect(buyLink.getAttribute('href')).toContain('utm_campaign=affiliate');
+    expect(buyLink.getAttribute('href')).toContain('utm_content=tayniu-portatil-7kw');
+    await user.click(buyLink);
+    expect(plausible).toHaveBeenCalledWith('affiliate_click', {
+      props: {
+        product: 'tayniu-portatil-7kw',
+        category: 'carregador-portatil',
+        vehicle: 'BYD Dolphin Mini',
+        placement: 'vehicle-page',
+      },
+    });
+  });
+
+  it('renders buy link AND install CTA for a fixed wallbox with the lead handler', () => {
+    const product = withUrl('mfpower-wallbox-7kw', 'https://www.amazon.com.br/dp/EXAMPLE');
+    render(
+      <AffiliateProductItem
+        product={product}
+        vehicle="BYD Dolphin Mini"
+        placement="vehicle-page"
+        onInstallRequest={vi.fn()}
+      />,
+    );
+
+    expect(screen.getByRole('link', { name: /comprar/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /solicitar instalação do wallbox/i })).toBeInTheDocument();
+  });
+
+  it('renders the product photo with the right src/alt when imageUrl is set', () => {
+    const product: ProductAffiliateLink = {
+      ...PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'tayniu-portatil-7kw')!,
+      imageUrl: 'https://m.media-amazon.com/images/I/EXAMPLE123.jpg',
+    };
+    render(<AffiliateProductItem product={product} vehicle="BYD Dolphin Mini" placement="vehicle-page" />);
+
+    const img = screen.getByRole('img', { name: 'TAYNIU Carregador Portátil 7 kW' });
+    expect(img.getAttribute('src')).toBe('https://m.media-amazon.com/images/I/EXAMPLE123.jpg');
+    expect(img.getAttribute('loading')).toBe('lazy');
+  });
+
+  it('renders no photo when imageUrl is empty, even with a buy link', () => {
+    const product = withUrl('tayniu-portatil-7kw', 'https://www.amazon.com.br/dp/EXAMPLE');
+    render(<AffiliateProductItem product={product} vehicle="BYD Dolphin Mini" placement="vehicle-page" />);
+
+    expect(screen.getByRole('link', { name: /comprar/i })).toBeInTheDocument();
+    expect(screen.queryByRole('img')).not.toBeInTheDocument();
+  });
+
+  it('never renders the buy link alone for a fixed wallbox without an install CTA available', () => {
+    // Sem onInstallRequest e com a captura de leads desligada (padrão no vitest),
+    // o wallbox fixo não exibe nem o botão de compra — regra aprovada anti-canibalização.
+    const product = withUrl('mfpower-wallbox-7kw', 'https://www.amazon.com.br/dp/EXAMPLE');
+    render(<AffiliateProductItem product={product} vehicle="BYD Dolphin Mini" placement="vehicle-page" />);
+
+    expect(screen.queryByRole('link', { name: /comprar/i })).not.toBeInTheDocument();
+    expect(screen.getByText('Em breve')).toBeInTheDocument();
+  });
+});

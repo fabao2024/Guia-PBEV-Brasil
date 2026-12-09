@@ -4,6 +4,7 @@ import CarDetailPage from './pages/CatalogCarDetailPage';
 import CompareDetailPage from './pages/CompareDetailPage';
 import PartnerApplicationsPage from './pages/PartnerApplicationsPage';
 import MethodologyPage from './pages/MethodologyPage';
+import AccessoriesPage from './pages/AccessoriesPage';
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import { CAR_DB, isCarNew, BRAND_URLS } from './constants';
@@ -314,6 +315,15 @@ export default function App() {
               >
                 <span aria-hidden="true">🤝</span>
                 <span className="hidden xl:inline">Parceiros</span>
+              </a>
+              <div className="w-px h-5 bg-white/10" />
+              <a
+                href="/acessorios"
+                className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-white/60 hover:text-[#00e5a0] hover:bg-[#00e5a0]/10 transition-all text-xs font-bold"
+                title="Acessórios para carro elétrico — carregadores, cabos e V2L"
+              >
+                <span aria-hidden="true">🔌</span>
+                <span className="hidden xl:inline">Acessórios</span>
               </a>
               <div className="w-px h-5 bg-white/10" />
               <a
@@ -862,6 +872,7 @@ export default function App() {
       <Route path="/comparar/:slugA/:slugB" element={<CompareDetailPage />} />
       <Route path="/parceiros/*" element={<PartnerApplicationsPage />} />
       <Route path="/metodologia" element={<MethodologyPage />} />
+      <Route path="/acessorios" element={<AccessoriesPage />} />
       <Route path="/interesse" element={catalogContent} />
       <Route path="*" element={catalogContent} />
     </Routes>
