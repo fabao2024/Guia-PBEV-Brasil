@@ -166,7 +166,7 @@ describe('buildAffiliateUrl', () => {
 
 describe('AffiliateProductBox', () => {
   it('renders buy buttons for linked products and "Em breve" for the wallbox without install CTA', () => {
-    render(<AffiliateProductBox car={carDolphinPlus} placement="vehicle-page" />);
+    const { container } = render(<AffiliateProductBox car={carDolphinPlus} placement="vehicle-page" />);
 
     expect(screen.getByText('Para carregar em casa')).toBeInTheDocument();
     expect(screen.getByText('VIGOMOT Carregador Portátil 7 kW')).toBeInTheDocument();
@@ -176,7 +176,18 @@ describe('AffiliateProductBox', () => {
     // instalação neste render o botão de compra não aparece ("Em breve").
     expect(screen.getAllByRole('link', { name: /comprar/i })).toHaveLength(2);
     expect(screen.getAllByText('Em breve')).toHaveLength(1);
-    expect(screen.queryByRole('img')).not.toBeInTheDocument();
+    // Sem foto real (imageUrl vazio), cada produto mostra a figura
+    // ilustrativa inline — nenhum <img> é renderizado.
+    expect(container.querySelector('img')).not.toBeInTheDocument();
+    expect(screen.getAllByRole('img')).toHaveLength(3);
+    expect(screen.getByRole('img', { name: 'VIGOMOT Carregador Portátil 7 kW' })).toHaveAttribute(
+      'data-figure-kind',
+      'portatil',
+    );
+    expect(screen.getByRole('link', { name: /ver todos os acessórios/i })).toHaveAttribute(
+      'href',
+      '/acessorios',
+    );
     expect(screen.getByText(AFFILIATE_DISCLOSURE)).toBeInTheDocument();
   });
 
@@ -256,12 +267,16 @@ describe('AffiliateProductItem', () => {
     expect(img.getAttribute('loading')).toBe('lazy');
   });
 
-  it('renders no photo when imageUrl is empty, even with a buy link', () => {
+  it('renders the figure (not a photo) when imageUrl is empty, even with a buy link', () => {
     const product = withUrl('tayniu-portatil-7kw', 'https://www.amazon.com.br/dp/EXAMPLE');
-    render(<AffiliateProductItem product={product} vehicle="BYD Dolphin Mini" placement="vehicle-page" />);
+    const { container } = render(<AffiliateProductItem product={product} vehicle="BYD Dolphin Mini" placement="vehicle-page" />);
 
     expect(screen.getByRole('link', { name: /comprar/i })).toBeInTheDocument();
-    expect(screen.queryByRole('img')).not.toBeInTheDocument();
+    expect(container.querySelector('img')).not.toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'TAYNIU Carregador Portátil 7 kW' })).toHaveAttribute(
+      'data-figure-kind',
+      'portatil',
+    );
   });
 
   it('never renders the buy link alone for a fixed wallbox without an install CTA available', () => {

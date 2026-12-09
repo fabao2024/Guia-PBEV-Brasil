@@ -42,6 +42,7 @@
   "header": {
     "moreOptions": "More options",
     "partners": "Partner program",
+    "accessories": "Accessories",
     "suggestGithub": "Suggest an EV on GitHub",
     "suggestChat": "Suggest an EV with the AI Consultant",
     "titleSuffix": "Brazil",
@@ -696,6 +697,7 @@
     "from": "from",
     "buyNow": "Buy now",
     "comingSoon": "Coming soon",
+    "viewAll": "View all accessories",
     "catPortable": "Portable chargers",
     "catWallbox": "Fixed wallbox",
     "catCable": "Cables and extensions",
