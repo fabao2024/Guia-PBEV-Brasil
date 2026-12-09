@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-09T20:49:34.438Z",
-  "total": 205,
-  "announced_total": 2,
+  "generated_at": "2026-12-10T10:50:38.740Z",
+  "total": 206,
+  "announced_total": 1,
   "base_image_url": "https://guiapbev.cloud/car-images",
   "evidence": {
     "official_source": "PBEV/Inmetro",
@@ -599,7 +599,51 @@
       "detail_url": "https://guiapbev.cloud/carro/gwm-ora-03-gt-bev63"
     },
     {
-      "model": "Ora 5",
+      "model": "Ora 5 BEV45",
+      "brand": "GWM",
+      "price": 149990,
+      "range_km": 293,
+      "powertrain": "BEV",
+      "electric_range_km": null,
+      "combined_range_km": null,
+      "fuel_consumption_kml": null,
+      "fuel_consumption_kml_ethanol": null,
+      "fuel_type_2": null,
+      "category": "SUV",
+      "image_url": "https://guiapbev.cloud/car-images/gwm-ora-5-bev45.png",
+      "traction": "FWD",
+      "power_cv": 177,
+      "torque_kgfm": 26.5,
+      "battery_kwh": 45.3,
+      "charge_ac_kw": null,
+      "charge_dc_kw": null,
+      "warranty_years": null,
+      "warranty_battery_years": null,
+      "pbe_rating": null,
+      "energy_mj_km": null,
+      "length_mm": 4471,
+      "width_mm": 1833,
+      "height_mm": 1641,
+      "wheelbase_mm": 2720,
+      "ground_clearance_mm": 175,
+      "weight_kg": 1556,
+      "trunk_liters": 362,
+      "features": [
+        "Vendas iniciadas em 07/12/2026; preço sugerido de R$ 149.990, sujeito a confirmação",
+        "Autonomia de 293 km no ciclo Inmetro, segundo a GWM; 345 km são WLTP",
+        "Bateria LFP de capacidade nominal de 45,3 kWh; motor dianteiro de 177 cv / 260 Nm",
+        "Aceleração de 0 a 100 km/h em 8,8 segundos; tração dianteira",
+        "Conector CCS Tipo 2; potências máximas de recarga AC/DC ainda não confirmadas",
+        "Rodas exclusivas de 18 polegadas; sistemas de assistência à condução (ADAS)",
+        "Porta-malas de 362 L declarados; método de medição não informado"
+      ],
+      "is_new": true,
+      "discontinued": false,
+      "slug": "gwm-ora-5-bev45",
+      "detail_url": "https://guiapbev.cloud/carro/gwm-ora-5-bev45"
+    },
+    {
+      "model": "Ora 5 BEV58",
       "brand": "GWM",
       "price": 163990,
       "range_km": 349,
@@ -9161,7 +9205,8 @@
       "price_status": "unannounced",
       "announced_on": "2026-11-24",
       "presale_starts_on": "2026-12-01",
-      "reviewed_on": "2026-11-25",
+      "presale_status": "open",
+      "reviewed_on": "2026-12-09",
       "category": "SUV",
       "powertrain": "BEV",
       "range_km": 427,
@@ -9178,6 +9223,11 @@
           "type": "official_manufacturer"
         },
         {
+          "label": "DENZA Grand Brasil — pré-venda aberta e preço oficial em breve, consulta em 09/12/2026",
+          "url": "https://grandbrasil.com.br/denza/denza-bao-3/",
+          "type": "official_manufacturer"
+        },
+        {
           "label": "g1 — apresentação brasileira, 25/11/2026",
           "url": "https://g1.globo.com/carros/noticia/2026/11/25/denza-bao-3-conheca-o-suv-eletrico-de-mais-de-r-400-mil-que-promete-recarga-em-9-minutos.ghtml",
           "type": "specialist_media"
@@ -9189,46 +9239,11 @@
         "Compatibilidade com Flash Charging; pico AC/DC não confirmado e não inferido da estação",
         "Central multimídia DiLINK de 15,6 polegadas, Apple CarPlay e Android Auto",
         "Sistema de amortecimento inteligente DiSus-C, conforme página oficial brasileira",
-        "Preço a divulgar; início da pré-venda previsto para 01/12/2026, sujeito a confirmação"
+        "Pré-venda aberta na rede autorizada; preço oficial ainda não localizado na revisão de 09/12/2026"
       ],
       "image_url": "https://guiapbev.cloud/car-images/denza-bao-3.jpg",
       "slug": "denza-bao-3",
       "detail_url": "https://guiapbev.cloud/carro/denza-bao-3"
-    },
-    {
-      "model": "Ora 5 BEV45",
-      "brand": "GWM",
-      "price": 149990,
-      "price_status": "announced",
-      "announced_on": "2026-11-27",
-      "sales_start_month": "2027-01",
-      "reviewed_on": "2026-12-03",
-      "category": "SUV",
-      "powertrain": "BEV",
-      "range_km": null,
-      "battery_kwh": 45.3,
-      "power_cv": 177,
-      "torque_kgfm": 26.5,
-      "supports_dc_charging": false,
-      "specification_note": "Preço anunciado de R$ 149.990; autonomia Inmetro ainda não divulgada. Vendas previstas para janeiro de 2027, sem dia confirmado. Não usar a autonomia, recarga ou equipamentos da versão BEV58.",
-      "sources": [
-        {
-          "label": "GWM Brasil — anúncio oficial do ORA 5 BEV45, 27/11/2026",
-          "url": "https://www.gwmmotors.com.br/pt/media-center/news/2026/gwm-amplia-linha-ora-5-com-nova-versao-bev45",
-          "type": "official_manufacturer"
-        }
-      ],
-      "features": [
-        "SUV 100% elétrico com bateria de 45,3 kWh e motor de 177 cv / 260 Nm (aproximadamente 26,5 kgfm)",
-        "Aceleração de 0 a 100 km/h em 8,8 segundos, segundo a GWM",
-        "Rodas exclusivas de 18 polegadas e nova cor Verde Tijuca com interior Marrom Avelã",
-        "Comprimento de 4.471 mm; equipamentos de conforto e assistência diferentes da versão BEV58",
-        "Preço anunciado de R$ 149.990; início das vendas previsto para janeiro de 2027",
-        "Autonomia Inmetro e lote inicial serão divulgados no início das vendas; fora dos simuladores"
-      ],
-      "image_url": "https://guiapbev.cloud/car-images/gwm-ora-5-bev45.png",
-      "slug": "gwm-ora-5-bev45",
-      "detail_url": "https://guiapbev.cloud/carro/gwm-ora-5-bev45"
     }
   ]
 }

@@ -24,7 +24,7 @@ describe('CAR_DB PBE coverage per table 2026_14_AGOd', () => {
     ['Captiva EV', 304, 'A', 0.62],
     ['Equinox EV', 443, 'A', 0.56],
     ['Avatr 11', 497, 'A', 0.6],
-    ['Ora 5', 349, 'A', 0.49],
+    ['Ora 5 BEV58', 349, 'A', 0.49],
     ['EX5 Max', 349, 'A', 0.51],
     ['EX5 Pro', 413, 'A', 0.42],
     ['Aion UT Premium', 253, 'A', 0.51],

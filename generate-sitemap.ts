@@ -13,21 +13,13 @@ import { fileURLToPath } from 'url';
 import { CAR_DB, isCarNew } from './src/constants';
 import { ANNOUNCED_CARS } from './src/constants/announcedVehicles';
 import { CATALOG_EVIDENCE } from './src/constants/catalogEvidence';
+import { toSlug } from './src/utils/slug';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
 const BASE_URL = 'https://guiapbev.cloud';
 const today = new Date().toISOString().split('T')[0];
 const leadCaptureEnabled = String(process.env.VITE_ENABLE_LEAD_CAPTURE ?? '').trim().toLowerCase() === 'true';
-
-function toSlug(brand: string, model: string): string {
-  return `${brand}-${model}`
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/(^-|-$)/g, '');
-}
 
 function url(loc: string, priority: string, changefreq: string, lastmod = today): string {
   return `  <url>
@@ -128,6 +120,7 @@ const carsJson = {
   announced_cars: ANNOUNCED_CARS.map(car => ({
     model: car.model, brand: car.brand, price: car.price, price_status: car.priceStatus,
     announced_on: car.announcedOn, presale_starts_on: car.presaleStartsOn,
+    presale_status: car.presaleStatus,
     sales_start_month: car.salesStartMonth,
     reviewed_on: car.reviewedOn, category: car.cat, powertrain: car.powertrain,
     range_km: car.range, battery_kwh: car.battery, power_cv: car.power,

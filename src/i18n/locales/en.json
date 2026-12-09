@@ -9,6 +9,7 @@
     "pendingRangeCardNote": "Inmetro range has not been announced. Excluded from rankings and financial simulations. Expected sales require confirmation.",
     "pendingRangeNote": "Inmetro range has not been announced. Excluded from financial comparisons, TCO, IPVA estimates and savings simulations until the data is reviewed. Expected sales do not confirm stock or deliveries.",
     "presaleDate": "Pre-sales expected from {{date}}",
+    "presaleOpen": "Pre-sales open; official price pending",
     "price": "Price to be announced",
     "cardNote": "Excluded from price rankings and financial simulations until an official price is announced. The expected date requires confirmation.",
     "noCalculations": "Without an official price, this vehicle is excluded from financial comparisons, TCO, IPVA estimates and savings simulations. The expected date does not confirm stock or deliveries.",

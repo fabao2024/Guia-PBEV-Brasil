@@ -9,7 +9,7 @@ import { getCarImageDimensions, resolveCarImageSrcSet, resolveCarImageUrl } from
 
 export default function AnnouncedCarPage({ car }: { car: AnnouncedCar }) {
   const { t, i18n } = useTranslation();
-  const schedule = car.salesStartMonth
+  const schedule = car.presaleStatus === 'open' ? t('announced.presaleOpen') : car.salesStartMonth
     ? t('announced.salesMonth', { date: announcedMonthLabel(car.salesStartMonth, i18n.language) })
     : t('announced.presaleDate', { date: announcedDateLabel(car.presaleStartsOn!, i18n.language) });
   const price = car.price === null ? t('announced.price')

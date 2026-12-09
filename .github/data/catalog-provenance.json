@@ -135,23 +135,24 @@
     "gwm-ora-5-bev45": {
       "brand": "GWM",
       "model": "Ora 5 BEV45",
-      "notes": "Anúncio oficial de 27/11/2026. Preço divulgado, mas autonomia pendente; separado do CAR_DB e dos simuladores. Nenhuma especificação do BEV58 copiada. Foto do próprio comunicado: /content/dam/gwm/pages/br/pt/media-center/news/2025/ora-5-bev45/ora-5-release-1.png, original sem corte/ampliação.",
+      "notes": "Revisão em 09/12/2026: vendas iniciadas em 07/12/2026 por R$ 149.990; 293 km Inmetro (345 km WLTP) confirmados no comunicado e na ficha brasileira. Promovido ao CAR_DB sem copiar especificações do BEV58. Foto original do anúncio preservada.",
       "fields": {
         "price": {
           "verificationStatus": "verified",
           "sourceType": "official_press_release",
-          "sourceUrl": "https://www.gwmmotors.com.br/pt/media-center/news/2026/gwm-amplia-linha-ora-5-com-nova-versao-bev45",
-          "sourceUpdatedAt": "2026-11-27",
-          "verifiedAt": "2026-12-03",
-          "notes": "R$ 149.990 anunciado; não equivale a oferta em estoque."
+          "sourceUrl": "https://www.gwmmotors.com.br/pt/media-center/news/2026/gwm-inicia-vendas-do-ora-5-bev45-que-tem-autonomia-de-ate-345-km",
+          "sourceUpdatedAt": "2026-12-07",
+          "verifiedAt": "2026-12-09",
+          "notes": "Preço sugerido de R$ 149.990 no início das vendas; sujeito a confirmação comercial."
         },
         "range_km": {
-          "verificationStatus": "pending",
-          "sourceType": null,
-          "sourceUrl": null,
-          "sourceUpdatedAt": null,
-          "verifiedAt": null,
-          "notes": "Fabricante informa divulgação no início das vendas. null, nunca zero ou estimativa."
+          "verificationStatus": "verified",
+          "sourceType": "official_manufacturer",
+          "sourceUrl": "https://www.gwmmotors.com.br/content/dam/gwm/pages/br/pt/models/ora-5-bev45/ora-5-bev-45-ficha-tecnica.pdf",
+          "sourceUpdatedAt": "2026-12-09",
+          "sourceDateKind": "observed",
+          "verifiedAt": "2026-12-09",
+          "notes": "Ficha brasileira: 293 km Inmetro e 345 km WLTP. Corroborados no comunicado de 07/12/2026; sem conferência independente da etiqueta do regulador."
         },
         "consumption": {
           "verificationStatus": "pending",
@@ -163,18 +164,20 @@
         "power": {
           "verificationStatus": "verified",
           "sourceType": "official_press_release",
-          "sourceUrl": "https://www.gwmmotors.com.br/pt/media-center/news/2026/gwm-amplia-linha-ora-5-com-nova-versao-bev45",
-          "sourceUpdatedAt": "2026-11-27",
-          "verifiedAt": "2026-12-03",
-          "notes": "177 cv e 260 Nm; torque convertido e arredondado para 26,5 kgfm."
+          "sourceUrl": "https://www.gwmmotors.com.br/content/dam/gwm/pages/br/pt/models/ora-5-bev45/ora-5-bev-45-ficha-tecnica.pdf",
+          "sourceUpdatedAt": "2026-12-09",
+          "sourceDateKind": "observed",
+          "verifiedAt": "2026-12-09",
+          "notes": "177 cv, 260 Nm / 26,5 kgfm e tração dianteira; 0–100 km/h em 8,8 s."
         },
         "battery": {
           "verificationStatus": "verified",
           "sourceType": "official_press_release",
-          "sourceUrl": "https://www.gwmmotors.com.br/pt/media-center/news/2026/gwm-amplia-linha-ora-5-com-nova-versao-bev45",
-          "sourceUpdatedAt": "2026-11-27",
-          "verifiedAt": "2026-12-03",
-          "notes": "45,3 kWh; química e capacidade útil/bruta não inferidas."
+          "sourceUrl": "https://www.gwmmotors.com.br/content/dam/gwm/pages/br/pt/models/ora-5-bev45/ora-5-bev-45-ficha-tecnica.pdf",
+          "sourceUpdatedAt": "2026-12-09",
+          "sourceDateKind": "observed",
+          "verifiedAt": "2026-12-09",
+          "notes": "Capacidade nominal de 45,3 kWh, LFP; não inferir capacidade útil."
         },
         "charging": {
           "verificationStatus": "pending",
@@ -186,32 +189,37 @@
         "availability": {
           "verificationStatus": "verified",
           "sourceType": "official_press_release",
-          "sourceUrl": "https://www.gwmmotors.com.br/pt/media-center/news/2026/gwm-amplia-linha-ora-5-com-nova-versao-bev45",
-          "sourceUpdatedAt": "2026-11-27",
-          "verifiedAt": "2026-12-03",
-          "notes": "Somente previsão: vendas em janeiro/2027, sem dia. Não é pré-venda nem confirmação de estoque."
+          "sourceUrl": "https://www.gwmmotors.com.br/pt/media-center/news/2026/gwm-inicia-vendas-do-ora-5-bev45-que-tem-autonomia-de-ate-345-km",
+          "sourceUpdatedAt": "2026-12-07",
+          "verifiedAt": "2026-12-09",
+          "notes": "Vendas iniciadas em 07/12/2026, antecipadas de janeiro/2027. Não comprova estoque de uma concessionária nem prazo individual de entrega."
         },
         "dimensions": {
           "verificationStatus": "verified",
-          "sourceType": "official_press_release",
-          "sourceUrl": "https://www.gwmmotors.com.br/pt/media-center/news/2026/gwm-amplia-linha-ora-5-com-nova-versao-bev45",
-          "sourceUpdatedAt": "2026-11-27",
-          "verifiedAt": "2026-12-03",
-          "notes": "Apenas comprimento 4471 mm confirmado; demais dimensões omitidas."
+          "sourceType": "official_manufacturer",
+          "sourceUrl": "https://www.gwmmotors.com.br/content/dam/gwm/pages/br/pt/models/ora-5-bev45/ora-5-bev-45-ficha-tecnica.pdf",
+          "sourceUpdatedAt": "2026-12-09",
+          "sourceDateKind": "observed",
+          "verifiedAt": "2026-12-09",
+          "notes": "4471 × 1833 × 1641 mm; entre-eixos de 2720 mm e vão livre de 175 mm."
         },
         "trunk": {
-          "verificationStatus": "pending",
-          "sourceType": null,
-          "sourceUrl": null,
-          "sourceUpdatedAt": null,
-          "verifiedAt": null
+          "verificationStatus": "verified",
+          "sourceType": "official_manufacturer",
+          "sourceUrl": "https://www.gwmmotors.com.br/content/dam/gwm/pages/br/pt/models/ora-5-bev45/ora-5-bev-45-ficha-tecnica.pdf",
+          "sourceUpdatedAt": "2026-12-09",
+          "sourceDateKind": "observed",
+          "verifiedAt": "2026-12-09",
+          "notes": "362 L declarados; método de medição não informado, sem atribuir VDA."
         },
         "weight": {
-          "verificationStatus": "pending",
-          "sourceType": null,
-          "sourceUrl": null,
-          "sourceUpdatedAt": null,
-          "verifiedAt": null
+          "verificationStatus": "verified",
+          "sourceType": "official_manufacturer",
+          "sourceUrl": "https://www.gwmmotors.com.br/content/dam/gwm/pages/br/pt/models/ora-5-bev45/ora-5-bev-45-ficha-tecnica.pdf",
+          "sourceUpdatedAt": "2026-12-09",
+          "sourceDateKind": "observed",
+          "verifiedAt": "2026-12-09",
+          "notes": "Peso em ordem de marcha de 1556 kg, específico do BEV45."
         }
       }
     },
@@ -406,7 +414,7 @@
     "denza-bao-3": {
       "brand": "DENZA",
       "model": "BAO 3",
-      "notes": "Pré-lançamento sem preço em announced_cars, separado do catálogo financeiro. Fontes e limites em docs/catalogo-denza-bao3.md. No schema atual, legacy_unverified registra pendência primária, não origem histórica. Página oficial e imagem consultadas em 25/11/2026; previsões não promovem disponibilidade automaticamente.",
+      "notes": "Pré-lançamento sem preço em announced_cars, separado do catálogo financeiro. Revisão comercial de 09/12/2026: rede autorizada informa pré-venda aberta, mas preço oficial ainda pendente. Especificações da revisão de 25/11/2026 preservadas. Fontes e limites em docs/catalogo-denza-bao3.md. No schema atual, legacy_unverified registra pendência primária, não origem histórica; previsões não promovem disponibilidade automaticamente.",
       "fields": {
         "price": {
           "verificationStatus": "legacy_unverified",
@@ -463,7 +471,7 @@
           "sourceUrl": "https://g1.globo.com/carros/noticia/2026/11/25/denza-bao-3-conheca-o-suv-eletrico-de-mais-de-r-400-mil-que-promete-recarga-em-9-minutos.ghtml",
           "sourceUpdatedAt": "2026-11-25",
           "verifiedAt": null,
-          "notes": "Apresentação de 24/11 e pré-venda prevista para 01/12/2026; entregas previstas para janeiro de 2027. Página oficial comprova modelo, não oferta com preço nem estoque."
+          "notes": "Pré-venda aberta informada pela rede autorizada em https://grandbrasil.com.br/denza/denza-bao-3/, consultada em 09/12/2026; preço oficial em breve. Mantida pendência de oferta regular/estoque pela fabricante, sem promoção financeira ou por data. Previsão original de entregas em janeiro/2027 não é garantia."
         },
         "dimensions": {
           "verificationStatus": "legacy_unverified",
@@ -7627,7 +7635,7 @@
     },
     "gwm-ora-5": {
       "brand": "GWM",
-      "model": "Ora 5",
+      "model": "Ora 5 BEV58",
       "fields": {
         "price": {
           "verificationStatus": "verified",
@@ -15920,11 +15928,6 @@
     }
   },
   "legacyExceptions": {
-    "gwm-ora-5-bev45.range_km": {
-      "reason": "Autonomia Inmetro ainda não divulgada; ausência explícita, não dado legado.",
-      "reviewCondition": "Obter ficha ou etiqueta brasileira específica BEV45 antes de promover ao catálogo financeiro.",
-      "recordedAt": "2026-12-03"
-    },
     "gwm-ora-5-bev45.consumption": {
       "reason": "Consumo e classe energética não divulgados para a versão; não copiar BEV58.",
       "reviewCondition": "Obter etiqueta brasileira específica BEV45.",
@@ -15933,16 +15936,6 @@
     "gwm-ora-5-bev45.charging": {
       "reason": "Potências AC/DC não confirmadas no comunicado da versão.",
       "reviewCondition": "Obter ficha brasileira específica BEV45.",
-      "recordedAt": "2026-12-03"
-    },
-    "gwm-ora-5-bev45.trunk": {
-      "reason": "Volume e método não confirmados para a versão.",
-      "reviewCondition": "Obter ficha brasileira específica BEV45.",
-      "recordedAt": "2026-12-03"
-    },
-    "gwm-ora-5-bev45.weight": {
-      "reason": "Peso da versão BEV45 não confirmado; não copiar BEV58.",
-      "reviewCondition": "Obter peso em ordem de marcha da ficha brasileira BEV45.",
       "recordedAt": "2026-12-03"
     },
     "toyota-rav4-s-hybrid.price": {
@@ -15983,9 +15976,9 @@
       "recordedAt": "2026-11-25"
     },
     "denza-bao-3.availability": {
-      "reason": "Pré-venda futura de 01/12/2026 divulgada à imprensa; sem preço nem estoque confirmado.",
-      "reviewCondition": "Revalidar condições brasileiras quando a pré-venda for aberta; não alterar status pelo relógio.",
-      "recordedAt": "2026-11-25"
+      "reason": "Rede autorizada Grand Brasil informa pré-venda aberta em https://grandbrasil.com.br/denza/denza-bao-3/, consultada em 09/12/2026, mas sem preço oficial ou confirmação de venda regular/estoque pela fabricante.",
+      "reviewCondition": "Confirmar tabela oficial e condições comerciais da fabricante antes de promover ao catálogo financeiro; não alterar status pelo relógio.",
+      "recordedAt": "2026-12-09"
     },
     "denza-bao-3.dimensions": {
       "reason": "Medidas omitidas por ausência de ficha primária brasileira.",

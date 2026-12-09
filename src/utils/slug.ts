@@ -8,6 +8,8 @@ import { Car } from '../types';
  *   ("Mercedes-Benz", "EQS 450") → "mercedes-benz-eqs-450"
  */
 export function toSlug(brand: string, model: string): string {
+  // Preserve the established canonical URL after specifying the battery version.
+  if (brand === 'GWM' && model === 'Ora 5 BEV58') return 'gwm-ora-5';
   return `${brand}-${model}`
     .toLowerCase()
     .normalize('NFD')

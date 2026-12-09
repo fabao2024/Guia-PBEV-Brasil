@@ -125,12 +125,13 @@ describe('static car route pages', () => {
   it('gera a rota de pré-lançamento sem preço zero nem oferta imediata', () => {
     const html = runTool(fixtureCars, 'denza-bao-3', [{
       slug: 'denza-bao-3', brand: 'DENZA', model: 'BAO 3', price: null,
-      price_status: 'unannounced', presale_starts_on: '2026-12-01',
+      price_status: 'unannounced', presale_starts_on: '2026-12-01', presale_status: 'open',
       image_url: 'https://guiapbev.cloud/car-images/denza-bao-3.jpg',
     }]);
     expect(html).toContain('DENZA BAO 3');
     expect(html).toContain('Preço a divulgar');
-    expect(html).toContain('01/12/2026');
+    expect(html).toContain('Pré-venda aberta; preço oficial pendente');
+    expect(html).not.toContain('Pré-venda prevista');
     expect(html).not.toMatch(/R\$ 0|InStock|"offers"|homologad/);
   });
 

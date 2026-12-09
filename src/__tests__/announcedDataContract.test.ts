@@ -15,7 +15,8 @@ describe('contrato público de anúncios e proveniência', () => {
     expect(payload.announced_cars).toHaveLength(ANNOUNCED_CARS.length);
     const car = payload.announced_cars[0];
     expect(car).toMatchObject({ brand: 'DENZA', model: 'BAO 3', price: null, price_status: 'unannounced',
-      presale_starts_on: '2026-12-01', power_cv: 354, range_km: 427, slug: 'denza-bao-3' });
+      presale_starts_on: '2026-12-01', presale_status: 'open',
+      power_cv: 354, range_km: 427, slug: 'denza-bao-3' });
     expect(car.specification_note).toMatch(/imprensa/);
     const slugs = [...payload.cars, ...payload.announced_cars].map(car => car.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
@@ -32,18 +33,23 @@ describe('contrato público de anúncios e proveniência', () => {
     }
   });
 
-  it('exporta BEV45 com autonomia null e Tank 400 com fontes brasileiras por campo', () => {
-    const ora = payload.announced_cars.find(car => car.slug === 'gwm-ora-5-bev45');
-    expect(ora).toMatchObject({ price: 149990, price_status: 'announced',
-      range_km: null, sales_start_month: '2027-01', power_cv: 177, battery_kwh: 45.3 });
+  it('exporta BEV45 no catálogo financeiro e Tank 400 com fontes brasileiras por campo', () => {
+    const ora = payload.cars.find(car => car.slug === 'gwm-ora-5-bev45');
+    expect(ora).toMatchObject({ price: 149990,
+      range_km: 293, power_cv: 177, battery_kwh: 45.3 });
     expect(ora).not.toHaveProperty('presale_starts_on');
-    expect(payload.cars.some(car => car.slug === ora.slug)).toBe(false);
+    expect(ora).not.toHaveProperty('sales_start_month');
+    expect(payload.announced_cars.some(car => car.slug === ora.slug)).toBe(false);
     const tank = payload.cars.find(car => car.slug === 'gwm-tank-400-hi4-t');
     expect(tank).toMatchObject({ price: 389000, range_km: 71, combined_range_km: 568 });
     expect(provenance.vehicles[tank.slug].fields.consumption).toMatchObject({
       verificationStatus: 'verified', sourceType: 'official_manufacturer',
     });
-    expect(provenance.vehicles[ora.slug].fields.range_km.verifiedAt).toBeNull();
-    expect(provenance.legacyExceptions[`${ora.slug}.range_km`].reviewCondition).toBeTruthy();
+    for (const field of ['price', 'range_km', 'availability', 'dimensions', 'trunk', 'weight']) {
+      expect(provenance.vehicles[ora.slug].fields[field]).toMatchObject({
+        verificationStatus: 'verified', verifiedAt: '2026-12-09',
+      });
+      expect(provenance.legacyExceptions[`${ora.slug}.${field}`]).toBeUndefined();
+    }
   });
 });

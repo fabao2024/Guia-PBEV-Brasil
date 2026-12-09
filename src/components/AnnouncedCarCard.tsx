@@ -28,7 +28,8 @@ export default function AnnouncedCarCard({ car }: { car: AnnouncedCar }) {
           <p className="text-sm text-white/65">
             {car.salesStartMonth
               ? t('announced.salesMonth', { date: announcedMonthLabel(car.salesStartMonth, i18n.language) })
-              : t('announced.presaleDate', { date: announcedDateLabel(car.presaleStartsOn!, i18n.language) })}
+              : car.presaleStatus === 'open' ? t('announced.presaleOpen')
+                : t('announced.presaleDate', { date: announcedDateLabel(car.presaleStartsOn!, i18n.language) })}
           </p>
           <p className="font-display text-lg font-bold text-[#ff8c52]">{car.price === null
             ? t('announced.price')

@@ -2,6 +2,22 @@
 
 Notas técnicas selecionadas do produto público. Este documento não registra infraestrutura privada, dashboards administrativos, parceiros individuais, credenciais, dados pessoais ou runbooks operacionais.
 
+## 09/12/2026 — Nomenclatura ORA 5 BEV58 (alteração local)
+
+- Versão antes exibida como “Ora 5” renomeada para “Ora 5 BEV58”, distinguindo seus 204 cv e bateria de 58,3 kWh do BEV45 de 177 cv. Dados técnicos e preços preservados.
+- Histórico de preços, identificação de lançamento e proveniência acompanham o nome corrigido. Rota canônica `/carro/gwm-ora-5` preservada no frontend e na geração estática para não quebrar links existentes.
+- Teste de regressão adicionado com falha inicial confirmada antes da correção. **120/120 testes direcionados em nove arquivos**, TypeScript, build e scanner de segredos aprovados; proveniência pós-build aprovada (`unchanged`, 1086/2070 campos verificados). Nome, potência, slug e HTML estático conferidos; datas e ordem incidentais do sitemap restauradas, com o mesmo conjunto de URLs.
+- Nova execução da suíte completa: **669/673 testes aprovados em 79 arquivos**; quatro falhas em `accessibility.test.tsx`, `SavingsSimulatorIpva.test.tsx` e `AppPartnersCta.test.tsx`, além de erros `EPERM` no encerramento de workers. Execução direcionada aprovada não substitui a aprovação integral. Deploy ainda não verificado.
+
+## 09/12/2026 — ORA 5 BEV45 à venda e revisão comercial do BAO 3 (validação local)
+
+- ORA 5 BEV45 movido de `ANNOUNCED_CARS` para `CAR_DB`: comunicado GWM confirma vendas desde 07/12/2026 por R$ 149.990 e autonomia de 293 km Inmetro. Os 345 km são WLTP. Ficha brasileira consultada diretamente confirma bateria nominal LFP de 45,3 kWh, 177 cv, FWD, dimensões, porta-malas declarado de 362 L e peso em ordem de marcha de 1.556 kg. Recarga AC/DC, consumo homologado, classe e garantias não preenchidos sem evidência.
+- BAO 3 permanece fora dos cálculos financeiros, com preço `null` e 427 km atribuídos ao PBEV pela imprensa. Rede autorizada informa pré-venda aberta e preço oficial em breve; nenhuma confirmação localizada de venda regular com tabela oficial. Campo aditivo `presale_status: "open"` atualiza card, ficha React e metadados estáticos, sem promoção automática por data nem oferta em estoque.
+- Proveniência e documentação atualizadas; foto oficial existente preservada. Catálogo gerado passa a 206 veículos com preço e um anúncio, com os 205 registros anteriores integralmente preservados. Rotas e slugs mantidos; alterações incidentais de datas/ordem do sitemap restauradas.
+- TDD: quatro falhas iniciais confirmaram as condições antigas antes da implementação. Validação final direcionada: **50/50 testes em sete arquivos**, incluindo a antiga URL do anúncio BEV45 resolvendo para a ficha regular com preço e autonomia. TypeScript, build e scanner de segredos aprovados. `node .github/scripts/check-catalog-provenance.mjs` após build aprovado (`unchanged`, **1086/2070** campos verificados). Conferência do HTML gerado das duas fichas aprovada.
+- Suíte completa executada antes do cenário adicional de rota: **669/671 testes em 79 arquivos**. Permanecem duas falhas já documentadas: timeout do catálogo em `accessibility.test.tsx` e botão do consultor IA ausente no cenário de limpeza solar em `AppPartnersCta.test.tsx`. Nenhum teste ou limite silenciado/relaxado; não se declara aprovação integral.
+- Alterações locais, sem commit, push ou verificação de deploy. Fontes e limites em `docs/catalogo-gwm-ora-bev45-tank400.md` e `docs/catalogo-denza-bao3.md`.
+
 ## 03/12/2026 — GWM Tank 400 Hi4-T e anúncio ORA 5 BEV45 (validação local)
 
 - Incluído Tank 400 Hi4-T brasileiro PHEV flex por R$ 389.000: 394 cv combinados, bateria de 37,1 kWh, 71 km elétricos Inmetro e recarga AC/DC de 6,6/50 kW. Consumos urbanos de gasolina/etanol 7,1/4,8 km/l na ficha GWM; 105 km são WLTP. Autonomia total de 568 km explicitamente estimada a partir de 71 + 70 × 7,1, não homologação de alcance combinado.

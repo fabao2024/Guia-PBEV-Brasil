@@ -1,11 +1,12 @@
 # DENZA BAO 3 — pré-lançamento brasileiro
 
-Consulta em **25/11/2026**. Marca **DENZA**, separada da BYD. O nome brasileiro adotado é **BAO 3**, não “B3”, Tai 3 ou uma versão AWD global.
+Revisão comercial em **09/12/2026**, especificações da consulta de 25/11/2026 preservadas. Marca **DENZA**, separada da BYD. O nome brasileiro adotado é **BAO 3**, não “B3”, Tai 3 ou uma versão AWD global.
 
 ## Estado comercial e preço
 
 - Apresentação em 24/11/2026; **pré-venda prevista para 01/12/2026**, segundo a reportagem do [g1 de 25/11](https://g1.globo.com/carros/noticia/2026/11/25/denza-bao-3-conheca-o-suv-eletrico-de-mais-de-r-400-mil-que-promete-recarga-em-9-minutos.ghtml). As primeiras entregas são previstas para janeiro de 2027, não garantidas.
 - **Preço não divulgado**. As estimativas de imprensa divergem; nenhuma foi adotada. O campo é `null`, nunca zero, “a partir de R$ 0”, R$ 350 mil ou R$ 400 mil inventados.
+- Em 09/12/2026, a [rede autorizada DENZA Grand Brasil](https://grandbrasil.com.br/denza/denza-bao-3/) informa **pré-venda aberta** e **preço oficial em breve**. A página brasileira da fabricante continua sem preço localizado. Não foi confirmada saída da pré-venda para venda regular; mantido fora do catálogo financeiro. Registro aditivo `presaleStatus: 'open'` / `presale_status: "open"` atualiza card, ficha e metadados sem inferência pelo relógio.
 - Não há promoção automática para “em estoque” ou “disponível” na virada da data. A abertura da pré-venda, o preço e a ficha devem ser conferidos novamente em fonte oficial.
 
 ## Fontes e especificações

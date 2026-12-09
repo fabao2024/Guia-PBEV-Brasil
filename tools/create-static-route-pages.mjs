@@ -133,7 +133,7 @@ for (const car of allCars) {
       + (car.combustion_power_cv != null ? `, motor a combustão: ${car.combustion_power_cv} cv` : '')
       + (car.combined_power_cv != null ? `, potência combinada: ${car.combined_power_cv} cv` : ', potência combinada não confirmada')
     : `${car.power_cv} cv${car.power_basis === 'combined' ? ' combinados' : ''}`;
-  const schedule = announced ? (car.sales_start_month
+  const schedule = announced ? (car.presale_status === 'open' ? 'Pré-venda aberta; preço oficial pendente' : car.sales_start_month
     ? `Vendas previstas para ${new Date(`${car.sales_start_month}-01T12:00:00Z`).toLocaleDateString('pt-BR', { timeZone: 'UTC', month: 'long', year: 'numeric' })}`
     : `Pré-venda prevista para ${car.presale_starts_on.split('-').reverse().join('/')}`) : '';
   const description = announced

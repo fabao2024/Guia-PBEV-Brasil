@@ -11,11 +11,11 @@ const filters: FilterState = {
 
 describe('veículos anunciados sem preço', () => {
   it('registra somente o BAO 3 brasileiro sem inventar preço ou usar a versão AWD chinesa', () => {
-    expect(ANNOUNCED_CARS).toHaveLength(2);
+    expect(ANNOUNCED_CARS).toHaveLength(1);
     const car = ANNOUNCED_CARS[0];
     expect(car).toMatchObject({
       model: 'BAO 3', brand: 'DENZA', price: null, priceStatus: 'unannounced',
-      presaleStartsOn: '2026-12-01', announcedOn: '2026-11-24',
+      presaleStartsOn: '2026-12-01', announcedOn: '2026-11-24', reviewedOn: '2026-12-09',
       powertrain: 'BEV', power: 354, torque: 27.5, traction: 'RWD',
       battery: 86.3, range: 427, supportsDcCharging: true,
       url: 'https://www.denza.com/br/denza-bao3.html',
@@ -29,6 +29,8 @@ describe('veículos anunciados sem preço', () => {
     expect(car.lengthMm).toBeUndefined();
     expect(car.features.join(' ')).not.toMatch(/510 cv|75,6 kWh|1\.500 kW/);
     expect(car.specificationNote).toMatch(/imprensa/i);
+    expect(car.features.join(' ')).toMatch(/Pré-venda aberta/);
+    expect(car.features.join(' ')).not.toMatch(/início da pré-venda previsto/);
   });
 
   it('permite descoberta por busca, marca, carroceria e propulsão', () => {

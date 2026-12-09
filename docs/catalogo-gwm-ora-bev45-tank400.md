@@ -1,14 +1,15 @@
 # GWM ORA 5 BEV45 e Tank 400 Hi4-T
 
-Revisão de fontes brasileiras em 03/12/2026. Cadastro local; não confirma publicação.
+Revisão do ORA 5 BEV45 em **09/12/2026**; Tank 400 preservado da revisão de 03/12/2026. Cadastro local; não confirma publicação.
 
-## ORA 5 BEV45 — anúncio, não veículo elegível para simulação
+## ORA 5 BEV45 — vendas iniciadas, promovido ao catálogo
 
 - [Comunicado oficial de 27/11/2026](https://www.gwmmotors.com.br/pt/media-center/news/2026/gwm-amplia-linha-ora-5-com-nova-versao-bev45): R$ 149.990, bateria de 45,3 kWh, motor de 177 cv / 260 Nm (aproximadamente 26,5 kgfm), 0–100 km/h em 8,8 s e comprimento de 4.471 mm.
-- Vendas previstas para **janeiro de 2027**, sem dia confirmado; não tratar como pré-venda nem estoque disponível.
-- O fabricante informa que a autonomia Inmetro e o lote inicial serão divulgados no início das vendas. `range: null`, nunca zero, estimativa proporcional da bateria ou autonomia de outro ciclo.
-- Não copiar autonomia, química da bateria, recarga, peso, dimensões restantes, tração ou equipamentos da versão BEV58. O comunicado ressalta diferenças de conforto e assistência à condução.
-- Registro em `ANNOUNCED_CARS`, fora de `CAR_DB`: sem comparação financeira, quiz, IPVA, TCO ou economia. O preço anunciado pode orientar o filtro de descoberta; um limite de autonomia escolhido não é satisfeito por autonomia desconhecida.
+- [Comunicado de início das vendas, 07/12/2026](https://www.gwmmotors.com.br/pt/media-center/news/2026/gwm-inicia-vendas-do-ora-5-bev45-que-tem-autonomia-de-ate-345-km): comercialização antecipada de janeiro/2027 para **07/12/2026**, com preço sugerido de **R$ 149.990**. Isso não garante estoque local ou prazo individual de entrega.
+- [Ficha brasileira oficial](https://www.gwmmotors.com.br/content/dam/gwm/pages/br/pt/models/ora-5-bev45/ora-5-bev-45-ficha-tecnica.pdf), consultada diretamente em 09/12/2026: **293 km Inmetro** e **345 km WLTP**. Adotados 293 km; não houve conferência independente da etiqueta do regulador.
+- Ficha confirma bateria nominal LFP de 45,3 kWh, 177 cv / 26,5 kgfm, tração dianteira, dimensões 4.471 × 1.833 × 1.641 mm, entre-eixos de 2.720 mm, vão livre de 175 mm e massa em ordem de marcha de 1.556 kg. Porta-malas de 362 L declarados, sem método informado.
+- Conector CCS Tipo 2 confirmado; potências máximas AC/DC, consumo homologado, classificação energética e garantias continuam omitidos. Não inferir potência do carregador de bordo a partir de carregador portátil ou copiar dados/equipamentos do BEV58.
+- Movido de `ANNOUNCED_CARS` para `CAR_DB`, sem duplicar slug ou mudar a rota `/carro/gwm-ora-5-bev45`. Passa a integrar comparação e simuladores com o contrato numérico de preço/autonomia; ausência de consumo homologado permanece explícita na proveniência.
 - Foto original disponibilizada pelo próprio comunicado: `https://www.gwmmotors.com.br/content/dam/gwm/pages/br/pt/media-center/news/2025/ora-5-bev45/ora-5-release-1.png`. Caminho do CMS contém 2025, mas a data editorial da página é 27/11/2026. Não inferir a data pelo diretório.
 
 ## Tank 400 Hi4-T — PHEV flex brasileiro
@@ -25,6 +26,6 @@ Revisão de fontes brasileiras em 03/12/2026. Cadastro local; não confirma publ
 
 ## Contrato público de anúncios
 
-`announced_cars` continua separado de `cars`. O anúncio BEV45 adiciona `price_status: "announced"`, preço numérico, `range_km: null` e `sales_start_month: "2027-01"`; não inclui `presale_starts_on`. O BAO 3 preserva o contrato anterior, com preço `null` e previsão de pré-venda datada. Nenhum anúncio gera `Offer`/`InStock` no schema ou comparação financeira.
+`announced_cars` continua separado de `cars`. O BEV45 agora pertence somente a `cars`, com preço de 149990 e `range_km: 293`, sem previsão comercial obsoleta. O BAO 3 permanece em `announced_cars` com preço `null`; o campo aditivo `presale_status: "open"` registra confirmação editorial da pré-venda na rede, não oferta em estoque. Nenhum anúncio gera `Offer`/`InStock` no schema ou comparação financeira.
 
-Proveniência por campo em `.github/data/catalog-provenance.json`; campos pendentes do BEV45 têm exceções explícitas, não confirmação artificial.
+Proveniência por campo em `.github/data/catalog-provenance.json`; exceções de autonomia, bagagem e peso do BEV45 resolvidas pela ficha. Consumo e potências de recarga permanecem pendentes.

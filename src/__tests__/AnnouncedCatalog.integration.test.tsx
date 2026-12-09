@@ -8,7 +8,7 @@ import App from '../App';
 
 vi.mock('../constants', async importOriginal => {
   const actual = await importOriginal<typeof import('../constants')>();
-  return { ...actual, CAR_DB: actual.CAR_DB.filter(car => car.model === 'Kwid E-Tech') };
+  return { ...actual, CAR_DB: actual.CAR_DB.filter(car => ['Kwid E-Tech', 'Ora 5 BEV45'].includes(car.model)) };
 });
 vi.mock('../components/ChatWidget', () => ({ default: () => null }));
 vi.mock('../config/leadCapture', () => ({ LEAD_CAPTURE_ENABLED: false, isLeadCapturePath: () => false }));
@@ -20,6 +20,18 @@ function openCatalog(path = '/') {
 }
 
 describe('pré-lançamento no catálogo público', () => {
+  it('resolve a antiga URL do anúncio BEV45 para a ficha regular com preço e autonomia', () => {
+    openCatalog('/carro/gwm-ora-5-bev45');
+    expect(screen.getByRole('heading', { level: 1, name: 'Ora 5 BEV45' })).toBeInTheDocument();
+    expect(screen.queryByText('Veículo não encontrado')).not.toBeInTheDocument();
+    expect(screen.queryByText('Vendas previstas para janeiro de 2027')).not.toBeInTheDocument();
+    const schemas = [...document.querySelectorAll('script[type="application/ld+json"]')]
+      .map(script => JSON.parse(script.textContent || '{}'));
+    const car = schemas.find(schema => schema['@type'] === 'Product');
+    expect(car.offers.price).toBe(149990);
+    expect(car.additionalProperty).toContainEqual(expect.objectContaining({ value: '293 km' }));
+  });
+
   it('aparece na busca sem virar um carro grátis nem entrar no ranking de preço', async () => {
     const user = userEvent.setup();
     openCatalog();

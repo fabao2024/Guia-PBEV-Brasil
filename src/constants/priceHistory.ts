@@ -60,7 +60,7 @@ export const PRICE_HISTORY: Record<string, PriceSnapshot[]> = {
   "EQB 250+": [{ date: '2026-03', price: 399900 }],
   "EQE 350": [{ date: '2026-03', price: 649900 }],
   "Neta X 500": [{ date: '2026-03', price: 214900 }],
-  "Ora 5": [{ date: '2026-06', price: 159000 }, { date: '2026-08', price: 163990 }],
+  "Ora 5 BEV58": [{ date: '2026-06', price: 159000 }, { date: '2026-08', price: 163990 }],
   "E-JS4": [{ date: '2026-03', price: 254900 }],
   "E-J7": [{ date: '2026-03', price: 259900 }],
   "Ariya": [{ date: '2026-03', price: 350000 }],

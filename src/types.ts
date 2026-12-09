@@ -88,6 +88,8 @@ export interface AnnouncedCar extends Omit<Car, 'price' | 'range' | 'features' |
   range: number | null;
   announcedOn: string;
   presaleStartsOn?: string;
+  /** Confirmação editorial explícita; nunca inferida somente pela data. */
+  presaleStatus?: 'open';
   /** Mês previsto de vendas, sem inventar um dia quando a fonte só informa mês. */
   salesStartMonth?: string;
   reviewedOn: string;

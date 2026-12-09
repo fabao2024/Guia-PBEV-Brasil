@@ -1,14 +1,26 @@
-import { render, screen } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
-import { HelmetProvider } from 'react-helmet-async';
 import { CAR_DB, isCarNew } from '../constants';
 import { ANNOUNCED_CARS } from '../constants/announcedVehicles';
-import { selectAnnouncedCars } from '../utils/announcedVehicles';
-import { ALL_POWERTRAINS, DEFAULT_MIN_RANGE } from '../types';
-import AnnouncedCarPage from '../pages/AnnouncedCarPage';
-import i18n from '../i18n';
+import { PRICE_HISTORY } from '../constants/priceHistory';
+import { findCarBySlug, getCarUrl, toSlug } from '../utils/slug';
 
 describe('novas versões brasileiras GWM', () => {
+  it('identifica a versão de 204 cv como Ora 5 BEV58 sem perder histórico ou URL', () => {
+    const car = CAR_DB.find(car => car.model === 'Ora 5 BEV58');
+    expect(car).toMatchObject({
+      brand: 'GWM', power: 204, battery: 58.3, price: 163990, range: 349,
+    });
+    expect(CAR_DB.some(car => car.model === 'Ora 5')).toBe(false);
+    expect(isCarNew(car!)).toBe(true);
+    expect(PRICE_HISTORY['Ora 5 BEV58']).toEqual([
+      { date: '2026-06', price: 159000 },
+      { date: '2026-08', price: 163990 },
+    ]);
+    expect(toSlug('GWM', 'Ora 5 BEV58')).toBe('gwm-ora-5');
+    expect(getCarUrl(car!)).toBe('/carro/gwm-ora-5');
+    expect(findCarBySlug('gwm-ora-5', CAR_DB)).toBe(car);
+    expect(toSlug('GWM', 'Ora 5 BEV45')).toBe('gwm-ora-5-bev45');
+  });
+
   it('cadastra Tank 400 com dados da ficha brasileira, sem confundir WLTP e Inmetro', () => {
     const car = CAR_DB.find(car => car.model === 'Tank 400 Hi4-T');
     expect(car).toMatchObject({
@@ -28,39 +40,31 @@ describe('novas versões brasileiras GWM', () => {
     expect(car?.taxProfile?.regenerativeBraking).toBe(true);
   });
 
-  it('mantém ORA 5 BEV45 separado dos cálculos, com preço anunciado e autonomia desconhecida', () => {
-    const car = ANNOUNCED_CARS.find(car => car.model === 'Ora 5 BEV45');
+  it('promove ORA 5 BEV45 ao catálogo com preço e autonomia Inmetro do início das vendas', () => {
+    const car = CAR_DB.find(car => car.model === 'Ora 5 BEV45');
     expect(car).toMatchObject({
-      brand: 'GWM', price: 149990, priceStatus: 'announced', range: null,
-      power: 177, torque: 26.5, battery: 45.3, salesStartMonth: '2027-01',
-      announcedOn: '2026-11-27', reviewedOn: '2026-12-03',
+      brand: 'GWM', price: 149990, range: 293, powertrain: 'BEV',
+      power: 177, torque: 26.5, battery: 45.3, traction: 'FWD',
+      lengthMm: 4471, widthMm: 1833, heightMm: 1641, wheelbaseMm: 2720,
+      groundClearanceMm: 175, weightKg: 1556, trunkLiters: 362,
       img: '/car-images/gwm-ora-5-bev45.png',
     });
-    expect(car?.presaleStartsOn).toBeUndefined();
+    expect(isCarNew(car!)).toBe(true);
+    expect(ANNOUNCED_CARS.some(car => car.model === 'Ora 5 BEV45')).toBe(false);
+    expect(car?.features?.join(' ')).toMatch(/293 km.*Inmetro/);
+    expect(car?.features?.join(' ')).toMatch(/07\/12\/2026/);
+    expect(car?.features?.join(' ')).not.toMatch(/janeiro de 2027|autonomia.*não divulgada/i);
+  });
+
+  it('não copia recarga, consumo, garantias ou equipamentos do BEV58 para o BEV45', () => {
+    const car = CAR_DB.find(car => car.model === 'Ora 5 BEV45');
+    expect(car).toBeDefined();
+    expect(car?.chargeAC).toBeUndefined();
     expect(car?.chargeDC).toBeUndefined();
     expect(car?.pbeRating).toBeUndefined();
-    expect(CAR_DB.some(car => car.model === 'Ora 5 BEV45')).toBe(false);
-  });
-
-  it('filtra preço conhecido sem atribuir autonomia ou recarga ainda não confirmadas', () => {
-    const filters = { maxPrice: 150000, minRange: DEFAULT_MIN_RANGE, categories: [],
-      brands: ['GWM'], showNew: false, fastChargeOnly: false, powertrains: [...ALL_POWERTRAINS] };
-    expect(selectAnnouncedCars(ANNOUNCED_CARS, filters, 'bev45')).toHaveLength(1);
-    expect(selectAnnouncedCars(ANNOUNCED_CARS, { ...filters, maxPrice: 149000 }, 'bev45')).toHaveLength(0);
-    expect(selectAnnouncedCars(ANNOUNCED_CARS, { ...filters, minRange: 200 }, 'bev45')).toHaveLength(0);
-    expect(selectAnnouncedCars(ANNOUNCED_CARS, { ...filters, fastChargeOnly: true }, 'bev45')).toHaveLength(0);
-  });
-
-  it('exibe preço e mês previstos sem inventar dia, autonomia ou oferta em estoque', async () => {
-    await i18n.changeLanguage('pt-BR');
-    const car = ANNOUNCED_CARS.find(car => car.model === 'Ora 5 BEV45');
-    expect(car).toBeDefined();
-    render(<HelmetProvider><MemoryRouter><AnnouncedCarPage car={car!} /></MemoryRouter></HelmetProvider>);
-    expect(screen.getByText(/Preço anunciado:.*149.990/)).toBeInTheDocument();
-    expect(screen.getByText('Vendas previstas para janeiro de 2027')).toBeInTheDocument();
-    expect(screen.getByText('Não divulgada')).toBeInTheDocument();
-    expect(screen.queryByText(/427 km|^0 km$|01\/01\/2027|354 cv/)).not.toBeInTheDocument();
-    expect(screen.getByText(/^Autonomia Inmetro ainda não divulgada\. Fora de/)).toBeInTheDocument();
-    expect(document.querySelector('script[type="application/ld+json"]')?.textContent).not.toMatch(/"offers"|InStock/);
+    expect(car?.energyMJkm).toBeUndefined();
+    expect(car?.warrantyYears).toBeUndefined();
+    expect(car?.warrantyBatteryYears).toBeUndefined();
+    expect(car?.features?.join(' ')).not.toMatch(/teto solar|ventilação|120 kW|80 kW/i);
   });
 });

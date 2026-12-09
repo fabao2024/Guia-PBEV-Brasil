@@ -709,7 +709,7 @@ describe('CAR_DB indicative prices per official manufacturer sites', () => {
     // gwmmotors.com.br model page and commercial conditions (checked 2026-08-25):
     // ORA 5 single version currently R$ 163.990; ORA 03 Skin BEV48 and GT BEV63
     // removed from the official site menu (redirect/404).
-    expect(byModel('Ora 5').price).toBe(163990);
+    expect(byModel('Ora 5 BEV58').price).toBe(163990);
     // porsche.com/brazil model pages, configurator and newsroom (checked 2026-08-25):
     // - Cayenne Electric: 442 cv Overboost, 113 kWh gross battery, DC up to 390 kW;
     // - Macan 4: PBEV row MACAN E4 = 443 km / 0.60 MJ/km, from R$ 690.000;
@@ -746,7 +746,7 @@ describe('CAR_DB indicative prices per official manufacturer sites', () => {
     expect(skin58.price).toBe(169000);
     expect(skin58.power).toBe(171);
     expect(skin58.battery).toBe(58);
-    const ora5 = byModel('Ora 5');
+    const ora5 = byModel('Ora 5 BEV58');
     expect(ora5.power).toBe(204);
     expect(ora5.battery).toBe(58.3);
     const cayenne = byModel('Cayenne EV');
