@@ -45,21 +45,24 @@ export interface ProductAffiliateLink {
   priceRef: string;           // referência 09/12/2026, ex.: 'R$ 1.536'
   priceRefDate: string;       // '09/12/2026'
   url: string;                // '' = placeholder; TODO Amazon Associados
+  imageUrl?: string;          // '' = placeholder; TODO Amazon SiteStripe (imagem do afiliado)
   note: string;               // compatibilidade / por que recomendamos
   fixedWallbox: boolean;      // true => sempre acompanhar do CTA de instalação
 }
 
 export const PRODUCT_AFFILIATE_LINKS: ProductAffiliateLink[] = [
-  { id: 'tayniu-portatil-7kw', name: 'TAYNIU Carregador Portátil 7 kW', category: 'carregador-portatil', priceRef: 'R$ 1.536', priceRefDate: '09/12/2026', url: '', note: 'Portátil 8–32 A com app; não precisa de obra — para quem aluga ou viaja.', fixedWallbox: false },
-  { id: 'vedo-portatil-76kw', name: 'VEDO Carregador Portátil 7,6 kW', category: 'carregador-portatil', priceRef: 'R$ 1.280', priceRefDate: '09/12/2026', url: '', note: 'Portátil 8–32 A, IP65, cabo de 5 m.', fixedWallbox: false },
-  { id: 'mfpower-portatil-35kw', name: 'MF Power Carregador Portátil 3,5 kW', category: 'carregador-portatil', priceRef: 'R$ 636', priceRefDate: '09/12/2026', url: '', note: 'Entrada 16 A em tomada 20 A, sem obra; para PHEV e uso eventual.', fixedWallbox: false },
-  { id: 'mfpower-wallbox-7kw', name: 'MF Power Wallbox 7 kW', category: 'wallbox-fixo', priceRef: 'R$ 1.656', priceRefDate: '09/12/2026', url: '', note: 'Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação.', fixedWallbox: true },
-  { id: 'intelbras-home-74kw', name: 'Intelbras Home 7,4 kW (EVE 0074H)', category: 'wallbox-fixo', priceRef: 'R$ 2.900', priceRefDate: '09/12/2026', url: '', note: 'Marca nacional com assistência no Brasil. Requer instalação.', fixedWallbox: true },
-  { id: 'extensor-tipo2-5m', name: 'Cabo extensor Tipo 2 — 5 m, 7 kW, 32 A', category: 'cabo', priceRef: 'R$ 645', priceRefDate: '09/12/2026', url: '', note: 'Para quando o cabo do carregador não alcança a tomada.', fixedWallbox: false },
-  { id: 'extensor-tipo2-10m', name: 'Cabo extensor Tipo 2 — 10 m, 7 kW, 32 A', category: 'cabo', priceRef: 'R$ 1.250', priceRefDate: '09/12/2026', url: '', note: 'Garagem e condomínio; cabo longo com folga.', fixedWallbox: false },
-  { id: 'v2l-evsplugs', name: 'Plugue V2L EVSPLUGS (Tipo 2 → tomada 20 A)', category: 'v2l', priceRef: 'R$ 270', priceRefDate: '09/12/2026', url: '', note: 'Usa a bateria do carro como tomada; 1.000+ vendidos, nota 4,9.', fixedWallbox: false },
-  { id: 'v2l-auxom-4kw', name: 'Cabo V2L Auxom 4.000 W — 5 m', category: 'v2l', priceRef: 'R$ 372', priceRefDate: '09/12/2026', url: '', note: 'Alternativa de cabo V2L para uso externo.', fixedWallbox: false },
-  { id: 'vonder-cav126', name: 'Compressor de pneu Vonder CAV126 12 V', category: 'kit-porta-malas', priceRef: 'R$ 164', priceRefDate: '09/12/2026', url: '', note: 'Marca nacional; item de kit porta-malas.', fixedWallbox: false },
+  { id: 'tayniu-portatil-7kw', name: 'TAYNIU Carregador Portátil 7 kW', category: 'carregador-portatil', priceRef: 'R$ 1.536', priceRefDate: '09/12/2026', url: '', imageUrl: '', note: 'Portátil 8–32 A com app; não precisa de obra — para quem aluga ou viaja.', fixedWallbox: false },
+  { id: 'vedo-portatil-76kw', name: 'VEDO Carregador Portátil 7,6 kW', category: 'carregador-portatil', priceRef: 'R$ 1.280', priceRefDate: '09/12/2026', url: '', imageUrl: '', note: 'Portátil 8–32 A, IP65, cabo de 5 m.', fixedWallbox: false },
+  { id: 'mfpower-portatil-35kw', name: 'MF Power Carregador Portátil 3,5 kW', category: 'carregador-portatil', priceRef: 'R$ 636', priceRefDate: '09/12/2026', url: '', imageUrl: '', note: 'Entrada 16 A em tomada 20 A, sem obra; para PHEV e uso eventual.', fixedWallbox: false },
+  { id: 'feyree-portatil-35kw', name: 'Feyree Carregador Portátil 3,5 kW', category: 'carregador-portatil', priceRef: 'R$ 649', priceRefDate: '09/12/2026', url: '', imageUrl: '', note: 'Entrada 16–20 A em tomada 20 A; marca importada sem assistência local clara no Brasil — suporte via vendedor.', fixedWallbox: false },
+  { id: 'feyree-portatil-76kw', name: 'Feyree Carregador Portátil 7,6 kW', category: 'carregador-portatil', priceRef: 'R$ 1.600', priceRefDate: '09/12/2026', url: '', imageUrl: '', note: 'Portátil 8–32 A, corrente ajustável e tela; marca importada sem assistência local clara no Brasil — suporte via vendedor.', fixedWallbox: false },
+  { id: 'mfpower-wallbox-7kw', name: 'MF Power Wallbox 7 kW', category: 'wallbox-fixo', priceRef: 'R$ 1.656', priceRefDate: '09/12/2026', url: '', imageUrl: '', note: 'Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação.', fixedWallbox: true },
+  { id: 'intelbras-home-74kw', name: 'Intelbras Home 7,4 kW (EVE 0074H)', category: 'wallbox-fixo', priceRef: 'R$ 2.900', priceRefDate: '09/12/2026', url: '', imageUrl: '', note: 'Marca nacional com assistência no Brasil. Requer instalação.', fixedWallbox: true },
+  { id: 'extensor-tipo2-5m', name: 'Cabo extensor Tipo 2 — 5 m, 7 kW, 32 A', category: 'cabo', priceRef: 'R$ 645', priceRefDate: '09/12/2026', url: '', imageUrl: '', note: 'Para quando o cabo do carregador não alcança a tomada.', fixedWallbox: false },
+  { id: 'extensor-tipo2-10m', name: 'Cabo extensor Tipo 2 — 10 m, 7 kW, 32 A', category: 'cabo', priceRef: 'R$ 1.250', priceRefDate: '09/12/2026', url: '', imageUrl: '', note: 'Garagem e condomínio; cabo longo com folga.', fixedWallbox: false },
+  { id: 'v2l-evsplugs', name: 'Plugue V2L EVSPLUGS (Tipo 2 → tomada 20 A)', category: 'v2l', priceRef: 'R$ 270', priceRefDate: '09/12/2026', url: '', imageUrl: '', note: 'Usa a bateria do carro como tomada; 1.000+ vendidos, nota 4,9.', fixedWallbox: false },
+  { id: 'v2l-auxom-4kw', name: 'Cabo V2L Auxom 4.000 W — 5 m', category: 'v2l', priceRef: 'R$ 372', priceRefDate: '09/12/2026', url: '', imageUrl: '', note: 'Alternativa de cabo V2L para uso externo.', fixedWallbox: false },
+  { id: 'vonder-cav126', name: 'Compressor de pneu Vonder CAV126 12 V', category: 'kit-porta-malas', priceRef: 'R$ 164', priceRefDate: '09/12/2026', url: '', imageUrl: '', note: 'Marca nacional; item de kit porta-malas.', fixedWallbox: false },
 ];
 
 export const BRAND_URLS: Record<string, string> = {

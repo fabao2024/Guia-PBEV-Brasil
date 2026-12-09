@@ -67,6 +67,7 @@ describe('AffiliateProductBox', () => {
     expect(screen.getByText('Plugue V2L EVSPLUGS (Tipo 2 → tomada 20 A)')).toBeInTheDocument();
     expect(screen.queryByText('Comprar')).not.toBeInTheDocument();
     expect(screen.getAllByText('Em breve')).toHaveLength(3);
+    expect(screen.queryByRole('img')).not.toBeInTheDocument();
     expect(screen.getByText(AFFILIATE_DISCLOSURE)).toBeInTheDocument();
   });
 
@@ -124,6 +125,26 @@ describe('AffiliateProductItem', () => {
 
     expect(screen.getByRole('link', { name: /comprar/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /solicitar instalação do wallbox/i })).toBeInTheDocument();
+  });
+
+  it('renders the product photo with the right src/alt when imageUrl is set', () => {
+    const product: ProductAffiliateLink = {
+      ...PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'tayniu-portatil-7kw')!,
+      imageUrl: 'https://m.media-amazon.com/images/I/EXAMPLE123.jpg',
+    };
+    render(<AffiliateProductItem product={product} vehicle="BYD Dolphin Mini" placement="vehicle-page" />);
+
+    const img = screen.getByRole('img', { name: 'TAYNIU Carregador Portátil 7 kW' });
+    expect(img.getAttribute('src')).toBe('https://m.media-amazon.com/images/I/EXAMPLE123.jpg');
+    expect(img.getAttribute('loading')).toBe('lazy');
+  });
+
+  it('renders no photo when imageUrl is empty, even with a buy link', () => {
+    const product = withUrl('tayniu-portatil-7kw', 'https://www.amazon.com.br/dp/EXAMPLE');
+    render(<AffiliateProductItem product={product} vehicle="BYD Dolphin Mini" placement="vehicle-page" />);
+
+    expect(screen.getByRole('link', { name: /comprar/i })).toBeInTheDocument();
+    expect(screen.queryByRole('img')).not.toBeInTheDocument();
   });
 
   it('never renders the buy link alone for a fixed wallbox without an install CTA available', () => {

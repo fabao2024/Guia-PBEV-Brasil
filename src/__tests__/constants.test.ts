@@ -320,7 +320,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
   const categories = ['carregador-portatil', 'wallbox-fixo', 'cabo', 'v2l', 'kit-porta-malas'];
 
   it('has the approved shortlist with unique ids and valid categories', () => {
-    expect(PRODUCT_AFFILIATE_LINKS).toHaveLength(10);
+    expect(PRODUCT_AFFILIATE_LINKS).toHaveLength(12);
     const ids = PRODUCT_AFFILIATE_LINKS.map((p) => p.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const product of PRODUCT_AFFILIATE_LINKS) {
@@ -351,6 +351,31 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
     for (const product of PRODUCT_AFFILIATE_LINKS) {
       expect(product.url, `${product.id}: URL deveria ser placeholder vazio`).toBe('');
     }
+  });
+
+  it('keeps image URLs as empty placeholders until Amazon SiteStripe images are generated', () => {
+    // Regra de renderização: imageUrl vazio => sem <img>, layout só-texto.
+    for (const product of PRODUCT_AFFILIATE_LINKS) {
+      expect(typeof product.imageUrl, `${product.id}: imageUrl deve ser string`).toBe('string');
+      expect(product.imageUrl, `${product.id}: imageUrl deveria ser placeholder vazio`).toBe('');
+    }
+  });
+
+  it('includes the two Feyree portables with the seller-support notice', () => {
+    // Decisão de Fabio em 09/12/2026: marca importada sem assistência
+    // local clara — a nota informa o suporte via vendedor e deve ficar
+    // visível na página (a nota é exibida no card do produto).
+    const feyree = PRODUCT_AFFILIATE_LINKS.filter((p) => p.id.startsWith('feyree-'));
+    expect(feyree.map((p) => p.id).sort()).toEqual(['feyree-portatil-35kw', 'feyree-portatil-76kw']);
+    for (const product of feyree) {
+      expect(product.category).toBe('carregador-portatil');
+      expect(product.fixedWallbox).toBe(false);
+      expect(product.url).toBe('');
+      expect(product.imageUrl).toBe('');
+      expect(product.note).toContain('suporte via vendedor');
+    }
+    expect(feyree.find((p) => p.id === 'feyree-portatil-35kw')!.priceRef).toBe('R$ 649');
+    expect(feyree.find((p) => p.id === 'feyree-portatil-76kw')!.priceRef).toBe('R$ 1.600');
   });
 
   it('has the approved affiliate disclosure text', () => {

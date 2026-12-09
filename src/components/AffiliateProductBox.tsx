@@ -46,6 +46,8 @@ interface AffiliateProductItemProps {
 
 /**
  * Um item da shortlist de afiliados. Sem botão de compra enquanto url === ''.
+ * Foto do produto (imageUrl, imagem do SiteStripe da Amazon) quando houver;
+ * sem ela, o layout só-texto é mantido — nenhum <img> é renderizado.
  * Wallbox fixo SEMPRE acompanha o CTA de instalação — nunca o link sozinho.
  */
 export function AffiliateProductItem({
@@ -66,15 +68,29 @@ export function AffiliateProductItem({
       className="flex flex-col gap-2 p-3 rounded-xl"
       style={{ background: 'rgba(255,255,255,0.025)', border: '1px solid rgba(255,255,255,0.06)' }}
     >
-      <div className="flex items-start justify-between gap-2">
-        <p className="text-sm font-semibold text-white leading-snug m-0">{product.name}</p>
-        <p className="text-xs font-bold whitespace-nowrap m-0" style={{ color: '#00e5a0' }}>
-          {t('accessories.from', 'a partir de')} {product.priceRef}
-        </p>
+      <div className="flex items-start gap-3">
+        {product.imageUrl ? (
+          <img
+            src={product.imageUrl}
+            alt={product.name}
+            loading="lazy"
+            width={72}
+            height={72}
+            className="w-[72px] h-[72px] shrink-0 rounded-lg object-contain bg-white"
+          />
+        ) : null}
+        <div className="flex min-w-0 flex-1 flex-col gap-2">
+          <div className="flex items-start justify-between gap-2">
+            <p className="text-sm font-semibold text-white leading-snug m-0">{product.name}</p>
+            <p className="text-xs font-bold whitespace-nowrap m-0" style={{ color: '#00e5a0' }}>
+              {t('accessories.from', 'a partir de')} {product.priceRef}
+            </p>
+          </div>
+          <p className="text-xs leading-relaxed m-0" style={{ color: 'rgba(255,255,255,0.55)' }}>
+            {product.note}
+          </p>
+        </div>
       </div>
-      <p className="text-xs leading-relaxed m-0" style={{ color: 'rgba(255,255,255,0.55)' }}>
-        {product.note}
-      </p>
       <div className="flex flex-wrap items-center gap-2 mt-1">
         {showBuyButton ? (
           <a
