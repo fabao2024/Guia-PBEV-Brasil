@@ -39,7 +39,7 @@ jobs:
 
       - name: Build production artifact
         env:
-          VITE_ENABLE_LEAD_CAPTURE: ${{ vars.VITE_ENABLE_LEAD_CAPTURE || 'false' }}
+          VITE_ENABLE_LEAD_CAPTURE: ${{ vars.VITE_ENABLE_LEAD_CAPTURE || 'true' }}
         run: npm run build
 
       - name: Verify production artifact
