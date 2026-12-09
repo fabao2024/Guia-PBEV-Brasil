@@ -424,7 +424,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
     // Shortlist revisada 09/12/2026 (critério novo: melhores e mais vendidos,
     // independente de assistência no Brasil): VIGOMOT, Brave Bull, Intelbras
     // Mini EVE, WEG WEMOB Wall G2 e Tramontina, mais os 2 acessórios da §6
-    // que nunca tinham entrado no código (adaptador Soprano e mini compressor
+    // que nunca tinham entrado no código (adaptador EVSPLUGS e mini compressor
     // USB-C). Links ML preenchidos 09/12/2026 com preços conferidos ao vivo.
     const expected: Array<{ id: string; category: string; priceRef: string; url: string; fixedWallbox: boolean }> = [
       { id: 'vigomot-portatil-7kw', category: 'carregador-portatil', priceRef: 'R$ 481', url: 'https://meli.la/2h4aiEe', fixedWallbox: false },
