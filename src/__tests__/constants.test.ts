@@ -346,11 +346,50 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
     }
   });
 
-  it('keeps buy URLs as empty placeholders until Amazon links are generated', () => {
-    // Regra de renderização: url === '' => sem botão de compra.
-    for (const product of PRODUCT_AFFILIATE_LINKS) {
-      expect(product.url, `${product.id}: URL deveria ser placeholder vazio`).toBe('');
+  it('fills Mercado Livre affiliate links (meli.la) for the 13 ML products', () => {
+    // Links gerados 09/12/2026 na Central de Afiliados e Criadores do ML
+    // (etiqueta gf20261209162042740), preços conferidos ao vivo na sessão.
+    const expected: Record<string, { url: string; priceRef: string }> = {
+      'vigomot-portatil-7kw': { url: 'https://meli.la/2h4aiEe', priceRef: 'R$ 481' },
+      'bravebull-portatil-7kw': { url: 'https://meli.la/1Cta2sm', priceRef: 'R$ 508' },
+      'intelbras-mini-eve-3kw': { url: 'https://meli.la/2wGsA8j', priceRef: 'R$ 2.199' },
+      'intelbras-home-74kw': { url: 'https://meli.la/21Wt4Xj', priceRef: 'R$ 2.809' },
+      'weg-wemob-wall-g2': { url: 'https://meli.la/2CJnFwC', priceRef: 'R$ 4.399' },
+      'tramontina-wallbox-74kw': { url: 'https://meli.la/1Jhppv4', priceRef: 'R$ 3.999' },
+      'extensor-tipo2-5m': { url: 'https://meli.la/1TY65cy', priceRef: 'R$ 799' },
+      'extensor-tipo2-10m': { url: 'https://meli.la/2jADCez', priceRef: 'R$ 1.626' },
+      'adaptador-soprano-16a': { url: 'https://meli.la/1ywqRhb', priceRef: 'R$ 107' },
+      'v2l-evsplugs': { url: 'https://meli.la/14xrJoP', priceRef: 'R$ 265' },
+      'v2l-auxom-4kw': { url: 'https://meli.la/1RskXZR', priceRef: 'R$ 370' },
+      'vonder-cav126': { url: 'https://meli.la/1VapTgi', priceRef: 'R$ 165' },
+      'mini-compressor-usbc': { url: 'https://meli.la/1ezMRUz', priceRef: 'R$ 75' },
+    };
+    expect(Object.keys(expected)).toHaveLength(13);
+    for (const [id, { url, priceRef }] of Object.entries(expected)) {
+      const product = PRODUCT_AFFILIATE_LINKS.find((p) => p.id === id);
+      expect(product, `falta o produto ${id}`).toBeDefined();
+      expect(product!.url).toBe(url);
+      expect(product!.url).toMatch(/^https:\/\/meli\.la\//);
+      expect(product!.priceRef).toBe(priceRef);
     }
+  });
+
+  it('keeps buy URLs as empty placeholders for the 6 Amazon-only products', () => {
+    // Loja da Amazon bloqueada no navegador em 09/12/2026 — links pendentes.
+    // Regra de renderização: url === '' => sem botão de compra.
+    const amazonOnly = [
+      'tayniu-portatil-7kw',
+      'vedo-portatil-76kw',
+      'mfpower-portatil-35kw',
+      'feyree-portatil-35kw',
+      'feyree-portatil-76kw',
+      'mfpower-wallbox-7kw',
+    ];
+    for (const id of amazonOnly) {
+      const product = PRODUCT_AFFILIATE_LINKS.find((p) => p.id === id)!;
+      expect(product.url, `${id}: URL deveria ser placeholder vazio`).toBe('');
+    }
+    expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.url !== '')).toHaveLength(13);
   });
 
   it('keeps image URLs as empty placeholders until Amazon SiteStripe images are generated', () => {
@@ -383,25 +422,24 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
     // independente de assistência no Brasil): VIGOMOT, Brave Bull, Intelbras
     // Mini EVE, WEG WEMOB Wall G2 e Tramontina, mais os 2 acessórios da §6
     // que nunca tinham entrado no código (adaptador Soprano e mini compressor
-    // USB-C). VIGOMOT e Brave Bull só têm anúncio no ML — os links deles
-    // dependem do afiliado ML (fase 2).
-    const expected: Array<{ id: string; category: string; priceRef: string; fixedWallbox: boolean }> = [
-      { id: 'vigomot-portatil-7kw', category: 'carregador-portatil', priceRef: 'R$ 478', fixedWallbox: false },
-      { id: 'bravebull-portatil-7kw', category: 'carregador-portatil', priceRef: 'R$ 508', fixedWallbox: false },
-      { id: 'intelbras-mini-eve-3kw', category: 'carregador-portatil', priceRef: 'R$ 1.740', fixedWallbox: false },
-      { id: 'weg-wemob-wall-g2', category: 'wallbox-fixo', priceRef: 'R$ 4.284', fixedWallbox: true },
-      { id: 'tramontina-wallbox-74kw', category: 'wallbox-fixo', priceRef: 'R$ 3.800', fixedWallbox: true },
-      { id: 'adaptador-soprano-16a', category: 'cabo', priceRef: 'R$ 115', fixedWallbox: false },
-      { id: 'mini-compressor-usbc', category: 'kit-porta-malas', priceRef: 'R$ 70', fixedWallbox: false },
+    // USB-C). Links ML preenchidos 09/12/2026 com preços conferidos ao vivo.
+    const expected: Array<{ id: string; category: string; priceRef: string; url: string; fixedWallbox: boolean }> = [
+      { id: 'vigomot-portatil-7kw', category: 'carregador-portatil', priceRef: 'R$ 481', url: 'https://meli.la/2h4aiEe', fixedWallbox: false },
+      { id: 'bravebull-portatil-7kw', category: 'carregador-portatil', priceRef: 'R$ 508', url: 'https://meli.la/1Cta2sm', fixedWallbox: false },
+      { id: 'intelbras-mini-eve-3kw', category: 'carregador-portatil', priceRef: 'R$ 2.199', url: 'https://meli.la/2wGsA8j', fixedWallbox: false },
+      { id: 'weg-wemob-wall-g2', category: 'wallbox-fixo', priceRef: 'R$ 4.399', url: 'https://meli.la/2CJnFwC', fixedWallbox: true },
+      { id: 'tramontina-wallbox-74kw', category: 'wallbox-fixo', priceRef: 'R$ 3.999', url: 'https://meli.la/1Jhppv4', fixedWallbox: true },
+      { id: 'adaptador-soprano-16a', category: 'cabo', priceRef: 'R$ 107', url: 'https://meli.la/1ywqRhb', fixedWallbox: false },
+      { id: 'mini-compressor-usbc', category: 'kit-porta-malas', priceRef: 'R$ 75', url: 'https://meli.la/1ezMRUz', fixedWallbox: false },
     ];
-    for (const { id, category, priceRef, fixedWallbox } of expected) {
+    for (const { id, category, priceRef, url, fixedWallbox } of expected) {
       const product = PRODUCT_AFFILIATE_LINKS.find((p) => p.id === id);
       expect(product, `falta o produto ${id}`).toBeDefined();
       expect(product!.category).toBe(category);
       expect(product!.priceRef).toBe(priceRef);
       expect(product!.priceRefDate).toBe('09/12/2026');
       expect(product!.fixedWallbox).toBe(fixedWallbox);
-      expect(product!.url).toBe('');
+      expect(product!.url).toBe(url);
       expect(product!.imageUrl).toBe('');
       expect(product!.note.length, `${id}: sem nota`).toBeGreaterThan(0);
     }

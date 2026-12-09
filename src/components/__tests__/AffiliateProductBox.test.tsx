@@ -29,8 +29,10 @@ const car6kW = CAR_DB.find((car) => car.model === 'GS9 Ultra')!;
 
 describe('selectProductsForCar', () => {
   it('picks a 7 kW portable, a fixed wallbox and V2L for cars with 7 kW AC', () => {
+    // VIGOMOT (mais vendido) passou a ser o primeiro agora que o link ML
+    // existe — antes era o TAYNIU, fallback enquanto não havia link.
     expect(selectProductsForCar(car7kW).map((p) => p.id)).toEqual([
-      'tayniu-portatil-7kw',
+      'vigomot-portatil-7kw',
       'mfpower-wallbox-7kw',
       'v2l-evsplugs',
     ]);
@@ -55,21 +57,17 @@ describe('selectProductsForCar — shortlist revisada (critério novo)', () => {
     }
   });
 
-  it('never selects an ML-only portable (VIGOMOT/Brave Bull) while it has no link', () => {
+  it('selects VIGOMOT, the best seller, now that its ML link is live', () => {
     const ids = selectProductsForCar(car7kW).map((p) => p.id);
-    expect(ids).not.toContain('vigomot-portatil-7kw');
+    expect(ids[0]).toBe('vigomot-portatil-7kw');
     expect(ids).not.toContain('bravebull-portatil-7kw');
-    expect(ids[0]).toBe('tayniu-portatil-7kw');
   });
 
-  it('selects VIGOMOT, the best seller, once its ML link exists', () => {
-    PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'vigomot-portatil-7kw')!.url =
-      'https://mercadolivre.com.br/EXAMPLE';
-    expect(selectProductsForCar(car7kW).map((p) => p.id)).toEqual([
-      'vigomot-portatil-7kw',
-      'mfpower-wallbox-7kw',
-      'v2l-evsplugs',
-    ]);
+  it('falls back to TAYNIU (Em breve) if VIGOMOT loses its link — never Brave Bull', () => {
+    PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'vigomot-portatil-7kw')!.url = '';
+    const ids = selectProductsForCar(car7kW).map((p) => p.id);
+    expect(ids[0]).toBe('tayniu-portatil-7kw');
+    expect(ids).not.toContain('bravebull-portatil-7kw');
   });
 
   it('selects Feyree 3,5 kW for cars below 7 kW AC once it has a link, else MF Power 3,5 kW', () => {
@@ -109,15 +107,17 @@ describe('buildAffiliateUrl', () => {
 });
 
 describe('AffiliateProductBox', () => {
-  it('renders the selected products with "Em breve" and no buy button while URLs are placeholders', () => {
+  it('renders buy buttons for linked products and "Em breve" for the linkless wallbox', () => {
     render(<AffiliateProductBox car={car7kW} placement="vehicle-page" />);
 
     expect(screen.getByText('Para carregar em casa')).toBeInTheDocument();
-    expect(screen.getByText('TAYNIU Carregador Portátil 7 kW')).toBeInTheDocument();
+    expect(screen.getByText('VIGOMOT Carregador Portátil 7 kW')).toBeInTheDocument();
     expect(screen.getByText('MF Power Wallbox 7 kW')).toBeInTheDocument();
     expect(screen.getByText('Plugue V2L EVSPLUGS (Tipo 2 → tomada 20 A)')).toBeInTheDocument();
-    expect(screen.queryByText('Comprar')).not.toBeInTheDocument();
-    expect(screen.getAllByText('Em breve')).toHaveLength(3);
+    // VIGOMOT e V2L já têm link ML; o wallbox (sem link e sem CTA de
+    // instalação neste render) continua "Em breve".
+    expect(screen.getAllByRole('link', { name: /comprar/i })).toHaveLength(2);
+    expect(screen.getAllByText('Em breve')).toHaveLength(1);
     expect(screen.queryByRole('img')).not.toBeInTheDocument();
     expect(screen.getByText(AFFILIATE_DISCLOSURE)).toBeInTheDocument();
   });
