@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { PlugZap, ArrowUpRight, Wrench } from 'lucide-react';
 import type { Car } from '../types';
+import { powertrainOf } from '../types';
+import { toSlug } from '../utils/slug';
 import {
   AFFILIATE_DISCLOSURE,
   PRODUCT_AFFILIATE_LINKS,
@@ -28,7 +30,95 @@ export function buildAffiliateUrl(product: ProductAffiliateLink): string {
  * revisada §2). A seleção abaixo nunca coloca dois deles juntos: cada faixa
  * de AC tem um único slot de portátil, com lista de prioridade própria.
  */
+/**
+ * Família Fe-yr-ee (Feyree, VEDO/KINGSTER): mesmo hardware OEM sob rótulos
+ * diferentes — o box mostra no máximo um deles por modelo (shortlist
+ * revisada §2). A seleção abaixo nunca coloca dois deles juntos: cada faixa
+ * de AC tem um único slot de portátil, com lista de prioridade própria.
+ */
 export const FE_YR_EE_IDS = ['feyree-portatil-35kw', 'feyree-portatil-76kw', 'vedo-portatil-76kw'];
+
+/**
+ * Modelos com suporte a V2L (Vehicle-to-Load), por slug (toSlug de
+ * brand+model). O catálogo não tem campo v2l — a lista é curada em duas
+ * fontes: 31 modelos confirmados no campo `features` do catálogo e o
+ * restante verificado em fontes externas em 09/12/2026 (MG4/MGS5 com V2L
+ * de série, Dolphin Mini/Dolphin com V2L, EX5, Ora 03/05, adaptador
+ * oficial Leapmotor para C10/B10). Na dúvida, o modelo fica FORA — o box
+ * nunca recomenda V2L para um carro sem suporte confirmado.
+ */
+export const V2L_SUPPORTED_MODELS = new Set<string>([
+  // Confirmados no campo `features` do catálogo.
+  'gwm-haval-h7-phev',
+  'gwm-tank-400-hi4-t',
+  'byd-dolphin-plus',
+  'omoda-omoda-e5-elite',
+  'omoda-omoda-e5-prestige',
+  'geely-ex5-em-i-pro',
+  'geely-ex5-em-i-max',
+  'geely-ex5-em-i-ultra',
+  'hyundai-kona-ev',
+  'byd-song-pro-gl',
+  'byd-song-pro-gs',
+  'byd-song-plus-premium',
+  'byd-atto-2-gs',
+  'denza-b5-gl',
+  'denza-b5-gs',
+  'denza-d9-ev',
+  'byd-sealion-7',
+  'volvo-ex90-twin',
+  'kia-ev5-land',
+  'hyundai-ioniq-5',
+  'zeekr-x-flagship',
+  'caoa-chery-tiggo-7-pro-phev',
+  'caoa-chery-tiggo-8-pro-phev',
+  'caoa-chery-tiggo-9-phev',
+  'jetour-t2-4x4',
+  'byd-seal-awd',
+  'byd-tan-ev',
+  'kia-ev9-gt-line',
+  'farizon-f3e',
+  'dfm-box-urban',
+  'dfm-vigo-urban-plus',
+  // Verificado em fontes externas (09/12/2026): BYD e-Platform 3.0, V2L de
+  // série na linha MG, Geely EX5, GWM Ora e adaptador oficial Leapmotor.
+  'byd-dolphin-mini-gs',
+  'byd-dolphin-mini-gl',
+  'byd-dolphin-gs',
+  'byd-dolphin-special-edition',
+  'byd-han-ev',
+  'byd-yuan-plus',
+  'byd-yuan-plus-awd',
+  'byd-song-plus',
+  'byd-shark',
+  'mg-motor-mg4-urban-comfort',
+  'mg-motor-mg4-urban-luxury',
+  'mg-motor-mg4-urban-luxury-54kwh',
+  'mg-motor-mg4-comfort',
+  'mg-motor-mg4-luxury',
+  'mg-motor-mg4-xpower',
+  'mg-motor-mgs5-comfort',
+  'mg-motor-mgs5-luxury',
+  'mg-motor-cyberster',
+  'mg-motor-im6-signature',
+  'mg-motor-im6-performance-signature',
+  'geely-ex5-max',
+  'geely-ex5-pro',
+  'gwm-ora-03-skin-bev48',
+  'gwm-ora-03-skin-bev58',
+  'gwm-ora-03-gt-bev63',
+  'gwm-ora-5',
+  'leapmotor-c10-bev',
+  'leapmotor-c10-reev',
+  'leapmotor-b10-bev',
+  'leapmotor-b10-reev',
+  'omoda-omoda-e5',
+]);
+
+/** O modelo tem suporte a V2L confirmado (lista curada — ver acima). */
+export function supportsV2L(car: Car): boolean {
+  return V2L_SUPPORTED_MODELS.has(toSlug(car.brand, car.model));
+}
 
 /** Primeiro da lista de prioridade que já tem link de afiliado. */
 function firstWithUrl(ids: string[]): ProductAffiliateLink | undefined {
@@ -37,23 +127,57 @@ function firstWithUrl(ids: string[]): ProductAffiliateLink | undefined {
     .find((product): product is ProductAffiliateLink => Boolean(product?.url));
 }
 
-/** 2–3 produtos para a ficha do veículo, conforme o carregador AC onboard. */
+/**
+ * 2–3 produtos para a ficha do veículo, conforme a ficha técnica do carro
+ * (propulsão + carregador AC onboard) — estratégia revisada por Fabio em
+ * 09/12/2026. HEV não tem plugue: sem box. O wallbox acompanha o AC do
+ * carro (7,4 / 11 / 22 kW); V2L só para modelos com suporte confirmado.
+ * AC ausente no dado: PHEV/REEV assume 3,5 kW (conservador, a maioria é
+ * 3,3 kW); BEV assume a banda de 7 kW (o wallbox 7,4 kW carrega qualquer
+ * BEV, só mais devagar que o máximo do carro).
+ */
 export function selectProductsForCar(car: Car): ProductAffiliateLink[] {
   const byId = (id: string) =>
     PRODUCT_AFFILIATE_LINKS.find((product) => product.id === id);
-  const ac = car.chargeAC ?? 0;
+  const powertrain = powertrainOf(car);
+  if (powertrain === 'HEV') return [];
+  const ac = car.chargeAC;
+
   // Portátil 7 kW: o mais vendido (VIGOMOT, só no ML) quando já tiver link;
   // antes disso, o TAYNIU (Amazon). Sem link em nenhum dos dois, exibe o
   // TAYNIU como "Em breve" — o box nunca fica vazio antes dos links existirem.
   // Portátil de entrada: Feyree 3,5 kW quando tiver link, senão MF Power 3,5 kW.
-  const portable =
-    ac >= 7
-      ? firstWithUrl(['vigomot-portatil-7kw', 'tayniu-portatil-7kw']) ??
-        byId('tayniu-portatil-7kw')
-      : firstWithUrl(['feyree-portatil-35kw', 'mfpower-portatil-35kw']) ??
-        byId('mfpower-portatil-35kw');
-  const wallbox = ac >= 7 ? byId('mfpower-wallbox-7kw') : undefined;
-  const v2l = byId('v2l-evsplugs');
+  const portable7kw =
+    firstWithUrl(['vigomot-portatil-7kw', 'tayniu-portatil-7kw']) ??
+    byId('tayniu-portatil-7kw');
+  const portable35kw =
+    firstWithUrl(['feyree-portatil-35kw', 'mfpower-portatil-35kw']) ??
+    byId('mfpower-portatil-35kw');
+
+  let portable: ProductAffiliateLink | undefined;
+  let wallbox: ProductAffiliateLink | undefined;
+  if (powertrain === 'PHEV' || powertrain === 'REEV') {
+    // PHEV/REEV: o onboard limita (3,3 kW típico em tomada 20 A). Wallbox
+    // só vale a pena a partir de 7 kW onboard.
+    portable = (ac ?? 0) <= 3.7 ? portable35kw : portable7kw;
+    wallbox = (ac ?? 0) >= 7 ? byId('mfpower-wallbox-7kw') : undefined;
+  } else {
+    // BEV: o wallbox acompanha o AC do carro.
+    if ((ac ?? 7) <= 3.7) {
+      portable = portable35kw;
+    } else {
+      portable = portable7kw;
+      if (ac === undefined || ac < 11) {
+        wallbox = byId('mfpower-wallbox-7kw');
+      } else if (ac < 22) {
+        // 11/11,5 kW: Waybox — o único flexível (7,2 kW mono / 11 kW trifásico).
+        wallbox = byId('enelx-waybox-t2');
+      } else {
+        wallbox = byId('weg-wemob-parking-g2-22kw');
+      }
+    }
+  }
+  const v2l = supportsV2L(car) ? byId('v2l-evsplugs') : undefined;
   return [portable, wallbox, v2l].filter(
     (product): product is ProductAffiliateLink => product !== undefined,
   );
@@ -197,6 +321,8 @@ export default function AffiliateProductBox({
 }: AffiliateProductBoxProps) {
   const { t } = useTranslation();
   const products = selectProductsForCar(car);
+  // HEV não tem plugue: o box não aparece na ficha do veículo.
+  if (products.length === 0) return null;
   const vehicle = `${car.brand} ${car.model}`;
 
   return (

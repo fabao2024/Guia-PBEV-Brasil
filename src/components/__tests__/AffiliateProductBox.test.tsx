@@ -3,10 +3,14 @@ import userEvent from '@testing-library/user-event';
 import AffiliateProductBox, {
   AffiliateProductItem,
   FE_YR_EE_IDS,
+  V2L_SUPPORTED_MODELS,
   buildAffiliateUrl,
   selectProductsForCar,
+  supportsV2L,
 } from '../AffiliateProductBox';
 import { AFFILIATE_DISCLOSURE, CAR_DB, PRODUCT_AFFILIATE_LINKS, type ProductAffiliateLink } from '../../constants';
+import { powertrainOf } from '../../types';
+import { findCarBySlug } from '../../utils/slug';
 
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({ t: (key: string, fallback?: string) => fallback ?? key }),
@@ -24,26 +28,81 @@ vi.mock('react-router-dom', async (importOriginal) => {
   };
 });
 
-const car7kW = CAR_DB.find((car) => (car.chargeAC ?? 0) >= 7)!;
-const car6kW = CAR_DB.find((car) => car.model === 'GS9 Ultra')!;
+const carKwid = CAR_DB.find((car) => car.model === 'Kwid E-Tech')!;
+const carMG4Urban = CAR_DB.find((car) => car.model === 'MG4 Urban Comfort')!;
+const carZeekrX = CAR_DB.find((car) => car.model === 'X Flagship')!;
+const carKingGL = CAR_DB.find((car) => car.model === 'King GL')!;
+const carCorollaCrossHEV = CAR_DB.find((car) => car.model === 'Corolla Cross Hybrid')!;
+const carDolphinMiniGL = CAR_DB.find((car) => car.model === 'Dolphin Mini GL')!;
+const carDolphinPlus = CAR_DB.find((car) => car.model === 'Dolphin Plus')!;
+const carSongPlusPremium = CAR_DB.find((car) => car.model === 'Song Plus Premium')!;
+const carGS9 = CAR_DB.find((car) => car.model === 'GS9 Ultra')!;
 
-describe('selectProductsForCar', () => {
-  it('picks a 7 kW portable, a fixed wallbox and V2L for cars with 7 kW AC', () => {
-    // VIGOMOT (mais vendido) passou a ser o primeiro agora que o link ML
-    // existe — antes era o TAYNIU, fallback enquanto não havia link.
-    expect(selectProductsForCar(car7kW).map((p) => p.id)).toEqual([
+describe('selectProductsForCar — estratégia por propulsão + AC (revisão 09/12/2026)', () => {
+  it('returns nothing for HEV (sem plugue, sem box)', () => {
+    expect(powertrainOf(carCorollaCrossHEV)).toBe('HEV');
+    expect(selectProductsForCar(carCorollaCrossHEV)).toEqual([]);
+  });
+
+  it('picks the 3.5 kW portable and no wallbox for a 3.3 kW PHEV', () => {
+    expect(powertrainOf(carKingGL)).toBe('PHEV');
+    expect(carKingGL.chargeAC).toBe(3.3);
+    expect(selectProductsForCar(carKingGL).map((p) => p.id)).toEqual([
+      'mfpower-portatil-35kw',
+    ]);
+  });
+
+  it('picks the 7 kW portable, no wallbox and V2L for a 6.6 kW PHEV with V2L', () => {
+    expect(selectProductsForCar(carSongPlusPremium).map((p) => p.id)).toEqual([
       'vigomot-portatil-7kw',
-      'mfpower-wallbox-7kw',
       'v2l-evsplugs',
     ]);
   });
 
-  it('picks the 3.5 kW portable and V2L — no fixed wallbox — for cars below 7 kW AC', () => {
-    expect(car6kW.chargeAC).toBe(6);
-    expect(selectProductsForCar(car6kW).map((p) => p.id)).toEqual([
-      'mfpower-portatil-35kw',
+  it('picks the 7 kW portable and the 7.4 kW wallbox for a 7 kW BEV without V2L', () => {
+    expect(selectProductsForCar(carKwid).map((p) => p.id)).toEqual([
+      'vigomot-portatil-7kw',
+      'mfpower-wallbox-7kw',
+    ]);
+  });
+
+  it('picks the Waybox for an 11 kW BEV', () => {
+    expect(carMG4Urban.chargeAC).toBe(11);
+    expect(selectProductsForCar(carMG4Urban).map((p) => p.id)).toEqual([
+      'vigomot-portatil-7kw',
+      'enelx-waybox-t2',
       'v2l-evsplugs',
     ]);
+  });
+
+  it('picks the WEG Parking 22 kW for a 22 kW BEV', () => {
+    expect(carZeekrX.chargeAC).toBe(22);
+    expect(selectProductsForCar(carZeekrX).map((p) => p.id)).toEqual([
+      'vigomot-portatil-7kw',
+      'weg-wemob-parking-g2-22kw',
+      'v2l-evsplugs',
+    ]);
+  });
+
+  it('picks the 7 kW portable for a REEV with 6 kW AC and no wallbox', () => {
+    expect(powertrainOf(carGS9)).toBe('REEV');
+    expect(carGS9.chargeAC).toBe(6);
+    expect(selectProductsForCar(carGS9).map((p) => p.id)).toEqual([
+      'vigomot-portatil-7kw',
+    ]);
+  });
+
+  it('shows V2L only for allowlisted models — Dolphin Mini GL in, Kwid E-Tech out', () => {
+    expect(supportsV2L(carDolphinMiniGL)).toBe(true);
+    expect(supportsV2L(carKwid)).toBe(false);
+    expect(selectProductsForCar(carDolphinMiniGL).map((p) => p.id)).toContain('v2l-evsplugs');
+    expect(selectProductsForCar(carKwid).map((p) => p.id)).not.toContain('v2l-evsplugs');
+  });
+
+  it('every V2L allowlist slug maps to a real car in the catalog', () => {
+    for (const slug of V2L_SUPPORTED_MODELS) {
+      expect(findCarBySlug(slug, CAR_DB), slug).toBeDefined();
+    }
   });
 });
 
@@ -58,28 +117,26 @@ describe('selectProductsForCar — shortlist revisada (critério novo)', () => {
   });
 
   it('selects VIGOMOT, the best seller, now that its ML link is live', () => {
-    const ids = selectProductsForCar(car7kW).map((p) => p.id);
+    const ids = selectProductsForCar(carKwid).map((p) => p.id);
     expect(ids[0]).toBe('vigomot-portatil-7kw');
     expect(ids).not.toContain('bravebull-portatil-7kw');
   });
 
   it('falls back to TAYNIU (Em breve) if VIGOMOT loses its link — never Brave Bull', () => {
     PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'vigomot-portatil-7kw')!.url = '';
-    const ids = selectProductsForCar(car7kW).map((p) => p.id);
+    const ids = selectProductsForCar(carKwid).map((p) => p.id);
     expect(ids[0]).toBe('tayniu-portatil-7kw');
     expect(ids).not.toContain('bravebull-portatil-7kw');
   });
 
-  it('selects Feyree 3,5 kW for cars below 7 kW AC once it has a link, else MF Power 3,5 kW', () => {
-    expect(selectProductsForCar(car6kW).map((p) => p.id)).toEqual([
+  it('selects Feyree 3,5 kW for a 3.3 kW PHEV once it has a link, else MF Power 3,5 kW', () => {
+    expect(selectProductsForCar(carKingGL).map((p) => p.id)).toEqual([
       'mfpower-portatil-35kw',
-      'v2l-evsplugs',
     ]);
     PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'feyree-portatil-35kw')!.url =
       'https://www.amazon.com.br/dp/EXAMPLE';
-    expect(selectProductsForCar(car6kW).map((p) => p.id)).toEqual([
+    expect(selectProductsForCar(carKingGL).map((p) => p.id)).toEqual([
       'feyree-portatil-35kw',
-      'v2l-evsplugs',
     ]);
   });
 
@@ -92,6 +149,7 @@ describe('selectProductsForCar — shortlist revisada (critério novo)', () => {
     }
   });
 });
+
 
 describe('buildAffiliateUrl', () => {
   it('returns empty for placeholder products without a URL', () => {
@@ -107,26 +165,34 @@ describe('buildAffiliateUrl', () => {
 });
 
 describe('AffiliateProductBox', () => {
-  it('renders buy buttons for linked products and "Em breve" for the linkless wallbox', () => {
-    render(<AffiliateProductBox car={car7kW} placement="vehicle-page" />);
+  it('renders buy buttons for linked products and "Em breve" for the wallbox without install CTA', () => {
+    render(<AffiliateProductBox car={carDolphinPlus} placement="vehicle-page" />);
 
     expect(screen.getByText('Para carregar em casa')).toBeInTheDocument();
     expect(screen.getByText('VIGOMOT Carregador Portátil 7 kW')).toBeInTheDocument();
-    expect(screen.getByText('MF Power Wallbox 7 kW')).toBeInTheDocument();
+    expect(screen.getByText('Enel X Waybox T2 (7,2–22 kW)')).toBeInTheDocument();
     expect(screen.getByText('Plugue V2L EVSPLUGS (Tipo 2 → tomada 20 A)')).toBeInTheDocument();
-    // VIGOMOT e V2L já têm link ML; o wallbox (sem link e sem CTA de
-    // instalação neste render) continua "Em breve".
+    // VIGOMOT e V2L já têm link ML; o wallbox tem link, mas sem CTA de
+    // instalação neste render o botão de compra não aparece ("Em breve").
     expect(screen.getAllByRole('link', { name: /comprar/i })).toHaveLength(2);
     expect(screen.getAllByText('Em breve')).toHaveLength(1);
     expect(screen.queryByRole('img')).not.toBeInTheDocument();
     expect(screen.getByText(AFFILIATE_DISCLOSURE)).toBeInTheDocument();
   });
 
+  it('renders nothing for HEV (sem plugue, sem box)', () => {
+    const { container } = render(
+      <AffiliateProductBox car={carCorollaCrossHEV} placement="vehicle-page" />,
+    );
+    expect(screen.queryByText('Para carregar em casa')).not.toBeInTheDocument();
+    expect(container).toBeEmptyDOMElement();
+  });
+
   it('renders the install CTA for the fixed wallbox when the lead handler is provided', async () => {
     const onInstallRequest = vi.fn();
     const user = userEvent.setup();
     render(
-      <AffiliateProductBox car={car7kW} placement="vehicle-page" onInstallRequest={onInstallRequest} />,
+      <AffiliateProductBox car={carDolphinPlus} placement="vehicle-page" onInstallRequest={onInstallRequest} />,
     );
 
     const installCta = screen.getByRole('button', { name: /solicitar instalação do wallbox/i });
