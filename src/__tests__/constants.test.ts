@@ -320,7 +320,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
   const categories = ['carregador-portatil', 'wallbox-fixo', 'cabo', 'v2l', 'kit-porta-malas'];
 
   it('has the approved shortlist with unique ids and valid categories', () => {
-    expect(PRODUCT_AFFILIATE_LINKS).toHaveLength(12);
+    expect(PRODUCT_AFFILIATE_LINKS).toHaveLength(19);
     const ids = PRODUCT_AFFILIATE_LINKS.map((p) => p.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const product of PRODUCT_AFFILIATE_LINKS) {
@@ -340,7 +340,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
 
   it('marks fixed wallboxes so the install CTA rule can be enforced', () => {
     const wallboxes = PRODUCT_AFFILIATE_LINKS.filter((p) => p.fixedWallbox);
-    expect(wallboxes.map((p) => p.id).sort()).toEqual(['intelbras-home-74kw', 'mfpower-wallbox-7kw']);
+    expect(wallboxes.map((p) => p.id).sort()).toEqual(['intelbras-home-74kw', 'mfpower-wallbox-7kw', 'tramontina-wallbox-74kw', 'weg-wemob-wall-g2']);
     for (const wallbox of wallboxes) {
       expect(wallbox.category).toBe('wallbox-fixo');
     }
@@ -376,6 +376,45 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
     }
     expect(feyree.find((p) => p.id === 'feyree-portatil-35kw')!.priceRef).toBe('R$ 649');
     expect(feyree.find((p) => p.id === 'feyree-portatil-76kw')!.priceRef).toBe('R$ 1.600');
+  });
+
+  it('includes the seven remaining products of the revised shortlist (19 total)', () => {
+    // Shortlist revisada 09/12/2026 (critério novo: melhores e mais vendidos,
+    // independente de assistência no Brasil): VIGOMOT, Brave Bull, Intelbras
+    // Mini EVE, WEG WEMOB Wall G2 e Tramontina, mais os 2 acessórios da §6
+    // que nunca tinham entrado no código (adaptador Soprano e mini compressor
+    // USB-C). VIGOMOT e Brave Bull só têm anúncio no ML — os links deles
+    // dependem do afiliado ML (fase 2).
+    const expected: Array<{ id: string; category: string; priceRef: string; fixedWallbox: boolean }> = [
+      { id: 'vigomot-portatil-7kw', category: 'carregador-portatil', priceRef: 'R$ 478', fixedWallbox: false },
+      { id: 'bravebull-portatil-7kw', category: 'carregador-portatil', priceRef: 'R$ 508', fixedWallbox: false },
+      { id: 'intelbras-mini-eve-3kw', category: 'carregador-portatil', priceRef: 'R$ 1.740', fixedWallbox: false },
+      { id: 'weg-wemob-wall-g2', category: 'wallbox-fixo', priceRef: 'R$ 4.284', fixedWallbox: true },
+      { id: 'tramontina-wallbox-74kw', category: 'wallbox-fixo', priceRef: 'R$ 3.800', fixedWallbox: true },
+      { id: 'adaptador-soprano-16a', category: 'cabo', priceRef: 'R$ 115', fixedWallbox: false },
+      { id: 'mini-compressor-usbc', category: 'kit-porta-malas', priceRef: 'R$ 70', fixedWallbox: false },
+    ];
+    for (const { id, category, priceRef, fixedWallbox } of expected) {
+      const product = PRODUCT_AFFILIATE_LINKS.find((p) => p.id === id);
+      expect(product, `falta o produto ${id}`).toBeDefined();
+      expect(product!.category).toBe(category);
+      expect(product!.priceRef).toBe(priceRef);
+      expect(product!.priceRefDate).toBe('09/12/2026');
+      expect(product!.fixedWallbox).toBe(fixedWallbox);
+      expect(product!.url).toBe('');
+      expect(product!.imageUrl).toBe('');
+      expect(product!.note.length, `${id}: sem nota`).toBeGreaterThan(0);
+    }
+    expect(PRODUCT_AFFILIATE_LINKS).toHaveLength(19);
+    const vigomot = PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'vigomot-portatil-7kw')!;
+    expect(vigomot.note).toContain('mais vendido');
+    expect(vigomot.note).toContain('tomada 20 A');
+  });
+
+  it('updates the VEDO price reference to the revised shortlist value', () => {
+    // Shortlist revisada §9.3: R$ 1.280 (avaliação original) → R$ 1.100
+    // (página da Amazon, captura antiga) — reconfirmar ao vivo na sessão de links.
+    expect(PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'vedo-portatil-76kw')!.priceRef).toBe('R$ 1.100');
   });
 
   it('has the approved affiliate disclosure text', () => {

@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import AffiliateProductBox, {
   AffiliateProductItem,
+  FE_YR_EE_IDS,
   buildAffiliateUrl,
   selectProductsForCar,
 } from '../AffiliateProductBox';
@@ -41,6 +42,56 @@ describe('selectProductsForCar', () => {
       'mfpower-portatil-35kw',
       'v2l-evsplugs',
     ]);
+  });
+});
+
+describe('selectProductsForCar — shortlist revisada (critério novo)', () => {
+  // Os produtos são placeholders (url === '') até os links existirem; os
+  // testes abaixo simulam links gerados mutando a constante e restaurando.
+  const urlsBefore = new Map(PRODUCT_AFFILIATE_LINKS.map((p) => [p.id, p.url]));
+  afterEach(() => {
+    for (const product of PRODUCT_AFFILIATE_LINKS) {
+      product.url = urlsBefore.get(product.id) ?? '';
+    }
+  });
+
+  it('never selects an ML-only portable (VIGOMOT/Brave Bull) while it has no link', () => {
+    const ids = selectProductsForCar(car7kW).map((p) => p.id);
+    expect(ids).not.toContain('vigomot-portatil-7kw');
+    expect(ids).not.toContain('bravebull-portatil-7kw');
+    expect(ids[0]).toBe('tayniu-portatil-7kw');
+  });
+
+  it('selects VIGOMOT, the best seller, once its ML link exists', () => {
+    PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'vigomot-portatil-7kw')!.url =
+      'https://mercadolivre.com.br/EXAMPLE';
+    expect(selectProductsForCar(car7kW).map((p) => p.id)).toEqual([
+      'vigomot-portatil-7kw',
+      'mfpower-wallbox-7kw',
+      'v2l-evsplugs',
+    ]);
+  });
+
+  it('selects Feyree 3,5 kW for cars below 7 kW AC once it has a link, else MF Power 3,5 kW', () => {
+    expect(selectProductsForCar(car6kW).map((p) => p.id)).toEqual([
+      'mfpower-portatil-35kw',
+      'v2l-evsplugs',
+    ]);
+    PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'feyree-portatil-35kw')!.url =
+      'https://www.amazon.com.br/dp/EXAMPLE';
+    expect(selectProductsForCar(car6kW).map((p) => p.id)).toEqual([
+      'feyree-portatil-35kw',
+      'v2l-evsplugs',
+    ]);
+  });
+
+  it('never shows two labels of the Fe-yr-ee family together in one box', () => {
+    // Feyree, VEDO/KINGSTER são o mesmo hardware OEM (shortlist revisada §2).
+    for (const car of CAR_DB) {
+      const selected = selectProductsForCar(car).map((p) => p.id);
+      const family = selected.filter((id) => FE_YR_EE_IDS.includes(id));
+      expect(family.length, `${car.brand} ${car.model}: ${family.join(', ')}`).toBeLessThanOrEqual(1);
+    }
   });
 });
 

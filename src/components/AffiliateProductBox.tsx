@@ -22,15 +22,37 @@ export function buildAffiliateUrl(product: ProductAffiliateLink): string {
   return `${product.url}${separator}${AFFILIATE_UTM}&utm_content=${encodeURIComponent(product.id)}`;
 }
 
+/**
+ * Família Fe-yr-ee (Feyree, VEDO/KINGSTER): mesmo hardware OEM sob rótulos
+ * diferentes — o box mostra no máximo um deles por modelo (shortlist
+ * revisada §2). A seleção abaixo nunca coloca dois deles juntos: cada faixa
+ * de AC tem um único slot de portátil, com lista de prioridade própria.
+ */
+export const FE_YR_EE_IDS = ['feyree-portatil-35kw', 'feyree-portatil-76kw', 'vedo-portatil-76kw'];
+
+/** Primeiro da lista de prioridade que já tem link de afiliado. */
+function firstWithUrl(ids: string[]): ProductAffiliateLink | undefined {
+  return ids
+    .map((id) => PRODUCT_AFFILIATE_LINKS.find((product) => product.id === id))
+    .find((product): product is ProductAffiliateLink => Boolean(product?.url));
+}
+
 /** 2–3 produtos para a ficha do veículo, conforme o carregador AC onboard. */
 export function selectProductsForCar(car: Car): ProductAffiliateLink[] {
   const byId = (id: string) =>
     PRODUCT_AFFILIATE_LINKS.find((product) => product.id === id);
+  const ac = car.chargeAC ?? 0;
+  // Portátil 7 kW: o mais vendido (VIGOMOT, só no ML) quando já tiver link;
+  // antes disso, o TAYNIU (Amazon). Sem link em nenhum dos dois, exibe o
+  // TAYNIU como "Em breve" — o box nunca fica vazio antes dos links existirem.
+  // Portátil de entrada: Feyree 3,5 kW quando tiver link, senão MF Power 3,5 kW.
   const portable =
-    (car.chargeAC ?? 0) >= 7
-      ? byId('tayniu-portatil-7kw')
-      : byId('mfpower-portatil-35kw');
-  const wallbox = (car.chargeAC ?? 0) >= 7 ? byId('mfpower-wallbox-7kw') : undefined;
+    ac >= 7
+      ? firstWithUrl(['vigomot-portatil-7kw', 'tayniu-portatil-7kw']) ??
+        byId('tayniu-portatil-7kw')
+      : firstWithUrl(['feyree-portatil-35kw', 'mfpower-portatil-35kw']) ??
+        byId('mfpower-portatil-35kw');
+  const wallbox = ac >= 7 ? byId('mfpower-wallbox-7kw') : undefined;
   const v2l = byId('v2l-evsplugs');
   return [portable, wallbox, v2l].filter(
     (product): product is ProductAffiliateLink => product !== undefined,
