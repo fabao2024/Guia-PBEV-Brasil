@@ -28,7 +28,7 @@ const SavingsSimulatorModal = lazy(() => import('./components/SavingsSimulatorMo
 const ChargingMapModal = lazy(() => import('./components/ChargingMapModal').then(m => ({ default: m.ChargingMapModal })));
 const RoutePlannerModal = lazy(() => import('./components/RoutePlannerModal').then(m => ({ default: m.RoutePlannerModal })));
 import { isLeadCapturePath, LEAD_CAPTURE_ENABLED } from './config/leadCapture';
-import { Zap, Printer, Search, SlidersHorizontal, X, Heart, BarChart2, Lightbulb, XCircle, MapPin, Route as RouteIcon, ArrowDownUp } from 'lucide-react';
+import { Zap, Printer, Search, SlidersHorizontal, X, Heart, BarChart2, Lightbulb, XCircle, MapPin, Route as RouteIcon, ArrowDownUp, PlugZap } from 'lucide-react';
 import { useCarFilter } from './hooks/useCarFilter';
 import { useFavorites } from './hooks/useFavorites';
 import { useCompare } from './hooks/useCompare';
@@ -323,7 +323,7 @@ export default function App() {
                 title="Acessórios para carro elétrico — carregadores, cabos e V2L"
               >
                 <span aria-hidden="true">🔌</span>
-                <span className="hidden xl:inline">Acessórios</span>
+                <span className="hidden md:inline">Acessórios</span>
               </a>
               <div className="w-px h-5 bg-white/10" />
               <a
@@ -434,8 +434,8 @@ export default function App() {
         {/* MAIN CONTENT */}
         <main className="flex-1 min-w-0 overflow-y-auto p-4 md:p-8 scroll-smooth relative w-full pb-36">
 
-          {/* Mobile Action Row: Filter + Simulator + Mapa */}
-          <div className="md:hidden sticky top-0 z-30 grid grid-cols-2 sm:grid-cols-4 gap-2 -mx-4 px-4 py-2 mb-2 bg-[#0a0a0a] border-b border-white/5">
+          {/* Mobile Action Row: Filter + Simulator + Mapa + Acessórios */}
+          <div className="md:hidden sticky top-0 z-30 grid grid-cols-2 sm:grid-cols-5 gap-2 -mx-4 px-4 py-2 mb-2 bg-[#0a0a0a] border-b border-white/5">
             <button
               onClick={() => setIsSidebarOpen(true)}
               className="min-w-0 min-h-11 bg-[#0e0f1a]/95 backdrop-blur-xl border border-white/10 text-white font-bold py-3 rounded-xl shadow-lg flex items-center justify-center gap-2 hover:bg-[#1a1a1a] active:scale-95 transition-all"
@@ -466,6 +466,14 @@ export default function App() {
               <MapPin className="w-4 h-4" />
               <span className="text-[11px] uppercase tracking-wide font-black">{t('chargingMap.mapBtn')}</span>
             </button>
+            <a
+              href="/acessorios"
+              className="col-span-2 sm:col-span-1 min-w-0 min-h-11 bg-[#00e5a0]/10 border border-[#00e5a0]/30 text-[#00e5a0] font-black py-3 px-3 rounded-xl shadow-lg flex items-center justify-center gap-1.5 hover:bg-[#00e5a0]/20 active:scale-95 transition-all whitespace-nowrap"
+              title="Acessórios para carro elétrico — carregadores, cabos e V2L"
+            >
+              <PlugZap className="w-4 h-4" />
+              <span className="text-[11px] uppercase tracking-wide font-black">Acessórios</span>
+            </a>
           </div>
 
           {/* Dashboard stats strip + partners CTA */}
@@ -501,6 +509,22 @@ export default function App() {
               <div className="text-[9px] sm:text-[10px] uppercase tracking-[0.18em] text-[#37f29b]/50 font-semibold mt-1 truncate group-hover:text-[#37f29b]/80 transition-colors">Seja um parceiro</div>
             </a>
           </div>
+
+          {/* Accessories CTA — catálogo de afiliados */}
+          <a
+            href="/acessorios"
+            className="mb-4 flex items-center gap-3 rounded-xl border border-[#00e5a0]/30 bg-[#00e5a0]/8 hover:bg-[#00e5a0]/15 hover:border-[#00e5a0]/50 backdrop-blur-sm px-4 py-3 transition-all group no-underline"
+            title="Acessórios para carro elétrico — carregadores, cabos e V2L"
+          >
+            <span className="shrink-0 flex items-center justify-center w-10 h-10 rounded-xl bg-[#00e5a0]/15 text-[#00e5a0]">
+              <PlugZap className="w-5 h-5" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-sm font-bold text-white leading-snug">Acessórios para carro elétrico</span>
+              <span className="block text-xs text-white/50 leading-snug mt-0.5">Carregadores, cabos, V2L e kit porta-malas — curadoria do Guia PBEV</span>
+            </span>
+            <span className="shrink-0 text-xs font-black uppercase tracking-wide text-[#00e5a0] group-hover:translate-x-0.5 transition-transform">Ver →</span>
+          </a>
 
           <DataEvidence />
 
@@ -756,6 +780,14 @@ export default function App() {
                 title="Programa de parceiros do Guia PBEV"
               >
                 Parceiros
+              </a>
+              <span className="text-[#222222]">·</span>
+              <a
+                href="/acessorios"
+                className="text-[#333333] hover:text-[#00e5a0] transition-colors"
+                title="Acessórios para carro elétrico — carregadores, cabos e V2L"
+              >
+                Acessórios
               </a>
               <span className="text-[#222222]">·</span>
               <a

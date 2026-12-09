@@ -42,6 +42,7 @@
   "header": {
     "moreOptions": "Mais opções",
     "partners": "Programa de parceiros",
+    "accessories": "Acessórios",
     "suggestGithub": "Sugerir EV pelo GitHub",
     "suggestChat": "Sugerir EV pelo Consultor IA",
     "titleSuffix": "Brasil",
@@ -696,6 +697,7 @@
     "from": "a partir de",
     "buyNow": "Comprar",
     "comingSoon": "Em breve",
+    "viewAll": "Ver todos os acessórios",
     "catPortable": "Carregadores portáteis",
     "catWallbox": "Wallbox fixo",
     "catCable": "Cabos e extensores",

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { PlugZap, ArrowUpRight, Wrench } from 'lucide-react';
+import { PlugZap, ArrowUpRight, ArrowRight, Wrench } from 'lucide-react';
+import AffiliateProductFigure from './AffiliateProductFigure';
 import type { Car } from '../types';
 import { powertrainOf } from '../types';
 import { toSlug } from '../utils/slug';
@@ -188,12 +189,15 @@ interface AffiliateProductItemProps {
   vehicle: string;
   placement: AffiliatePlacement;
   onInstallRequest?: () => void;
+  /** Miniatura 72×72 no box; visual maior na página /acessorios. */
+  figureSize?: 'thumb' | 'large';
 }
 
 /**
  * Um item da shortlist de afiliados. Sem botão de compra enquanto url === ''.
  * Foto do produto (imageUrl, imagem do SiteStripe da Amazon) quando houver;
- * sem ela, o layout só-texto é mantido — nenhum <img> é renderizado.
+ * sem ela, a figura ilustrativa inline (AffiliateProductFigure) — nunca só
+ * texto e nunca foto de vendedor/fabricante sem autorização.
  * Wallbox fixo SEMPRE acompanha o CTA de instalação — nunca o link sozinho.
  */
 export function AffiliateProductItem({
@@ -201,6 +205,7 @@ export function AffiliateProductItem({
   vehicle,
   placement,
   onInstallRequest,
+  figureSize = 'thumb',
 }: AffiliateProductItemProps) {
   const { t } = useTranslation();
   const buyUrl = buildAffiliateUrl(product);
@@ -208,6 +213,10 @@ export function AffiliateProductItem({
   // Regra aprovada: sem CTA de instalação disponível, o wallbox fixo não
   // exibe nem o botão de compra.
   const showBuyButton = Boolean(buyUrl) && (!product.fixedWallbox || canShowInstallCta);
+  const figureClass =
+    figureSize === 'large'
+      ? 'w-[104px] h-[104px] shrink-0 rounded-lg'
+      : 'w-[72px] h-[72px] shrink-0 rounded-lg';
 
   return (
     <div
@@ -220,11 +229,13 @@ export function AffiliateProductItem({
             src={product.imageUrl}
             alt={product.name}
             loading="lazy"
-            width={72}
-            height={72}
-            className="w-[72px] h-[72px] shrink-0 rounded-lg object-contain bg-white"
+            width={figureSize === 'large' ? 104 : 72}
+            height={figureSize === 'large' ? 104 : 72}
+            className={`${figureClass} object-contain bg-white`}
           />
-        ) : null}
+        ) : (
+          <AffiliateProductFigure product={product} className={figureClass} />
+        )}
         <div className="flex min-w-0 flex-1 flex-col gap-2">
           <div className="flex items-start justify-between gap-2">
             <p className="text-sm font-semibold text-white leading-snug m-0">{product.name}</p>
@@ -347,6 +358,18 @@ export default function AffiliateProductBox({
           onInstallRequest={onInstallRequest}
         />
       ))}
+      {/*
+        Âncora simples (não <Link>): o box também é renderizado dentro do
+        CarDetailsModal, que é testado sem contexto de Router.
+      */}
+      <a
+        href="/acessorios"
+        className="flex items-center justify-center gap-1.5 text-xs font-bold no-underline hover:brightness-125 transition-all"
+        style={{ color: '#00e5a0' }}
+      >
+        {t('accessories.viewAll', 'Ver todos os acessórios')}
+        <ArrowRight className="w-3.5 h-3.5" />
+      </a>
       <p className="text-center text-[11px] leading-relaxed m-0" style={{ color: 'rgba(255,255,255,0.35)' }}>
         {t('details.affiliateDisclosure', AFFILIATE_DISCLOSURE)}
       </p>

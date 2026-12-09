@@ -105,6 +105,7 @@ export default function AccessoriesPage() {
                       product={product}
                       vehicle="none"
                       placement="accessories"
+                      figureSize="large"
                     />
                   ))}
                 </div>

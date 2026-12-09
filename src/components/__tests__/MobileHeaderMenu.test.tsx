@@ -10,6 +10,7 @@ it('preserves partner/language/suggestion access in a dismissible secondary menu
   fireEvent.click(toggle);
   expect(toggle).toHaveAttribute('aria-expanded', 'true');
   expect(screen.getByRole('link', { name: 'Programa de parceiros' })).toHaveAttribute('href', '/parceiros/');
+  expect(screen.getByRole('link', { name: 'Acessórios' })).toHaveAttribute('href', '/acessorios');
   expect(screen.getByRole('link', { name: 'Sugerir EV pelo GitHub' })).toHaveAttribute('href', expect.stringContaining('template=sugestao-ev.yml'));
   expect(screen.getByTitle('Switch to English')).toBeInTheDocument();
   fireEvent.keyDown(document, { key: 'Escape' });
