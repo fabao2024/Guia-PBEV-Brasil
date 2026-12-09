@@ -15,6 +15,7 @@ import { resolveCarImageUrl } from '../utils/imageUrl';
 import { getCarUrl } from '../utils/slug';
 import { hasDimensions, dimensionProperties } from '../utils/dimensions';
 import DimensionsSpec from './DimensionsSpec';
+import AffiliateProductBox from './AffiliateProductBox';
 import DataEvidence from './DataEvidence';
 import MotorPowerDetails from './MotorPowerDetails';
 import { powerLabelKey, powerProperties } from '../utils/power';
@@ -741,6 +742,7 @@ export default function CarDetailsModal({ car, onClose, isSelectedForCompare, on
                             <span>{t('details.insuranceBtn')}</span>
                             <ArrowUpRight className="w-3.5 h-3.5 opacity-60" />
                         </a>
+                        <AffiliateProductBox car={car} placement="vehicle-page" onInstallRequest={onLeadRequest} />
                     </div>
                 </div>
             </div>

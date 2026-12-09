@@ -144,6 +144,9 @@
     "notASeller": "We are a research catalog. We don't sell cars — you will be redirected to the manufacturer's official website.",
     "insuranceBtn": "Get EV Insurance Quote",
     "insuranceTip": "Insurance with exclusive benefits for electric vehicles",
+    "chargingBoxTitle": "Charging at home",
+    "affiliateDisclosure": "Affiliate links: if you buy through this link, Guia PBEV may earn a commission, at no extra cost to you.",
+    "installCta": "Request wallbox installation",
     "features": {
       "urban": [
         "Infotainment with CarPlay/Android Auto",
@@ -686,5 +689,17 @@
     "limitsPrices": "Prices and rates are indicative and vary by region, utility and dealership.",
     "limitsTaxes": "IPVA rates and exemptions change every year; confirm with your state's Sefaz.",
     "limitsNotAdvice": "Estimates do not constitute purchase or investment advice."
+  },
+  "accessories": {
+    "title": "EV accessories",
+    "subtitle": "Chargers, cables and gear we recommend for your EV — curated by Guia PBEV.",
+    "from": "from",
+    "buyNow": "Buy now",
+    "comingSoon": "Coming soon",
+    "catPortable": "Portable chargers",
+    "catWallbox": "Fixed wallbox",
+    "catCable": "Cables and extensions",
+    "catV2l": "V2L — power from your car",
+    "catKit": "Trunk kit"
   }
 }

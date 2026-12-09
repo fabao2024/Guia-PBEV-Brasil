@@ -1,4 +1,4 @@
-import { BRAND_URLS, CAR_DB, isCarNew } from '../constants';
+import { BRAND_URLS, CAR_DB, isCarNew, AFFILIATE_DISCLOSURE, PRODUCT_AFFILIATE_LINKS } from '../constants';
 import type { Car } from '../types';
 import { ALL_POWERTRAINS, DEFAULT_MIN_RANGE } from '../types';
 
@@ -313,5 +313,48 @@ describe('CAR_DB data integrity', () => {
         expect(car.img, `${car.model}: img com URL morta conhecida`).not.toContain('1678122393858');
       }
     });
+  });
+});
+
+describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
+  const categories = ['carregador-portatil', 'wallbox-fixo', 'cabo', 'v2l', 'kit-porta-malas'];
+
+  it('has the approved shortlist with unique ids and valid categories', () => {
+    expect(PRODUCT_AFFILIATE_LINKS).toHaveLength(10);
+    const ids = PRODUCT_AFFILIATE_LINKS.map((p) => p.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const product of PRODUCT_AFFILIATE_LINKS) {
+      expect(categories, `${product.id}: categoria inválida`).toContain(product.category);
+      expect(product.name.length, `${product.id}: sem nome`).toBeGreaterThan(0);
+      expect(product.note.length, `${product.id}: sem nota`).toBeGreaterThan(0);
+    }
+  });
+
+  it('has price reference and date for every product', () => {
+    for (const product of PRODUCT_AFFILIATE_LINKS) {
+      expect(product.priceRef, `${product.id}: sem preço de referência`).toMatch(/^R\$ /);
+      expect(product.priceRefDate, `${product.id}: sem data da referência`).toBe('09/12/2026');
+      expect(typeof product.url).toBe('string');
+    }
+  });
+
+  it('marks fixed wallboxes so the install CTA rule can be enforced', () => {
+    const wallboxes = PRODUCT_AFFILIATE_LINKS.filter((p) => p.fixedWallbox);
+    expect(wallboxes.map((p) => p.id).sort()).toEqual(['intelbras-home-74kw', 'mfpower-wallbox-7kw']);
+    for (const wallbox of wallboxes) {
+      expect(wallbox.category).toBe('wallbox-fixo');
+    }
+  });
+
+  it('keeps buy URLs as empty placeholders until Amazon links are generated', () => {
+    // Regra de renderização: url === '' => sem botão de compra.
+    for (const product of PRODUCT_AFFILIATE_LINKS) {
+      expect(product.url, `${product.id}: URL deveria ser placeholder vazio`).toBe('');
+    }
+  });
+
+  it('has the approved affiliate disclosure text', () => {
+    expect(AFFILIATE_DISCLOSURE).toContain('Links de afiliado');
+    expect(AFFILIATE_DISCLOSURE).toContain('sem custo extra para você');
   });
 });

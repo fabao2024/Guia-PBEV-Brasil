@@ -19,6 +19,12 @@ const routes = [
     description: 'Fontes de dados e fórmulas do Guia PBEV: PBEV/INMETRO, tarifas ANEEL, preços ANP, IPVA estadual, TCO de 4 anos e estimativas do planejador de rota.',
     canonicalUrl: 'https://guiapbev.cloud/metodologia/',
   },
+  {
+    path: 'acessorios',
+    title: 'Acessórios para carro elétrico | Guia PBEV Brasil',
+    description: 'Carregadores portáteis e wallbox, cabos Tipo 2, V2L e kit porta-malas recomendados pelo Guia PBEV para o seu carro elétrico.',
+    canonicalUrl: 'https://guiapbev.cloud/acessorios/',
+  },
   ...(leadCaptureEnabled ? [{ path: 'interesse' }] : []),
 ];
 

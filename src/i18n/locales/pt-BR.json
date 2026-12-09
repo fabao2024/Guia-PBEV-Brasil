@@ -144,6 +144,9 @@
     "notASeller": "Somos um catálogo de consulta. Não vendemos carros — você será redirecionado ao site oficial da montadora.",
     "insuranceBtn": "Cotar seguro EV",
     "insuranceTip": "Seguros com benefícios exclusivos para elétricos",
+    "chargingBoxTitle": "Para carregar em casa",
+    "affiliateDisclosure": "Links de afiliado: se você comprar por este link, o Guia PBEV pode receber uma comissão, sem custo extra para você.",
+    "installCta": "Solicitar instalação do wallbox",
     "features": {
       "urban": [
         "Multimídia com CarPlay/Android Auto",
@@ -686,5 +689,17 @@
     "limitsPrices": "Preços e tarifas são indicativos e variam por região, distribuidora e concessionária.",
     "limitsTaxes": "Alíquotas de IPVA e isenções mudam todo ano; confirme na Sefaz do seu estado.",
     "limitsNotAdvice": "As estimativas não constituem recomendação de compra ou investimento."
+  },
+  "accessories": {
+    "title": "Acessórios para carro elétrico",
+    "subtitle": "Carregadores, cabos e equipamentos que recomendamos para o seu elétrico — curadoria do Guia PBEV.",
+    "from": "a partir de",
+    "buyNow": "Comprar",
+    "comingSoon": "Em breve",
+    "catPortable": "Carregadores portáteis",
+    "catWallbox": "Wallbox fixo",
+    "catCable": "Cabos e extensores",
+    "catV2l": "V2L — energia do carro",
+    "catKit": "Kit porta-malas"
   }
 }
