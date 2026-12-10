@@ -37,7 +37,7 @@ export function buildAffiliateUrl(product: ProductAffiliateLink): string {
  * revisada §2). A seleção abaixo nunca coloca dois deles juntos: cada faixa
  * de AC tem um único slot de portátil, com lista de prioridade própria.
  */
-export const FE_YR_EE_IDS = ['feyree-portatil-35kw', 'feyree-portatil-76kw', 'vedo-portatil-76kw'];
+export const FE_YR_EE_IDS = ['vedo-portatil-35kw', 'feyree-portatil-76kw', 'vedo-portatil-76kw'];
 
 /**
  * Modelos com suporte a V2L (Vehicle-to-Load), por slug (toSlug de
@@ -147,12 +147,13 @@ export function selectProductsForCar(car: Car): ProductAffiliateLink[] {
   // Portátil 7 kW: o mais vendido (VIGOMOT, só no ML) quando já tiver link;
   // antes disso, o TAYNIU (Amazon). Sem link em nenhum dos dois, exibe o
   // TAYNIU como "Em breve" — o box nunca fica vazio antes dos links existirem.
-  // Portátil de entrada: Feyree 3,5 kW quando tiver link, senão MF Power 3,5 kW.
+  // Portátil de entrada: VEDO 3,5 kW quando tiver link (decisão de Fabio
+  // em 10/12/2026 — substitui a Feyree 3,5 kW), senão MF Power 3,5 kW.
   const portable7kw =
     firstWithUrl(['vigomot-portatil-7kw', 'tayniu-portatil-7kw']) ??
     byId('tayniu-portatil-7kw');
   const portable35kw =
-    firstWithUrl(['feyree-portatil-35kw', 'mfpower-portatil-35kw']) ??
+    firstWithUrl(['vedo-portatil-35kw', 'mfpower-portatil-35kw']) ??
     byId('mfpower-portatil-35kw');
 
   let portable: ProductAffiliateLink | undefined;

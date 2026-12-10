@@ -383,44 +383,38 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
     }
   });
 
-  it('keeps buy URLs as empty placeholders for the 5 Amazon-only products still without a link', () => {
+  it('keeps buy URL as empty placeholder for the 1 Amazon-only product still without a link', () => {
     // Loja da Amazon bloqueada no navegador em 09/12/2026 — links pendentes.
     // Regra de renderização: url === '' => sem botão de compra.
-    // TAYNIU: link gerado por Fabio no Chrome dele em 10/12/2026
-    // (SiteStripe, tag guiapbevbrasi-20) e verificado — ver link abaixo.
-    const amazonOnly = [
-      'vedo-portatil-76kw',
-      'mfpower-portatil-35kw',
-      'feyree-portatil-35kw',
-      'feyree-portatil-76kw',
-      'mfpower-wallbox-7kw',
-    ];
-    for (const id of amazonOnly) {
-      const product = PRODUCT_AFFILIATE_LINKS.find((p) => p.id === id)!;
-      expect(product.url, `${id}: URL deveria ser placeholder vazio`).toBe('');
+    // Links Amazon gerados por Fabio no Chrome dele em 10/12/2026
+    // (SiteStripe, tag guiapbevbrasi-20) e verificados — ver links abaixo.
+    // Falta só o MF Power portátil 3,5 kW (sem ASIN capturado).
+    const amazonLinks: Record<string, string> = {
+      'tayniu-portatil-7kw': 'https://link.amazon/B02axF7IC',
+      'vedo-portatil-76kw': 'https://link.amazon/B0ajcmq9Q',
+      'vedo-portatil-35kw': 'https://link.amazon/B03NZ1B7L',
+      'feyree-portatil-76kw': 'https://link.amazon/B07iifYQO',
+      'mfpower-wallbox-7kw': 'https://link.amazon/B06gueoDI',
+    };
+    for (const [id, url] of Object.entries(amazonLinks)) {
+      expect(PRODUCT_AFFILIATE_LINKS.find((p) => p.id === id)!.url, `${id}: link Amazon`).toBe(url);
     }
-    expect(PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'tayniu-portatil-7kw')!.url).toBe(
-      'https://link.amazon/B02axF7IC',
-    );
-    expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.url !== '')).toHaveLength(17);
+    expect(PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'mfpower-portatil-35kw')!.url).toBe('');
+    expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.url !== '')).toHaveLength(21);
   });
 
-  it('uses real listing photos for the 16 ML-linked products plus TAYNIU (Amazon), SVG fallback for the 5 remaining Amazon-only', () => {
+  it('uses real listing photos for the 16 ML-linked products plus the 5 Amazon-linked, SVG fallback for the 1 remaining Amazon-only', () => {
     // Decisão de Fabio em 09/12/2026: "Usa foto real dos disponíveis pelo ML".
     // Fotos baixadas do anúncio do Mercado Livre em 09/12/2026 e servidas
     // de public/images/affiliates/. A foto real (imageUrl) vence a figura SVG;
-    // imageUrl vazio => figura SVG (os só-Amazon sem foto).
+    // imageUrl vazio => figura SVG (o só-Amazon sem foto).
     // Decisão de Fabio em 10/12/2026: foto do anúncio hospedada no site também
     // para os só-Amazon — a SiteStripe atual só gera link de texto (a opção de
-    // imagem foi removida no novo desenho da barra). TAYNIU: foto principal do
-    // anúncio Amazon (ASIN B0DTP9TZ8S), baixada em 10/12/2026.
-    const amazonOnly = new Set([
-      'vedo-portatil-76kw',
-      'mfpower-portatil-35kw',
-      'feyree-portatil-35kw',
-      'feyree-portatil-76kw',
-      'mfpower-wallbox-7kw',
-    ]);
+    // imagem foi removida no novo desenho da barra). Fotos principais dos
+    // anúncios Amazon, baixadas em 10/12/2026: TAYNIU (ASIN B0DTP9TZ8S),
+    // VEDO 7,6 kW (B0FGJMZSMZ), VEDO 3,5 kW (B0HFSFG972), Feyree 7,6 kW
+    // (B0H4PYNWK8) e MF Power Wallbox (B0GMYCJNKZ).
+    const amazonOnly = new Set(['mfpower-portatil-35kw']);
     for (const product of PRODUCT_AFFILIATE_LINKS) {
       expect(typeof product.imageUrl, `${product.id}: imageUrl deve ser string`).toBe('string');
       if (amazonOnly.has(product.id)) {
@@ -429,24 +423,28 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
         expect(product.imageUrl, `${product.id}: foto real do anúncio`).toBe(`/images/affiliates/${product.id}.jpg`);
       }
     }
-    expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.imageUrl !== '')).toHaveLength(17);
+    expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.imageUrl !== '')).toHaveLength(21);
   });
 
-  it('includes the two Feyree portables with the seller-support notice', () => {
+  it('includes the remaining Feyree portable (7,6 kW) with the seller-support notice', () => {
     // Decisão de Fabio em 09/12/2026: marca importada sem assistência
     // local clara — a nota informa o suporte via vendedor e deve ficar
     // visível na página (a nota é exibida no card do produto).
+    // A Feyree 3,5 kW saiu da shortlist em 10/12/2026 (decisão de Fabio:
+    // troca pela VEDO 3,5 kW — o link enviado para a Feyree resolvia
+    // para o VEDO, ASIN B0HFSFG972).
     const feyree = PRODUCT_AFFILIATE_LINKS.filter((p) => p.id.startsWith('feyree-'));
-    expect(feyree.map((p) => p.id).sort()).toEqual(['feyree-portatil-35kw', 'feyree-portatil-76kw']);
+    expect(feyree.map((p) => p.id).sort()).toEqual(['feyree-portatil-76kw']);
     for (const product of feyree) {
       expect(product.category).toBe('carregador-portatil');
       expect(product.fixedWallbox).toBe(false);
-      expect(product.url).toBe('');
-      expect(product.imageUrl).toBe('');
       expect(product.note).toContain('suporte via vendedor');
     }
-    expect(feyree.find((p) => p.id === 'feyree-portatil-35kw')!.priceRef).toBe('R$ 649');
-    expect(feyree.find((p) => p.id === 'feyree-portatil-76kw')!.priceRef).toBe('R$ 1.600');
+    const feyree76 = feyree.find((p) => p.id === 'feyree-portatil-76kw')!;
+    expect(feyree76.priceRef).toBe('R$ 772');
+    expect(feyree76.priceRefDate).toBe('10/12/2026');
+    expect(feyree76.url).toBe('https://link.amazon/B07iifYQO');
+    expect(feyree76.imageUrl).toBe('/images/affiliates/feyree-portatil-76kw.jpg');
   });
 
   it('includes the seven remaining products of the revised shortlist (22 total)', () => {
@@ -481,10 +479,12 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
     expect(vigomot.note).toContain('tomada 20 A');
   });
 
-  it('updates the VEDO price reference to the revised shortlist value', () => {
+  it('updates the VEDO price reference to the live Amazon price', () => {
     // Shortlist revisada §9.3: R$ 1.280 (avaliação original) → R$ 1.100
-    // (página da Amazon, captura antiga) — reconfirmar ao vivo na sessão de links.
-    expect(PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'vedo-portatil-76kw')!.priceRef).toBe('R$ 1.100');
+    // (página da Amazon, captura antiga) → R$ 1.370, preço ao vivo
+    // conferido na página da Amazon em 10/12/2026 (R$ 1.369,96).
+    expect(PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'vedo-portatil-76kw')!.priceRef).toBe('R$ 1.370');
+    expect(PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'vedo-portatil-76kw')!.priceRefDate).toBe('10/12/2026');
   });
 
   it('includes the four 11/22 kW wallboxes with ML links and the three-phase warning', () => {
