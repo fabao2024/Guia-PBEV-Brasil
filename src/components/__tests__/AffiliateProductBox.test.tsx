@@ -131,13 +131,13 @@ describe('selectProductsForCar — shortlist revisada (critério novo)', () => {
     expect(ids).not.toContain('bravebull-portatil-7kw');
   });
 
-  it('selects VEDO 3,5 kW for a 3.3 kW PHEV once it has a link, else MF Power 3,5 kW', () => {
-    PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'vedo-portatil-35kw')!.url = '';
+  it('selects VEDO 3,5 kW for a 3.3 kW PHEV, falling back to it as Em breve if it loses its link', () => {
+    // MF Power 3,5 kW saiu da shortlist em 10/12/2026 (decisão de Fabio:
+    // sem link Amazon) — o VEDO 3,5 kW é o único portátil de entrada.
     expect(selectProductsForCar(carKingGL).map((p) => p.id)).toEqual([
-      'mfpower-portatil-35kw',
+      'vedo-portatil-35kw',
     ]);
-    PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'vedo-portatil-35kw')!.url =
-      'https://www.amazon.com.br/dp/EXAMPLE';
+    PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'vedo-portatil-35kw')!.url = '';
     expect(selectProductsForCar(carKingGL).map((p) => p.id)).toEqual([
       'vedo-portatil-35kw',
     ]);
@@ -156,9 +156,10 @@ describe('selectProductsForCar — shortlist revisada (critério novo)', () => {
 
 describe('buildAffiliateUrl', () => {
   it('returns empty for placeholder products without a URL', () => {
-    // TAYNIU e VEDO 7,6 kW ganharam link Amazon em 10/12/2026 — usar o
-    // MF Power portátil 3,5 kW, o único sem link, como placeholder.
-    const placeholder = PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'mfpower-portatil-35kw')!;
+    // Nenhum produto do catálogo ficou sem link após a remoção do MF Power
+    // portátil 3,5 kW (decisão de Fabio em 10/12/2026) — usar um objeto
+    // sintético com url vazia.
+    const placeholder: ProductAffiliateLink = { ...PRODUCT_AFFILIATE_LINKS[0], url: '' };
     expect(buildAffiliateUrl(placeholder)).toBe('');
   });
 
@@ -282,14 +283,18 @@ describe('AffiliateProductItem', () => {
   });
 
   it('renders the figure (not a photo) when imageUrl is empty, even with a buy link', () => {
-    // VEDO 7,6 kW ganhou foto real em 10/12/2026 — usar o MF Power
-    // portátil 3,5 kW, o único sem imageUrl, como caso "sem foto + com link".
-    const product = withUrl('mfpower-portatil-35kw', 'https://www.amazon.com.br/dp/EXAMPLE');
+    // Todos os produtos do catálogo têm foto real desde 10/12/2026 — usar o
+    // VEDO 3,5 kW com imageUrl esvaziado como caso "sem foto + com link".
+    const product: ProductAffiliateLink = {
+      ...PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'vedo-portatil-35kw')!,
+      url: 'https://www.amazon.com.br/dp/EXAMPLE',
+      imageUrl: '',
+    };
     const { container } = render(<AffiliateProductItem product={product} vehicle="BYD Dolphin Mini" placement="vehicle-page" />);
 
     expect(screen.getByRole('link', { name: /comprar/i })).toBeInTheDocument();
     expect(container.querySelector('img')).not.toBeInTheDocument();
-    expect(screen.getByRole('img', { name: 'MF Power Carregador Portátil 3,5 kW' })).toHaveAttribute(
+    expect(screen.getByRole('img', { name: 'VEDO Carregador Portátil 3,5 kW' })).toHaveAttribute(
       'data-figure-kind',
       'portatil',
     );

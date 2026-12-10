@@ -320,7 +320,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
   const categories = ['carregador-portatil', 'wallbox-fixo', 'cabo', 'v2l', 'kit-porta-malas'];
 
   it('has the approved shortlist with unique ids and valid categories', () => {
-    expect(PRODUCT_AFFILIATE_LINKS).toHaveLength(22);
+    expect(PRODUCT_AFFILIATE_LINKS).toHaveLength(21);
     const ids = PRODUCT_AFFILIATE_LINKS.map((p) => p.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const product of PRODUCT_AFFILIATE_LINKS) {
@@ -383,12 +383,12 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
     }
   });
 
-  it('keeps buy URL as empty placeholder for the 1 Amazon-only product still without a link', () => {
-    // Loja da Amazon bloqueada no navegador em 09/12/2026 — links pendentes.
+  it('has a buy URL for every product — no Amazon-only product left without a link', () => {
+    // Decisão de Fabio em 10/12/2026: seguir com o PR Amazon e retirar o
+    // MF Power portátil 3,5 kW, o único sem link (sem ASIN capturado).
     // Regra de renderização: url === '' => sem botão de compra.
     // Links Amazon gerados por Fabio no Chrome dele em 10/12/2026
     // (SiteStripe, tag guiapbevbrasi-20) e verificados — ver links abaixo.
-    // Falta só o MF Power portátil 3,5 kW (sem ASIN capturado).
     const amazonLinks: Record<string, string> = {
       'tayniu-portatil-7kw': 'https://link.amazon/B02axF7IC',
       'vedo-portatil-76kw': 'https://link.amazon/B0ajcmq9Q',
@@ -399,29 +399,22 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
     for (const [id, url] of Object.entries(amazonLinks)) {
       expect(PRODUCT_AFFILIATE_LINKS.find((p) => p.id === id)!.url, `${id}: link Amazon`).toBe(url);
     }
-    expect(PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'mfpower-portatil-35kw')!.url).toBe('');
+    expect(PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'mfpower-portatil-35kw')).toBeUndefined();
     expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.url !== '')).toHaveLength(21);
   });
 
-  it('uses real listing photos for the 16 ML-linked products plus the 5 Amazon-linked, SVG fallback for the 1 remaining Amazon-only', () => {
+  it('uses real listing photos for every product', () => {
     // Decisão de Fabio em 09/12/2026: "Usa foto real dos disponíveis pelo ML".
-    // Fotos baixadas do anúncio do Mercado Livre em 09/12/2026 e servidas
-    // de public/images/affiliates/. A foto real (imageUrl) vence a figura SVG;
-    // imageUrl vazio => figura SVG (o só-Amazon sem foto).
-    // Decisão de Fabio em 10/12/2026: foto do anúncio hospedada no site também
-    // para os só-Amazon — a SiteStripe atual só gera link de texto (a opção de
-    // imagem foi removida no novo desenho da barra). Fotos principais dos
-    // anúncios Amazon, baixadas em 10/12/2026: TAYNIU (ASIN B0DTP9TZ8S),
-    // VEDO 7,6 kW (B0FGJMZSMZ), VEDO 3,5 kW (B0HFSFG972), genérico 7 kW
-    // (B0H4PYNWK8, sem marca definida) e MF Power Wallbox (B0GMYCJNKZ).
-    const amazonOnly = new Set(['mfpower-portatil-35kw']);
+    // Fotos baixadas dos anúncios em 09/12/2026 (ML) e 10/12/2026 (Amazon) e
+    // servidas de public/images/affiliates/. A foto real (imageUrl) vence a
+    // figura SVG. Nenhum produto ficou sem foto: o MF Power portátil 3,5 kW,
+    // o único sem link e sem foto, saiu da shortlist em 10/12/2026 (decisão
+    // de Fabio). Decisão de Fabio em 10/12/2026: foto do anúncio hospedada no
+    // site também para os só-Amazon — a SiteStripe atual só gera link de
+    // texto (a opção de imagem foi removida no novo desenho da barra).
     for (const product of PRODUCT_AFFILIATE_LINKS) {
       expect(typeof product.imageUrl, `${product.id}: imageUrl deve ser string`).toBe('string');
-      if (amazonOnly.has(product.id)) {
-        expect(product.imageUrl, `${product.id}: só-Amazon deveria manter imageUrl vazio`).toBe('');
-      } else {
-        expect(product.imageUrl, `${product.id}: foto real do anúncio`).toBe(`/images/affiliates/${product.id}.jpg`);
-      }
+      expect(product.imageUrl, `${product.id}: foto real do anúncio`).toBe(`/images/affiliates/${product.id}.jpg`);
     }
     expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.imageUrl !== '')).toHaveLength(21);
   });
@@ -447,7 +440,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
     expect(generic.imageUrl).toBe('/images/affiliates/generico-portatil-7kw.jpg');
   });
 
-  it('includes the seven remaining products of the revised shortlist (22 total)', () => {
+  it('includes the seven remaining products of the revised shortlist (21 total)', () => {
     // Shortlist revisada 09/12/2026 (critério novo: melhores e mais vendidos,
     // independente de assistência no Brasil): VIGOMOT, Brave Bull, Intelbras
     // Mini EVE, WEG WEMOB Wall G2 e Tramontina, mais os 2 acessórios da §6
@@ -473,7 +466,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
       expect(product!.imageUrl).toBe(`/images/affiliates/${id}.jpg`);
       expect(product!.note.length, `${id}: sem nota`).toBeGreaterThan(0);
     }
-    expect(PRODUCT_AFFILIATE_LINKS).toHaveLength(22);
+    expect(PRODUCT_AFFILIATE_LINKS).toHaveLength(21);
     const vigomot = PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'vigomot-portatil-7kw')!;
     expect(vigomot.note).toContain('mais vendido');
     expect(vigomot.note).toContain('tomada 20 A');

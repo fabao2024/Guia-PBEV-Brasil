@@ -151,14 +151,15 @@ export function selectProductsForCar(car: Car): ProductAffiliateLink[] {
   // Portátil 7 kW: o mais vendido (VIGOMOT, só no ML) quando já tiver link;
   // antes disso, o TAYNIU (Amazon). Sem link em nenhum dos dois, exibe o
   // TAYNIU como "Em breve" — o box nunca fica vazio antes dos links existirem.
-  // Portátil de entrada: VEDO 3,5 kW quando tiver link (decisão de Fabio
-  // em 10/12/2026 — substitui a Feyree 3,5 kW), senão MF Power 3,5 kW.
+  // Portátil de entrada: VEDO 3,5 kW (decisão de Fabio em 10/12/2026 —
+  // substitui a Feyree 3,5 kW; o MF Power 3,5 kW saiu da shortlist em
+  // 10/12/2026 por não ter link Amazon). Sem link, exibe o VEDO como
+  // "Em breve" — o box nunca fica vazio.
   const portable7kw =
     firstWithUrl(['vigomot-portatil-7kw', 'tayniu-portatil-7kw']) ??
     byId('tayniu-portatil-7kw');
   const portable35kw =
-    firstWithUrl(['vedo-portatil-35kw', 'mfpower-portatil-35kw']) ??
-    byId('mfpower-portatil-35kw');
+    firstWithUrl(['vedo-portatil-35kw']) ?? byId('vedo-portatil-35kw');
 
   let portable: ProductAffiliateLink | undefined;
   let wallbox: ProductAffiliateLink | undefined;
