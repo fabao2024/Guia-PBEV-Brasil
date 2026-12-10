@@ -395,12 +395,28 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
     expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.url !== '')).toHaveLength(16);
   });
 
-  it('keeps image URLs as empty placeholders until Amazon SiteStripe images are generated', () => {
-    // Regra de renderização: imageUrl vazio => sem <img>, layout só-texto.
+  it('uses real ML listing photos for the 16 ML-linked products, SVG fallback for the 6 Amazon-only', () => {
+    // Decisão de Fabio em 09/12/2026: "Usa foto real dos disponíveis pelo ML".
+    // Fotos baixadas do anúncio do Mercado Livre em 09/12/2026 e servidas
+    // de public/images/affiliates/. A foto real (imageUrl) vence a figura SVG;
+    // imageUrl vazio => figura SVG (os 6 só-Amazon, sem foto autorizada).
+    const amazonOnly = new Set([
+      'tayniu-portatil-7kw',
+      'vedo-portatil-76kw',
+      'mfpower-portatil-35kw',
+      'feyree-portatil-35kw',
+      'feyree-portatil-76kw',
+      'mfpower-wallbox-7kw',
+    ]);
     for (const product of PRODUCT_AFFILIATE_LINKS) {
       expect(typeof product.imageUrl, `${product.id}: imageUrl deve ser string`).toBe('string');
-      expect(product.imageUrl, `${product.id}: imageUrl deveria ser placeholder vazio`).toBe('');
+      if (amazonOnly.has(product.id)) {
+        expect(product.imageUrl, `${product.id}: só-Amazon deveria manter imageUrl vazio`).toBe('');
+      } else {
+        expect(product.imageUrl, `${product.id}: foto real do ML`).toBe(`/images/affiliates/${product.id}.jpg`);
+      }
     }
+    expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.imageUrl !== '')).toHaveLength(16);
   });
 
   it('includes the two Feyree portables with the seller-support notice', () => {
@@ -443,7 +459,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
       expect(product!.priceRefDate).toBe('09/12/2026');
       expect(product!.fixedWallbox).toBe(fixedWallbox);
       expect(product!.url).toBe(url);
-      expect(product!.imageUrl).toBe('');
+      expect(product!.imageUrl).toBe(`/images/affiliates/${id}.jpg`);
       expect(product!.note.length, `${id}: sem nota`).toBeGreaterThan(0);
     }
     expect(PRODUCT_AFFILIATE_LINKS).toHaveLength(22);
@@ -478,7 +494,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
       expect(product!.priceRefDate).toBe('09/12/2026');
       expect(product!.url).toBe(url);
       expect(product!.url).toMatch(/^https:\/\/meli\.la\//);
-      expect(product!.imageUrl).toBe('');
+      expect(product!.imageUrl).toBe(`/images/affiliates/${id}.jpg`);
       // 11/22 kW só existem em rede trifásica 380 V — o aviso é obrigatório.
       expect(product!.note).toContain('trifásica');
       expect(product!.note).toContain('7,4 kW carrega mais rápido');
