@@ -1,0 +1,530 @@
+/**
+ * Checagem mensal de preços dos produtos afiliados (DRY-RUN).
+ *
+ * Lê src/constants.ts (PRODUCT_AFFILIATE_LINKS), coleta o preço ao vivo de
+ * cada anúncio com link (Mercado Livre via meli.la, Amazon via link.amazon),
+ * compara por slot e gera um relatório markdown com:
+ *  - preços ao vivo vs priceRef (propostas de atualização de priceRef)
+ *  - propostas de troca do pick do box (quando um desafiante do mesmo slot
+ *    fica >= 5% mais barato e passa no filtro de qualidade)
+ *
+ * NÃO altera src/constants.ts e NÃO abre PR — só relatório.
+ * Uso: node tools/price-check/check.mjs [--out <caminho-do-relatorio.md>]
+ *
+ * Fontes (verificadas em 10/12/2026, a partir da VPS):
+ *  - Amazon: página /dp/<ASIN> carrega, mas bloqueia de forma intermitente
+ *    (HTTP 503 / página de erro). O preço principal é o hidden input
+ *    `customerVisiblePrice`; o bloco `apex-pricetopay-value` traz o preço
+ *    COM desconto aplicado (ex.: 699,99 vira 664,99) e NÃO é o preço de
+ *    comparação. `priceAmount`/`displayPrice` é o total parcelado.
+ *    Avaliação: "N de 5" + "N avaliações globais".
+ *  - Mercado Livre: a URL direta do anúncio cai no gate de verificação
+ *    (/gz/account-verification); o link curto meli.la resolve para a
+ *    página de perfil social do afiliado, que traz o preço do item
+ *    compartilhado no og:title ("... - R$ 481,12", às vezes sem centavos).
+ *    O preço só é aceito se o og:title contiver um token distintivo do
+ *    nome do produto (validação de marca). O `"price":` do JSON da página
+ *    NÃO é usado: a página traz um feed com vários itens e o primeiro
+ *    `"price":` é arbitrário (gerou 6 preços errados no dry-run de
+ *    10/12/2026). Avaliação/vendas não são extraíveis dessa página.
+ *    Algumas páginas de share vêm sem os dados do item (shell) — nesses
+ *    casos o produto fica "sem preço", nunca com preço errado.
+ *    Atenção: a frescura desse preço é média (a página é renderizada
+ *    por request, mas não há prova de que o preço não seja cacheado);
+ *    cruzar com o Chrome do Fabio quando uma troca for proposta.
+ */
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+const CONSTANTS = path.join(ROOT, 'src', 'constants.ts');
+const UA =
+  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36';
+const DELAY_MS = 3000;
+const TIMEOUT_MS = 30000;
+
+/** Limiar de troca do pick do box: desafiante >= 5% mais barato que o pick. */
+const SWAP_THRESHOLD = 0.05;
+/** Limiar de atualização de priceRef: variação >= 2% (ou >= R$ 10). */
+const PRICE_UPDATE_THRESHOLD = 0.02;
+const PRICE_UPDATE_MIN_BRL = 10;
+/** Filtro de qualidade do desafiante (quando o dado existe). */
+const MIN_RATING = 4.5;
+
+/**
+ * Slots = faixas técnicas do box (selectProductsForCar) + itens só de
+ * /acessorios. role: 'box-pick' (pick atual do box), 'challenger'
+ * (concorre ao pick) ou 'accessories' (só /acessorios, sem disputa de pick).
+ * tier: usado para não comparar produtos de proposta de valor distinta
+ * (ex.: Mini EVE é pick de segurança, não de preço).
+ */
+const SLOTS = {
+  'portatil-35kw': {
+    label: 'Portátil 3,5 kW (PHEV/REEV AC ≤ 3,7 kW; BEV AC ≤ 3,7 kW)',
+    members: {
+      'vedo-portatil-35kw': { role: 'box-pick' },
+      'mfpower-portatil-35kw': { role: 'challenger' },
+      'intelbras-mini-eve-3kw': { role: 'accessories', tier: 'seguranca', note: 'Pick de segurança (marca nacional, corte por aquecimento) — fora da disputa de preço.' },
+    },
+  },
+  'portatil-7kw': {
+    label: 'Portátil 7 kW (PHEV AC ≥ 7 kW; BEV)',
+    members: {
+      'vigomot-portatil-7kw': { role: 'box-pick' },
+      'tayniu-portatil-7kw': { role: 'challenger' },
+      'bravebull-portatil-7kw': { role: 'challenger' },
+      'vedo-portatil-76kw': { role: 'challenger' },
+      'generico-portatil-7kw': { role: 'challenger', note: 'Genérico sem marca definida — exige conferência manual de avaliação/vendas antes de qualquer troca.' },
+    },
+  },
+  'wallbox-74kw': {
+    label: 'Wallbox fixo 7,4 kW (BEV AC < 11 kW)',
+    members: {
+      'mfpower-wallbox-7kw': { role: 'box-pick' },
+      'intelbras-home-74kw': { role: 'challenger' },
+      'weg-wemob-wall-g2': { role: 'challenger', tier: 'premium', note: 'Tier premium/condomínio (Inmetro, OCPP, medição) — só compete se o preço cair para a faixa do pick.' },
+      'tramontina-wallbox-74kw': { role: 'challenger' },
+    },
+  },
+  'wallbox-11kw': {
+    label: 'Wallbox 11 kW (BEV AC 11–22 kW, trifásica)',
+    members: { 'enelx-waybox-t2': { role: 'box-pick' } },
+  },
+  'wallbox-22kw': {
+    label: 'Wallbox fixo 22 kW (BEV AC ≥ 22 kW, trifásica)',
+    members: {
+      'weg-wemob-parking-g2-22kw': { role: 'box-pick' },
+      'livoltek-atom-22kw': { role: 'challenger' },
+      'neocharge-nc22b-22kw': { role: 'challenger' },
+    },
+  },
+  v2l: {
+    label: 'V2L (só modelos com suporte)',
+    members: {
+      'v2l-evsplugs': { role: 'box-pick' },
+      'v2l-auxom-4kw': { role: 'accessories', note: 'Formato diferente (cabo 5 m vs plugue) — não é substituto direto do pick.' },
+    },
+  },
+  cabo: {
+    label: 'Cabos e adaptadores (só /acessorios)',
+    members: {
+      'extensor-tipo2-5m': { role: 'accessories' },
+      'adaptador-soprano-16a': { role: 'accessories' },
+    },
+  },
+  'kit-porta-malas': {
+    label: 'Kit porta-malas (só /acessorios)',
+    members: {
+      'vonder-cav126': { role: 'accessories' },
+      'mini-compressor-usbc': { role: 'accessories' },
+    },
+  },
+};
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+function parseBRL(text) {
+  // "1.506" | "1.505,75" | "481,12" -> número
+  const clean = String(text).replace(/\./g, '').replace(',', '.');
+  const n = Number.parseFloat(clean);
+  return Number.isFinite(n) ? n : null;
+}
+
+function parsePriceRef(text) {
+  const m = String(text).match(/R\$\s*([\d.]+)/);
+  return m ? parseBRL(m[1]) : null;
+}
+
+function fmtBRL(n) {
+  return 'R$ ' + n.toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+}
+
+function readProducts() {
+  const src = readFileSync(CONSTANTS, 'utf8');
+  const re =
+    /\{\s*id:\s*'([^']+)',\s*name:\s*'([^']*)',\s*category:\s*'([^']+)',\s*priceRef:\s*'([^']*)',\s*priceRefDate:\s*'([^']*)',\s*url:\s*'([^']*)',\s*imageUrl:\s*'([^']*)',\s*note:\s*'([^']*)',\s*fixedWallbox:\s*(true|false)\s*\}/g;
+  const products = [];
+  for (const m of src.matchAll(re)) {
+    products.push({
+      id: m[1],
+      name: m[2],
+      category: m[3],
+      priceRef: m[4],
+      priceRefDate: m[5],
+      url: m[6],
+      imageUrl: m[7],
+      note: m[8],
+      fixedWallbox: m[9] === 'true',
+    });
+  }
+  if (products.length === 0) throw new Error('nenhum produto lido de src/constants.ts');
+  return products;
+}
+
+async function fetchHtml(url) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
+  try {
+    const res = await fetch(url, {
+      signal: ctrl.signal,
+      headers: {
+        'User-Agent': UA,
+        'Accept-Language': 'pt-BR,pt;q=0.9',
+        Accept: 'text/html,application/xhtml+xml',
+      },
+      redirect: 'follow',
+    });
+    const html = await res.text();
+    return { status: res.status, finalUrl: res.url, html };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function extractAmazon(html) {
+  // Preço principal (buy box): hidden input customerVisiblePrice — é o
+  // preço que o comprador vê. O bloco apex-pricetopay-value traz o preço
+  // COM desconto aplicado (ex.: 5% de cupom): 699,99 vira 664,99. Usar o
+  // principal para comparação; registrar o com-desconto como info.
+  const main = html.match(
+    /customerVisiblePrice\]\[displayString\]" value="R\$\s*([\d.]+,\d{2})"/,
+  );
+  const apex = html.match(
+    /apex-pricetopay-value[\s\S]{0,600}?<span class="a-offscreen">R\$([\d.]+,\d{2})<\/span>/,
+  );
+  let price = main ? parseBRL(main[1]) : null;
+  let priceSource = main ? 'customerVisiblePrice' : null;
+  const discountedPrice = apex ? parseBRL(apex[1]) : null;
+  if (price === null && discountedPrice !== null) {
+    price = discountedPrice;
+    priceSource = 'apex-pricetopay-value (com desconto aplicado)';
+  }
+  if (price === null) {
+    const disp = html.match(/"displayPrice":"R\$\s*([\d.]+,\d{2})"/);
+    if (disp) {
+      price = parseBRL(disp[1]);
+      priceSource = 'displayPrice (total parcelado — verificar)';
+    }
+  }
+  const ratingMatch = html.match(/([\d,]+) de 5<\/span>/);
+  const reviewsMatch = html.match(/([\d.]+)\s+avaliações globais/);
+  return {
+    price,
+    priceSource,
+    discountedPrice: discountedPrice !== null && discountedPrice !== price ? discountedPrice : null,
+    rating: ratingMatch ? parseBRL(ratingMatch[1]) : null,
+    reviews: reviewsMatch ? Number.parseInt(reviewsMatch[1].replace(/\./g, ''), 10) : null,
+    sold: null, // Amazon BR não expõe unidades vendidas de forma confiável
+  };
+}
+
+/** Palavras genéricas demais para validar a marca no og:title do ML. */
+const ML_TOKEN_STOPLIST = new Set([
+  'carregador', 'portatil', 'portátil', 'wallbox', 'fixo', 'cabo', 'mini',
+  'compressor', 'plugue', 'adaptador', 'eletrico', 'elétrico', 'eletrica',
+  'elétrica', 'tipo', 'para', 'carro', 'veiculo', 'veículo', 'recarregavel',
+  'recarregável', 'digital', 'usbc', 'usb-c', 'psi', 'preto', 'estacao',
+  'estação', 'recarga', 'ar', 'automotivo', 'com', 'sem', 'mais', 'kW',
+]);
+
+function mlBrandTokens(name) {
+  // Junta número + letra solta ("16 A" -> "16a") para tokens como 16a/20a.
+  const normalized = name
+    .toLowerCase()
+    .replace(/[–—()]/g, ' ')
+    .replace(/(\d+)\s+([a-z])\b/g, '$1$2');
+  return normalized
+    .split(/[^a-z0-9]+/)
+    .filter((t) => t.length >= 3 && !ML_TOKEN_STOPLIST.has(t));
+}
+
+function mlTitleMatches(title, tokens) {
+  const titleLow = title.toLowerCase();
+  return tokens.some((t) => {
+    if (titleLow.includes(t)) return true;
+    // Tolerância a flexão: "extensor" casa com "extensão" via prefixo.
+    if (t.length >= 6 && titleLow.includes(t.slice(0, 6))) return true;
+    return false;
+  });
+}
+
+function extractML(html, productName) {
+  // Página de perfil social do afiliado (destino do meli.la): o preço do
+  // item compartilhado está no og:title ("... - R$ 481,12"). O og:title
+  // às vezes traz o preço sem centavos ("R$ 2.919").
+  // NÃO usar o `"price":` do JSON da página: a página traz um feed com
+  // vários itens e o primeiro `"price":` é arbitrário (gerou preços
+  // errados no dry-run de 10/12/2026).
+  const og = html.match(/og:title","content":"[^"]*?R\$\s*([\d.]+(?:,\d{2})?)/);
+  if (!og) return { price: null, priceSource: null, rating: null, reviews: null, sold: null };
+  const titleMatch = html.match(/og:title","content":"([^"]*)"/);
+  const title = titleMatch ? titleMatch[1] : '';
+  const tokens = mlBrandTokens(productName);
+  const validated = tokens.length === 0 || mlTitleMatches(title, tokens);
+  if (!validated) {
+    return {
+      price: null,
+      priceSource: null,
+      rating: null,
+      reviews: null,
+      sold: null,
+      mismatch: `og:title não corresponde ao produto (tokens esperados: ${tokens.join(', ')})`,
+    };
+  }
+  const sharedId = html.match(/shared_item":\{"id":"(MLB\d+)"/);
+  return {
+    price: parseBRL(og[1]),
+    priceSource: 'og:title (share page)',
+    rating: null,
+    reviews: null,
+    sold: null,
+    sharedItemId: sharedId ? sharedId[1] : null,
+  };
+}
+
+function slotOf(productId) {
+  for (const [slotId, slot] of Object.entries(SLOTS)) {
+    if (slot.members[productId]) return { slotId, ...slot.members[productId], slotLabel: slot.label };
+  }
+  return { slotId: 'sem-slot', role: 'accessories', slotLabel: 'Sem slot mapeado' };
+}
+
+async function main() {
+  const args = process.argv.slice(2);
+  const outIdx = args.indexOf('--out');
+  const today = new Date().toISOString().slice(0, 10);
+  const outPath =
+    outIdx >= 0 && args[outIdx + 1]
+      ? args[outIdx + 1]
+      : path.join(ROOT, 'tools', 'price-check', 'reports', `report-${today}.md`);
+
+  const products = readProducts();
+  const withLink = products.filter((p) => p.url);
+  console.log(`Produtos no catálogo: ${products.length} (${withLink.length} com link)`);
+
+  const results = [];
+  const blockedSources = new Set();
+  for (const p of withLink) {
+    const slot = slotOf(p.id);
+    const source = p.url.includes('amazon') ? 'amazon' : 'mercado-livre';
+    const rec = {
+      ...p,
+      priceRefNum: parsePriceRef(p.priceRef),
+      slotId: slot.slotId,
+      slotLabel: slot.slotLabel,
+      role: slot.role,
+      tier: slot.tier ?? null,
+      slotNote: slot.note ?? null,
+      live: null,
+      error: null,
+    };
+    if (blockedSources.has(source)) {
+      rec.error = 'não tentado (fonte bloqueada nesta rodada)';
+      results.push(rec);
+      continue;
+    }
+    let attempt = 0;
+    let fetched = null;
+    while (attempt < 2 && !fetched) {
+      attempt += 1;
+      try {
+        fetched = await fetchHtml(p.url);
+      } catch (e) {
+        rec.error = `fetch: ${e.name === 'AbortError' ? 'timeout' : e.message}`;
+        if (attempt < 2) await sleep(5000);
+      }
+    }
+    if (fetched) {
+      if (fetched.status === 403 || fetched.status === 429 || fetched.status === 503) {
+        rec.error = `bloqueado (HTTP ${fetched.status}) — fonte pausada nesta rodada para não forçar o bloqueio`;
+        blockedSources.add(source);
+        results.push(rec);
+        continue;
+      }
+      if (fetched.status >= 400) {
+        rec.error = `HTTP ${fetched.status} em ${fetched.finalUrl}`;
+      } else {
+        const isAmazon = p.url.includes('amazon');
+        const data = isAmazon ? extractAmazon(fetched.html) : extractML(fetched.html, p.name);
+        rec.live = { ...data, finalUrl: fetched.finalUrl, status: fetched.status };
+        if (data.price === null) rec.error = data.mismatch ?? 'preço não extraído da página';
+      }
+    }
+    results.push(rec);
+    console.log(
+      `  ${p.id}: ${rec.live?.price ? fmtBRL(rec.live.price) : 'SEM PREÇO'}${rec.error ? ` [${rec.error}]` : ''}`,
+    );
+    await sleep(DELAY_MS);
+  }
+
+  // ---- Propostas ----
+  const priceUpdates = [];
+  const swapProposals = [];
+  const needsManualCheck = [];
+  for (const r of results) {
+    if (!r.live?.price || !r.priceRefNum) continue;
+    const delta = (r.live.price - r.priceRefNum) / r.priceRefNum;
+    if (Math.abs(delta) >= PRICE_UPDATE_THRESHOLD || Math.abs(r.live.price - r.priceRefNum) >= PRICE_UPDATE_MIN_BRL) {
+      priceUpdates.push({ ...r, delta });
+    }
+  }
+  for (const [slotId, slot] of Object.entries(SLOTS)) {
+    const members = results.filter((r) => r.slotId === slotId);
+    const pick = members.find((m) => m.role === 'box-pick');
+    if (!pick || !pick.live?.price) continue;
+    for (const ch of members.filter((m) => m.role === 'challenger')) {
+      if (!ch.live?.price) continue;
+      if (ch.tier && ch.tier !== pick.tier) continue; // tier distinto não compete
+      const cheaperBy = (pick.live.price - ch.live.price) / pick.live.price;
+      if (cheaperBy < SWAP_THRESHOLD) continue;
+      const quality =
+        ch.live.rating === null
+          ? 'sem-dados'
+          : ch.live.rating >= MIN_RATING
+            ? 'ok'
+            : 'abaixo';
+      const proposal = { slotId, slotLabel: slot.label, pick, challenger: ch, cheaperBy, quality };
+      if (quality === 'abaixo') continue; // avaliação abaixo do piso: não propõe
+      if (quality === 'sem-dados') needsManualCheck.push(proposal);
+      else swapProposals.push(proposal);
+    }
+  }
+
+  // ---- Relatório ----
+  const okCount = results.filter((r) => r.live?.price).length;
+  const failCount = results.length - okCount;
+  const bySource = (pred) => {
+    const rs = results.filter(pred);
+    return { ok: rs.filter((r) => r.live?.price).length, total: rs.length };
+  };
+  const ml = bySource((r) => r.url.includes('meli.la'));
+  const amz = bySource((r) => r.url.includes('amazon'));
+  const lines = [];
+  const d = new Date().toLocaleDateString('pt-BR');
+  lines.push(`# Checagem de preços — afiliados Guia PBEV (dry-run)`);
+  lines.push('');
+  lines.push(`**Data:** ${d} · **Fonte:** \`src/constants.ts\` (${products.length} produtos, ${withLink.length} com link) · **Modo:** dry-run — nada foi alterado, nenhum PR aberto.`);
+  lines.push('');
+  lines.push(`## Resumo da coleta`);
+  lines.push('');
+  lines.push(`| Fonte | Coletados | Total | Taxa |`);
+  lines.push(`|---|---|---|---|`);
+  lines.push(`| Mercado Livre (meli.la) | ${ml.ok} | ${ml.total} | ${ml.total ? Math.round((ml.ok / ml.total) * 100) : 0}% |`);
+  lines.push(`| Amazon (link.amazon) | ${amz.ok} | ${amz.total} | ${amz.total ? Math.round((amz.ok / amz.total) * 100) : 0}% |`);
+  lines.push(`| **Total** | **${okCount}** | **${results.length}** | **${Math.round((okCount / results.length) * 100)}%** |`);
+  lines.push('');
+  const blockedNote = results.some((r) => r.error?.includes('fonte pausada'))
+    ? '> ⚠️ Uma fonte foi bloqueada nesta rodada (HTTP 403/429/503) e pausada — os itens restantes dessa fonte não foram tentados.'
+    : null;
+  if (blockedNote) lines.push(blockedNote);
+  lines.push('');
+  lines.push('## Preços por slot');
+  lines.push('');
+  for (const [slotId, slot] of Object.entries(SLOTS)) {
+    const members = results.filter((r) => r.slotId === slotId);
+    if (members.length === 0) continue;
+    lines.push(`### ${slot.label}`);
+    lines.push('');
+    lines.push('| Produto | Papel | priceRef | Ao vivo | Variação | Avaliação | Obs |');
+    lines.push('|---|---|---|---|---|---|---|');
+    for (const m of members) {
+      const live = m.live?.price ? fmtBRL(m.live.price) : '—';
+      const delta =
+        m.live?.price && m.priceRefNum
+          ? `${m.live.price >= m.priceRefNum ? '+' : ''}${(((m.live.price - m.priceRefNum) / m.priceRefNum) * 100).toFixed(1)}%`
+          : '—';
+      const rating = m.live?.rating ? `${String(m.live.rating).replace('.', ',')}★ (${m.live.reviews ?? '?'} aval.)` : '—';
+      const obs = [
+        m.error ?? '',
+        m.live?.discountedPrice ? `com desconto aplicado: ${fmtBRL(m.live.discountedPrice)}` : '',
+        m.live?.sharedItemId ? `item ${m.live.sharedItemId}` : '',
+        m.slotNote ?? '',
+      ]
+        .filter(Boolean)
+        .join(' ');
+      lines.push(`| ${m.name} | ${m.role} | ${m.priceRef} (${m.priceRefDate}) | ${live} | ${delta} | ${rating} | ${obs} |`);
+    }
+    lines.push('');
+  }
+  lines.push('## Propostas de atualização de priceRef');
+  lines.push('');
+  lines.push('> Atualizar só o preço exibido (e a data) — não muda o pick do box.');
+  lines.push('');
+  if (priceUpdates.length === 0) lines.push('Nenhuma variação acima do limiar (≥ 2% ou ≥ R$ 10).');
+  else {
+    lines.push('| Produto | priceRef | Ao vivo | Variação | Alerta |');
+    lines.push('|---|---|---|---|---|');
+    for (const u of priceUpdates) {
+      // Queda de ~5% na Amazon costuma ser promoção temporária ("5% OFF"),
+      // não mudança estrutural de preço — confirmar no Chrome antes de
+      // atualizar o priceRef.
+      const promoFlag =
+        u.url.includes('amazon') && u.delta <= -0.045 && u.delta >= -0.055
+          ? 'queda de ~5% — pode ser promoção temporária; confirmar no Chrome'
+          : '';
+      lines.push(
+        `| ${u.name} | ${u.priceRef} (${u.priceRefDate}) | ${fmtBRL(u.live.price)} | ${(u.delta * 100).toFixed(1)}% | ${promoFlag} |`,
+      );
+    }
+  }
+  lines.push('');
+  lines.push('## Propostas de troca do pick do box');
+  lines.push('');
+  lines.push(`> Regra: desafiante do mesmo slot, com link ativo, ≥ ${(SWAP_THRESHOLD * 100).toFixed(0)}% mais barato que o pick atual, avaliação ≥ ${MIN_RATING}★ (quando disponível), mesmo requisito técnico (potência, Tipo 2) e sem anúncio internacional. Troca de prioridade em \`selectProductsForCar\` — vai para PR, Fabio aprova antes de publicar.`);
+  lines.push('');
+  if (swapProposals.length === 0) lines.push('Nenhuma troca proposta nesta rodada.');
+  else {
+    for (const s of swapProposals) {
+      lines.push(
+        `- **${s.slotLabel}**: trocar pick \`${s.pick.id}\` (${fmtBRL(s.pick.live.price)}) por \`${s.challenger.id}\` (${fmtBRL(s.challenger.live.price)}) — ${(s.cheaperBy * 100).toFixed(1)}% mais barato, avaliação ${String(s.challenger.live.rating).replace('.', ',')}★ (${s.challenger.live.reviews} avaliações).`,
+      );
+    }
+  }
+  lines.push('');
+  lines.push('## Candidatos a verificação manual');
+  lines.push('');
+  lines.push('> Mais barato que o pick, mas sem avaliação/vendas extraíveis — não vira proposta automática; decidir com conferência manual.');
+  lines.push('');
+  if (needsManualCheck.length === 0) lines.push('Nenhum.');
+  else {
+    for (const s of needsManualCheck) {
+      lines.push(
+        `- **${s.slotLabel}**: \`${s.challenger.id}\` (${fmtBRL(s.challenger.live.price)}) é ${(s.cheaperBy * 100).toFixed(1)}% mais barato que o pick \`${s.pick.id}\` (${fmtBRL(s.pick.live.price)}), mas não há avaliação/vendas extraíveis na página.`,
+      );
+    }
+  }
+  lines.push('');
+  lines.push('## Falhas de coleta');
+  lines.push('');
+  const failed = results.filter((r) => !r.live?.price);
+  if (failed.length === 0) lines.push('Nenhuma.');
+  else {
+    for (const f of failed) lines.push(`- \`${f.id}\` (${f.name}): ${f.error ?? 'sem preço'} — link: ${f.url || '(sem link)'}`);
+  }
+  lines.push('');
+  lines.push('## Notas');
+  lines.push('');
+  lines.push('- Preço de comparação = menor preço à vista (Pix/à vista); na Amazon, o `priceAmount` é o total parcelado e não é usado.');
+  lines.push('- ML: preço extraído da página de perfil social do afiliado (destino do meli.la); a URL direta do anúncio é bloqueada pelo gate de verificação. Frescura média — cruzar no Chrome do Fabio antes de propor troca com base só em ML. O og:title pode trazer o "melhor preço" do anúncio (ex.: WEG Wall G2: R$ 4.074, que era o melhor preço na página em 09/12, vs. R$ 4.399,90 do preço principal) — variações pequenas no ML podem refletir isso, não uma queda real.');
+  lines.push('- Queda de exatamente ~5% em vários produtos Amazon no mesmo dia costuma ser promoção temporária ("5% OFF") — confirmar no Chrome antes de atualizar o priceRef.');
+  lines.push('- Produtos sem link (ex.: `mfpower-portatil-35kw`) não entram na coleta — seguem com figura SVG e EM BREVE.');
+  lines.push('- Os 15 produtos novos da shortlist expandida (09/12/2026) ainda não estão em `src/constants.ts` — entram na checagem quando forem implementados.');
+
+  mkdirSync(path.dirname(outPath), { recursive: true });
+  writeFileSync(outPath, lines.join('\n'), 'utf8');
+  const jsonPath = outPath.replace(/\.md$/, '.json');
+  writeFileSync(
+    jsonPath,
+    JSON.stringify({ date: today, okCount, failCount, results, priceUpdates: priceUpdates.map((u) => u.id), swapProposals, needsManualCheck }, null, 2),
+    'utf8',
+  );
+  console.log(`\nRelatório: ${outPath}`);
+  console.log(`JSON: ${jsonPath}`);
+  console.log(`Coletados: ${okCount}/${results.length} · priceRef a atualizar: ${priceUpdates.length} · trocas propostas: ${swapProposals.length} · verificação manual: ${needsManualCheck.length}`);
+}
+
+main().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});
