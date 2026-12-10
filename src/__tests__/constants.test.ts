@@ -393,7 +393,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
       'tayniu-portatil-7kw': 'https://link.amazon/B02axF7IC',
       'vedo-portatil-76kw': 'https://link.amazon/B0ajcmq9Q',
       'vedo-portatil-35kw': 'https://link.amazon/B03NZ1B7L',
-      'feyree-portatil-76kw': 'https://link.amazon/B07iifYQO',
+      'generico-portatil-7kw': 'https://link.amazon/B07iifYQO',
       'mfpower-wallbox-7kw': 'https://link.amazon/B06gueoDI',
     };
     for (const [id, url] of Object.entries(amazonLinks)) {
@@ -412,8 +412,8 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
     // para os só-Amazon — a SiteStripe atual só gera link de texto (a opção de
     // imagem foi removida no novo desenho da barra). Fotos principais dos
     // anúncios Amazon, baixadas em 10/12/2026: TAYNIU (ASIN B0DTP9TZ8S),
-    // VEDO 7,6 kW (B0FGJMZSMZ), VEDO 3,5 kW (B0HFSFG972), Feyree 7,6 kW
-    // (B0H4PYNWK8) e MF Power Wallbox (B0GMYCJNKZ).
+    // VEDO 7,6 kW (B0FGJMZSMZ), VEDO 3,5 kW (B0HFSFG972), genérico 7 kW
+    // (B0H4PYNWK8, sem marca definida) e MF Power Wallbox (B0GMYCJNKZ).
     const amazonOnly = new Set(['mfpower-portatil-35kw']);
     for (const product of PRODUCT_AFFILIATE_LINKS) {
       expect(typeof product.imageUrl, `${product.id}: imageUrl deve ser string`).toBe('string');
@@ -426,25 +426,25 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
     expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.imageUrl !== '')).toHaveLength(21);
   });
 
-  it('includes the remaining Feyree portable (7,6 kW) with the seller-support notice', () => {
-    // Decisão de Fabio em 09/12/2026: marca importada sem assistência
-    // local clara — a nota informa o suporte via vendedor e deve ficar
-    // visível na página (a nota é exibida no card do produto).
+  it('includes the generic 7 kW portable (no defined brand) instead of a Feyree', () => {
+    // Decisão de Fabio em 10/12/2026: o anúncio B0H4PYNWK8 não é Feyree
+    // (nova leitura da página não traz nenhuma ocorrência da marca) e fica
+    // no catálogo como genérico, sem marca inventada. A nota informa que é
+    // um anúncio genérico sem marca definida e é exibida no card do produto.
     // A Feyree 3,5 kW saiu da shortlist em 10/12/2026 (decisão de Fabio:
     // troca pela VEDO 3,5 kW — o link enviado para a Feyree resolvia
     // para o VEDO, ASIN B0HFSFG972).
     const feyree = PRODUCT_AFFILIATE_LINKS.filter((p) => p.id.startsWith('feyree-'));
-    expect(feyree.map((p) => p.id).sort()).toEqual(['feyree-portatil-76kw']);
-    for (const product of feyree) {
-      expect(product.category).toBe('carregador-portatil');
-      expect(product.fixedWallbox).toBe(false);
-      expect(product.note).toContain('suporte via vendedor');
-    }
-    const feyree76 = feyree.find((p) => p.id === 'feyree-portatil-76kw')!;
-    expect(feyree76.priceRef).toBe('R$ 772');
-    expect(feyree76.priceRefDate).toBe('10/12/2026');
-    expect(feyree76.url).toBe('https://link.amazon/B07iifYQO');
-    expect(feyree76.imageUrl).toBe('/images/affiliates/feyree-portatil-76kw.jpg');
+    expect(feyree).toEqual([]);
+    const generic = PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'generico-portatil-7kw')!;
+    expect(generic.category).toBe('carregador-portatil');
+    expect(generic.fixedWallbox).toBe(false);
+    expect(generic.name).toBe('Carregador Portátil 7 kW Genérico (Tipo 2, 32 A)');
+    expect(generic.note).toContain('sem marca definida');
+    expect(generic.priceRef).toBe('R$ 772');
+    expect(generic.priceRefDate).toBe('10/12/2026');
+    expect(generic.url).toBe('https://link.amazon/B07iifYQO');
+    expect(generic.imageUrl).toBe('/images/affiliates/generico-portatil-7kw.jpg');
   });
 
   it('includes the seven remaining products of the revised shortlist (22 total)', () => {

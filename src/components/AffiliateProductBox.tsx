@@ -26,18 +26,22 @@ export function buildAffiliateUrl(product: ProductAffiliateLink): string {
 }
 
 /**
- * Família Fe-yr-ee (Feyree, VEDO/KINGSTER): mesmo hardware OEM sob rótulos
- * diferentes — o box mostra no máximo um deles por modelo (shortlist
- * revisada §2). A seleção abaixo nunca coloca dois deles juntos: cada faixa
- * de AC tem um único slot de portátil, com lista de prioridade própria.
+ * Família Fe-yr-ee (VEDO/KINGSTER e o genérico 7 kW): mesmo hardware OEM
+ * sob rótulos diferentes — o box mostra no máximo um deles por modelo
+ * (shortlist revisada §2). O genérico (ASIN B0H4PYNWK8) é plausivelmente o
+ * mesmo hardware; mantido na família por precaução. A seleção abaixo nunca
+ * coloca dois deles juntos: cada faixa de AC tem um único slot de portátil,
+ * com lista de prioridade própria.
  */
 /**
- * Família Fe-yr-ee (Feyree, VEDO/KINGSTER): mesmo hardware OEM sob rótulos
- * diferentes — o box mostra no máximo um deles por modelo (shortlist
- * revisada §2). A seleção abaixo nunca coloca dois deles juntos: cada faixa
- * de AC tem um único slot de portátil, com lista de prioridade própria.
+ * Família Fe-yr-ee (VEDO/KINGSTER e o genérico 7 kW): mesmo hardware OEM
+ * sob rótulos diferentes — o box mostra no máximo um deles por modelo
+ * (shortlist revisada §2). O genérico (ASIN B0H4PYNWK8) é plausivelmente o
+ * mesmo hardware; mantido na família por precaução. A seleção abaixo nunca
+ * coloca dois deles juntos: cada faixa de AC tem um único slot de portátil,
+ * com lista de prioridade própria.
  */
-export const FE_YR_EE_IDS = ['vedo-portatil-35kw', 'feyree-portatil-76kw', 'vedo-portatil-76kw'];
+export const FE_YR_EE_IDS = ['vedo-portatil-35kw', 'generico-portatil-7kw', 'vedo-portatil-76kw'];
 
 /**
  * Modelos com suporte a V2L (Vehicle-to-Load), por slug (toSlug de

@@ -144,7 +144,7 @@ describe('selectProductsForCar — shortlist revisada (critério novo)', () => {
   });
 
   it('never shows two labels of the Fe-yr-ee family together in one box', () => {
-    // Feyree, VEDO/KINGSTER são o mesmo hardware OEM (shortlist revisada §2).
+    // VEDO/KINGSTER e o genérico 7 kW são plausivelmente o mesmo hardware OEM (shortlist revisada §2).
     for (const car of CAR_DB) {
       const selected = selectProductsForCar(car).map((p) => p.id);
       const family = selected.filter((id) => FE_YR_EE_IDS.includes(id));
