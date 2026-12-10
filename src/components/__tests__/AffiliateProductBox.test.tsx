@@ -153,7 +153,10 @@ describe('selectProductsForCar — shortlist revisada (critério novo)', () => {
 
 describe('buildAffiliateUrl', () => {
   it('returns empty for placeholder products without a URL', () => {
-    expect(buildAffiliateUrl(PRODUCT_AFFILIATE_LINKS[0])).toBe('');
+    // TAYNIU (índice 0) ganhou link Amazon em 10/12/2026 — usar o VEDO,
+    // que segue sem link, como placeholder.
+    const placeholder = PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'vedo-portatil-76kw')!;
+    expect(buildAffiliateUrl(placeholder)).toBe('');
   });
 
   it('appends UTM with ? or & depending on existing query params', () => {
@@ -276,12 +279,14 @@ describe('AffiliateProductItem', () => {
   });
 
   it('renders the figure (not a photo) when imageUrl is empty, even with a buy link', () => {
-    const product = withUrl('tayniu-portatil-7kw', 'https://www.amazon.com.br/dp/EXAMPLE');
+    // TAYNIU ganhou foto real em 10/12/2026 — usar o VEDO, que segue sem
+    // imageUrl, como caso "sem foto + com link".
+    const product = withUrl('vedo-portatil-76kw', 'https://www.amazon.com.br/dp/EXAMPLE');
     const { container } = render(<AffiliateProductItem product={product} vehicle="BYD Dolphin Mini" placement="vehicle-page" />);
 
     expect(screen.getByRole('link', { name: /comprar/i })).toBeInTheDocument();
     expect(container.querySelector('img')).not.toBeInTheDocument();
-    expect(screen.getByRole('img', { name: 'TAYNIU Carregador Portátil 7 kW' })).toHaveAttribute(
+    expect(screen.getByRole('img', { name: 'VEDO Carregador Portátil 7,6 kW' })).toHaveAttribute(
       'data-figure-kind',
       'portatil',
     );

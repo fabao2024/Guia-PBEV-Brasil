@@ -52,7 +52,7 @@ export interface ProductAffiliateLink {
 }
 
 export const PRODUCT_AFFILIATE_LINKS: ProductAffiliateLink[] = [
-  { id: 'tayniu-portatil-7kw', name: 'TAYNIU Carregador Portátil 7 kW', category: 'carregador-portatil', priceRef: 'R$ 1.536', priceRefDate: '09/12/2026', url: '', imageUrl: '', note: 'Portátil 8–32 A com app; não precisa de obra — para quem aluga ou viaja.', fixedWallbox: false },
+  { id: 'tayniu-portatil-7kw', name: 'TAYNIU Carregador Portátil 7 kW', category: 'carregador-portatil', priceRef: 'R$ 1.506', priceRefDate: '10/12/2026', url: 'https://link.amazon/B02axF7IC', imageUrl: '/images/affiliates/tayniu-portatil-7kw.jpg', note: 'Portátil 8–32 A com app; não precisa de obra — para quem aluga ou viaja.', fixedWallbox: false },
   { id: 'vedo-portatil-76kw', name: 'VEDO Carregador Portátil 7,6 kW', category: 'carregador-portatil', priceRef: 'R$ 1.100', priceRefDate: '09/12/2026', url: '', imageUrl: '', note: 'Portátil 8–32 A, IP65, cabo de 5 m.', fixedWallbox: false },
   { id: 'mfpower-portatil-35kw', name: 'MF Power Carregador Portátil 3,5 kW', category: 'carregador-portatil', priceRef: 'R$ 636', priceRefDate: '09/12/2026', url: '', imageUrl: '', note: 'Entrada 16 A em tomada 20 A, sem obra; para PHEV e uso eventual.', fixedWallbox: false },
   { id: 'feyree-portatil-35kw', name: 'Feyree Carregador Portátil 3,5 kW', category: 'carregador-portatil', priceRef: 'R$ 649', priceRefDate: '09/12/2026', url: '', imageUrl: '', note: 'Entrada 16–20 A em tomada 20 A; marca importada sem assistência local clara no Brasil — suporte via vendedor.', fixedWallbox: false },
