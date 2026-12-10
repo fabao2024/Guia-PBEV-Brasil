@@ -176,13 +176,21 @@ describe('AffiliateProductBox', () => {
     // instalação neste render o botão de compra não aparece ("Em breve").
     expect(screen.getAllByRole('link', { name: /comprar/i })).toHaveLength(2);
     expect(screen.getAllByText('Em breve')).toHaveLength(1);
-    // Sem foto real (imageUrl vazio), cada produto mostra a figura
-    // ilustrativa inline — nenhum <img> é renderizado.
-    expect(container.querySelector('img')).not.toBeInTheDocument();
+    // Foto real do ML (imageUrl) vence a figura SVG: os 3 produtos do box
+    // (VIGOMOT, Waybox, V2L) têm foto real, então 3 <img> são renderizados.
+    expect(container.querySelectorAll('img')).toHaveLength(3);
     expect(screen.getAllByRole('img')).toHaveLength(3);
     expect(screen.getByRole('img', { name: 'VIGOMOT Carregador Portátil 7 kW' })).toHaveAttribute(
-      'data-figure-kind',
-      'portatil',
+      'src',
+      '/images/affiliates/vigomot-portatil-7kw.jpg',
+    );
+    expect(screen.getByRole('img', { name: 'Enel X Waybox T2 (7,2–22 kW)' })).toHaveAttribute(
+      'src',
+      '/images/affiliates/enelx-waybox-t2.jpg',
+    );
+    expect(screen.getByRole('img', { name: 'Plugue V2L EVSPLUGS (Tipo 2 → tomada 20 A)' })).toHaveAttribute(
+      'src',
+      '/images/affiliates/v2l-evsplugs.jpg',
     );
     expect(screen.getByRole('link', { name: /ver todos os acessórios/i })).toHaveAttribute(
       'href',
