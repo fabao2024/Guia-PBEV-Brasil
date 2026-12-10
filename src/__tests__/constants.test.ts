@@ -331,11 +331,17 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
   });
 
   it('has price reference and date for every product', () => {
+    // Preços conferidos ao vivo em 09/12/2026 (ML) e 10/12/2026 (TAYNIU na
+    // Amazon, R$ 1.505,75). A data deve ser uma das sessões de verificação.
+    const verifiedDates = ['09/12/2026', '10/12/2026'];
     for (const product of PRODUCT_AFFILIATE_LINKS) {
       expect(product.priceRef, `${product.id}: sem preço de referência`).toMatch(/^R\$ /);
-      expect(product.priceRefDate, `${product.id}: sem data da referência`).toBe('09/12/2026');
+      expect(verifiedDates, `${product.id}: sem data da referência`).toContain(product.priceRefDate);
       expect(typeof product.url).toBe('string');
     }
+    expect(PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'tayniu-portatil-7kw')!.priceRefDate).toBe(
+      '10/12/2026',
+    );
   });
 
   it('marks fixed wallboxes so the install CTA rule can be enforced', () => {
@@ -377,11 +383,12 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
     }
   });
 
-  it('keeps buy URLs as empty placeholders for the 6 Amazon-only products', () => {
+  it('keeps buy URLs as empty placeholders for the 5 Amazon-only products still without a link', () => {
     // Loja da Amazon bloqueada no navegador em 09/12/2026 — links pendentes.
     // Regra de renderização: url === '' => sem botão de compra.
+    // TAYNIU: link gerado por Fabio no Chrome dele em 10/12/2026
+    // (SiteStripe, tag guiapbevbrasi-20) e verificado — ver link abaixo.
     const amazonOnly = [
-      'tayniu-portatil-7kw',
       'vedo-portatil-76kw',
       'mfpower-portatil-35kw',
       'feyree-portatil-35kw',
@@ -392,16 +399,22 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
       const product = PRODUCT_AFFILIATE_LINKS.find((p) => p.id === id)!;
       expect(product.url, `${id}: URL deveria ser placeholder vazio`).toBe('');
     }
-    expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.url !== '')).toHaveLength(16);
+    expect(PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'tayniu-portatil-7kw')!.url).toBe(
+      'https://link.amazon/B02axF7IC',
+    );
+    expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.url !== '')).toHaveLength(17);
   });
 
-  it('uses real ML listing photos for the 16 ML-linked products, SVG fallback for the 6 Amazon-only', () => {
+  it('uses real listing photos for the 16 ML-linked products plus TAYNIU (Amazon), SVG fallback for the 5 remaining Amazon-only', () => {
     // Decisão de Fabio em 09/12/2026: "Usa foto real dos disponíveis pelo ML".
     // Fotos baixadas do anúncio do Mercado Livre em 09/12/2026 e servidas
     // de public/images/affiliates/. A foto real (imageUrl) vence a figura SVG;
-    // imageUrl vazio => figura SVG (os 6 só-Amazon, sem foto autorizada).
+    // imageUrl vazio => figura SVG (os só-Amazon sem foto).
+    // Decisão de Fabio em 10/12/2026: foto do anúncio hospedada no site também
+    // para os só-Amazon — a SiteStripe atual só gera link de texto (a opção de
+    // imagem foi removida no novo desenho da barra). TAYNIU: foto principal do
+    // anúncio Amazon (ASIN B0DTP9TZ8S), baixada em 10/12/2026.
     const amazonOnly = new Set([
-      'tayniu-portatil-7kw',
       'vedo-portatil-76kw',
       'mfpower-portatil-35kw',
       'feyree-portatil-35kw',
@@ -413,10 +426,10 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
       if (amazonOnly.has(product.id)) {
         expect(product.imageUrl, `${product.id}: só-Amazon deveria manter imageUrl vazio`).toBe('');
       } else {
-        expect(product.imageUrl, `${product.id}: foto real do ML`).toBe(`/images/affiliates/${product.id}.jpg`);
+        expect(product.imageUrl, `${product.id}: foto real do anúncio`).toBe(`/images/affiliates/${product.id}.jpg`);
       }
     }
-    expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.imageUrl !== '')).toHaveLength(16);
+    expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.imageUrl !== '')).toHaveLength(17);
   });
 
   it('includes the two Feyree portables with the seller-support notice', () => {
