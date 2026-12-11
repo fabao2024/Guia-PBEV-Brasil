@@ -114,6 +114,12 @@ const SLOTS = {
       'v2l-auxom-4kw': { role: 'box-pick', note: 'Versão BYD (+ DENZA D9); GWM fora até confirmar Ora/Haval; não é universal nem substituto da versão Geely.' },
     },
   },
+  'v2l-gwm-ora5': {
+    label: 'V2L GWM Ora 5 (só Ora 5 BEV45/BEV58 com suporte)',
+    members: {
+      'v2l-gwm-ora5': { role: 'box-pick', note: 'Anúncio declara GWM; mapeado só para Ora 5 BEV45/BEV58 por decisão de Fabio em 11/12/2026; não é universal nem substituto das versões Geely/BYD.', },
+    },
+  },
   cabo: {
     label: 'Cabos e adaptadores (só /acessorios)',
     members: {

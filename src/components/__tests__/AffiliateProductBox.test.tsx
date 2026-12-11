@@ -48,6 +48,8 @@ const carOra5BEV58 = CAR_DB.find((car) => car.model === 'Ora 5 BEV58')!;
 const carOmodaE5 = CAR_DB.find((car) => car.brand === 'Omoda' && car.model === 'Omoda E5')!;
 const carC10 = CAR_DB.find((car) => car.brand === 'Leapmotor' && car.model === 'C10 BEV')!;
 const carEX90 = CAR_DB.find((car) => car.brand === 'Volvo' && car.model === 'EX90 Twin')!;
+const carHavalH7 = CAR_DB.find((car) => car.model === 'Haval H7 PHEV')!;
+const carTank400 = CAR_DB.find((car) => car.model === 'Tank 400 Hi4-T')!;
 const carDenzaD9 = CAR_DB.find((car) => car.brand === 'DENZA' && car.model === 'D9 EV')!;
 const carDenzaB5 = CAR_DB.find((car) => car.brand === 'DENZA' && car.model === 'B5 GL')!;
 const carDenzaZ9 = CAR_DB.find((car) => car.brand === 'DENZA' && car.model === 'Z9GT EV')!;
@@ -125,7 +127,7 @@ describe('selectProductsForCar — estratégia por propulsão + AC (revisão 09/
     expect(selectProductsForCar(carEX5Pro).map((p) => p.id)).toContain('v2l-evsplugs');
   });
 
-  it('never shows a wrong-brand V2L version (Ora 5/GWM, Omoda, Leapmotor, Volvo get no item)', () => {
+  it('never shows a wrong-brand V2L version (Ora 03 sem V2L; Omoda, Leapmotor, Volvo sem item; Ora 5 com plugue GWM)', () => {
     // Correção de Fabio em 11/12/2026: Ora 03 NÃO tem V2L (Skin BEV48,
     // Skin BEV58 e GT BEV63 fora da lista); só Ora 5 BEV45/BEV58 têm.
     for (const car of [carOra03, carOra03Skin58, carOra03GT]) {
@@ -141,13 +143,19 @@ describe('selectProductsForCar — estratégia por propulsão + AC (revisão 09/
     expect(toSlug(carOra5BEV58.brand, carOra5BEV58.model)).toBe('gwm-ora-5');
     expect(supportsV2L(carOra5BEV45)).toBe(true);
     expect(supportsV2L(carOra5BEV58)).toBe(true);
-    // GWM fora do mapa do Auxom: Ora 5 tem suporte reconhecido, mas fica
-    // sem item até produto confirmado.
-    expect(v2lProductForCar(carOra5BEV45)).toBeUndefined();
-    expect(v2lProductForCar(carOra5BEV58)).toBeUndefined();
+    // Decisão de Fabio em 11/12/2026: Ora 5 BEV45/BEV58 recebem o plugue
+    // do anúncio meli.la/2xqft93 (declara GWM), nível de modelo.
+    expect(v2lProductForCar(carOra5BEV45)?.id).toBe('v2l-gwm-ora5');
+    expect(v2lProductForCar(carOra5BEV58)?.id).toBe('v2l-gwm-ora5');
+    expect(selectProductsForCar(carOra5BEV58).map((p) => p.id)).toContain('v2l-gwm-ora5');
+    // GWM inteira NÃO: Haval H7 e Tank 400 têm V2L, mas ficam sem item.
+    for (const car of [carHavalH7, carTank400]) {
+      expect(supportsV2L(car), car.model).toBe(true);
+      expect(v2lProductForCar(car), car.model).toBeUndefined();
+    }
     // Omoda/Leapmotor/Volvo idem: nenhum produto compatível registrado,
     // o item V2L é omitido, nunca a versão de outra montadora.
-    for (const car of [carOra5BEV58, carOmodaE5, carC10, carEX90]) {
+    for (const car of [carOmodaE5, carC10, carEX90]) {
       expect(supportsV2L(car), `${car.brand} ${car.model}`).toBe(true);
       expect(v2lProductForCar(car), `${car.brand} ${car.model}`).toBeUndefined();
       const ids = selectProductsForCar(car).map((p) => p.id);
@@ -181,15 +189,18 @@ describe('selectProductsForCar — estratégia por propulsão + AC (revisão 09/
           (compat.modelSlugs?.includes(slug) ?? false),
         `${slug} -> ${v2l.id}`,
       ).toBe(true);
-      // GWM nunca recebe V2L até confirmar Ora/Haval (11/12/2026).
-      expect(car.brand, slug).not.toBe('GWM');
+      // GWM só nos Ora 5 BEV45/BEV58 (decisão de Fabio em 11/12/2026).
+      if (car.brand === 'GWM') {
+        expect(['gwm-ora-5', 'gwm-ora-5-bev45'], slug).toContain(slug);
+        expect(v2l.id, slug).toBe('v2l-gwm-ora5');
+      }
     }
     // 60 modelos com suporte (62 − 3 Ora 03 sem V2L + Ora 5 BEV45;
-    // Ora 5 BEV58 já estava como 'gwm-ora-5'); só 23 têm produto
-    // compatível registrado
-    // (5 Geely -> EVSPLUGS, 17 BYD + DENZA D9 -> Auxom; GWM fora).
+    // Ora 5 BEV58 já estava como 'gwm-ora-5'); só 25 têm produto
+    // compatível registrado (5 Geely -> EVSPLUGS, 17 BYD + DENZA D9 ->
+    // Auxom, Ora 5 BEV45/BEV58 -> plugue GWM/Ora 5).
     expect(V2L_SUPPORTED_MODELS.size).toBe(60);
-    expect(withV2lItem).toBe(23);
+    expect(withV2lItem).toBe(25);
   });
 
   it('every V2L allowlist slug maps to a real car in the catalog', () => {
