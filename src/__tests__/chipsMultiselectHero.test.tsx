@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { HelmetProvider } from 'react-helmet-async';
 import { MemoryRouter } from 'react-router-dom';
@@ -35,11 +35,11 @@ describe('Chips multi-select e hero', () => {
     const user = userEvent.setup();
     renderHome();
 
-    const todos = screen.getByRole('button', { name: 'Todos' });
-    const bev = screen.getByRole('button', { name: 'Elétricos (BEV)' });
-    const phev = screen.getByRole('button', { name: 'Híbridos plug-in (PHEV)' });
-    const reev = screen.getByRole('button', { name: 'Elétrico c/ extensor (REEV)' });
-    const hev = screen.getByRole('button', { name: 'Híbridos (HEV)' });
+    const todos = screen.getByRole('button', { name: /^Todos, \d+ carros$/ });
+    const bev = screen.getByRole('button', { name: /^Elétricos \(BEV\), \d+ carros$/ });
+    const phev = screen.getByRole('button', { name: /^Híbridos plug-in \(PHEV\), \d+ carros$/ });
+    const reev = screen.getByRole('button', { name: /^Elétrico c\/ extensor \(REEV\), \d+ carros$/ });
+    const hev = screen.getByRole('button', { name: /^Híbridos \(HEV\), \d+ carros$/ });
 
     expect(todos).toHaveAttribute('aria-pressed', 'true');
     expect(bev).toHaveAttribute('aria-pressed', 'false');
@@ -72,9 +72,9 @@ describe('Chips multi-select e hero', () => {
     const user = userEvent.setup();
     renderHome();
 
-    const todos = screen.getByRole('button', { name: 'Todos' });
-    const bev = screen.getByRole('button', { name: 'Elétricos (BEV)' });
-    const phev = screen.getByRole('button', { name: 'Híbridos plug-in (PHEV)' });
+    const todos = screen.getByRole('button', { name: /^Todos, \d+ carros$/ });
+    const bev = screen.getByRole('button', { name: /^Elétricos \(BEV\), \d+ carros$/ });
+    const phev = screen.getByRole('button', { name: /^Híbridos plug-in \(PHEV\), \d+ carros$/ });
 
     await user.click(bev);
     await user.click(phev);
@@ -92,5 +92,47 @@ describe('Chips multi-select e hero', () => {
     expect(todos).toHaveAttribute('aria-pressed', 'true');
     expect(phev).toHaveAttribute('aria-pressed', 'false');
     expect(screen.getByRole('checkbox', { name: /Híbrido \(HEV\)/ })).toBeChecked();
+  }, 30_000);
+
+  it('chip counts are faceted: ignore powertrain selection, respect other filters', async () => {
+    const user = userEvent.setup();
+    renderHome();
+
+    const chipCount = (name: RegExp) => {
+      const label = screen.getByRole('button', { name }).getAttribute('aria-label') ?? '';
+      return Number(label.match(/(\d+) carros$/)?.[1]);
+    };
+    const counts = () => ({
+      total: chipCount(/^Todos,/),
+      bev: chipCount(/^Elétricos \(BEV\),/),
+      phev: chipCount(/^Híbridos plug-in \(PHEV\),/),
+      reev: chipCount(/^Elétrico c\/ extensor \(REEV\),/),
+      hev: chipCount(/^Híbridos \(HEV\),/),
+    });
+
+    // Sem outros filtros: catálogo exibido (em linha dentro do teto padrão
+    // de preço + pré-lançamento BEV) = 206; soma das propulsões = total.
+    const initial = counts();
+    expect(initial).toEqual({ total: 206, bev: 127, phev: 49, reev: 3, hev: 27 });
+    expect(initial.bev + initial.phev + initial.reev + initial.hev).toBe(initial.total);
+
+    // Selecionar propulsão não altera as contagens dos chips.
+    await user.click(screen.getByRole('button', { name: /^Elétricos \(BEV\),/ }));
+    expect(counts()).toEqual(initial);
+
+    // Filtro de categoria (sidebar) reduz a base facetada.
+    await user.click(screen.getByRole('checkbox', { name: 'SUV / Crossover' }));
+    const suv = counts();
+    expect(suv.total).toBeLessThan(initial.total);
+    expect(suv.bev + suv.phev + suv.reev + suv.hev).toBe(suv.total);
+    await user.click(screen.getByRole('checkbox', { name: 'SUV / Crossover' }));
+    expect(counts()).toEqual(initial);
+
+    // Filtro de preço também entra na base facetada.
+    fireEvent.change(screen.getByLabelText('Preço Máximo'), { target: { value: '150000' } });
+    const cheap = counts();
+    expect(cheap.total).toBeLessThan(initial.total);
+    expect(cheap.bev).toBeLessThan(initial.bev);
+    expect(cheap.bev + cheap.phev + cheap.reev + cheap.hev).toBe(cheap.total);
   }, 30_000);
 });

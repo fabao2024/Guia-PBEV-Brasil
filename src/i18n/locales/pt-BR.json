@@ -72,6 +72,7 @@
     "chipPhev": "Híbridos plug-in (PHEV)",
     "chipReev": "Elétrico c/ extensor (REEV)",
     "chipHev": "Híbridos (HEV)",
+    "chipWithCount": "{{label}}, {{count}} carros",
     "chipsLabel": "Filtrar por propulsão",
     "statsVehicles": "Veículos no catálogo",
     "statsBrands": "Marcas",
