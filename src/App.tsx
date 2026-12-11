@@ -41,6 +41,7 @@ import { sortCars, type RankMode } from './utils/ranking';
 import { carMetaDescription, electricRangeOf, powertrainOf } from './utils/powertrain';
 import DataEvidence from './components/DataEvidence';
 import { CATALOG_EVIDENCE } from './constants/catalogEvidence';
+import { countPowertrainFacets } from './utils/powertrainFacetCounts';
 
 const CATALOG_ENTRIES = [...CAR_DB, ...ANNOUNCED_CARS];
 
@@ -202,7 +203,8 @@ export default function App() {
   }), []);
   useJsonLd(catalogSchema);
 
-  const filteredCars = useMemo(() => {
+  // Base facetada dos chips: demais filtros aplicados, propulsão ignorada.
+  const facetBaseCars = useMemo(() => {
     let cars = searchResults;
 
     // First filter by favorites if enabled
@@ -219,15 +221,37 @@ export default function App() {
       if (filters.categories.length > 0 && !filters.categories.includes(car.cat)) return false;
       if (filters.showNew && !isCarNew(car)) return false;
       if (filters.fastChargeOnly && !car.chargeDC) return false;
-      if (filters.powertrains.length > 0 && !filters.powertrains.includes(car.powertrain ?? 'BEV')) return false;
       return true;
     });
   }, [filters, showFavoritesOnly, favorites, searchResults]);
 
+  const filteredCars = useMemo(
+    () => facetBaseCars.filter(car =>
+      filters.powertrains.length === 0 || filters.powertrains.includes(car.powertrain ?? 'BEV')),
+    [facetBaseCars, filters.powertrains],
+  );
+
   const rankedCars = useMemo(() => sortCars(filteredCars, rankMode), [filteredCars, rankMode]);
-  const announcedCars = useMemo(
-    () => selectAnnouncedCars(ANNOUNCED_CARS, filters, query, showFavoritesOnly, favorites),
+  // Pré-lançamentos na mesma semântica facetada: base sem propulsão, depois
+  // aplica a seleção (equivale a selectAnnouncedCars com os filtros cheios).
+  const announcedFacetBase = useMemo(
+    () => selectAnnouncedCars(
+      ANNOUNCED_CARS,
+      { ...filters, powertrains: [...ALL_POWERTRAINS] },
+      query, showFavoritesOnly, favorites,
+    ),
     [filters, query, showFavoritesOnly, favorites],
+  );
+  const announcedCars = useMemo(
+    () => announcedFacetBase.filter(car =>
+      filters.powertrains.length === 0 || filters.powertrains.includes(car.powertrain ?? 'BEV')),
+    [announcedFacetBase, filters.powertrains],
+  );
+  // Contagens dos chips: catálogo exibido (em linha + pré-lançamentos que
+  // passam nos demais filtros), sem considerar a seleção de propulsão.
+  const powertrainCounts = useMemo(
+    () => countPowertrainFacets([...facetBaseCars, ...announcedFacetBase]),
+    [facetBaseCars, announcedFacetBase],
   );
   const resultCount = filteredCars.length + announcedCars.length;
 
@@ -620,11 +644,11 @@ export default function App() {
               {/* Chips de propulsão — ligados aos filtros existentes */}
               <div className="mt-4 flex gap-2 overflow-x-auto -mx-4 px-4 pb-1 md:mx-0 md:px-0 md:pb-0 md:flex-wrap md:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="group" aria-label={t('home.chipsLabel')}>
                 {([
-                  { pt: null, label: t('home.chipsAll') },
-                  { pt: 'BEV' as const, label: t('home.chipBev') },
-                  { pt: 'PHEV' as const, label: t('home.chipPhev') },
-                  { pt: 'REEV' as const, label: t('home.chipReev') },
-                  { pt: 'HEV' as const, label: t('home.chipHev') },
+                  { pt: null, label: t('home.chipsAll'), count: powertrainCounts.total },
+                  { pt: 'BEV' as const, label: t('home.chipBev'), count: powertrainCounts.BEV },
+                  { pt: 'PHEV' as const, label: t('home.chipPhev'), count: powertrainCounts.PHEV },
+                  { pt: 'REEV' as const, label: t('home.chipReev'), count: powertrainCounts.REEV },
+                  { pt: 'HEV' as const, label: t('home.chipHev'), count: powertrainCounts.HEV },
                 ]).map(chip => {
                   const active = chip.pt === null
                     ? filters.powertrains.length === ALL_POWERTRAINS.length
@@ -635,11 +659,15 @@ export default function App() {
                       key={chip.label}
                       onClick={() => togglePowertrainChip(chip.pt)}
                       aria-pressed={active}
-                      className={`min-h-11 shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-sm font-semibold border transition-all ${active
+                      aria-label={t('home.chipWithCount', { label: chip.label, count: chip.count })}
+                      className={`min-h-11 shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-sm font-semibold border transition-all inline-flex items-center gap-1.5 ${active
                         ? 'bg-pbev-cyan text-black border-pbev-cyan shadow-[0_0_18px_rgba(0,180,255,0.35)]'
                         : 'bg-white/5 text-pbev-muted border-pbev-border hover:text-white hover:border-pbev-cyan/50'}`}
                     >
                       {chip.label}
+                      <span aria-hidden="true" className={`text-xs font-bold tabular-nums ${active ? 'text-black/60' : 'text-pbev-faint'}`}>
+                        {chip.count}
+                      </span>
                     </button>
                   );
                 })}
