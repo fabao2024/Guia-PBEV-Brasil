@@ -1,13 +1,13 @@
 import { useMemo, useState, useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useNavigate, useLocation } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
-import { CAR_DB, BRAND_URLS, INSURANCE_AFFILIATE_URL } from '../constants';
+import { CAR_DB, BRAND_URLS, INSURANCE_AFFILIATE_URL, isCarNew } from '../constants';
 import { findCarBySlug, toSlug } from '../utils/slug';
 import { useJsonLd } from '../hooks/useJsonLd';
 import {
   BatteryCharging, Zap, CheckCircle2, ArrowLeft, ArrowUpRight,
-  Scale, Heart, Share2, ChevronDown, Award, Shield
+  Scale, Heart, Share2, ChevronDown, Award, Shield, Check
 } from 'lucide-react';
 import { IPVA_BY_STATE } from '../constants/ipvaByState';
 import IpvaEstimate from '../components/IpvaEstimate';
@@ -23,25 +23,15 @@ import DataEvidence from '../components/DataEvidence';
 import MotorPowerDetails from '../components/MotorPowerDetails';
 import { powerLabelKey, powerProperties } from '../utils/power';
 
-const CAT_ACCENT: Record<string, { color: string; bg: string }> = {
-  Luxo:      { color: '#f5c842', bg: 'rgba(245,200,66,0.07)'  },
-  SUV:       { color: '#ff8c52', bg: 'rgba(255,107,43,0.07)'  },
-  Compacto:  { color: '#00b4ff', bg: 'rgba(0,180,255,0.07)'   },
-  Sedan:     { color: '#b87aff', bg: 'rgba(157,78,255,0.07)'  },
-  Comercial: { color: '#8899aa', bg: 'rgba(136,153,170,0.07)' },
-  Urbano:    { color: '#00e5a0', bg: 'rgba(0,229,160,0.07)'   },
+const TRACTION_LABEL_KEY: Record<string, string> = {
+  AWD: 'card.tractionAWD',
+  RWD: 'card.tractionRWD',
+  FWD: 'card.tractionFWD',
 };
-
-const TRACTION_STYLE: Record<string, { color: string; bg: string }> = {
-  AWD: { color: '#00e5a0', bg: 'rgba(0,229,160,0.09)'   },
-  RWD: { color: '#ff7070', bg: 'rgba(255,112,112,0.09)' },
-  FWD: { color: '#60c8ff', bg: 'rgba(96,200,255,0.09)'  },
-};
-
-const TRACTION_TITLE: Record<string, string> = {
-  AWD: 'Tração integral (4x4)',
-  RWD: 'Tração traseira',
-  FWD: 'Tração dianteira',
+const TRACTION_FALLBACK: Record<string, string> = {
+  AWD: 'Integral (AWD)',
+  RWD: 'Traseira (RWD)',
+  FWD: 'Dianteira (FWD)',
 };
 
 const PBE_COLORS: Record<string, string> = {
@@ -68,14 +58,27 @@ function calcChargeTime(battery: number, chargeAC?: number, chargeDC?: number | 
   return { acLabel, dcLabel };
 }
 
-export default function CarDetailPage() {
+export interface CarDetailPageProps {
+  isSelectedForCompare?: boolean;
+  onToggleCompare?: () => void;
+  isFavorite?: boolean;
+  onToggleFavorite?: () => void;
+}
+
+export default function CarDetailPage({
+  isSelectedForCompare = false,
+  onToggleCompare,
+  isFavorite = false,
+  onToggleFavorite,
+}: CarDetailPageProps = {}) {
   const { slug } = useParams<{ slug: string }>();
   const { t } = useTranslation();
+  const navigate = useNavigate();
+  const location = useLocation();
   const car = useMemo(() => slug ? findCarBySlug(slug, CAR_DB) : undefined, [slug]);
 
   const [selectedState, setSelectedState] = useSelectedState();
   const [copied, setCopied] = useState(false);
-
 
   // Track page view
   useEffect(() => {
@@ -86,6 +89,14 @@ export default function CarDetailPage() {
 
   // Scroll to top on mount
   useEffect(() => { window.scrollTo(0, 0); }, [slug]);
+
+  // Voltar ao catálogo: history back quando viemos dele (preserva filtros e
+  // scroll restaurados pelo App); acesso direto cai na home do catálogo.
+  const fromCatalog = Boolean((location.state as { fromCatalog?: boolean } | null)?.fromCatalog);
+  const goBackToCatalog = () => {
+    if (fromCatalog) navigate(-1);
+    else navigate('/');
+  };
 
   const canonicalUrl = car ? `https://guiapbev.cloud/carro/${toSlug(car.brand, car.model)}` : 'https://guiapbev.cloud/';
 
@@ -133,17 +144,17 @@ export default function CarDetailPage() {
   // ── 404: car not found ──
   if (!car) {
     return (
-      <div className="text-white min-h-screen flex flex-col items-center justify-center bg-black font-sans p-8">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-pbev-bg p-8 font-sans text-pbev-text">
         <Helmet>
           <title>Veículo não encontrado | Guia PBEV Brasil</title>
           <meta name="robots" content="noindex" />
         </Helmet>
-        <Zap className="w-16 h-16 text-[#00b4ff]/30 mb-6" />
-        <h1 className="text-3xl font-black mb-3">Veículo não encontrado</h1>
-        <p className="text-[#a0a0a0] mb-8">O modelo que você procura não está no catálogo.</p>
+        <Zap className="mb-6 h-16 w-16 text-pbev-cyan/40" aria-hidden="true" />
+        <h1 className="mb-3 text-3xl font-black">Veículo não encontrado</h1>
+        <p className="mb-8 text-pbev-muted">O modelo que você procura não está no catálogo.</p>
         <Link
           to="/"
-          className="bg-[#00b4ff] text-black font-black px-6 py-3 rounded-xl hover:bg-[#33c9ff] transition-all no-underline uppercase tracking-wider text-sm"
+          className="rounded-pbev-sm bg-pbev-cyan px-6 py-3 text-sm font-black uppercase tracking-wider text-black no-underline transition-colors hover:bg-pbev-cyan-strong"
         >
           ← Voltar ao catálogo
         </Link>
@@ -152,8 +163,6 @@ export default function CarDetailPage() {
   }
 
   // ── Car data ──
-  const accent = CAT_ACCENT[car.cat] ?? CAT_ACCENT['Compacto'];
-  const tractionStyle = car.traction ? TRACTION_STYLE[car.traction] : null;
   const estimatedPower = car.power ?? Math.round(car.price / 3000);
   const powertrain = powertrainOf(car);
   const primaryMetric = primaryCarMetric(car);
@@ -161,6 +170,10 @@ export default function CarDetailPage() {
   const rangePercent = primaryMetric.progressValue;
   const priceDelta = getPriceDelta(car.model, car.price);
   const lastSnapshot = getLastSnapshot(car.model);
+  const isNew = isCarNew(car);
+  const { acLabel, dcLabel } = car.battery
+    ? calcChargeTime(car.battery, car.chargeAC, car.chargeDC)
+    : { acLabel: '', dcLabel: '' };
 
   const getFallbackFeatures = (cat: string): string[] => {
     const key = cat === 'Compacto' ? 'compact' : cat === 'SUV' ? 'suv' : cat === 'Luxo' ? 'luxury' : cat === 'Comercial' ? 'commercial' : 'default';
@@ -194,6 +207,67 @@ export default function CarDetailPage() {
     ? `https://guiapbev.cloud${car.img}`
     : imgSrc;
 
+  // Os 4 dados decisivos, em destaque logo no topo da ficha.
+  const decisiveStats: { label: string; value: string; detail?: string }[] = [
+    {
+      label: primaryMetric.label,
+      value: `${primaryMetric.value} ${primaryMetric.unit}`,
+      detail: combinedRange ? `${t('card.combinedRange', 'Autonomia total combinada')}: ${combinedRange} km` : undefined,
+    },
+    {
+      label: t('details.estimatedPrice'),
+      value: `R$ ${car.price.toLocaleString('pt-BR')}`,
+      detail: priceDelta !== null
+        ? `${priceDelta < 0 ? '↓' : '↑'} R$ ${Math.abs(priceDelta).toLocaleString('pt-BR')}${lastSnapshot ? ` · ${t('details.since', 'desde')} ${lastSnapshot.date}` : ''}`
+        : undefined,
+    },
+    {
+      label: t(powerLabelKey(car)),
+      value: `${estimatedPower} cv`,
+      detail: car.torque ? `${t('details.torque', 'Torque')}: ${car.torque} kgfm` : undefined,
+    },
+    car.battery
+      ? {
+          label: t('details.battery', 'Bateria'),
+          value: `${car.battery} kWh`,
+          detail: [
+            car.chargeAC ? `AC ${car.chargeAC} kW${acLabel ? ` (${acLabel})` : ''}` : null,
+            car.chargeDC ? `DC ${car.chargeDC} kW${dcLabel ? ` (${dcLabel})` : ''}` : null,
+          ].filter(Boolean).join(' · ') || undefined,
+        }
+      : {
+          label: t('card.fuelLabel', 'Consumo'),
+          value: car.fuelConsumptionKml ? `${car.fuelConsumptionKml} km/l` : '—',
+          detail: car.fuelType2 === 'flex' && car.fuelConsumptionKmlEthanol != null
+            ? `${t('simulator.gasoline')}: ${car.fuelConsumptionKml} · ${t('simulator.ethanol')}: ${car.fuelConsumptionKmlEthanol} km/l`
+            : undefined,
+        },
+  ];
+
+  // Especificações em lista com hierarquia (rótulo → valor), sem tiles iguais.
+  const specRows: { label: string; value: string }[] = [
+    { label: t('details.powertrain', 'Propulsão'), value: t(`powertrain.${powertrain.toLowerCase()}`, powertrain) },
+    { label: t('card.categoryLabel', 'Categoria'), value: t(`categories.${car.cat}`) },
+    ...(car.traction ? [{ label: t('card.traction', 'Tração'), value: t(TRACTION_LABEL_KEY[car.traction] ?? 'card.traction', TRACTION_FALLBACK[car.traction] ?? car.traction) }] : []),
+    ...(car.torque ? [{ label: t('details.torque', 'Torque'), value: `${car.torque} kgfm` }] : []),
+    ...(combinedRange ? [{ label: t('card.combinedRange', 'Autonomia total combinada'), value: `${combinedRange} km` }] : []),
+    ...(car.fuelConsumptionKml ? [{
+      label: `${t('card.fuelLabel', 'Consumo')} (Inmetro cidade)`,
+      value: car.fuelType2 === 'flex' && car.fuelConsumptionKmlEthanol != null
+        ? `${t('simulator.gasoline')}: ${car.fuelConsumptionKml} km/l · ${t('simulator.ethanol')}: ${car.fuelConsumptionKmlEthanol} km/l`
+        : `${car.fuelConsumptionKml} km/l`,
+    }] : []),
+    ...(car.warrantyYears ? [{
+      label: t('details.warrantyVehicle'),
+      value: `${car.warrantyYears} ${t('details.years')}${car.warrantyBatteryYears ? ` · ${t('details.warrantyBattery')}: ${car.warrantyBatteryYears} ${t('details.years')}` : ''}`,
+    }] : []),
+    ...(car.chargeAC ? [{ label: t('details.chargeAC', 'Carregamento AC (casa)'), value: `${car.chargeAC} kW${acLabel ? ` · ${acLabel} (0→100%)` : ''}` }] : []),
+    ...(car.chargeDC !== undefined ? [{
+      label: t('details.chargeDC', 'Carregamento DC (rápido)'),
+      value: car.chargeDC === null ? t('details.noFastCharge') : `${car.chargeDC} kW${dcLabel ? ` · ${dcLabel} (10→80%)` : ''}`,
+    }] : []),
+  ];
+
   return (
     <>
       <Helmet>
@@ -211,339 +285,209 @@ export default function CarDetailPage() {
         <meta name="twitter:image" content={helmetImage} />
       </Helmet>
 
-      <div className="text-white min-h-screen bg-black font-sans relative selection:bg-[#00b4ff] selection:text-black">
-        {/* Background ambient light */}
-        <div
-          className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] rounded-full blur-[150px] pointer-events-none opacity-30"
-          style={{ background: accent.color }}
-        />
-
+      <div className="relative min-h-screen bg-pbev-bg font-sans text-pbev-text selection:bg-pbev-cyan selection:text-black">
         {/* Top navigation bar */}
-        <nav className="bg-[#0a0b12]/80 backdrop-blur-xl border-b border-white/10 px-4 md:px-6 py-3 sticky top-0 z-30">
-          <div className="max-w-4xl mx-auto flex items-center justify-between">
-            <Link
-              to="/"
-              className="flex items-center gap-2 text-[#a0a0a0] hover:text-white transition-colors no-underline text-sm font-semibold"
+        <nav className="sticky top-0 z-30 border-b border-pbev-border bg-pbev-panel-2/90 px-4 py-3 backdrop-blur-xl md:px-6">
+          <div className="mx-auto flex max-w-7xl items-center justify-between">
+            <button
+              type="button"
+              onClick={goBackToCatalog}
+              className="flex min-h-11 items-center gap-2 text-sm font-semibold text-pbev-muted transition-colors hover:text-pbev-text"
             >
-              <ArrowLeft className="w-4 h-4" />
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               <span className="hidden sm:inline">{t('nav.backToCatalog', 'Voltar ao catálogo')}</span>
               <span className="sm:hidden">{t('nav.back', 'Voltar')}</span>
-            </Link>
+            </button>
             <Link to="/" className="flex items-center gap-2 no-underline">
-              <div className="bg-[#1a1a1a] border border-[#00b4ff]/30 text-[#00b4ff] p-1.5 rounded-lg">
-                <Zap className="w-4 h-4 fill-current" />
-              </div>
-              <span className="text-sm font-black text-white tracking-tight">Guia PBEV <span className="text-[#00b4ff]">Brasil</span></span>
+              <span className="rounded-lg border border-pbev-cyan/30 bg-pbev-panel p-1.5 text-pbev-cyan">
+                <Zap className="h-4 w-4 fill-current" aria-hidden="true" />
+              </span>
+              <span className="text-sm font-black tracking-tight text-pbev-text">Guia PBEV <span className="text-pbev-cyan">Brasil</span></span>
             </Link>
           </div>
         </nav>
 
-        {/* Main content */}
-        <main className="max-w-4xl mx-auto px-4 md:px-6 py-8 md:py-12">
-          {/* Hero: Image + basic info */}
-          <div className="flex flex-col md:flex-row gap-8 mb-10">
-            {/* Image */}
-            <div
-              className="w-full md:w-1/2 rounded-3xl overflow-hidden relative flex items-center justify-center min-h-[280px]"
-              style={{
-                background: `linear-gradient(165deg, ${accent.bg} 0%, #09090e 35%)`,
-                border: `1px solid ${accent.color}15`,
-              }}
-            >
-              <div
-                className="absolute left-0 top-0 bottom-0 w-[2px] pointer-events-none"
-                style={{ background: `linear-gradient(to bottom, ${accent.color}, ${accent.color}00 60%)` }}
-              />
-              <div
-                className="absolute inset-0 pointer-events-none"
-                style={{ background: `radial-gradient(ellipse 65% 65% at 50% 100%, ${accent.color}1e, transparent)` }}
-              />
+        <main className="mx-auto max-w-7xl px-4 py-8 md:px-6 md:py-12">
+          {/* Hero: foto grande + identidade + dados decisivos */}
+          <div className="mb-10 grid gap-8 lg:grid-cols-[1.15fr_1fr] lg:items-start">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-pbev-lg border border-pbev-border bg-[linear-gradient(160deg,#f2f6fa_0%,#dbe6f0_55%,#c3d3e2_100%)]">
               <img
                 src={imgSrc}
                 alt={`${car.brand} ${car.model}`}
                 loading="eager"
                 referrerPolicy="no-referrer"
-                className="relative z-10 w-full max-w-md object-contain drop-shadow-2xl p-6"
+                className="absolute inset-0 h-full w-full object-contain p-6 sm:p-10"
               />
             </div>
 
-            {/* Key info */}
-            <div className="w-full md:w-1/2 flex flex-col justify-center">
-              {/* Category + brand badges */}
-              <div className="flex items-center gap-2 mb-3 flex-wrap">
-                <span
-                  className="text-[10px] px-2.5 py-1 rounded-full font-bold uppercase tracking-widest"
-                  style={{ background: accent.bg, color: accent.color, border: `1px solid ${accent.color}28` }}
-                >
+            <div className="flex flex-col">
+              <div className="mb-3 flex flex-wrap items-center gap-2">
+                <span className="text-xs font-bold uppercase tracking-[0.14em] text-pbev-cyan-soft">{car.brand}</span>
+                <span className="rounded-full border border-pbev-border px-2.5 py-1 text-xs font-semibold text-pbev-muted">
                   {t(`categories.${car.cat}`)}
                 </span>
-                <span className="text-xs font-bold uppercase tracking-widest" style={{ color: accent.color }}>
-                  {car.brand}
-                </span>
-                <span className="text-[10px] px-2.5 py-1 rounded-full font-bold uppercase tracking-widest" style={{ background: 'rgba(255,255,255,0.05)', color: 'rgba(255,255,255,0.65)', border: '1px solid rgba(255,255,255,0.1)' }}>
-                  {powertrain}
+                <span className="rounded-full border border-pbev-cyan/30 bg-pbev-cyan/10 px-2.5 py-1 text-xs font-semibold text-pbev-cyan-soft">
+                  {t(`powertrain.${powertrain.toLowerCase()}`, powertrain)}
                 </span>
                 {car.discontinued && (
-                  <span className="text-[10px] px-2.5 py-1 rounded-full font-bold uppercase tracking-widest bg-red-500/10 text-red-400 border border-red-400/25">
-                    Fora de linha
+                  <span className="rounded-full border border-pbev-red/50 bg-pbev-red/15 px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-[#fca5a5]">
+                    {t('card.discontinued', 'Fora de linha')}
+                  </span>
+                )}
+                {isNew && (
+                  <span className="rounded-full border border-pbev-yellow/50 bg-pbev-yellow/15 px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-pbev-yellow">
+                    {t('card.newBadge', 'Novidade')}
                   </span>
                 )}
               </div>
 
-              {/* Model name */}
-              <h1 className="text-4xl sm:text-5xl font-black text-white tracking-tight leading-none mb-5">
+              <h1 className="font-display text-4xl font-bold leading-[1.05] tracking-tight text-pbev-text sm:text-5xl">
                 {car.model}
               </h1>
 
-              {/* Range bar (HEV shows fuel consumption — no electric mode) */}
-              <div className="mb-5">
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-[10px] uppercase tracking-widest font-medium flex items-center gap-1.5" style={{ color: 'rgba(255,255,255,0.3)' }}>
-                    <BatteryCharging className="w-3.5 h-3.5" />
+              {/* Barra da métrica principal */}
+              <div className="mt-5">
+                <div className="mb-2 flex items-center justify-between gap-2">
+                  <span className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-pbev-faint">
+                    <BatteryCharging className="h-4 w-4" aria-hidden="true" />
                     {primaryMetric.label}
                   </span>
-                  <span className="text-lg font-black text-white leading-none">
+                  <span className="font-display text-lg font-bold leading-none text-pbev-text">
                     {primaryMetric.value}
-                    <span className="text-xs font-normal ml-1" style={{ color: 'rgba(255,255,255,0.35)' }}>{primaryMetric.unit}</span>
+                    <span className="ml-1 text-xs font-normal text-pbev-muted">{primaryMetric.unit}</span>
                   </span>
                 </div>
-                <div className="w-full h-1 rounded-full overflow-hidden" style={{ background: 'rgba(255,255,255,0.06)' }}>
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10" aria-hidden="true">
                   <div
-                    className="h-full rounded-full"
-                    style={{ width: `${rangePercent}%`, background: `linear-gradient(90deg, ${accent.color}55, ${accent.color})` }}
+                    className="h-full rounded-full bg-[linear-gradient(90deg,rgba(0,180,255,0.45),var(--color-pbev-cyan))]"
+                    style={{ width: `${rangePercent}%` }}
                   />
                 </div>
               </div>
 
-              {/* Price plate */}
-              <div
-                className="flex items-center justify-between px-5 py-4 rounded-2xl relative overflow-hidden mb-4"
-                style={{ background: 'rgba(255,255,255,0.03)', border: `1px solid ${accent.color}25` }}
-              >
-                <div className="absolute inset-0 pointer-events-none opacity-30" style={{ background: `radial-gradient(ellipse 60% 80% at 0% 50%, ${accent.color}12, transparent)` }} />
-                <span className="text-[10px] font-bold uppercase tracking-widest relative z-10" style={{ color: 'rgba(255,255,255,0.35)' }}>
-                  {t('details.estimatedPrice')}
-                </span>
-                <span className="text-2xl font-black tracking-tight relative z-10" style={{ color: '#00b4ff' }}>
-                  R$ {car.price.toLocaleString('pt-BR')}
-                </span>
-                {priceDelta !== null && (
-                  <span
-                    className="text-[10px] font-bold px-2 py-0.5 rounded-full relative z-10 self-start"
-                    style={priceDelta < 0
-                      ? { background: 'rgba(0,229,160,0.12)', color: '#00e5a0', border: '1px solid rgba(0,229,160,0.28)' }
-                      : { background: 'rgba(255,140,82,0.12)', color: '#ff8c52', border: '1px solid rgba(255,140,82,0.28)' }
-                    }
-                    title={`Desde ${lastSnapshot?.date ?? '—'}`}
-                  >
-                    {priceDelta < 0 ? '↓' : '↑'} R$ {Math.abs(priceDelta).toLocaleString('pt-BR')}
-                  </span>
-                )}
+              {/* 4 dados decisivos */}
+              <dl className="mt-6 grid grid-cols-2 gap-3">
+                {decisiveStats.map((stat) => (
+                  <div key={stat.label} className="rounded-pbev border border-pbev-border bg-pbev-panel px-4 py-3">
+                    <dt className="mb-1 text-xs font-semibold uppercase tracking-[0.12em] text-pbev-faint">{stat.label}</dt>
+                    <dd className="font-display text-xl font-bold leading-tight text-pbev-text sm:text-2xl">{stat.value}</dd>
+                    {stat.detail && <dd className="mt-1 text-xs leading-relaxed text-pbev-muted">{stat.detail}</dd>}
+                  </div>
+                ))}
+              </dl>
+
+              <div className="mt-4">
+                <DataEvidence compact />
               </div>
 
-              <DataEvidence compact />
-
-              {/* Action buttons */}
-              <div className="flex gap-2.5">
+              {/* Ações */}
+              <div className="mt-5 flex flex-wrap gap-2.5">
+                {onToggleCompare && (
+                  <button
+                    type="button"
+                    onClick={onToggleCompare}
+                    aria-label={isSelectedForCompare ? t('card.removeCompare') : t('card.compare')}
+                    aria-pressed={isSelectedForCompare}
+                    className={`flex min-h-11 flex-1 items-center justify-center gap-2 rounded-pbev-sm border px-3 text-sm font-bold transition-colors ${
+                      isSelectedForCompare
+                        ? 'border-pbev-cyan bg-pbev-cyan text-black'
+                        : 'border-pbev-cyan/40 bg-pbev-cyan/10 text-pbev-cyan-soft hover:bg-pbev-cyan/20'
+                    }`}
+                  >
+                    {isSelectedForCompare
+                      ? <Check className="h-4 w-4" aria-hidden="true" />
+                      : <Scale className="h-4 w-4" aria-hidden="true" />}
+                    {isSelectedForCompare ? t('details.comparing', 'Comparando') : t('card.compare')}
+                  </button>
+                )}
+                {onToggleFavorite && (
+                  <button
+                    type="button"
+                    onClick={onToggleFavorite}
+                    aria-label={isFavorite ? t('card.removeFavorite') : t('card.addFavorite')}
+                    aria-pressed={isFavorite}
+                    className={`flex min-h-11 items-center justify-center gap-2 rounded-pbev-sm border px-3 text-sm font-bold transition-colors ${
+                      isFavorite
+                        ? 'border-pbev-red/50 bg-pbev-red/10 text-[#fca5a5]'
+                        : 'border-pbev-border bg-white/[0.03] text-pbev-muted hover:text-pbev-text'
+                    }`}
+                  >
+                    <Heart className={`h-4 w-4 ${isFavorite ? 'fill-current' : ''}`} aria-hidden="true" />
+                    {t('details.addFavorite', 'Favoritar')}
+                  </button>
+                )}
                 <button
+                  type="button"
                   onClick={handleShare}
-                  className="flex-1 py-3 rounded-2xl transition-all font-bold uppercase tracking-wider text-xs flex items-center justify-center gap-2"
-                  style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', color: 'rgba(255,255,255,0.6)' }}
+                  className="flex min-h-11 items-center justify-center gap-2 rounded-pbev-sm border border-pbev-border bg-white/[0.03] px-3 text-sm font-bold text-pbev-muted transition-colors hover:text-pbev-text"
                 >
-                  <Share2 className="w-4 h-4" />
+                  <Share2 className="h-4 w-4" aria-hidden="true" />
                   {copied ? t('card.shareCopied') : t('card.share')}
                 </button>
-                <a
-                  href={brandUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => track('Lead Click', { model: car.model, brand: car.brand })}
-                  className="flex-[2] text-white font-black tracking-normal text-xs py-3 rounded-2xl transition-all hover:brightness-110 active:scale-[0.98] flex items-center justify-center gap-1.5 no-underline whitespace-nowrap"
-                  style={{
-                    background: 'linear-gradient(135deg, #006ce5, #00b4ff)',
-                    boxShadow: '0 4px 16px rgba(0,180,255,0.3)',
-                  }}
-                >
-                  <span>{t('card.buyBtn')}</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </a>
               </div>
+              <a
+                href={brandUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => track('Lead Click', { model: car.model, brand: car.brand })}
+                className="mt-2.5 flex min-h-12 items-center justify-center gap-1.5 rounded-pbev-sm bg-pbev-cyan px-4 text-sm font-black text-black no-underline transition-colors hover:bg-pbev-cyan-strong"
+              >
+                <span>{t('card.buyBtn')}</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
             </div>
           </div>
 
-          {/* Divider */}
-          <div className="h-px w-full mb-8" style={{ background: 'rgba(255,255,255,0.06)' }} />
-
-          {/* Specs grid */}
-          <section className="mb-8">
-            <h2 className="text-[10px] font-bold uppercase tracking-widest mb-4 flex items-center gap-2" style={{ color: accent.color }}>
-              <Zap className="w-3.5 h-3.5" />
+          {/* Especificações */}
+          <section className="mb-10" aria-labelledby="car-specs">
+            <h2 id="car-specs" className="label-eyebrow mb-4 flex items-center gap-2">
+              <Zap className="h-4 w-4" aria-hidden="true" />
               {t('details.specs', 'Especificações')}
             </h2>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              <div className="rounded-xl px-4 py-3" style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)' }}>
-                <div className="text-[10px] uppercase tracking-widest mb-1" style={{ color: 'rgba(255,255,255,0.28)' }}>
-                  {t(powerLabelKey(car))}
+            <dl className="grid gap-x-10 sm:grid-cols-2">
+              {specRows.map((row) => (
+                <div key={row.label} className="flex items-baseline justify-between gap-4 border-b border-pbev-border py-3">
+                  <dt className="text-sm text-pbev-muted">{row.label}</dt>
+                  <dd className="text-right text-base font-bold text-pbev-text">{row.value}</dd>
                 </div>
-                <div className="text-xl font-black text-white leading-none">
-                  {estimatedPower}<span className="text-sm font-normal ml-1" style={{ color: 'rgba(255,255,255,0.35)' }}>cv</span>
-                </div>
-              </div>
-              {tractionStyle && (
-                <div
-                  className="rounded-xl px-4 py-3"
-                  title={TRACTION_TITLE[car.traction ?? '']}
-                  style={{ background: tractionStyle.bg, border: `1px solid ${tractionStyle.color}22` }}
-                >
-                  <div className="text-[10px] uppercase tracking-widest mb-1" style={{ color: `${tractionStyle.color}65` }}>
-                    {t('card.traction', 'Tração')}
-                  </div>
-                  <div className="text-xl font-black leading-none" style={{ color: tractionStyle.color }}>
-                    {car.traction}
-                  </div>
-                </div>
-              )}
-              {car.torque && (
-                <div className="rounded-xl px-4 py-3" style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)' }}>
-                  <div className="text-[10px] uppercase tracking-widest mb-1" style={{ color: 'rgba(255,255,255,0.28)' }}>
-                    {t('details.torque', 'Torque')}
-                  </div>
-                  <div className="text-xl font-black text-white leading-none">
-                    {car.torque}<span className="text-sm font-normal ml-1" style={{ color: 'rgba(255,255,255,0.35)' }}>kgfm</span>
-                  </div>
-                </div>
-              )}
-              {car.battery && (
-                <div className="rounded-xl px-4 py-3" style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)' }}>
-                  <div className="text-[10px] uppercase tracking-widest mb-1" style={{ color: 'rgba(255,255,255,0.28)' }}>
-                    {t('details.battery', 'Bateria')}
-                  </div>
-                  <div className="text-xl font-black text-white leading-none">
-                    {car.battery}<span className="text-sm font-normal ml-1" title="Quilowatt-hora — unidade de energia da bateria" style={{ color: 'rgba(255,255,255,0.35)' }}>kWh</span>
-                  </div>
-                </div>
-              )}
-              {car.fuelConsumptionKml && (
-                <div className="rounded-xl px-4 py-3" style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)' }}>
-                  <div className="text-[10px] uppercase tracking-widest mb-1" style={{ color: 'rgba(255,255,255,0.28)' }}>
-                    {t('card.fuelLabel', 'Consumo')} (Inmetro cidade)
-                  </div>
-                  <div className="text-xl font-black text-white leading-none">
-                    {car.fuelConsumptionKml}
-                    <span className="text-sm font-normal ml-1" style={{ color: 'rgba(255,255,255,0.35)' }}>km/l</span>
-                    {car.fuelType2 === 'flex' && car.fuelConsumptionKmlEthanol != null && (
-                      <span className="block text-xs mt-1 font-normal" style={{ color: 'rgba(255,255,255,0.45)' }}>
-                        {t('simulator.gasoline')}: {car.fuelConsumptionKml} · {t('simulator.ethanol')}: {car.fuelConsumptionKmlEthanol} km/l
-                      </span>
-                    )}
-                  </div>
-                </div>
-              )}
-              {combinedRange && (
-                <div className="rounded-xl px-4 py-3" style={{ background: 'rgba(0,180,255,0.05)', border: '1px solid rgba(0,180,255,0.16)' }}>
-                  <div className="text-[10px] uppercase tracking-widest mb-1" style={{ color: 'rgba(255,255,255,0.28)' }}>
-                    Autonomia total combinada
-                  </div>
-                  <div className="text-xl font-black text-white leading-none">
-                    {combinedRange}<span className="text-sm font-normal ml-1" style={{ color: 'rgba(255,255,255,0.35)' }}>km</span>
-                  </div>
-                </div>
-              )}
-            </div>
+              ))}
+            </dl>
+            {(acLabel || dcLabel) && (
+              <p className="mt-2 text-xs text-pbev-faint">
+                {t('details.chargeTimeNote', 'AC 0→100% · DC 10→80% (estimativa)')}
+              </p>
+            )}
           </section>
 
           <MotorPowerDetails car={car} />
 
-          {/* Warranty & Charging */}
-          {(car.warrantyYears || car.chargeAC || car.chargeDC !== undefined) && (() => {
-            const { acLabel, dcLabel } = car.battery
-              ? calcChargeTime(car.battery, car.chargeAC, car.chargeDC)
-              : { acLabel: '', dcLabel: '' };
-            return (
-              <section className="mb-8">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  {car.warrantyYears && (
-                    <div className="rounded-xl px-4 py-3" style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)' }}>
-                      <div className="text-[10px] uppercase tracking-widest mb-1" style={{ color: 'rgba(255,255,255,0.28)' }}>
-                        {t('details.warrantyVehicle')}
-                      </div>
-                      <div className="text-xl font-black text-white leading-none">
-                        {car.warrantyYears}
-                        <span className="text-sm font-normal ml-1" style={{ color: 'rgba(255,255,255,0.35)' }}>{t('details.years')}</span>
-                        {car.warrantyBatteryYears && (
-                          <span className="block text-xs mt-0.5" style={{ color: 'rgba(255,255,255,0.45)' }}>
-                            {t('details.warrantyBattery')}: {car.warrantyBatteryYears} {t('details.years')}
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                  )}
-                  {(car.chargeAC || car.chargeDC !== undefined) && (
-                    <div className="rounded-xl px-4 py-3" style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)' }}>
-                      <div className="text-[10px] uppercase tracking-widest mb-1.5" style={{ color: 'rgba(255,255,255,0.28)' }}>
-                        {t('details.charging', 'Carregamento')}
-                      </div>
-                      {car.chargeAC && (
-                        <div className="flex items-baseline justify-between mb-1">
-                          <span className="text-sm font-black text-white">
-                            AC <span style={{ color: 'rgba(255,255,255,0.5)' }}>{car.chargeAC} kW</span>
-                          </span>
-                          {acLabel && <span className="text-xs font-semibold" style={{ color: 'rgba(255,255,255,0.38)' }}>{acLabel}</span>}
-                        </div>
-                      )}
-                      {car.chargeDC === null
-                        ? <div className="text-xs" style={{ color: 'rgba(255,255,255,0.35)' }}>{t('details.noFastCharge')}</div>
-                        : car.chargeDC && (
-                          <div className="flex items-baseline justify-between">
-                            <span className="text-sm font-black" style={{ color: '#00b4ff' }}>
-                              DC <span style={{ color: 'rgba(0,180,255,0.65)' }}>{car.chargeDC} kW</span>
-                            </span>
-                            {dcLabel && <span className="text-xs font-semibold" style={{ color: 'rgba(0,180,255,0.55)' }}>{dcLabel}</span>}
-                          </div>
-                        )
-                      }
-                      {(acLabel || dcLabel) && (
-                        <div className="text-[9px] mt-1.5" style={{ color: 'rgba(255,255,255,0.2)' }}>
-                          {t('details.chargeTimeNote', 'AC 0→100% · DC 10→80% (estimativa)')}
-                        </div>
-                      )}
-                    </div>
-                  )}
-                </div>
-              </section>
-            );
-          })()}
-
           {/* Dimensões e peso */}
-          <DimensionsSpec car={car} accent={accent.color} headingLevel={2} className="mb-8" />
-
-          {/* Divider */}
-          <div className="h-px w-full mb-8" style={{ background: 'rgba(255,255,255,0.06)' }} />
+          <DimensionsSpec car={car} accent="#00b4ff" headingLevel={2} className="mb-10" />
 
           {/* PBE Certification */}
           {car.pbeRating && (
-            <section className="mb-8">
-              <h2 className="text-[10px] font-bold uppercase tracking-widest mb-3 flex items-center gap-2" style={{ color: accent.color }}>
-                <Award className="w-3.5 h-3.5" />
+            <section className="mb-10">
+              <h2 className="label-eyebrow mb-3 flex items-center gap-2">
+                <Award className="h-4 w-4" aria-hidden="true" />
                 {t('pbe.title')}
               </h2>
-              <div className="flex items-center gap-4 rounded-xl px-4 py-3" style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)' }}>
+              <div className="flex items-center gap-4 rounded-pbev border border-pbev-border bg-pbev-panel px-4 py-3">
                 <div
-                  className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl font-black text-white flex-shrink-0"
+                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-pbev-sm text-2xl font-black text-white"
                   style={{ background: PBE_COLORS[car.pbeRating] ?? '#666' }}
                 >
                   {car.pbeRating}
                 </div>
                 <div className="flex flex-col gap-1">
-                  <span className="text-xs font-bold text-white">{t('pbe.rating')}: {car.pbeRating}</span>
+                  <span className="text-sm font-bold text-pbev-text">{t('pbe.rating')}: {car.pbeRating}</span>
                   {car.energyMJkm && (
-                    <span className="text-xs" style={{ color: 'rgba(255,255,255,0.5)' }}>
-                      {t('pbe.energy')}: <strong className="text-white">{car.energyMJkm} {t('pbe.energyUnit')}</strong>
+                    <span className="text-sm text-pbev-muted">
+                      {t('pbe.energy')}: <strong className="text-pbev-text">{car.energyMJkm} {t('pbe.energyUnit')}</strong>
                     </span>
                   )}
                   {car.conpetSeal !== undefined && (
-                    <span className="text-xs" style={{ color: 'rgba(255,255,255,0.5)' }}>
-                      {t('pbe.conpet')}: <strong style={{ color: car.conpetSeal ? '#00e5a0' : 'rgba(255,255,255,0.4)' }}>
+                    <span className="text-sm text-pbev-muted">
+                      {t('pbe.conpet')}: <strong className={car.conpetSeal ? 'text-pbev-green' : 'text-pbev-muted'}>
                         {car.conpetSeal ? t('pbe.conpetYes') : t('pbe.conpetNo')}
                       </strong>
                     </span>
@@ -554,17 +498,14 @@ export default function CarDetailPage() {
           )}
 
           {/* IPVA 2026 */}
-          <section className="mb-8">
-            <h2 className="text-[10px] font-bold uppercase tracking-widest mb-3 flex items-center gap-2" style={{ color: accent.color }}>
-              {t('ipva.title')}
-            </h2>
-            <div className="relative mb-2">
+          <section className="mb-10">
+            <h2 className="label-eyebrow mb-3">{t('ipva.title')}</h2>
+            <div className="relative mb-2 max-w-md">
               <select
                 aria-label={t('ipva.selectState')}
                 value={selectedState}
                 onChange={e => setSelectedState(e.target.value)}
-                className="w-full appearance-none text-sm font-medium rounded-xl px-4 py-2.5 pr-8 focus:outline-none transition-colors"
-                style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.8)' }}
+                className="min-h-11 w-full appearance-none rounded-pbev-sm border border-pbev-border bg-pbev-panel px-4 py-2.5 pr-8 text-sm font-medium text-pbev-text transition-colors focus:outline-none"
               >
                 {IPVA_BY_STATE.map(s => (
                   <option key={s.abbr} value={s.abbr} style={{ background: '#1c1e26' }}>
@@ -572,28 +513,24 @@ export default function CarDetailPage() {
                   </option>
                 ))}
               </select>
-              <ChevronDown className="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: 'rgba(255,255,255,0.4)' }} />
+              <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-pbev-muted" aria-hidden="true" />
             </div>
             <IpvaEstimate car={car} state={selectedState} />
           </section>
 
-          {/* Divider */}
-          <div className="h-px w-full mb-8" style={{ background: 'rgba(255,255,255,0.06)' }} />
-
           {/* Features list */}
           <section className="mb-10">
-            <h2 className="text-[10px] font-bold uppercase tracking-widest mb-4 flex items-center gap-2" style={{ color: accent.color }}>
-              <Zap className="w-3.5 h-3.5" />
+            <h2 className="label-eyebrow mb-4 flex items-center gap-2">
+              <Zap className="h-4 w-4" aria-hidden="true" />
               {t('details.featuresTitle', 'Equipamentos & Tecnologia')}
             </h2>
-            <ul className="space-y-2">
+            <ul className="grid gap-2 sm:grid-cols-2">
               {features.map((feature, idx) => (
                 <li
                   key={idx}
-                  className="flex items-start gap-3 text-sm text-white/60 py-2.5 px-3 rounded-xl transition-colors hover:text-white/80"
-                  style={{ background: 'rgba(255,255,255,0.025)', border: '1px solid rgba(255,255,255,0.05)' }}
+                  className="flex items-start gap-3 rounded-pbev-sm border border-pbev-border bg-pbev-panel px-3 py-2.5 text-sm text-pbev-muted"
                 >
-                  <CheckCircle2 className="w-4 h-4 flex-shrink-0 mt-0.5" style={{ color: accent.color }} />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-pbev-cyan" aria-hidden="true" />
                   <span className="leading-relaxed">{feature}</span>
                 </li>
               ))}
@@ -601,83 +538,79 @@ export default function CarDetailPage() {
           </section>
 
           {/* Bottom CTAs */}
-          <div className="flex flex-col gap-3 mb-10">
+          <div className="mb-10 flex max-w-3xl flex-col gap-3">
             <a
               href={brandUrl}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => track('Lead Click', { model: car.model, brand: car.brand })}
-              className="w-full text-white font-black tracking-normal text-sm py-4 rounded-2xl transition-all hover:brightness-110 active:scale-[0.99] flex items-center justify-center gap-2 no-underline"
-              style={{
-                background: 'linear-gradient(135deg, #006ce5, #00b4ff)',
-                boxShadow: '0 4px 16px rgba(0,180,255,0.3)',
-              }}
+              className="flex min-h-12 w-full items-center justify-center gap-2 rounded-pbev-sm bg-pbev-cyan px-4 text-sm font-black text-black no-underline transition-colors hover:bg-pbev-cyan-strong"
             >
-              {t('card.buyBtn')} <ArrowUpRight className="w-5 h-5" />
+              {t('card.buyBtn')} <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
             </a>
             <a
               href={`${INSURANCE_AFFILIATE_URL}?utm_source=guiapbev&utm_medium=referral&utm_campaign=insurance&utm_content=${encodeURIComponent(car.model.toLowerCase().replace(/\s+/g, '-'))}`}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => track('Insurance Quote Click', { model: car.model, brand: car.brand })}
-              className="w-full py-3.5 rounded-2xl transition-all font-bold uppercase tracking-wider text-xs flex items-center justify-center gap-2 no-underline hover:brightness-110"
-              style={{
-                background: 'rgba(0,229,160,0.07)',
-                border: '1px solid rgba(0,229,160,0.25)',
-                color: '#00e5a0',
-              }}
+              className="flex min-h-12 w-full items-center justify-center gap-2 rounded-pbev-sm border border-pbev-cyan/40 bg-pbev-cyan/10 px-4 text-sm font-bold text-pbev-cyan-soft no-underline transition-colors hover:bg-pbev-cyan/20"
             >
-              <Shield className="w-4 h-4" />
-              {t('details.insuranceBtn')} <ArrowUpRight className="w-3.5 h-3.5 opacity-60" />
+              <Shield className="h-4 w-4" aria-hidden="true" />
+              {t('details.insuranceBtn')} <ArrowUpRight className="h-3.5 w-3.5 opacity-60" aria-hidden="true" />
             </a>
             <AffiliateProductBox car={car} placement="vehicle-page" />
-            <p className="text-center text-xs" style={{ color: 'rgba(255,255,255,0.25)' }}>
+            <p className="text-center text-xs text-pbev-faint">
               ℹ️ {t('details.notASeller')}
             </p>
           </div>
 
           {/* Compare with similar */}
           {similarCars.length > 0 && (
-            <div className="mb-8">
-              <h2 className="text-white/40 text-xs uppercase tracking-widest mb-3 flex items-center gap-2">
-                <Scale className="w-3.5 h-3.5" /> Compare com similares
+            <section className="mb-10" aria-labelledby="car-similar">
+              <h2 id="car-similar" className="label-eyebrow mb-3 flex items-center gap-2">
+                <Scale className="h-4 w-4" aria-hidden="true" /> {t('details.compareSimilar', 'Compare com similares')}
               </h2>
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 {similarCars.map(similar => (
                   <Link
                     key={toSlug(similar.brand, similar.model)}
                     to={`/comparar/${slug}/${toSlug(similar.brand, similar.model)}`}
-                    className="flex items-center gap-3 p-3 rounded-xl bg-white/3 border border-white/8 hover:border-[#00b4ff]/30 hover:bg-[#00b4ff]/5 transition-all group"
+                    className="group flex items-center gap-3 rounded-pbev border border-pbev-border bg-pbev-panel p-3 no-underline transition-colors hover:border-pbev-cyan/40"
                   >
-                    <img
-                      src={similar.img.startsWith('/car-images/')
-                        ? `${import.meta.env.BASE_URL}${similar.img.substring(1)}`
-                        : `https://images.weserv.nl/?url=${encodeURIComponent(similar.img.replace(/^https?:\/\//, ''))}&w=200&q=70&output=webp`}
-                      alt={`${similar.brand} ${similar.model}`}
-                      className="w-14 h-10 object-cover rounded-lg flex-shrink-0"
-                      loading="lazy"
-                    />
-                    <div className="min-w-0">
-                      <p className="text-white text-xs font-semibold truncate group-hover:text-[#00b4ff] transition-colors">
+                    <span className="flex h-14 w-20 shrink-0 items-center justify-center overflow-hidden rounded-pbev-sm bg-[linear-gradient(160deg,#f2f6fa,#c3d3e2)]">
+                      <img
+                        src={similar.img.startsWith('/car-images/')
+                          ? `${import.meta.env.BASE_URL}${similar.img.substring(1)}`
+                          : `https://images.weserv.nl/?url=${encodeURIComponent(similar.img.replace(/^https?:\/\//, ''))}&w=200&q=70&output=webp`}
+                        alt={`${similar.brand} ${similar.model}`}
+                        className="h-full w-full object-contain p-1"
+                        loading="lazy"
+                      />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block truncate text-sm font-semibold text-pbev-text transition-colors group-hover:text-pbev-cyan-soft">
                         {similar.brand} {similar.model}
-                      </p>
-                      <p className="text-white/40 text-[11px]">{primaryCarMetric(similar).value} {primaryCarMetric(similar).unit} · R$ {(similar.price / 1000).toFixed(0)}k</p>
-                    </div>
+                      </span>
+                      <span className="block text-xs text-pbev-muted">
+                        {primaryCarMetric(similar).value} {primaryCarMetric(similar).unit} · R$ {(similar.price / 1000).toFixed(0)}k
+                      </span>
+                    </span>
                   </Link>
                 ))}
               </div>
-            </div>
+            </section>
           )}
 
           {/* Back to catalog */}
-          <div className="text-center pb-8">
-            <Link
-              to="/"
-              className="inline-flex items-center gap-2 text-[#00b4ff] hover:text-white transition-colors no-underline text-sm font-bold"
+          <div className="pb-8 text-center">
+            <button
+              type="button"
+              onClick={goBackToCatalog}
+              className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-pbev-cyan-soft transition-colors hover:text-pbev-text"
             >
-              <ArrowLeft className="w-4 h-4" />
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               {t('nav.backToCatalog', 'Voltar ao catálogo')}
-            </Link>
+            </button>
           </div>
         </main>
       </div>

@@ -134,6 +134,13 @@
     "speedInfo": "Velocidade Máx",
     "accelInfo": "0-100 km/h",
     "traction": "Tração",
+    "tractionFWD": "Dianteira (FWD)",
+    "tractionRWD": "Traseira (RWD)",
+    "tractionAWD": "Integral 4x4 (AWD)",
+    "compareWith": "Comparar com {{rival}}",
+    "combinedRange": "Autonomia total combinada",
+    "priceDown": "Preço reduziu",
+    "priceUp": "Preço aumentou",
     "share": "Compartilhar",
     "shareCopied": "Copiado!",
     "toastAdded": "❤️ Adicionado aos favoritos",
@@ -186,6 +193,14 @@
     "chargingBoxTitle": "Para carregar em casa",
     "affiliateDisclosure": "Links de afiliado: se você comprar por este link, o Guia PBEV pode receber uma comissão, sem custo extra para você.",
     "installCta": "Solicitar instalação do wallbox",
+    "specs": "Especificações",
+    "powertrain": "Propulsão",
+    "torque": "Torque",
+    "chargeAC": "Carregamento AC (casa)",
+    "chargeDC": "Carregamento DC (rápido)",
+    "since": "desde",
+    "compareSimilar": "Compare com similares",
+    "featuresTitle": "Equipamentos & Tecnologia",
     "features": {
       "urban": [
         "Multimídia com CarPlay/Android Auto",
@@ -740,6 +755,7 @@
     "catWallbox": "Wallbox fixo",
     "catCable": "Cabos e extensores",
     "catV2l": "V2L — energia do carro",
-    "catKit": "Kit porta-malas"
+    "catKit": "Kit porta-malas",
+    "eyebrow": "Curadoria Guia PBEV"
   }
 }
