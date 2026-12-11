@@ -206,4 +206,11 @@ export function getPriceDelta(model: string, currentPrice: number): number | nul
   return delta !== 0 ? delta : null;
 }
 
-export const PRICE_HISTORY_UPDATED = 'março/2026';
+/**
+ * Most recent price-snapshot month in the dataset ('YYYY-MM'), derived from
+ * PRICE_HISTORY itself — used by the home hero freshness stat so the date
+ * always reflects real recorded data, never a hand-maintained string.
+ */
+export const LATEST_PRICE_SNAPSHOT_MONTH = Object.values(PRICE_HISTORY)
+  .flat()
+  .reduce((max, snapshot) => (snapshot.date > max ? snapshot.date : max), '');
