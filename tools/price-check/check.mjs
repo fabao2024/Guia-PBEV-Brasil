@@ -108,10 +108,10 @@ const SLOTS = {
       'v2l-evsplugs': { role: 'box-pick', note: 'Versão Geely; incompatível com Ora, King GL, Volvo, BMW, Omoda, Jaecoo e Leapmotor.' },
     },
   },
-  'v2l-byd-gwm': {
-    label: 'V2L BYD/GWM (só BYD/GWM com suporte)',
+  'v2l-byd-denza-d9': {
+    label: 'V2L BYD/DENZA D9 (só BYD e DENZA D9 com suporte)',
     members: {
-      'v2l-auxom-4kw': { role: 'box-pick', note: 'Versão BYD/GWM; não é universal nem substituto da versão Geely.' },
+      'v2l-auxom-4kw': { role: 'box-pick', note: 'Versão BYD (+ DENZA D9); GWM fora até confirmar Ora/Haval; não é universal nem substituto da versão Geely.' },
     },
   },
   cabo: {

@@ -136,26 +136,41 @@ export function supportsV2L(car: Car): boolean {
  *   Volvo, BMW, Omoda, Jaecoo e Leapmotor (pesquisa de 09/12/2026). Sem
  *   registro de compatibilidade com outras marcas, só Geely.
  * - v2l-auxom-4kw: o anúncio linkado (meli.la/1RskXZR) é a versão BYD
- *   (Dolphin); a pesquisa de 09/12/2026 registrou que ele cobre BYD/GWM.
- *   Universalidade NÃO comprovada — fora de BYD/GWM, não recomenda.
+ *   (Dolphin). GWM saiu do mapa em 11/12/2026 (decisão de Fabio): a
+ *   cobertura Ora/Haval não foi confirmada — evidência fraca/conflitante
+ *   (guia diz "BYD e GWM" mas alerta que Ora pede modelo específico;
+ *   outra página do produto lista só BYD). Volta só com confirmação.
+ *   DENZA entra só no modelo D9 (loja TOP BYD lista o adaptador BYD na
+ *   coleção DENZA D9 — pesquisa de 11/12/2026); B5 já traz função e
+ *   cabo V2L de série no Brasil (sem item afiliado) e Z9 não tem
+ *   confirmação. Universalidade NÃO comprovada — fora do registrado,
+ *   não recomenda.
  * Modelo com V2L mas sem produto compatível registrado (MG, Omoda,
- * Leapmotor, Volvo, Kia, Hyundai, CAOA Chery, DENZA, Zeekr etc.) fica SEM
- * item V2L no box — nunca a versão de outra montadora. DENZA (grupo BYD) e
- * Zeekr (grupo Geely) também ficam fora até haver registro explícito.
+ * Leapmotor, Volvo, Kia, Hyundai, CAOA Chery, GWM, DENZA B5/Z9, Zeekr
+ * etc.) fica SEM item V2L no box — nunca a versão de outra montadora.
+ * Compatibilidade pode ser por marca inteira ou por modelo específico
+ * (slug) — o caso DENZA D9 é por modelo, não pela marca.
  */
-export const V2L_PRODUCT_COMPATIBLE_BRANDS: Record<string, readonly string[]> = {
-  'v2l-evsplugs': ['Geely'],
-  'v2l-auxom-4kw': ['BYD', 'GWM'],
+export const V2L_PRODUCT_COMPATIBILITY: Record<
+  string,
+  { brands: readonly string[]; modelSlugs?: readonly string[] }
+> = {
+  'v2l-evsplugs': { brands: ['Geely'] },
+  'v2l-auxom-4kw': { brands: ['BYD'], modelSlugs: ['denza-d9-ev'] },
 };
 
 /**
  * Produto V2L do box: só para modelo com suporte confirmado E produto
- * comprovadamente compatível com a marca do carro; senão, nenhum item.
+ * comprovadamente compatível com a marca/modelo do carro; senão, nenhum
+ * item.
  */
 export function v2lProductForCar(car: Car): ProductAffiliateLink | undefined {
   if (!supportsV2L(car)) return undefined;
-  const entry = Object.entries(V2L_PRODUCT_COMPATIBLE_BRANDS).find(([, brands]) =>
-    brands.includes(car.brand),
+  const slug = toSlug(car.brand, car.model);
+  const entry = Object.entries(V2L_PRODUCT_COMPATIBILITY).find(
+    ([, compat]) =>
+      compat.brands.includes(car.brand) ||
+      (compat.modelSlugs?.includes(slug) ?? false),
   );
   if (!entry) return undefined;
   return PRODUCT_AFFILIATE_LINKS.find((product) => product.id === entry[0]);
@@ -173,7 +188,7 @@ function firstWithUrl(ids: string[]): ProductAffiliateLink | undefined {
  * (propulsão + carregador AC onboard) — estratégia revisada por Fabio em
  * 09/12/2026. HEV não tem plugue: sem box. O wallbox acompanha o AC do
  * carro (7,4 / 11 / 22 kW); V2L só para modelos com suporte confirmado
- * E produto compatível com a marca (ver V2L_PRODUCT_COMPATIBLE_BRANDS).
+ * E produto compatível com a marca/modelo (ver V2L_PRODUCT_COMPATIBILITY).
  * AC ausente no dado: PHEV/REEV assume 3,5 kW (conservador, a maioria é
  * 3,3 kW); BEV assume a banda de 7 kW (o wallbox 7,4 kW carrega qualquer
  * BEV, só mais devagar que o máximo do carro).
