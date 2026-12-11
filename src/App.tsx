@@ -495,47 +495,47 @@ export default function App() {
         />
 
         {/* MAIN CONTENT */}
-        <main className="flex-1 min-w-0 overflow-y-auto p-4 md:p-8 scroll-smooth relative w-full pb-36">
+        <main className="flex-1 min-w-0 overflow-y-auto p-4 md:p-8 scroll-smooth relative w-full pb-40 md:pb-36">
 
           {/* Mobile Action Row: Filter + Simulator + Mapa + Acessórios */}
-          <div className="md:hidden sticky top-0 z-30 grid grid-cols-2 sm:grid-cols-5 gap-2 -mx-4 px-4 py-2 mb-2 bg-[#0a0a0a] border-b border-white/5">
+          <div className="md:hidden sticky top-0 z-30 grid grid-cols-5 gap-1.5 -mx-4 px-3 py-2 mb-2 bg-[#0a0a0a]/95 backdrop-blur border-b border-white/5">
             <button
               onClick={() => setIsSidebarOpen(true)}
-              className="min-w-0 min-h-11 bg-[#0e0f1a]/95 backdrop-blur-xl border border-white/10 text-white font-bold py-3 rounded-xl shadow-lg flex items-center justify-center gap-2 hover:bg-[#1a1a1a] active:scale-95 transition-all"
+              className="min-w-0 min-h-11 bg-[#0e0f1a]/95 border border-white/10 text-white font-bold py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 hover:bg-[#1a1a1a] active:scale-95 transition-all"
             >
               <SlidersHorizontal className="w-4 h-4 text-[#00b4ff]" />
-              <span className="text-sm">{t('filterMobile.filterVehicles')}</span>
+              <span className="text-[10px] leading-tight text-center">{t('filterMobile.filterVehicles')}</span>
             </button>
             <button
               onClick={() => setIsSimulatorModalOpen(true)}
-              className="min-w-0 min-h-11 bg-[#00b4ff]/10 border border-[#00b4ff]/30 text-[#00b4ff] font-black py-3 px-3 rounded-xl shadow-lg flex items-center justify-center gap-1.5 hover:bg-[#00b4ff]/20 active:scale-95 transition-all whitespace-nowrap"
+              className="min-w-0 min-h-11 bg-[#00b4ff]/10 border border-[#00b4ff]/30 text-[#00b4ff] font-black py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 hover:bg-[#00b4ff]/20 active:scale-95 transition-all"
             >
               <BarChart2 className="w-4 h-4" />
-              <span className="text-[11px] uppercase tracking-wide font-black">{t('simulator.headerBtn', 'Simulador')}</span>
+              <span className="text-[10px] leading-tight text-center font-black">{t('simulator.headerBtn', 'Simulador')}</span>
             </button>
             <button
               onClick={() => setIsRoutePlannerOpen(true)}
-              className="min-w-0 min-h-11 bg-white/5 border border-white/10 text-white/70 font-black py-3 px-3 rounded-xl shadow-lg flex items-center justify-center gap-1.5 hover:bg-[#00b4ff]/10 hover:border-[#00b4ff]/30 hover:text-[#00b4ff] active:scale-95 transition-all whitespace-nowrap"
+              className="min-w-0 min-h-11 bg-white/5 border border-white/10 text-white/70 font-black py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 hover:bg-[#00b4ff]/10 hover:border-[#00b4ff]/30 hover:text-[#00b4ff] active:scale-95 transition-all"
               title="Planejar rota EV"
             >
               <RouteIcon className="w-4 h-4" />
-              <span className="text-[11px] uppercase tracking-wide font-black">Rota</span>
+              <span className="text-[10px] leading-tight text-center font-black">Rota</span>
             </button>
             <button
               onClick={() => setIsChargingMapOpen(true)}
-              className="min-w-0 min-h-11 bg-white/5 border border-white/10 text-white/70 font-black py-3 px-3 rounded-xl shadow-lg flex items-center justify-center gap-1.5 hover:bg-[#00b4ff]/10 hover:border-[#00b4ff]/30 hover:text-[#00b4ff] active:scale-95 transition-all whitespace-nowrap"
+              className="min-w-0 min-h-11 bg-white/5 border border-white/10 text-white/70 font-black py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 hover:bg-[#00b4ff]/10 hover:border-[#00b4ff]/30 hover:text-[#00b4ff] active:scale-95 transition-all"
               title={t('chargingMap.title')}
             >
               <MapPin className="w-4 h-4" />
-              <span className="text-[11px] uppercase tracking-wide font-black">{t('chargingMap.mapBtn')}</span>
+              <span className="text-[10px] leading-tight text-center font-black">{t('chargingMap.mapBtn')}</span>
             </button>
             <a
               href="/acessorios"
-              className="col-span-2 sm:col-span-1 min-w-0 min-h-11 bg-pbev-cyan/10 border border-pbev-cyan/30 text-pbev-cyan font-black py-3 px-3 rounded-xl shadow-lg flex items-center justify-center gap-1.5 hover:bg-pbev-cyan/20 active:scale-95 transition-all whitespace-nowrap"
+              className="min-w-0 min-h-11 bg-pbev-cyan/10 border border-pbev-cyan/30 text-pbev-cyan font-black py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 hover:bg-pbev-cyan/20 active:scale-95 transition-all"
               title="Acessórios para carro elétrico — carregadores, cabos e V2L"
             >
               <PlugZap className="w-4 h-4" />
-              <span className="text-[11px] uppercase tracking-wide font-black">Acessórios</span>
+              <span className="text-[10px] leading-tight text-center font-black">Acessórios</span>
             </a>
           </div>
 
@@ -544,7 +544,7 @@ export default function App() {
             <div className="absolute -top-10 left-0 w-[560px] max-w-full h-[260px] bg-pbev-cyan/10 rounded-full blur-[120px] pointer-events-none" aria-hidden="true" />
             <div className="relative">
               <p className="label-eyebrow">{t('home.eyebrow')}</p>
-              <h1 id="home-headline" className="font-display text-4xl md:text-6xl font-bold leading-[1.05] tracking-tight text-white mt-3 max-w-3xl">
+              <h1 id="home-headline" className="font-display text-[2rem] sm:text-4xl md:text-6xl font-bold leading-[1.08] tracking-tight text-white mt-3 max-w-3xl">
                 {t('home.headline')}
               </h1>
               <p className="text-pbev-muted text-base md:text-lg leading-relaxed mt-4 max-w-2xl">
@@ -585,7 +585,7 @@ export default function App() {
               </div>
 
               {/* Chips de propulsão — ligados aos filtros existentes */}
-              <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label={t('home.chipsLabel')}>
+              <div className="mt-4 flex gap-2 overflow-x-auto -mx-4 px-4 pb-1 md:mx-0 md:px-0 md:pb-0 md:flex-wrap md:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="group" aria-label={t('home.chipsLabel')}>
                 {([
                   { pt: null, label: t('home.chipsAll') },
                   { pt: 'BEV' as const, label: t('home.chipBev') },
@@ -600,7 +600,7 @@ export default function App() {
                       key={chip.label}
                       onClick={() => setPowertrainChip(chip.pt)}
                       aria-pressed={active}
-                      className={`min-h-11 px-4 py-2 rounded-full text-sm font-semibold border transition-all ${active
+                      className={`min-h-11 shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-sm font-semibold border transition-all ${active
                         ? 'bg-pbev-cyan text-black border-pbev-cyan shadow-[0_0_18px_rgba(0,180,255,0.35)]'
                         : 'bg-white/5 text-pbev-muted border-pbev-border hover:text-white hover:border-pbev-cyan/50'}`}
                     >
@@ -924,7 +924,7 @@ export default function App() {
               onClose={() => setIsSimulatorModalOpen(false)}
               onLeadRequest={(interest) => {
                 setIsSimulatorModalOpen(false);
-                openLeadModal('tco_result', null, interest);
+                openLeadModal('simulator_result', null, interest);
               }}
               initialCars={
                 compareList.length > 0

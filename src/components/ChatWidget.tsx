@@ -1026,9 +1026,9 @@ SUGGEST_EV_READY:{"brand":"MARCA","model":"MODELO","price":"PRECO","range":"AUTO
   );
 
   return (
-    <div className={`fixed right-6 z-50 flex flex-col items-end transition-all duration-300 ${compareBarVisible ? 'bottom-24' : 'bottom-6'}`}>
+    <div className={`fixed right-4 sm:right-6 z-50 flex flex-col items-end transition-all duration-300 ${compareBarVisible ? 'bottom-28 sm:bottom-24' : 'bottom-[max(1rem,env(safe-area-inset-bottom))] sm:bottom-6'}`}>
       {isOpen && (
-        <div className="w-80 sm:w-96 h-[500px] bg-[#1c1e26] rounded-2xl shadow-2xl border border-white/10 flex flex-col mb-4 overflow-hidden animate-in fade-in slide-in-from-bottom-5 duration-300">
+        <div className="w-[calc(100vw-2rem)] max-w-96 h-[min(500px,72dvh)] bg-[#1c1e26] rounded-2xl shadow-2xl border border-white/10 flex flex-col mb-4 overflow-hidden animate-in fade-in slide-in-from-bottom-5 duration-300">
           {/* Header */}
           <div className="bg-gradient-to-r from-blue-600 to-indigo-600 p-4 flex justify-between items-center">
             <div className="flex items-center gap-2">
@@ -1249,9 +1249,9 @@ SUGGEST_EV_READY:{"brand":"MARCA","model":"MODELO","price":"PRECO","range":"AUTO
         <button
           onClick={() => setIsOpen(true)}
           aria-label={t('chat.toggleLabel', 'Consultor IA')}
-          className="group flex items-center gap-3 bg-[#00b4ff] hover:bg-[#0082ff] text-white px-6 py-4 rounded-full shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-blue-500/30"
+          className="group flex min-h-11 items-center gap-3 bg-[#00b4ff] hover:bg-[#0082ff] text-white px-4 py-3 sm:px-6 sm:py-4 rounded-full shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-blue-500/30"
         >
-          <span className="font-bold hidden group-hover:inline-block transition-all text-sm">{t('chat.toggleLabel')}</span>
+          <span className="font-bold hidden sm:group-hover:inline-block transition-all text-sm">{t('chat.toggleLabel')}</span>
           <MessageSquare className="w-6 h-6" aria-hidden="true" />
         </button>
       )}

@@ -108,7 +108,8 @@
     "newOnly": "New Models",
     "newOnlyTooltip": "Models launched in the last 3 months",
     "fastChargeOnly": "DC Fast Charge",
-    "fastChargeOnlyTooltip": "Only vehicles with DC fast charging support (CCS, CHAdeMO or similar)"
+    "fastChargeOnlyTooltip": "Only vehicles with DC fast charging support (CCS, CHAdeMO or similar)",
+    "apply": "Apply filters"
   },
   "card": {
     "manufacturerLink": "View on manufacturer site: {{brand}} {{model}}",
@@ -470,7 +471,27 @@
     "modeElectric": "Electric only",
     "modeFuel": "Fuel only",
     "hybridSplitElectric": "Electricity",
-    "hybridSplitFuel": "Fuel"
+    "hybridSplitFuel": "Fuel",
+    "step1Title": "Your usage today",
+    "step1Desc": "Km per month, fuel and energy prices. Pre-filled with your state averages — adjust only if you want.",
+    "step2Title": "The electric car you want",
+    "step2Desc": "Pick the main model. Add up to two more if you want to compare.",
+    "step3Title": "Result",
+    "stepOf": "Step {{current}} of {{total}}",
+    "next": "Continue",
+    "back": "Back",
+    "seeResult": "See result",
+    "close": "Close simulator",
+    "vehicleSlot": "Vehicle {{n}}",
+    "optionalCompare": "Optional — for comparison",
+    "needVehicle": "Select at least one vehicle to see the result.",
+    "nextStepsTitle": "Next steps",
+    "nextStepsDesc": "With the estimated savings, plan how to charge at home.",
+    "whatsappCta": "Continue on WhatsApp",
+    "accessoriesCta": "See home-charging accessories",
+    "editUsage": "Edit my usage",
+    "bestResult": "Highest estimated savings",
+    "perMonth": "/month"
   },
   "featureLabels": {
     "camera_re": "Rear Camera",
