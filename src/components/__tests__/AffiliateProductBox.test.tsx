@@ -3,10 +3,12 @@ import userEvent from '@testing-library/user-event';
 import AffiliateProductBox, {
   AffiliateProductItem,
   FE_YR_EE_IDS,
+  V2L_PRODUCT_COMPATIBLE_BRANDS,
   V2L_SUPPORTED_MODELS,
   buildAffiliateUrl,
   selectProductsForCar,
   supportsV2L,
+  v2lProductForCar,
 } from '../AffiliateProductBox';
 import { AFFILIATE_DISCLOSURE, CAR_DB, PRODUCT_AFFILIATE_LINKS, type ProductAffiliateLink } from '../../constants';
 import { powertrainOf } from '../../types';
@@ -37,6 +39,11 @@ const carDolphinMiniGL = CAR_DB.find((car) => car.model === 'Dolphin Mini GL')!;
 const carDolphinPlus = CAR_DB.find((car) => car.model === 'Dolphin Plus')!;
 const carSongPlusPremium = CAR_DB.find((car) => car.model === 'Song Plus Premium')!;
 const carGS9 = CAR_DB.find((car) => car.model === 'GS9 Ultra')!;
+const carEX5Pro = CAR_DB.find((car) => car.brand === 'Geely' && car.model === 'EX5 Pro')!;
+const carOra03 = CAR_DB.find((car) => car.model === 'Ora 03 Skin BEV48')!;
+const carOmodaE5 = CAR_DB.find((car) => car.brand === 'Omoda' && car.model === 'Omoda E5')!;
+const carC10 = CAR_DB.find((car) => car.brand === 'Leapmotor' && car.model === 'C10 BEV')!;
+const carEX90 = CAR_DB.find((car) => car.brand === 'Volvo' && car.model === 'EX90 Twin')!;
 
 describe('selectProductsForCar — estratégia por propulsão + AC (revisão 09/12/2026)', () => {
   it('returns nothing for HEV (sem plugue, sem box)', () => {
@@ -54,10 +61,10 @@ describe('selectProductsForCar — estratégia por propulsão + AC (revisão 09/
     ]);
   });
 
-  it('picks the 7 kW portable, no wallbox and V2L for a 6.6 kW PHEV with V2L', () => {
+  it('picks the 7 kW portable, no wallbox and the BYD/GWM V2L cable for a 6.6 kW BYD PHEV with V2L', () => {
     expect(selectProductsForCar(carSongPlusPremium).map((p) => p.id)).toEqual([
       'vigomot-portatil-7kw',
-      'v2l-evsplugs',
+      'v2l-auxom-4kw',
     ]);
   });
 
@@ -68,21 +75,21 @@ describe('selectProductsForCar — estratégia por propulsão + AC (revisão 09/
     ]);
   });
 
-  it('picks the Waybox for an 11 kW BEV', () => {
+  it('picks the Waybox for an 11 kW BEV (MG4 tem V2L, mas sem produto compatível: sem item V2L)', () => {
     expect(carMG4Urban.chargeAC).toBe(11);
+    expect(supportsV2L(carMG4Urban)).toBe(true);
     expect(selectProductsForCar(carMG4Urban).map((p) => p.id)).toEqual([
       'vigomot-portatil-7kw',
       'enelx-waybox-t2',
-      'v2l-evsplugs',
     ]);
   });
 
-  it('picks the WEG Parking 22 kW for a 22 kW BEV', () => {
+  it('picks the WEG Parking 22 kW for a 22 kW BEV (Zeekr tem V2L, mas sem produto compatível: sem item V2L)', () => {
     expect(carZeekrX.chargeAC).toBe(22);
+    expect(supportsV2L(carZeekrX)).toBe(true);
     expect(selectProductsForCar(carZeekrX).map((p) => p.id)).toEqual([
       'vigomot-portatil-7kw',
       'weg-wemob-parking-g2-22kw',
-      'v2l-evsplugs',
     ]);
   });
 
@@ -94,11 +101,54 @@ describe('selectProductsForCar — estratégia por propulsão + AC (revisão 09/
     ]);
   });
 
-  it('shows V2L only for allowlisted models — Dolphin Mini GL in, Kwid E-Tech out', () => {
+  it('shows V2L only for allowlisted models with a compatible product — Dolphin Mini GL in (Auxom BYD/GWM), Kwid E-Tech out', () => {
     expect(supportsV2L(carDolphinMiniGL)).toBe(true);
     expect(supportsV2L(carKwid)).toBe(false);
-    expect(selectProductsForCar(carDolphinMiniGL).map((p) => p.id)).toContain('v2l-evsplugs');
-    expect(selectProductsForCar(carKwid).map((p) => p.id)).not.toContain('v2l-evsplugs');
+    const dolphinIds = selectProductsForCar(carDolphinMiniGL).map((p) => p.id);
+    expect(dolphinIds).toContain('v2l-auxom-4kw');
+    expect(dolphinIds).not.toContain('v2l-evsplugs');
+    const kwidIds = selectProductsForCar(carKwid).map((p) => p.id);
+    expect(kwidIds).not.toContain('v2l-evsplugs');
+    expect(kwidIds).not.toContain('v2l-auxom-4kw');
+  });
+
+  it('shows the Geely-version plug only for Geely models with V2L', () => {
+    expect(supportsV2L(carEX5Pro)).toBe(true);
+    expect(v2lProductForCar(carEX5Pro)?.id).toBe('v2l-evsplugs');
+    expect(selectProductsForCar(carEX5Pro).map((p) => p.id)).toContain('v2l-evsplugs');
+  });
+
+  it('never shows the Geely-version plug to brands the listing declares incompatible (Ora, Omoda, Leapmotor, Volvo)', () => {
+    // Ora (GWM) tem produto compatível próprio: o cabo Auxom BYD/GWM.
+    expect(supportsV2L(carOra03)).toBe(true);
+    expect(v2lProductForCar(carOra03)?.id).toBe('v2l-auxom-4kw');
+    // Omoda/Leapmotor/Volvo têm V2L, mas nenhum produto compatível
+    // registrado: o item V2L é omitido, nunca a versão de outra montadora.
+    for (const car of [carOmodaE5, carC10, carEX90]) {
+      expect(supportsV2L(car), `${car.brand} ${car.model}`).toBe(true);
+      expect(v2lProductForCar(car), `${car.brand} ${car.model}`).toBeUndefined();
+      const ids = selectProductsForCar(car).map((p) => p.id);
+      expect(ids).not.toContain('v2l-evsplugs');
+      expect(ids).not.toContain('v2l-auxom-4kw');
+    }
+  });
+
+  it('catalog-wide: a V2L item only appears for allowlisted models whose brand is registered compatible', () => {
+    let withV2lItem = 0;
+    for (const car of CAR_DB) {
+      const v2l = selectProductsForCar(car).find((p) => p.category === 'v2l');
+      if (!v2l) continue;
+      withV2lItem += 1;
+      expect(supportsV2L(car), `${car.brand} ${car.model}`).toBe(true);
+      expect(
+        V2L_PRODUCT_COMPATIBLE_BRANDS[v2l.id],
+        `${car.brand} ${car.model} -> ${v2l.id}`,
+      ).toContain(car.brand);
+    }
+    // 62 modelos com suporte; só 28 têm produto compatível registrado
+    // (5 Geely -> EVSPLUGS, 17 BYD + 6 GWM -> Auxom).
+    expect(V2L_SUPPORTED_MODELS.size).toBe(62);
+    expect(withV2lItem).toBe(28);
   });
 
   it('every V2L allowlist slug maps to a real car in the catalog', () => {
@@ -178,13 +228,14 @@ describe('AffiliateProductBox', () => {
     expect(screen.getByText('Para carregar em casa')).toBeInTheDocument();
     expect(screen.getByText('VIGOMOT Carregador Portátil 7 kW')).toBeInTheDocument();
     expect(screen.getByText('Enel X Waybox T2 (7,2–22 kW)')).toBeInTheDocument();
-    expect(screen.getByText('Plugue V2L EVSPLUGS (Tipo 2 → tomada 20 A)')).toBeInTheDocument();
-    // VIGOMOT e V2L já têm link ML; o wallbox tem link, mas sem CTA de
+    expect(screen.getByText('Cabo V2L Auxom 4.000 W — 5 m (BYD/GWM)')).toBeInTheDocument();
+    expect(screen.queryByText(/EVSPLUGS/)).not.toBeInTheDocument();
+    // VIGOMOT e o cabo V2L já têm link ML; o wallbox tem link, mas sem CTA de
     // instalação neste render o botão de compra não aparece ("Em breve").
     expect(screen.getAllByRole('link', { name: /comprar/i })).toHaveLength(2);
     expect(screen.getAllByText('Em breve')).toHaveLength(1);
     // Foto real do ML (imageUrl) vence a figura SVG: os 3 produtos do box
-    // (VIGOMOT, Waybox, V2L) têm foto real, então 3 <img> são renderizados.
+    // (VIGOMOT, Waybox, cabo V2L) têm foto real, então 3 <img> são renderizados.
     expect(container.querySelectorAll('img')).toHaveLength(3);
     expect(screen.getAllByRole('img')).toHaveLength(3);
     expect(screen.getByRole('img', { name: 'VIGOMOT Carregador Portátil 7 kW' })).toHaveAttribute(
@@ -195,9 +246,9 @@ describe('AffiliateProductBox', () => {
       'src',
       '/images/affiliates/enelx-waybox-t2.jpg',
     );
-    expect(screen.getByRole('img', { name: 'Plugue V2L EVSPLUGS (Tipo 2 → tomada 20 A)' })).toHaveAttribute(
+    expect(screen.getByRole('img', { name: 'Cabo V2L Auxom 4.000 W — 5 m (BYD/GWM)' })).toHaveAttribute(
       'src',
-      '/images/affiliates/v2l-evsplugs.jpg',
+      '/images/affiliates/v2l-auxom-4kw.jpg',
     );
     expect(screen.getByRole('link', { name: /ver todos os acessórios/i })).toHaveAttribute(
       'href',

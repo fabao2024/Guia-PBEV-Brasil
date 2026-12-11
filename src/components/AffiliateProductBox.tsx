@@ -125,6 +125,42 @@ export function supportsV2L(car: Car): boolean {
   return V2L_SUPPORTED_MODELS.has(toSlug(car.brand, car.model));
 }
 
+/**
+ * Compatibilidade de cada produto V2L por marca (bug reportado por Fabio
+ * em 11/12/2026: o plugue versão Geely aparecia para qualquer carro).
+ * Adaptador V2L NÃO é universal — cada versão sinaliza para uma montadora,
+ * e a versão errada pode simplesmente não funcionar. Só entra marca com
+ * compatibilidade registrada nos dados:
+ * - v2l-evsplugs: o anúncio linkado (meli.la/14xrJoP) é a versão Geely; o
+ *   próprio anúncio declara incompatibilidade com GWM Ora, BYD King GL,
+ *   Volvo, BMW, Omoda, Jaecoo e Leapmotor (pesquisa de 09/12/2026). Sem
+ *   registro de compatibilidade com outras marcas, só Geely.
+ * - v2l-auxom-4kw: o anúncio linkado (meli.la/1RskXZR) é a versão BYD
+ *   (Dolphin); a pesquisa de 09/12/2026 registrou que ele cobre BYD/GWM.
+ *   Universalidade NÃO comprovada — fora de BYD/GWM, não recomenda.
+ * Modelo com V2L mas sem produto compatível registrado (MG, Omoda,
+ * Leapmotor, Volvo, Kia, Hyundai, CAOA Chery, DENZA, Zeekr etc.) fica SEM
+ * item V2L no box — nunca a versão de outra montadora. DENZA (grupo BYD) e
+ * Zeekr (grupo Geely) também ficam fora até haver registro explícito.
+ */
+export const V2L_PRODUCT_COMPATIBLE_BRANDS: Record<string, readonly string[]> = {
+  'v2l-evsplugs': ['Geely'],
+  'v2l-auxom-4kw': ['BYD', 'GWM'],
+};
+
+/**
+ * Produto V2L do box: só para modelo com suporte confirmado E produto
+ * comprovadamente compatível com a marca do carro; senão, nenhum item.
+ */
+export function v2lProductForCar(car: Car): ProductAffiliateLink | undefined {
+  if (!supportsV2L(car)) return undefined;
+  const entry = Object.entries(V2L_PRODUCT_COMPATIBLE_BRANDS).find(([, brands]) =>
+    brands.includes(car.brand),
+  );
+  if (!entry) return undefined;
+  return PRODUCT_AFFILIATE_LINKS.find((product) => product.id === entry[0]);
+}
+
 /** Primeiro da lista de prioridade que já tem link de afiliado. */
 function firstWithUrl(ids: string[]): ProductAffiliateLink | undefined {
   return ids
@@ -136,7 +172,8 @@ function firstWithUrl(ids: string[]): ProductAffiliateLink | undefined {
  * 2–3 produtos para a ficha do veículo, conforme a ficha técnica do carro
  * (propulsão + carregador AC onboard) — estratégia revisada por Fabio em
  * 09/12/2026. HEV não tem plugue: sem box. O wallbox acompanha o AC do
- * carro (7,4 / 11 / 22 kW); V2L só para modelos com suporte confirmado.
+ * carro (7,4 / 11 / 22 kW); V2L só para modelos com suporte confirmado
+ * E produto compatível com a marca (ver V2L_PRODUCT_COMPATIBLE_BRANDS).
  * AC ausente no dado: PHEV/REEV assume 3,5 kW (conservador, a maioria é
  * 3,3 kW); BEV assume a banda de 7 kW (o wallbox 7,4 kW carrega qualquer
  * BEV, só mais devagar que o máximo do carro).
@@ -184,7 +221,7 @@ export function selectProductsForCar(car: Car): ProductAffiliateLink[] {
       }
     }
   }
-  const v2l = supportsV2L(car) ? byId('v2l-evsplugs') : undefined;
+  const v2l = v2lProductForCar(car);
   return [portable, wallbox, v2l].filter(
     (product): product is ProductAffiliateLink => product !== undefined,
   );

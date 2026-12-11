@@ -66,7 +66,10 @@ node tools/price-check/check.mjs [--out <caminho-do-relatorio.md>]
   Tramontina; WEG Wall G2 fora da disputa (premium).
 - Wallbox 11 kW: só Waybox (sem disputa).
 - Wallbox 22 kW: pick WEG Parking G2; desafiantes Livoltek ATOM, NeoCharge.
-- V2L: pick EVSPLUGS; Auxom fora da disputa (formato diferente).
+- V2L: dois slots por marca, sem disputa entre eles (adaptador V2L não é
+  universal) — EVSPLUGS versão Geely só para Geely com suporte; cabo
+  Auxom só para BYD/GWM com suporte. Modelo com V2L sem produto
+  compatível registrado fica sem item V2L no box.
 - Cabos e kit porta-malas: só atualização de `priceRef`, sem disputa.
 
 Os produtos Amazon (VEDO 3,5 kW, TAYNIU, VEDO 7,6 kW, Genérico 7 kW,
