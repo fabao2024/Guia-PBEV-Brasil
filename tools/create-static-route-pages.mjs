@@ -25,6 +25,12 @@ const routes = [
     description: 'Carregadores portáteis e wallbox, cabos Tipo 2, V2L e kit porta-malas recomendados pelo Guia PBEV para o seu carro elétrico.',
     canonicalUrl: 'https://guiapbev.cloud/acessorios/',
   },
+  {
+    path: 'comparar',
+    title: 'Comparar carros eletrificados | Guia PBEV Brasil',
+    description: 'Compare dois carros eletrificados lado a lado: preço, autonomia oficial PBEV/INMETRO, potência, bateria, recarga e custo de uso. Confrontos populares e busca por modelo no Guia PBEV Brasil.',
+    canonicalUrl: 'https://guiapbev.cloud/comparar/',
+  },
   ...(leadCaptureEnabled ? [{ path: 'interesse' }] : []),
 ];
 
@@ -221,9 +227,10 @@ console.log(`Created static car pages: ${allCars.length} routes under /carro/`);
 
 // Pre-render direct comparison routes for same-category catalog cars. The app
 // owns the interactive comparison, but GitHub Pages needs a physical
-// /comparar/<a>/<b>/index.html for shared links and social crawlers to receive
-// HTTP 200 plus the CompareDetailPage metadata contract instead of 404.html.
-// Keep announced cars out: they are not part of CAR_DB comparison links.
+// /comparar/<a>-vs-<b>/index.html for shared links and social crawlers to
+// receive HTTP 200 plus the CompareDetailPage metadata contract instead of
+// 404.html. Keep announced cars out: they are not part of CAR_DB comparison
+// links.
 const powertrainLabels = {
   BEV: '100% elétrico',
   PHEV: 'híbrido plug-in',
@@ -245,11 +252,11 @@ for (const categoryCars of carsByCategory.values()) {
 
       const slugA = String(carA.slug);
       const slugB = String(carB.slug);
-      const title = `${carA.brand} ${carA.model} vs ${carB.brand} ${carB.model} — Comparativo PBEV Brasil`;
+      const title = `${carA.brand} ${carA.model} vs ${carB.brand} ${carB.model}: preço, autonomia e custo de uso | Guia PBEV Brasil`;
       const labelA = powertrainLabels[carA.powertrain ?? 'BEV'] ?? 'eletrificado';
       const labelB = powertrainLabels[carB.powertrain ?? 'BEV'] ?? 'eletrificado';
-      const description = `Compare ${carA.brand} ${carA.model} (${labelA}) e ${carB.brand} ${carB.model} (${labelB}): autonomia elétrica, autonomia total combinada quando aplicável, consumo, potência, bateria, carregamento e preço. Dados oficiais INMETRO.`;
-      const canonicalUrl = `${SITE_ORIGIN}/comparar/${slugA}/${slugB}`;
+      const description = `Compare ${carA.brand} ${carA.model} (${labelA}) e ${carB.brand} ${carB.model} (${labelB}): preço, autonomia elétrica, autonomia total combinada quando aplicável, consumo, potência, bateria, carregamento e custo de uso. Dados oficiais INMETRO.`;
+      const canonicalUrl = `${SITE_ORIGIN}/comparar/${slugA}-vs-${slugB}`;
       const imageUrl = String(carA.image_url);
 
       let html = baseHtml;
@@ -264,7 +271,7 @@ for (const categoryCars of carsByCategory.values()) {
       html = replaceOrThrow(html, /<meta name="twitter:description" content="[^"]*">/, `<meta name="twitter:description" content="${escapeHtml(description)}">`, `twitter:description of comparison ${slugA}/${slugB}`);
       html = replaceOrInsert(html, /<meta name="twitter:image" content="[^"]*">/, `<meta name="twitter:image" content="${escapeHtml(imageUrl)}">`, `twitter:image of comparison ${slugA}/${slugB}`);
 
-      const target = join(distDir, 'comparar', slugA, slugB, 'index.html');
+      const target = join(distDir, 'comparar', `${slugA}-vs-${slugB}`, 'index.html');
       mkdirSync(dirname(target), { recursive: true });
       writeFileSync(target, html, 'utf8');
       comparisonRouteCount += 1;

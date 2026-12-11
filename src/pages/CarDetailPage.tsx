@@ -4,6 +4,7 @@ import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import { CAR_DB, BRAND_URLS, INSURANCE_AFFILIATE_URL, isCarNew } from '../constants';
 import { findCarBySlug, toSlug } from '../utils/slug';
+import { comparePath } from '../utils/comparePairs';
 import { useJsonLd } from '../hooks/useJsonLd';
 import {
   BatteryCharging, Zap, CheckCircle2, ArrowLeft, ArrowUpRight,
@@ -574,7 +575,7 @@ export default function CarDetailPage({
                 {similarCars.map(similar => (
                   <Link
                     key={toSlug(similar.brand, similar.model)}
-                    to={`/comparar/${slug}/${toSlug(similar.brand, similar.model)}`}
+                    to={comparePath(car, similar)}
                     className="group flex items-center gap-3 rounded-pbev border border-pbev-border bg-pbev-panel p-3 no-underline transition-colors hover:border-pbev-cyan/40"
                   >
                     <span className="flex h-14 w-20 shrink-0 items-center justify-center overflow-hidden rounded-pbev-sm bg-[linear-gradient(160deg,#f2f6fa,#c3d3e2)]">
