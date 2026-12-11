@@ -251,9 +251,28 @@ export default function App() {
       showToast(t('header.compareHint'));
     }
   };
-  const setPowertrainChip = (pt: 'BEV' | 'PHEV' | 'HEV' | null) => {
-    setFilters(prev => ({ ...prev, powertrains: pt ? [pt] : [...ALL_POWERTRAINS] }));
-    if (pt) track('Filter Applied', { filter_type: 'powertrain', value: pt, source: 'hero_chip' });
+  // Chips multi-select sincronizados com a sidebar (mesmo estado
+  // filters.powertrains): a partir de "Todos", o primeiro clique isola a
+  // propulsão; cliques seguintes somam/removem (ex.: BEV+PHEV+REEV = carro
+  // com tomada, sem HEV). Desmarcar a última volta para "Todos" — o conjunto
+  // nunca fica vazio. "Todos" limpa a seleção.
+  const togglePowertrainChip = (pt: 'BEV' | 'PHEV' | 'HEV' | 'REEV' | null) => {
+    if (pt === null) {
+      setFilters(prev => ({ ...prev, powertrains: [...ALL_POWERTRAINS] }));
+      return;
+    }
+    const adding = filters.powertrains.length === ALL_POWERTRAINS.length
+      || !filters.powertrains.includes(pt);
+    setFilters(prev => {
+      if (prev.powertrains.length === ALL_POWERTRAINS.length) {
+        return { ...prev, powertrains: [pt] };
+      }
+      const next = prev.powertrains.includes(pt)
+        ? prev.powertrains.filter(p => p !== pt)
+        : ALL_POWERTRAINS.filter(p => p === pt || prev.powertrains.includes(p));
+      return { ...prev, powertrains: next.length > 0 ? next : [...ALL_POWERTRAINS] };
+    });
+    if (adding) track('Filter Applied', { filter_type: 'powertrain', value: pt, source: 'hero_chip' });
   };
   // Freshness stat from the manually maintained catalog update month
   // (CATALOG_EVIDENCE.databaseUpdatedMonth), formatted short per locale:
@@ -264,7 +283,7 @@ export default function App() {
     .format(new Date(databaseYear, databaseMonth - 1, 1))
     .replace('.', '');
   const heroStats = [
-    { value: String(CATALOG_ENTRIES.length), label: t('home.statsVehicles') },
+    { value: String(CAR_DB.length), label: t('home.statsVehicles') },
     { value: String(allBrands.length), label: t('home.statsBrands') },
     {
       value: heroLanguage.startsWith('en')
@@ -604,15 +623,17 @@ export default function App() {
                   { pt: null, label: t('home.chipsAll') },
                   { pt: 'BEV' as const, label: t('home.chipBev') },
                   { pt: 'PHEV' as const, label: t('home.chipPhev') },
+                  { pt: 'REEV' as const, label: t('home.chipReev') },
                   { pt: 'HEV' as const, label: t('home.chipHev') },
                 ]).map(chip => {
                   const active = chip.pt === null
                     ? filters.powertrains.length === ALL_POWERTRAINS.length
-                    : filters.powertrains.length === 1 && filters.powertrains.includes(chip.pt);
+                    : filters.powertrains.length !== ALL_POWERTRAINS.length
+                      && filters.powertrains.includes(chip.pt);
                   return (
                     <button
                       key={chip.label}
-                      onClick={() => setPowertrainChip(chip.pt)}
+                      onClick={() => togglePowertrainChip(chip.pt)}
                       aria-pressed={active}
                       className={`min-h-11 shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-sm font-semibold border transition-all ${active
                         ? 'bg-pbev-cyan text-black border-pbev-cyan shadow-[0_0_18px_rgba(0,180,255,0.35)]'
