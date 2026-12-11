@@ -10,7 +10,7 @@ interface DimensionsSpecProps {
   className?: string;
 }
 
-export default function DimensionsSpec({ car, accent, headingLevel = 3, className = '' }: DimensionsSpecProps) {
+export default function DimensionsSpec({ car, headingLevel = 3, className = '' }: DimensionsSpecProps) {
   const { t } = useTranslation();
 
   if (!hasDimensions(car)) return null;
@@ -29,31 +29,22 @@ export default function DimensionsSpec({ car, accent, headingLevel = 3, classNam
 
   return (
     <section className={className}>
-      <Heading
-        className="text-[10px] font-bold uppercase tracking-widest mb-3 flex items-center gap-2"
-        style={{ color: accent }}
-      >
-        <Ruler className="w-3.5 h-3.5" aria-hidden="true" />
+      <Heading className="label-eyebrow mb-3 flex items-center gap-2">
+        <Ruler className="h-4 w-4" aria-hidden="true" />
         {t('details.dimensions', 'Dimensões')}
       </Heading>
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+      <dl className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
         {items.map(item => (
-          <div
-            key={item.key}
-            className="rounded-xl px-4 py-3"
-            style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)' }}
-          >
-            <div className="text-[10px] uppercase tracking-widest mb-1" style={{ color: 'rgba(255,255,255,0.28)' }}>
-              {t(`details.${item.key}`, '')}
-            </div>
-            <div className="text-xl font-black text-white leading-none">
+          <div key={item.key} className="flex items-baseline justify-between gap-4 border-b border-pbev-border py-3">
+            <dt className="text-sm text-pbev-muted">{t(`details.${item.key}`, '')}</dt>
+            <dd className="text-base font-bold text-pbev-text">
               {item.value}
-              <span className="text-sm font-normal ml-1" style={{ color: 'rgba(255,255,255,0.35)' }}>{item.unit}</span>
-            </div>
+              <span className="ml-1 text-sm font-normal text-pbev-muted">{item.unit}</span>
+            </dd>
           </div>
         ))}
-      </div>
-      <p className="text-[9px] mt-2" style={{ color: 'rgba(255,255,255,0.2)' }}>
+      </dl>
+      <p className="mt-2 text-xs leading-relaxed text-pbev-faint">
         {t('details.dimensionsNote', 'Largura sem espelhos · peso em ordem de marcha · porta-malas declarado pela fabricante (método pode variar) · altura do solo desalicerada')}
       </p>
     </section>

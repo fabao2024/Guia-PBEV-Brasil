@@ -53,39 +53,37 @@ export default function AccessoriesPage() {
         <meta name="twitter:description" content={helmetDesc} />
       </Helmet>
 
-      <div className="text-white min-h-screen bg-black font-sans relative selection:bg-[#00b4ff] selection:text-black">
-        <div
-          className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] rounded-full blur-[150px] pointer-events-none opacity-30"
-          style={{ background: '#00b4ff' }}
-        />
-
-        <nav className="bg-[#0a0b12]/80 backdrop-blur-xl border-b border-white/10 px-4 md:px-6 py-3 sticky top-0 z-30">
-          <div className="max-w-4xl mx-auto flex items-center justify-between">
+      <div className="relative min-h-screen bg-pbev-bg font-sans text-pbev-text selection:bg-pbev-cyan selection:text-black">
+        <nav className="sticky top-0 z-30 border-b border-pbev-border bg-pbev-panel-2/90 px-4 py-3 backdrop-blur-xl md:px-6">
+          <div className="mx-auto flex max-w-7xl items-center justify-between">
             <Link
               to="/"
-              className="flex items-center gap-2 text-[#a0a0a0] hover:text-white transition-colors no-underline text-sm font-semibold"
+              className="flex min-h-11 items-center gap-2 text-sm font-semibold text-pbev-muted no-underline transition-colors hover:text-pbev-text"
             >
-              <ArrowLeft className="w-4 h-4" />
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               <span className="hidden sm:inline">{t('methodology.backToCatalog', 'Voltar ao catálogo')}</span>
               <span className="sm:hidden">{t('nav.back', 'Voltar')}</span>
             </Link>
             <Link to="/" className="flex items-center gap-2 no-underline">
-              <div className="bg-[#1a1a1a] border border-[#00b4ff]/30 text-[#00b4ff] p-1.5 rounded-lg">
-                <Zap className="w-4 h-4 fill-current" />
-              </div>
-              <span className="text-sm font-black text-white tracking-tight">Guia PBEV <span className="text-[#00b4ff]">Brasil</span></span>
+              <span className="rounded-lg border border-pbev-cyan/30 bg-pbev-panel p-1.5 text-pbev-cyan">
+                <Zap className="h-4 w-4 fill-current" aria-hidden="true" />
+              </span>
+              <span className="text-sm font-black tracking-tight text-pbev-text">Guia PBEV <span className="text-pbev-cyan">Brasil</span></span>
             </Link>
           </div>
         </nav>
 
-        <main className="relative max-w-4xl mx-auto px-4 md:px-6 py-8 md:py-12">
-          <header className="mb-8">
-            <h1 className="text-2xl md:text-3xl font-black text-white leading-tight flex items-center gap-2">
-              <PlugZap className="w-6 h-6 shrink-0" style={{ color: '#00e5a0' }} />
+        <main className="relative mx-auto max-w-7xl px-4 py-8 md:px-6 md:py-12">
+          <header className="mb-10 max-w-3xl">
+            <p className="label-eyebrow mb-2 flex items-center gap-2">
+              <PlugZap className="h-4 w-4" aria-hidden="true" />
+              {t('accessories.eyebrow', 'Curadoria Guia PBEV')}
+            </p>
+            <h1 className="font-display text-3xl font-bold leading-tight tracking-tight text-pbev-text md:text-4xl">
               {t('accessories.title', 'Acessórios para carro elétrico')}
             </h1>
-            <p className="text-white/60 leading-relaxed mt-2">{helmetDesc}</p>
-            <p className="text-[11px] leading-relaxed mt-3" style={{ color: 'rgba(255,255,255,0.35)' }}>
+            <p className="mt-3 leading-relaxed text-pbev-muted">{helmetDesc}</p>
+            <p className="mt-4 rounded-pbev border border-pbev-border bg-pbev-panel px-4 py-3 text-sm leading-relaxed text-pbev-muted">
               {t('details.affiliateDisclosure', AFFILIATE_DISCLOSURE)}
             </p>
           </header>
@@ -94,11 +92,11 @@ export default function AccessoriesPage() {
             const products = PRODUCT_AFFILIATE_LINKS.filter((p) => p.category === category);
             if (products.length === 0) return null;
             return (
-              <section key={category} className="mb-8">
-                <h2 className="text-white/40 text-xs uppercase tracking-widest mb-3">
+              <section key={category} className="mb-12" aria-labelledby={`accessories-${category}`}>
+                <h2 id={`accessories-${category}`} className="label-eyebrow mb-4">
                   {t(CATEGORY_TITLES[category], CATEGORY_DEFAULTS[category])}
                 </h2>
-                <div className="flex flex-col gap-3">
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                   {products.map((product) => (
                     <AffiliateProductItem
                       key={product.id}
@@ -106,6 +104,7 @@ export default function AccessoriesPage() {
                       vehicle="none"
                       placement="accessories"
                       figureSize="large"
+                      variant="card"
                     />
                   ))}
                 </div>
@@ -113,9 +112,18 @@ export default function AccessoriesPage() {
             );
           })}
 
-          <p className="text-center text-[11px] leading-relaxed" style={{ color: 'rgba(255,255,255,0.35)' }}>
+          <p className="mx-auto max-w-3xl text-center text-sm leading-relaxed text-pbev-faint">
             {t('details.affiliateDisclosure', AFFILIATE_DISCLOSURE)}
           </p>
+          <div className="mt-6 pb-8 text-center">
+            <Link
+              to="/"
+              className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-pbev-cyan-soft no-underline transition-colors hover:text-pbev-text"
+            >
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              {t('methodology.backToCatalog', 'Voltar ao catálogo')}
+            </Link>
+          </div>
         </main>
       </div>
     </>

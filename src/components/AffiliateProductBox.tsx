@@ -197,6 +197,8 @@ interface AffiliateProductItemProps {
   onInstallRequest?: () => void;
   /** Miniatura 72×72 no box; visual maior na página /acessorios. */
   figureSize?: 'thumb' | 'large';
+  /** 'card': grade de produtos de /acessorios; 'row': box na ficha do carro. */
+  variant?: 'row' | 'card';
 }
 
 /**
@@ -212,6 +214,7 @@ export function AffiliateProductItem({
   placement,
   onInstallRequest,
   figureSize = 'thumb',
+  variant = 'row',
 }: AffiliateProductItemProps) {
   const { t } = useTranslation();
   const buyUrl = buildAffiliateUrl(product);
@@ -224,101 +227,117 @@ export function AffiliateProductItem({
       ? 'w-[104px] h-[104px] shrink-0 rounded-lg'
       : 'w-[72px] h-[72px] shrink-0 rounded-lg';
 
-  return (
-    <div
-      className="flex flex-col gap-2 p-3 rounded-xl"
-      style={{ background: 'rgba(255,255,255,0.025)', border: '1px solid rgba(255,255,255,0.06)' }}
+  const buyButton = showBuyButton ? (
+    <a
+      href={buyUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={() =>
+        track('affiliate_click', {
+          product: product.id,
+          category: product.category,
+          vehicle,
+          placement,
+        })
+      }
+      className="flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-pbev-sm bg-pbev-cyan px-4 py-2.5 text-sm font-black uppercase tracking-wide text-black no-underline transition-colors hover:bg-pbev-cyan-strong"
     >
+      {t('accessories.buyNow', 'Comprar')}
+      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+    </a>
+  ) : (
+    <span className="flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-pbev-sm border border-pbev-border bg-white/[0.03] px-4 py-2.5 text-sm font-bold uppercase tracking-wide text-pbev-faint">
+      {t('accessories.comingSoon', 'Em breve')}
+    </span>
+  );
+
+  // Wallbox fixo SEMPRE junto ao CTA de instalação (regra aprovada).
+  const installCta = product.fixedWallbox && canShowInstallCta ? (
+    onInstallRequest ? (
+      <button
+        type="button"
+        onClick={onInstallRequest}
+        className="flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-pbev-sm border border-pbev-cyan/40 bg-pbev-cyan/10 px-4 py-2.5 text-sm font-bold text-pbev-cyan-soft transition-colors hover:bg-pbev-cyan/20"
+      >
+        <Wrench className="h-4 w-4 shrink-0" aria-hidden="true" />
+        {t('details.installCta', 'Solicitar instalação do wallbox')}
+      </button>
+    ) : (
+      <Link
+        to="/interesse/?servico=wallbox&origem=affiliate_wallbox"
+        className="flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-pbev-sm border border-pbev-cyan/40 bg-pbev-cyan/10 px-4 py-2.5 text-sm font-bold text-pbev-cyan-soft no-underline transition-colors hover:bg-pbev-cyan/20"
+      >
+        <Wrench className="h-4 w-4 shrink-0" aria-hidden="true" />
+        {t('details.installCta', 'Solicitar instalação do wallbox')}
+      </Link>
+    )
+  ) : null;
+
+  const figure = product.imageUrl ? (
+    <img
+      src={product.imageUrl}
+      alt={product.name}
+      loading="lazy"
+      width={figureSize === 'large' ? 104 : 72}
+      height={figureSize === 'large' ? 104 : 72}
+      className={`${figureClass} object-contain`}
+    />
+  ) : (
+    <AffiliateProductFigure product={product} className={figureClass} />
+  );
+
+  if (variant === 'card') {
+    return (
+      <article className="flex h-full flex-col gap-3 rounded-pbev-lg border border-pbev-border bg-pbev-panel p-3.5 transition-colors hover:border-pbev-cyan/40">
+        {/* Miniatura de fundo branco em painel claro arredondado */}
+        <div className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-pbev bg-[linear-gradient(160deg,#ffffff_0%,#e8eff6_100%)] p-4">
+          {product.imageUrl ? (
+            <img
+              src={product.imageUrl}
+              alt={product.name}
+              loading="lazy"
+              className="max-h-full w-full object-contain"
+            />
+          ) : (
+            <AffiliateProductFigure product={product} className="h-full max-h-40 w-auto" />
+          )}
+        </div>
+        <h3 className="m-0 text-base font-bold leading-snug text-pbev-text">{product.name}</h3>
+        <p className="m-0 text-sm leading-relaxed text-pbev-muted">{product.note}</p>
+        <p className="m-0 mt-auto pt-1">
+          <span className="block text-xs font-semibold uppercase tracking-[0.12em] text-pbev-faint">
+            {t('accessories.from', 'a partir de')}
+          </span>
+          <span className="font-display text-2xl font-bold leading-tight text-pbev-cyan-strong">{product.priceRef}</span>
+        </p>
+        <div className="flex flex-wrap gap-2">
+          {buyButton}
+          {installCta}
+        </div>
+      </article>
+    );
+  }
+
+  return (
+    <div className="flex flex-col gap-2 rounded-pbev border border-pbev-border bg-white/[0.02] p-3">
       <div className="flex items-start gap-3">
-        {product.imageUrl ? (
-          <img
-            src={product.imageUrl}
-            alt={product.name}
-            loading="lazy"
-            width={figureSize === 'large' ? 104 : 72}
-            height={figureSize === 'large' ? 104 : 72}
-            className={`${figureClass} object-contain bg-white`}
-          />
-        ) : (
-          <AffiliateProductFigure product={product} className={figureClass} />
-        )}
-        <div className="flex min-w-0 flex-1 flex-col gap-2">
-          <div className="flex items-start justify-between gap-2">
-            <p className="text-sm font-semibold text-white leading-snug m-0">{product.name}</p>
-            <p className="text-xs font-bold whitespace-nowrap m-0" style={{ color: '#00e5a0' }}>
-              {t('accessories.from', 'a partir de')} {product.priceRef}
-            </p>
-          </div>
-          <p className="text-xs leading-relaxed m-0" style={{ color: 'rgba(255,255,255,0.55)' }}>
-            {product.note}
+        <span className="shrink-0 overflow-hidden rounded-pbev-sm bg-[linear-gradient(160deg,#ffffff_0%,#e8eff6_100%)] p-1">
+          {figure}
+        </span>
+        <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+          <p className="m-0 text-sm font-semibold leading-snug text-pbev-text">{product.name}</p>
+          <p className="m-0 text-base font-bold text-pbev-cyan-strong">
+            <span className="text-xs font-semibold uppercase tracking-wide text-pbev-faint">
+              {t('accessories.from', 'a partir de')}{' '}
+            </span>
+            {product.priceRef}
           </p>
+          <p className="m-0 text-sm leading-relaxed text-pbev-muted">{product.note}</p>
         </div>
       </div>
-      <div className="flex flex-wrap items-center gap-2 mt-1">
-        {showBuyButton ? (
-          <a
-            href={buyUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() =>
-              track('affiliate_click', {
-                product: product.id,
-                category: product.category,
-                vehicle,
-                placement,
-              })
-            }
-            className="py-2 px-3 rounded-xl transition-all font-bold uppercase tracking-wider text-[11px] flex items-center justify-center gap-1.5 no-underline hover:brightness-110 active:scale-[0.99]"
-            style={{
-              background: 'rgba(0,229,160,0.07)',
-              border: '1px solid rgba(0,229,160,0.25)',
-              color: '#00e5a0',
-            }}
-          >
-            {t('accessories.buyNow', 'Comprar')}
-            <ArrowUpRight className="w-3.5 h-3.5 opacity-60" />
-          </a>
-        ) : (
-          <span
-            className="py-2 px-3 rounded-xl font-bold uppercase tracking-wider text-[11px] flex items-center justify-center gap-1.5"
-            style={{
-              background: 'rgba(255,255,255,0.04)',
-              border: '1px solid rgba(255,255,255,0.08)',
-              color: 'rgba(255,255,255,0.4)',
-            }}
-          >
-            {t('accessories.comingSoon', 'Em breve')}
-          </span>
-        )}
-        {product.fixedWallbox && canShowInstallCta && (
-          onInstallRequest ? (
-            <button
-              onClick={onInstallRequest}
-              className="py-2 px-3 rounded-xl transition-all font-bold uppercase tracking-wider text-[11px] flex items-center justify-center gap-1.5 hover:brightness-110 active:scale-[0.99]"
-              style={{
-                background: 'linear-gradient(135deg, #006ce5, #00b4ff)',
-                color: '#fff',
-                border: 'none',
-                cursor: 'pointer',
-              }}
-            >
-              <Wrench className="w-3.5 h-3.5" />
-              {t('details.installCta', 'Solicitar instalação do wallbox')}
-            </button>
-          ) : (
-            <Link
-              to="/interesse/?servico=wallbox&origem=affiliate_wallbox"
-              className="py-2 px-3 rounded-xl transition-all font-bold uppercase tracking-wider text-[11px] flex items-center justify-center gap-1.5 no-underline hover:brightness-110 active:scale-[0.99]"
-              style={{
-                background: 'linear-gradient(135deg, #006ce5, #00b4ff)',
-                color: '#fff',
-              }}
-            >
-              <Wrench className="w-3.5 h-3.5" />
-              {t('details.installCta', 'Solicitar instalação do wallbox')}
-            </Link>
-          )
-        )}
+      <div className="mt-1 flex flex-wrap gap-2">
+        {buyButton}
+        {installCta}
       </div>
     </div>
   );
@@ -345,14 +364,10 @@ export default function AffiliateProductBox({
   return (
     <section
       aria-label={t('details.chargingBoxTitle', 'Para carregar em casa')}
-      className="w-full rounded-2xl p-4 flex flex-col gap-3"
-      style={{ background: 'rgba(0,229,160,0.04)', border: '1px solid rgba(0,229,160,0.15)' }}
+      className="flex w-full flex-col gap-3 rounded-pbev-lg border border-pbev-cyan/25 bg-pbev-cyan/[0.04] p-4"
     >
-      <h2
-        className="text-xs uppercase tracking-widest font-bold flex items-center gap-2 m-0"
-        style={{ color: '#00e5a0' }}
-      >
-        <PlugZap className="w-4 h-4" />
+      <h2 className="label-eyebrow m-0 flex items-center gap-2">
+        <PlugZap className="h-4 w-4" aria-hidden="true" />
         {t('details.chargingBoxTitle', 'Para carregar em casa')}
       </h2>
       {products.map((product) => (
@@ -370,13 +385,12 @@ export default function AffiliateProductBox({
       */}
       <a
         href="/acessorios"
-        className="flex items-center justify-center gap-1.5 text-xs font-bold no-underline hover:brightness-125 transition-all"
-        style={{ color: '#00e5a0' }}
+        className="flex min-h-11 items-center justify-center gap-1.5 text-sm font-bold text-pbev-cyan-soft no-underline transition-colors hover:text-pbev-text"
       >
         {t('accessories.viewAll', 'Ver todos os acessórios')}
         <ArrowRight className="w-3.5 h-3.5" />
       </a>
-      <p className="text-center text-[11px] leading-relaxed m-0" style={{ color: 'rgba(255,255,255,0.35)' }}>
+      <p className="m-0 text-center text-xs leading-relaxed text-pbev-faint">
         {t('details.affiliateDisclosure', AFFILIATE_DISCLOSURE)}
       </p>
     </section>

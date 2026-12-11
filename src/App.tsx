@@ -22,7 +22,6 @@ import CompareBar from './components/CompareBar';
 // crítico (chat IA, mapa/rota com leaflet, simulador e modais de detalhe).
 const ChatWidget = lazy(() => import('./components/ChatWidget'));
 const LeadCaptureModal = lazy(() => import('./components/LeadCaptureModal'));
-const CarDetailsModal = lazy(() => import('./components/CarDetailsModal'));
 const ComparisonModal = lazy(() => import('./components/ComparisonModal'));
 const SavingsSimulatorModal = lazy(() => import('./components/SavingsSimulatorModal'));
 const ChargingMapModal = lazy(() => import('./components/ChargingMapModal').then(m => ({ default: m.ChargingMapModal })));
@@ -36,7 +35,7 @@ import { useSearch } from './hooks/useSearch';
 import { useJsonLd } from './hooks/useJsonLd';
 import { Car, LeadInterest, ALL_POWERTRAINS, DEFAULT_MIN_RANGE } from './types';
 import { track } from './utils/analytics';
-import { toSlug } from './utils/slug';
+import { findCarBySlug, toSlug } from './utils/slug';
 import { sortCars, type RankMode } from './utils/ranking';
 import { carMetaDescription, electricRangeOf, powertrainOf } from './utils/powertrain';
 import DataEvidence from './components/DataEvidence';
@@ -60,7 +59,6 @@ export default function App() {
   } = useCompare();
 
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-  const [selectedCar, setSelectedCar] = useState<Car | null>(null);
   const [leadModalOpen, setLeadModalOpen] = useState(false);
   const [leadCar, setLeadCar] = useState<Car | null>(null);
   const [leadSource, setLeadSource] = useState('catalog_banner');
@@ -111,9 +109,14 @@ export default function App() {
     if (isLeadCapturePath(location.pathname)) navigate('/', { replace: true });
   };
 
+  // Fase 2: clicar no card abre a ficha como página (/carro/:slug), não o
+  // modal. Filtros vivem no App (persistem entre rotas); o scroll do
+  // catálogo é salvo aqui e restaurado na volta (history back).
+  const catalogScrollRef = useRef<number | null>(null);
   const handleVehicleView = (car: Car) => {
-    setSelectedCar(car);
+    catalogScrollRef.current = window.scrollY;
     setLastViewedCar(car);
+    navigate(`/carro/${toSlug(car.brand, car.model)}`, { state: { fromCatalog: true } });
     track('vehicle_view', {
       model: car.model,
       brand: car.brand,
@@ -124,6 +127,14 @@ export default function App() {
       powertrain: powertrainOf(car),
     });
   };
+
+  useEffect(() => {
+    if ((location.pathname === '/' || location.pathname === '/interesse') && catalogScrollRef.current !== null) {
+      const y = catalogScrollRef.current;
+      catalogScrollRef.current = null;
+      requestAnimationFrame(() => window.scrollTo(0, y));
+    }
+  }, [location.pathname]);
 
   const handleToggleCompare = (car: Car) => {
     toggleCompare(car);
@@ -260,17 +271,18 @@ export default function App() {
     filters.powertrains.length !== ALL_POWERTRAINS.length ||
     isSearching;
 
-  const helmetTitle = selectedCar
-    ? `${selectedCar.brand} ${selectedCar.model} — ${carMetaDescription(selectedCar)}`
-    : 'Guia PBEV Brasil — Veículos Eletrificados Homologados';
+  const helmetTitle = 'Guia PBEV Brasil — Veículos Eletrificados Homologados';
 
-  const helmetDesc = selectedCar
-    ? `${carMetaDescription(selectedCar)}. Compare com outros veículos eletrificados no Guia PBEV Brasil.`
-    : `Catálogo público com ${CAR_DB.length} veículos eletrificados e ${ANNOUNCED_CARS.length} pré-lançamentos com dados pendentes. Compare dados disponíveis, com fontes e previsões identificadas.`;
+  const helmetDesc = `Catálogo público com ${CAR_DB.length} veículos eletrificados e ${ANNOUNCED_CARS.length} pré-lançamentos com dados pendentes. Compare dados disponíveis, com fontes e previsões identificadas.`;
 
-  const helmetImage = selectedCar && selectedCar.img.startsWith('/car-images/')
-    ? `https://guiapbev.cloud${selectedCar.img}`
-    : 'https://guiapbev.cloud/og-cover.jpg';
+  const helmetImage = 'https://guiapbev.cloud/og-cover.jpg';
+
+  // Carro da rota /carro/:slug — liga comparar/favoritar da ficha ao mesmo
+  // estado do catálogo.
+  const detailSlug = location.pathname.startsWith('/carro/')
+    ? decodeURIComponent(location.pathname.slice('/carro/'.length).split('/')[0])
+    : null;
+  const detailCar = detailSlug ? findCarBySlug(detailSlug, CAR_DB) : undefined;
 
   // Inline catalog JSX — all state is available here in App()
   const catalogContent = (
@@ -892,19 +904,6 @@ export default function App() {
 
         {/* Modais e chat sob demanda */}
         <Suspense fallback={null}>
-          {/* Details Modal */}
-          {selectedCar && (
-            <CarDetailsModal
-              car={selectedCar}
-              onClose={() => setSelectedCar(null)}
-              isSelectedForCompare={!!compareList.find(c => c.model === selectedCar.model)}
-              onToggleCompare={() => handleToggleCompare(selectedCar)}
-              isFavorite={favorites.includes(selectedCar.model)}
-              onToggleFavorite={() => handleToggleFavorite(selectedCar)}
-              onLeadRequest={LEAD_CAPTURE_ENABLED ? () => openLeadModal('vehicle_detail', selectedCar, 'wallbox') : undefined}
-            />
-          )}
-
           {/* Comparison Modal */}
           {isCompareModalOpen && (
             <ComparisonModal
@@ -980,7 +979,17 @@ export default function App() {
 
   return (
     <Routes>
-      <Route path="/carro/:slug" element={<CarDetailPage />} />
+      <Route
+        path="/carro/:slug"
+        element={(
+          <CarDetailPage
+            isSelectedForCompare={detailCar ? !!compareList.find(c => c.model === detailCar.model) : false}
+            onToggleCompare={detailCar ? () => handleToggleCompare(detailCar) : undefined}
+            isFavorite={detailCar ? favorites.includes(detailCar.model) : false}
+            onToggleFavorite={detailCar ? () => handleToggleFavorite(detailCar) : undefined}
+          />
+        )}
+      />
       <Route path="/comparar/:slugA/:slugB" element={<CompareDetailPage />} />
       <Route path="/parceiros/*" element={<PartnerApplicationsPage />} />
       <Route path="/metodologia" element={<MethodologyPage />} />

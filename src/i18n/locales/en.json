@@ -134,6 +134,13 @@
     "speedInfo": "Top Speed",
     "accelInfo": "0-100 km/h",
     "traction": "Drivetrain",
+    "tractionFWD": "Front-wheel (FWD)",
+    "tractionRWD": "Rear-wheel (RWD)",
+    "tractionAWD": "All-wheel 4x4 (AWD)",
+    "compareWith": "Compare with {{rival}}",
+    "combinedRange": "Combined total range",
+    "priceDown": "Price dropped",
+    "priceUp": "Price increased",
     "share": "Share",
     "shareCopied": "Copied!",
     "toastAdded": "❤️ Added to favorites",
@@ -186,6 +193,14 @@
     "chargingBoxTitle": "Charging at home",
     "affiliateDisclosure": "Affiliate links: if you buy through this link, Guia PBEV may earn a commission, at no extra cost to you.",
     "installCta": "Request wallbox installation",
+    "specs": "Specifications",
+    "powertrain": "Powertrain",
+    "torque": "Torque",
+    "chargeAC": "AC charging (home)",
+    "chargeDC": "DC charging (fast)",
+    "since": "since",
+    "compareSimilar": "Compare with similar models",
+    "featuresTitle": "Equipment & Technology",
     "features": {
       "urban": [
         "Infotainment with CarPlay/Android Auto",
@@ -740,6 +755,7 @@
     "catWallbox": "Fixed wallbox",
     "catCable": "Cables and extensions",
     "catV2l": "V2L — power from your car",
-    "catKit": "Trunk kit"
+    "catKit": "Trunk kit",
+    "eyebrow": "Guia PBEV curation"
   }
 }
