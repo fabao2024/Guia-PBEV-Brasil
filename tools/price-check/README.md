@@ -68,7 +68,8 @@ node tools/price-check/check.mjs [--out <caminho-do-relatorio.md>]
 - Wallbox 22 kW: pick WEG Parking G2; desafiantes Livoltek ATOM, NeoCharge.
 - V2L: dois slots por marca, sem disputa entre eles (adaptador V2L não é
   universal) — EVSPLUGS versão Geely só para Geely com suporte; cabo
-  Auxom só para BYD/GWM com suporte. Modelo com V2L sem produto
+  Auxom só para BYD e DENZA D9 com suporte (GWM fora até confirmar
+  Ora/Haval). Modelo com V2L sem produto
   compatível registrado fica sem item V2L no box.
 - Cabos e kit porta-malas: só atualização de `priceRef`, sem disputa.
 
