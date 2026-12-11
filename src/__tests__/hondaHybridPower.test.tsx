@@ -3,7 +3,6 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import { CAR_DB } from '../constants';
 import CarCard from '../components/CarCard';
-import CarDetailsModal from '../components/CarDetailsModal';
 import CarDetailPage from '../pages/CarDetailPage';
 import CompareDetailPage from '../pages/CompareDetailPage';
 import ComparisonModal from '../components/ComparisonModal';
@@ -90,9 +89,10 @@ describe('potências Honda e:HEV — motores não são somados', () => {
     expect(screen.queryByText(String(Math.round(car.price / 3000)), { exact: true })).not.toBeInTheDocument();
   });
 
-  it('detalha os motores no modal e não publica combinada desconhecida no schema', () => {
-    render(<CarDetailsModal car={honda[1]} onClose={vi.fn()} isSelectedForCompare={false}
-      onToggleCompare={vi.fn()} isFavorite={false} onToggleFavorite={vi.fn()} />);
+  it('detalha os motores na ficha e não publica combinada desconhecida no schema', () => {
+    render(<HelmetProvider><MemoryRouter initialEntries={['/carro/honda-cr-v-advanced-hybrid']}>
+      <Routes><Route path="/carro/:slug" element={<CarDetailPage />} /></Routes>
+    </MemoryRouter></HelmetProvider>);
     const details = screen.getByRole('region', { name: 'Potência por motor' });
     expect(within(details).getByText('147 cv')).toBeInTheDocument();
     expect(within(details).getByText('184 cv')).toBeInTheDocument();

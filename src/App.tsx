@@ -39,11 +39,12 @@ import { findCarBySlug, toSlug } from './utils/slug';
 import { sortCars, type RankMode } from './utils/ranking';
 import { carMetaDescription, electricRangeOf, powertrainOf } from './utils/powertrain';
 import DataEvidence from './components/DataEvidence';
+import { LATEST_PRICE_SNAPSHOT_MONTH } from './constants/priceHistory';
 
 const CATALOG_ENTRIES = [...CAR_DB, ...ANNOUNCED_CARS];
 
 export default function App() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const location = useLocation();
   const navigate = useNavigate();
   const { filters, setFilters, allBrands, resetFilters } = useCarFilter(CATALOG_ENTRIES);
@@ -254,10 +255,22 @@ export default function App() {
     setFilters(prev => ({ ...prev, powertrains: pt ? [pt] : [...ALL_POWERTRAINS] }));
     if (pt) track('Filter Applied', { filter_type: 'powertrain', value: pt, source: 'hero_chip' });
   };
+  // Freshness stat derived from the newest recorded price snapshot
+  // (LATEST_PRICE_SNAPSHOT_MONTH), formatted short per locale: out/2026 · Oct 2026.
+  const [snapshotYear, snapshotMonth] = LATEST_PRICE_SNAPSHOT_MONTH.split('-').map(Number);
+  const heroLanguage = i18n.language ?? 'pt-BR';
+  const snapshotMonthShort = new Intl.DateTimeFormat(heroLanguage, { month: 'short' })
+    .format(new Date(snapshotYear, snapshotMonth - 1, 1))
+    .replace('.', '');
   const heroStats = [
-    { value: CATALOG_ENTRIES.length, label: t('home.statsVehicles') },
-    { value: allBrands.length, label: t('home.statsBrands') },
-    { value: ANNOUNCED_CARS.length, label: t('home.statsAnnounced') },
+    { value: String(CATALOG_ENTRIES.length), label: t('home.statsVehicles') },
+    { value: String(allBrands.length), label: t('home.statsBrands') },
+    {
+      value: heroLanguage.startsWith('en')
+        ? `${snapshotMonthShort} ${snapshotYear}`
+        : `${snapshotMonthShort.toLowerCase()}/${snapshotYear}`,
+      label: t('home.statsUpdated'),
+    },
   ];
 
   // True when any filter (besides defaults) is active
@@ -615,7 +628,7 @@ export default function App() {
                 {heroStats.map(stat => (
                   <div key={stat.label}>
                     <p className="font-display text-3xl md:text-4xl font-bold leading-none text-white">
-                      {stat.value.toLocaleString('pt-BR')}
+                      {stat.value}
                     </p>
                     <p className="label-muted mt-1.5">{stat.label}</p>
                   </div>

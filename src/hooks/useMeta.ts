@@ -29,7 +29,7 @@ function setMeta(property: string, value: string) {
 
 /**
  * Dynamically updates page title and meta tags, then restores originals on unmount.
- * Use inside CarDetailsModal or any route-level component.
+ * Use inside a route-level component.
  */
 export function useMeta({ title, description, image, url }: MetaProps) {
   useEffect(() => {

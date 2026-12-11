@@ -663,11 +663,11 @@ export default function SavingsSimulatorModal({ onClose, initialCars = [], onLea
                                 return (
                                     <div key={idx} className={`relative w-full md:w-1/3 flex flex-col items-center bg-[#111111] rounded-3xl p-4 md:p-5 overflow-hidden ${isBest ? 'border-[2px] border-[#00b4ff] shadow-[0_0_20px_rgba(0,180,255,0.3)]' : 'border border-white/10'}`}>
                                         {isBest && (
-                                            <div className="absolute -top-6 -right-8 bg-[#00b4ff] text-black text-[10px] font-black tracking-widest uppercase transform rotate-45 py-8 w-32 text-center shadow-lg z-20">
-                                                <span className="block mt-4 whitespace-pre-line">{t('simulator.bestSavings')}</span>
+                                            <div className="absolute top-3 right-3 bg-[#00b4ff] text-black text-[10px] font-black tracking-widest uppercase rounded-full px-3 py-1.5 shadow-lg z-20">
+                                                {t('simulator.bestSavings')}
                                             </div>
                                         )}
-                                        <div className="w-full relative z-30 mb-4">
+                                        <div className={`w-full relative z-30 mb-4 ${isBest ? 'mt-9' : ''}`}>
                                             <div className="relative">
                                                 <select className="w-full appearance-none bg-[#1a1a1a] border border-white/20 text-white text-sm font-bold rounded-xl px-4 py-3 pr-8 focus:outline-none focus:border-[#00b4ff] transition-colors truncate" value={car?.model || ""} onChange={e => handleCarSelect(idx, e.target.value)}>
                                                     <option value="">{t('simulator.selectVehicle')}</option>

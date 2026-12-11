@@ -380,8 +380,8 @@ export default function AffiliateProductBox({
         />
       ))}
       {/*
-        Âncora simples (não <Link>): o box também é renderizado dentro do
-        CarDetailsModal, que é testado sem contexto de Router.
+        Âncora simples (não <Link>): o box também é testado sem
+        contexto de Router.
       */}
       <a
         href="/acessorios"
