@@ -99,11 +99,19 @@ const SLOTS = {
       'neocharge-nc22b-22kw': { role: 'challenger' },
     },
   },
-  v2l: {
-    label: 'V2L (só modelos com suporte)',
+  // V2L é por marca (11/12/2026): cada versão é pick do seu slot e NUNCA
+  // desafia a outra — adaptador V2L de uma montadora não substitui o de
+  // outra. Modelo com V2L sem produto compatível fica sem item no box.
+  'v2l-geely': {
+    label: 'V2L versão Geely (só Geely com suporte)',
     members: {
-      'v2l-evsplugs': { role: 'box-pick' },
-      'v2l-auxom-4kw': { role: 'accessories', note: 'Formato diferente (cabo 5 m vs plugue) — não é substituto direto do pick.' },
+      'v2l-evsplugs': { role: 'box-pick', note: 'Versão Geely; incompatível com Ora, King GL, Volvo, BMW, Omoda, Jaecoo e Leapmotor.' },
+    },
+  },
+  'v2l-byd-gwm': {
+    label: 'V2L BYD/GWM (só BYD/GWM com suporte)',
+    members: {
+      'v2l-auxom-4kw': { role: 'box-pick', note: 'Versão BYD/GWM; não é universal nem substituto da versão Geely.' },
     },
   },
   cabo: {
