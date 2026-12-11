@@ -220,13 +220,13 @@ describe('static car route pages', () => {
       fixtureCars,
       'byd-dolphin-gs',
       [],
-      'comparar/byd-dolphin-gs/mg-motor-mg4-urban/index.html',
+      'comparar/byd-dolphin-gs-vs-mg-motor-mg4-urban/index.html',
     );
     expect(comparisonHtml).toContain(
-      '<title>BYD Dolphin GS vs MG Motor MG4 Urban — Comparativo PBEV Brasil</title>',
+      '<title>BYD Dolphin GS vs MG Motor MG4 Urban: preço, autonomia e custo de uso | Guia PBEV Brasil</title>',
     );
     expect(comparisonHtml).toContain(
-      'rel="canonical" href="https://guiapbev.cloud/comparar/byd-dolphin-gs/mg-motor-mg4-urban"',
+      'rel="canonical" href="https://guiapbev.cloud/comparar/byd-dolphin-gs-vs-mg-motor-mg4-urban"',
     );
     expect(comparisonHtml).toContain('Dados oficiais INMETRO.');
 
@@ -234,7 +234,7 @@ describe('static car route pages', () => {
       fixtureCars,
       'byd-dolphin-gs',
       [],
-      'comparar/byd-dolphin-gs/renault-kwid-e-tech/index.html',
+      'comparar/byd-dolphin-gs-vs-renault-kwid-e-tech/index.html',
     );
     expect(crossCategoryHtml).toBeNull();
   });

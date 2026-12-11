@@ -13,7 +13,7 @@ import {
 import { LEAD_CAPTURE_ENABLED } from '../config/leadCapture';
 import { track } from '../utils/analytics';
 
-export type AffiliatePlacement = 'vehicle-page' | 'accessories';
+export type AffiliatePlacement = 'vehicle-page' | 'accessories' | 'compare';
 
 export const AFFILIATE_UTM =
   'utm_source=guiapbev&utm_medium=referral&utm_campaign=affiliate';

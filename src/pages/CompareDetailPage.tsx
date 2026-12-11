@@ -1,22 +1,26 @@
-import { useMemo, useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
+import { useTranslation } from 'react-i18next';
+import { ArrowLeft, BatteryCharging, Calculator, CheckCircle2, Scale, XCircle, Zap } from 'lucide-react';
+import type { Car, LeadInterest } from '../types';
 import { CAR_DB } from '../constants';
 import { findCarBySlug, toSlug } from '../utils/slug';
-import { ArrowLeft, Zap, BatteryCharging, CheckCircle2, XCircle } from 'lucide-react';
+import { carSlug, comparePath, parseComparePairSlug } from '../utils/comparePairs';
 import { resolveCarImageUrl } from '../utils/imageUrl';
 import { combinedRangeOf, electricRangeOf, powertrainLabel, powertrainOf } from '../utils/powertrain';
-import DataEvidence from '../components/DataEvidence';
-import { useTranslation } from 'react-i18next';
 import { hasPowerBreakdown, powerLabelKey } from '../utils/power';
+import { LEAD_CAPTURE_ENABLED } from '../config/leadCapture';
+import { track } from '../utils/analytics';
+import DataEvidence from '../components/DataEvidence';
+import CarPicker from '../components/CarPicker';
+import AffiliateProductBox from '../components/AffiliateProductBox';
 
-function imgSrc(car: (typeof CAR_DB)[0]): string {
+const SavingsSimulatorModal = lazy(() => import('../components/SavingsSimulatorModal'));
+const LeadCaptureModal = lazy(() => import('../components/LeadCaptureModal'));
+
+function imgSrc(car: Car): string {
   return resolveCarImageUrl(car.img, 800);
-}
-
-function fmt(v: number | undefined | null, suffix = ''): string {
-  if (v == null) return '—';
-  return `${v.toLocaleString('pt-BR')}${suffix}`;
 }
 
 interface RowProps {
@@ -43,47 +47,90 @@ function CompareRow({ label, a, b, higherIsBetter = true, suffix = '', neutral =
   const bStr = typeof b === 'number' ? `${b.toLocaleString('pt-BR')}${suffix}` : (b ?? '—');
 
   return (
-    <tr className="border-b border-white/5">
-      <td className="py-3 px-4 text-white/40 text-xs text-center w-[30%]">{label}</td>
-      <td className={`py-3 px-4 text-sm font-semibold text-center w-[35%] ${aWin ? 'text-[#00e5a0]' : 'text-white/80'}`}>
-        {aWin && <span className="mr-1 text-[10px]">✓</span>}{aStr}
+    <tr className="border-b border-pbev-border/60">
+      <td className="w-[30%] px-2 py-3 text-center text-xs text-pbev-muted sm:px-4">{label}</td>
+      <td className={`w-[35%] break-words px-2 py-3 text-center text-sm font-semibold sm:px-4 ${aWin ? 'text-pbev-cyan-soft' : 'text-pbev-text/85'}`}>
+        {aWin && <span className="mr-1 text-[10px]" aria-hidden="true">✓</span>}{aStr}
       </td>
-      <td className={`py-3 px-4 text-sm font-semibold text-center w-[35%] ${bWin ? 'text-[#00e5a0]' : 'text-white/80'}`}>
-        {bWin && <span className="mr-1 text-[10px]">✓</span>}{bStr}
+      <td className={`w-[35%] break-words px-2 py-3 text-center text-sm font-semibold sm:px-4 ${bWin ? 'text-pbev-cyan-soft' : 'text-pbev-text/85'}`}>
+        {bWin && <span className="mr-1 text-[10px]" aria-hidden="true">✓</span>}{bStr}
       </td>
     </tr>
   );
 }
 
+/**
+ * Confronto compartilhável /comparar/<slugA>-vs-<slugB> (a rota legada
+ * /comparar/<slugA>/<slugB> resolve para a mesma página, com canonical no
+ * formato "-vs-").
+ */
 export default function CompareDetailPage() {
   const { t } = useTranslation();
-  const { slugA, slugB } = useParams<{ slugA: string; slugB: string }>();
+  const navigate = useNavigate();
+  const { pair, slugA, slugB } = useParams<{ pair?: string; slugA?: string; slugB?: string }>();
+  const [simulatorOpen, setSimulatorOpen] = useState(false);
+  const [leadOpen, setLeadOpen] = useState(false);
+  const [leadInterest, setLeadInterest] = useState<LeadInterest>('');
 
-  const carA = useMemo(() => (slugA ? findCarBySlug(slugA, CAR_DB) : undefined), [slugA]);
-  const carB = useMemo(() => (slugB ? findCarBySlug(slugB, CAR_DB) : undefined), [slugB]);
+  const cars = useMemo(() => {
+    if (pair) return parseComparePairSlug(pair, CAR_DB);
+    if (slugA && slugB) {
+      const a = findCarBySlug(slugA, CAR_DB);
+      const b = findCarBySlug(slugB, CAR_DB);
+      if (a && b && carSlug(a) !== carSlug(b)) return { a, b };
+    }
+    return undefined;
+  }, [pair, slugA, slugB]);
 
-  useEffect(() => { window.scrollTo(0, 0); }, [slugA, slugB]);
+  useEffect(() => { window.scrollTo(0, 0); }, [pair, slugA, slugB]);
 
-  // Similar cars for "compare with" links
+  const carA = cars?.a;
+  const carB = cars?.b;
+
+  // Outros confrontos do carro A (mesma categoria), para continuar navegando.
   const similar = useMemo(() => {
-    if (!carA) return [];
+    if (!carA || !carB) return [];
     return CAR_DB
-      .filter(c => c.cat === carA.cat && toSlug(c.brand, c.model) !== slugA && toSlug(c.brand, c.model) !== slugB)
+      .filter((c) => c.cat === carA.cat && carSlug(c) !== carSlug(carA) && carSlug(c) !== carSlug(carB))
+      .sort((x, y) => Math.abs(x.price - carA.price) - Math.abs(y.price - carA.price))
       .slice(0, 6);
-  }, [carA, slugA, slugB]);
+  }, [carA, carB]);
 
   if (!carA || !carB) {
     return (
-      <div className="min-h-screen bg-black flex flex-col items-center justify-center gap-4 text-white/60">
-        <p>Veículo não encontrado.</p>
-        <Link to="/" className="text-[#00b4ff] hover:underline text-sm">← Voltar ao catálogo</Link>
+      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-pbev-bg px-4 text-center font-sans text-pbev-text">
+        <Scale className="h-8 w-8 text-pbev-cyan" aria-hidden="true" />
+        <h1 className="font-display text-xl font-bold">{t('comparePage.notFoundTitle')}</h1>
+        <p className="max-w-md text-sm leading-relaxed text-pbev-muted">
+          {t('comparePage.notFoundText')}
+        </p>
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <Link
+            to="/comparar"
+            className="flex min-h-11 items-center gap-2 rounded-pbev bg-pbev-cyan px-5 text-sm font-black text-black no-underline"
+          >
+            <Scale className="h-4 w-4" aria-hidden="true" />
+            {t('comparePage.notFoundCta')}
+          </Link>
+          <Link
+            to="/"
+            className="flex min-h-11 items-center rounded-pbev border border-pbev-border px-5 text-sm font-bold text-pbev-muted no-underline transition-colors hover:text-pbev-text"
+          >
+            {t('methodology.backToCatalog', 'Voltar ao catálogo')}
+          </Link>
+        </div>
       </div>
     );
   }
 
-  const title = `${carA.brand} ${carA.model} vs ${carB.brand} ${carB.model} — Comparativo PBEV Brasil`;
-  const description = `Compare ${carA.brand} ${carA.model} (${powertrainLabel(carA)}) e ${carB.brand} ${carB.model} (${powertrainLabel(carB)}): autonomia elétrica, autonomia total combinada quando aplicável, consumo, potência, bateria, carregamento e preço. Dados oficiais INMETRO.`;
-  const canonicalUrl = `https://guiapbev.cloud/comparar/${slugA}/${slugB}`;
+  const nameA = `${carA.brand} ${carA.model}`;
+  const nameB = `${carB.brand} ${carB.model}`;
+  const title = `${nameA} vs ${nameB}: ${t('comparePage.detailTitleSuffix')} | Guia PBEV Brasil`;
+  const description = t('comparePage.detailDescription', {
+    a: `${nameA} (${powertrainLabel(carA)})`,
+    b: `${nameB} (${powertrainLabel(carB)})`,
+  });
+  const canonicalUrl = `https://guiapbev.cloud${comparePath(carA, carB)}`;
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -98,12 +145,25 @@ export default function CompareDetailPage() {
     })),
   };
 
+  const swapSide = (side: 'a' | 'b', car: Car | null) => {
+    if (!car) return;
+    navigate(side === 'a' ? comparePath(car, carB) : comparePath(carA, car));
+  };
+
+  const openSimulator = () => {
+    track('compare_simulator_open', { a: nameA, b: nameB });
+    setSimulatorOpen(true);
+  };
+
+  const row = (key: string) => t(`comparePage.rows.${key}`);
+
   return (
     <>
       <Helmet>
         <title>{title}</title>
         <meta name="description" content={description} />
         <link rel="canonical" href={canonicalUrl} />
+        <meta property="og:type" content="website" />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
         <meta property="og:url" content={canonicalUrl} />
@@ -114,163 +174,227 @@ export default function CompareDetailPage() {
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>
 
-      <div className="min-h-screen bg-black text-white">
-        <div className="max-w-3xl mx-auto px-4 py-8">
-
-          {/* Back */}
-          <Link to="/" className="inline-flex items-center gap-2 text-white/40 hover:text-white text-sm mb-6 transition-colors">
-            <ArrowLeft className="w-4 h-4" /> Voltar ao catálogo
+      <div className="min-h-screen bg-pbev-bg font-sans text-pbev-text selection:bg-pbev-cyan selection:text-black">
+        <div className="mx-auto max-w-4xl px-4 py-8">
+          <Link
+            to="/comparar"
+            className="mb-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-pbev-muted no-underline transition-colors hover:text-pbev-text"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            {t('comparePage.backToCompare')}
           </Link>
 
-          {/* Header */}
-          <h1 className="text-xl md:text-2xl font-black text-white mb-1">
-            {carA.brand} {carA.model}{' '}
-            <span className="text-white/30">vs</span>{' '}
-            {carB.brand} {carB.model}
+          <h1 className="mb-1 font-display text-2xl font-bold leading-tight tracking-tight md:text-3xl">
+            {nameA} <span className="text-pbev-cyan">vs</span> {nameB}
           </h1>
-          <p className="text-white/40 text-sm mb-4">Comparativo PBEV · Dados INMETRO</p>
+          <p className="mb-4 text-sm text-pbev-muted">{t('comparePage.detailSubtitle')}</p>
           <DataEvidence compact />
 
-          {/* Images */}
-          <div className="grid grid-cols-2 gap-4 mb-8">
-            {[carA, carB].map(car => (
-              <Link key={toSlug(car.brand, car.model)} to={`/carro/${toSlug(car.brand, car.model)}`}
-                className="group bg-white/3 rounded-2xl overflow-hidden border border-white/8 hover:border-[#00b4ff]/30 transition-colors">
-                <div className="aspect-[16/9] overflow-hidden">
+          {/* Fotos */}
+          <div className="mb-6 grid grid-cols-2 gap-3 sm:gap-4">
+            {[carA, carB].map((car) => (
+              <Link
+                key={carSlug(car)}
+                to={`/carro/${carSlug(car)}`}
+                className="group overflow-hidden rounded-pbev-lg border border-pbev-border bg-pbev-panel no-underline transition-colors hover:border-pbev-cyan/40"
+              >
+                <div className="aspect-[16/10] overflow-hidden bg-[linear-gradient(160deg,#f2f6fa_0%,#dbe6f0_55%,#c3d3e2_100%)]">
                   <img
                     src={imgSrc(car)}
                     alt={`${car.brand} ${car.model}`}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    className="h-full w-full object-contain p-3 transition-transform duration-300 group-hover:scale-105"
                     loading="lazy"
                   />
                 </div>
                 <div className="p-3">
-                  <p className="text-white font-bold text-sm">{car.brand} {car.model}</p>
-                  <p className="text-white/40 text-xs">{car.cat} · {powertrainOf(car)}</p>
+                  <p className="text-sm font-bold text-pbev-text">{car.brand} {car.model}</p>
+                  <p className="text-xs text-pbev-muted">
+                    {t(`categories.${car.cat}`, car.cat)} · {powertrainOf(car)} · R$ {car.price.toLocaleString('pt-BR')}
+                  </p>
                 </div>
               </Link>
             ))}
           </div>
 
-          {/* Comparison table */}
-          <div className="bg-white/3 border border-white/8 rounded-2xl overflow-hidden mb-8">
+          {/* Trocar um dos lados */}
+          <section
+            aria-label={t('comparePage.swapSection')}
+            className="mb-8 grid gap-4 rounded-pbev-lg border border-pbev-border bg-pbev-panel p-4 sm:grid-cols-2"
+          >
+            <CarPicker
+              label={t('comparePage.swapFirst')}
+              cars={CAR_DB}
+              value={carA}
+              onChange={(car) => swapSide('a', car)}
+              excludeSlug={carSlug(carB)}
+            />
+            <CarPicker
+              label={t('comparePage.swapSecond')}
+              cars={CAR_DB}
+              value={carB}
+              onChange={(car) => swapSide('b', car)}
+              excludeSlug={carSlug(carA)}
+            />
+          </section>
+
+          {/* Tabela comparativa */}
+          <div className="mb-8 overflow-hidden rounded-pbev-lg border border-pbev-border bg-pbev-panel">
             <table className="w-full">
               <thead>
-                <tr className="border-b border-white/10">
-                  <th className="py-3 px-4 text-white/30 text-xs font-normal text-center"></th>
-                  <th className="py-3 px-4 text-white font-bold text-sm text-center">{carA.brand} {carA.model}</th>
-                  <th className="py-3 px-4 text-white font-bold text-sm text-center">{carB.brand} {carB.model}</th>
+                <tr className="border-b border-pbev-border">
+                  <th className="px-2 py-3 text-center text-xs font-normal text-pbev-faint sm:px-4" aria-label={t('comparePage.rows.spec')} />
+                  <th className="break-words px-2 py-3 text-center text-sm font-bold text-pbev-text sm:px-4">{nameA}</th>
+                  <th className="break-words px-2 py-3 text-center text-sm font-bold text-pbev-text sm:px-4">{nameB}</th>
                 </tr>
               </thead>
               <tbody>
-                <CompareRow label="Preço estimado" a={carA.price} b={carB.price} higherIsBetter={false} suffix=" R$" />
-                <CompareRow label="Propulsão" a={powertrainOf(carA)} b={powertrainOf(carB)} neutral />
+                <CompareRow label={row('price')} a={carA.price} b={carB.price} higherIsBetter={false} suffix=" R$" />
+                <CompareRow label={row('powertrain')} a={powertrainOf(carA)} b={powertrainOf(carB)} neutral />
                 {(carA.fuelConsumptionKml !== undefined || carB.fuelConsumptionKml !== undefined) && (
-                  <CompareRow label="Consumo de combustível (cidade)" a={carA.fuelConsumptionKml} b={carB.fuelConsumptionKml} higherIsBetter suffix=" km/l" />
+                  <CompareRow label={row('fuelCity')} a={carA.fuelConsumptionKml} b={carB.fuelConsumptionKml} suffix=" km/l" />
                 )}
                 {(carA.fuelConsumptionKmlEthanol !== undefined || carB.fuelConsumptionKmlEthanol !== undefined) && (
-                  <CompareRow label="Consumo etanol cidade (Inmetro)" a={carA.fuelConsumptionKmlEthanol} b={carB.fuelConsumptionKmlEthanol} higherIsBetter suffix=" km/l" />
+                  <CompareRow label={row('ethanolCity')} a={carA.fuelConsumptionKmlEthanol} b={carB.fuelConsumptionKmlEthanol} suffix=" km/l" />
                 )}
-                <CompareRow label="Autonomia elétrica" a={electricRangeOf(carA)} b={electricRangeOf(carB)} suffix=" km" />
-                <CompareRow label="Autonomia total combinada (PHEV/REEV)" a={combinedRangeOf(carA)} b={combinedRangeOf(carB)} suffix=" km" />
-                <CompareRow label="Potência" a={carA.power} b={carB.power} suffix=" cv"
-                  neutral={carA.powerBasis !== carB.powerBasis} />
+                <CompareRow label={row('electricRange')} a={electricRangeOf(carA)} b={electricRangeOf(carB)} suffix=" km" />
+                <CompareRow label={row('combinedRange')} a={combinedRangeOf(carA)} b={combinedRangeOf(carB)} suffix=" km" />
+                <CompareRow
+                  label={row('power')}
+                  a={carA.power}
+                  b={carB.power}
+                  suffix=" cv"
+                  neutral={carA.powerBasis !== carB.powerBasis}
+                />
                 {(hasPowerBreakdown(carA) || hasPowerBreakdown(carB)) && (
                   <>
                     <CompareRow label={t('details.powerBasis')} a={t(powerLabelKey(carA))} b={t(powerLabelKey(carB))} neutral />
                     <CompareRow label={t('details.electricPower')} a={carA.electricMotorPowerCv} b={carB.electricMotorPowerCv} suffix=" cv" />
                     <CompareRow label={t('details.combustionPower')} a={carA.combustionPowerCv} b={carB.combustionPowerCv} suffix=" cv" />
-                    <CompareRow label={t('details.combinedPower')}
+                    <CompareRow
+                      label={t('details.combinedPower')}
                       a={carA.combinedPowerCv === null ? t('details.powerUnconfirmed') : carA.combinedPowerCv}
-                      b={carB.combinedPowerCv === null ? t('details.powerUnconfirmed') : carB.combinedPowerCv} suffix=" cv" />
+                      b={carB.combinedPowerCv === null ? t('details.powerUnconfirmed') : carB.combinedPowerCv}
+                      suffix=" cv"
+                    />
                   </>
                 )}
-                <CompareRow label="Torque" a={carA.torque} b={carB.torque} suffix=" kgfm" />
-                <CompareRow label="Bateria" a={carA.battery} b={carB.battery} suffix=" kWh" />
-                <CompareRow label="Recarga AC" a={carA.chargeAC} b={carB.chargeAC} suffix=" kW" />
-                <CompareRow label="Recarga DC" a={carA.chargeDC ?? undefined} b={carB.chargeDC ?? undefined} suffix=" kW" />
+                <CompareRow label={row('torque')} a={carA.torque} b={carB.torque} suffix=" kgfm" />
+                <CompareRow label={row('battery')} a={carA.battery} b={carB.battery} suffix=" kWh" />
+                <CompareRow label={row('chargeAc')} a={carA.chargeAC} b={carB.chargeAC} suffix=" kW" />
+                <CompareRow label={row('chargeDc')} a={carA.chargeDC ?? undefined} b={carB.chargeDC ?? undefined} suffix=" kW" />
                 {(carA.trunkLiters !== undefined || carB.trunkLiters !== undefined) && (
-                  <CompareRow label="Porta-malas" a={carA.trunkLiters} b={carB.trunkLiters} suffix=" L" />
+                  <CompareRow label={row('trunk')} a={carA.trunkLiters} b={carB.trunkLiters} suffix=" L" />
                 )}
                 {(carA.lengthMm !== undefined || carB.lengthMm !== undefined) && (
-                  <CompareRow label="Comprimento" a={carA.lengthMm} b={carB.lengthMm} suffix=" mm" neutral />
+                  <CompareRow label={row('length')} a={carA.lengthMm} b={carB.lengthMm} suffix=" mm" neutral />
                 )}
                 {(carA.widthMm !== undefined || carB.widthMm !== undefined) && (
-                  <CompareRow label="Largura (sem espelhos)" a={carA.widthMm} b={carB.widthMm} suffix=" mm" neutral />
+                  <CompareRow label={row('width')} a={carA.widthMm} b={carB.widthMm} suffix=" mm" neutral />
                 )}
                 {(carA.heightMm !== undefined || carB.heightMm !== undefined) && (
-                  <CompareRow label="Altura" a={carA.heightMm} b={carB.heightMm} suffix=" mm" neutral />
+                  <CompareRow label={row('height')} a={carA.heightMm} b={carB.heightMm} suffix=" mm" neutral />
                 )}
                 {(carA.wheelbaseMm !== undefined || carB.wheelbaseMm !== undefined) && (
-                  <CompareRow label="Entre-eixos" a={carA.wheelbaseMm} b={carB.wheelbaseMm} suffix=" mm" neutral />
+                  <CompareRow label={row('wheelbase')} a={carA.wheelbaseMm} b={carB.wheelbaseMm} suffix=" mm" neutral />
                 )}
                 {(carA.groundClearanceMm !== undefined || carB.groundClearanceMm !== undefined) && (
-                  <CompareRow label="Altura do solo" a={carA.groundClearanceMm} b={carB.groundClearanceMm} suffix=" mm" neutral />
+                  <CompareRow label={row('groundClearance')} a={carA.groundClearanceMm} b={carB.groundClearanceMm} suffix=" mm" neutral />
                 )}
                 {(carA.weightKg !== undefined || carB.weightKg !== undefined) && (
-                  <CompareRow label="Peso (ordem de marcha)" a={carA.weightKg} b={carB.weightKg} suffix=" kg" neutral />
+                  <CompareRow label={row('weight')} a={carA.weightKg} b={carB.weightKg} suffix=" kg" neutral />
                 )}
-                <CompareRow label="Garantia veículo" a={carA.warrantyYears} b={carB.warrantyYears} suffix=" anos" />
-                <CompareRow label="Garantia bateria" a={carA.warrantyBatteryYears} b={carB.warrantyBatteryYears} suffix=" anos" />
-                <tr className="border-b border-white/5">
-                  <td className="py-3 px-4 text-white/40 text-xs text-center">Tração</td>
-                  <td className="py-3 px-4 text-sm text-center text-white/80">{carA.traction ?? '—'}</td>
-                  <td className="py-3 px-4 text-sm text-center text-white/80">{carB.traction ?? '—'}</td>
+                <CompareRow label={row('warranty')} a={carA.warrantyYears} b={carB.warrantyYears} suffix={` ${row('years')}`} />
+                <CompareRow label={row('warrantyBattery')} a={carA.warrantyBatteryYears} b={carB.warrantyBatteryYears} suffix={` ${row('years')}`} />
+                <tr className="border-b border-pbev-border/60">
+                  <td className="px-2 py-3 text-center text-xs text-pbev-muted sm:px-4">{row('traction')}</td>
+                  <td className="px-2 py-3 text-center text-sm text-pbev-text/85 sm:px-4">{carA.traction ?? '—'}</td>
+                  <td className="px-2 py-3 text-center text-sm text-pbev-text/85 sm:px-4">{carB.traction ?? '—'}</td>
                 </tr>
-                <tr className="border-b border-white/5">
-                  <td className="py-3 px-4 text-white/40 text-xs text-center">Recarga rápida DC</td>
-                  <td className="py-3 px-4 text-center">
+                <tr className="border-b border-pbev-border/60">
+                  <td className="px-2 py-3 text-center text-xs text-pbev-muted sm:px-4">{row('fastCharge')}</td>
+                  <td className="px-2 py-3 text-center sm:px-4">
                     {carA.chargeDC
-                      ? <CheckCircle2 className="w-4 h-4 text-[#00e5a0] mx-auto" />
-                      : <XCircle className="w-4 h-4 text-white/20 mx-auto" />}
+                      ? <CheckCircle2 className="mx-auto h-4 w-4 text-pbev-cyan" aria-label={row('yes')} />
+                      : <XCircle className="mx-auto h-4 w-4 text-pbev-faint" aria-label={row('no')} />}
                   </td>
-                  <td className="py-3 px-4 text-center">
+                  <td className="px-2 py-3 text-center sm:px-4">
                     {carB.chargeDC
-                      ? <CheckCircle2 className="w-4 h-4 text-[#00e5a0] mx-auto" />
-                      : <XCircle className="w-4 h-4 text-white/20 mx-auto" />}
+                      ? <CheckCircle2 className="mx-auto h-4 w-4 text-pbev-cyan" aria-label={row('yes')} />
+                      : <XCircle className="mx-auto h-4 w-4 text-pbev-faint" aria-label={row('no')} />}
                   </td>
                 </tr>
                 <tr>
-                  <td className="py-3 px-4 text-white/40 text-xs text-center">PBE Inmetro</td>
-                  <td className="py-3 px-4 text-center">
-                    {carA.pbeRating
-                      ? <span className="inline-block px-2 py-0.5 rounded font-bold text-xs text-black" style={{ background: { A:'#00a651',B:'#8dc63f',C:'#f9e400',D:'#f7941e',E:'#ed1c24' }[carA.pbeRating] ?? '#888' }}>{carA.pbeRating}</span>
-                      : <span className="text-white/30 text-sm">—</span>}
-                  </td>
-                  <td className="py-3 px-4 text-center">
-                    {carB.pbeRating
-                      ? <span className="inline-block px-2 py-0.5 rounded font-bold text-xs text-black" style={{ background: { A:'#00a651',B:'#8dc63f',C:'#f9e400',D:'#f7941e',E:'#ed1c24' }[carB.pbeRating] ?? '#888' }}>{carB.pbeRating}</span>
-                      : <span className="text-white/30 text-sm">—</span>}
-                  </td>
+                  <td className="px-2 py-3 text-center text-xs text-pbev-muted sm:px-4">{row('pbe')}</td>
+                  {[carA, carB].map((car) => (
+                    <td key={carSlug(car)} className="px-2 py-3 text-center sm:px-4">
+                      {car.pbeRating ? (
+                        <span
+                          className="inline-block rounded px-2 py-0.5 text-xs font-bold text-black"
+                          style={{ background: { A: '#00a651', B: '#8dc63f', C: '#f9e400', D: '#f7941e', E: '#ed1c24' }[car.pbeRating] ?? '#888' }}
+                        >
+                          {car.pbeRating}
+                        </span>
+                      ) : (
+                        <span className="text-sm text-pbev-faint">—</span>
+                      )}
+                    </td>
+                  ))}
                 </tr>
               </tbody>
             </table>
           </div>
 
-          {/* Detail links */}
-          <div className="grid grid-cols-2 gap-3 mb-10">
-            {[carA, carB].map(car => (
-              <Link key={toSlug(car.brand, car.model)}
-                to={`/carro/${toSlug(car.brand, car.model)}`}
-                className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl border border-white/10 hover:border-[#00b4ff]/40 hover:bg-[#00b4ff]/5 text-white/60 hover:text-white text-sm transition-all">
-                <Zap className="w-3.5 h-3.5" />
-                Ver ficha completa — {car.brand} {car.model}
+          {/* Fichas completas */}
+          <div className="mb-10 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {[carA, carB].map((car) => (
+              <Link
+                key={carSlug(car)}
+                to={`/carro/${carSlug(car)}`}
+                className="flex min-h-12 items-center justify-center gap-2 rounded-pbev border border-pbev-border px-4 py-3 text-center text-sm font-bold text-pbev-muted no-underline transition-colors hover:border-pbev-cyan/40 hover:text-pbev-text"
+              >
+                <Zap className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                {t('comparePage.fullSheet', { car: `${car.brand} ${car.model}` })}
               </Link>
             ))}
           </div>
 
-          {/* Similar comparisons */}
+          {/* CTA: simulador + acessórios */}
+          <section
+            aria-labelledby="compare-next-steps"
+            className="mb-10 rounded-pbev-lg border border-pbev-cyan/25 bg-pbev-cyan/[0.04] p-4 md:p-6"
+          >
+            <h2 id="compare-next-steps" className="font-display text-lg font-bold text-pbev-text">
+              {t('comparePage.nextStepsTitle')}
+            </h2>
+            <p className="mt-1 text-sm leading-relaxed text-pbev-muted">
+              {t('comparePage.nextStepsText')}
+            </p>
+            <button
+              type="button"
+              onClick={openSimulator}
+              className="mt-4 flex min-h-12 w-full items-center justify-center gap-2 rounded-pbev bg-pbev-cyan px-6 text-sm font-black text-black sm:w-auto"
+            >
+              <Calculator className="h-4 w-4" aria-hidden="true" />
+              {t('comparePage.simulatorCta')}
+            </button>
+            <div className="mt-5">
+              <AffiliateProductBox car={carA} placement="compare" />
+            </div>
+          </section>
+
+          {/* Outros confrontos */}
           {similar.length > 0 && (
-            <div>
-              <h2 className="text-white/50 text-xs uppercase tracking-widest mb-3 flex items-center gap-2">
-                <BatteryCharging className="w-3.5 h-3.5" /> Outros comparativos com {carA.brand} {carA.model}
+            <div className="pb-4">
+              <h2 className="label-eyebrow mb-3 flex items-center gap-2">
+                <BatteryCharging className="h-3.5 w-3.5" aria-hidden="true" />
+                {t('comparePage.moreComparisons', { car: nameA })}
               </h2>
               <div className="flex flex-wrap gap-2">
-                {similar.map(car => (
+                {similar.map((car) => (
                   <Link
-                    key={toSlug(car.brand, car.model)}
-                    to={`/comparar/${slugA}/${toSlug(car.brand, car.model)}`}
-                    className="px-3 py-1.5 rounded-lg bg-white/4 border border-white/8 hover:border-[#00b4ff]/30 hover:bg-[#00b4ff]/5 text-white/60 hover:text-white text-xs transition-all"
+                    key={carSlug(car)}
+                    to={comparePath(carA, car)}
+                    className="flex min-h-11 items-center rounded-pbev-sm border border-pbev-border bg-pbev-panel px-3 py-1.5 text-xs font-semibold text-pbev-muted no-underline transition-colors hover:border-pbev-cyan/40 hover:text-pbev-text"
                   >
                     vs {car.brand} {car.model}
                   </Link>
@@ -278,8 +402,32 @@ export default function CompareDetailPage() {
               </div>
             </div>
           )}
-
         </div>
+
+        <Suspense fallback={null}>
+          {simulatorOpen && (
+            <SavingsSimulatorModal
+              onClose={() => setSimulatorOpen(false)}
+              initialCars={[carA, carB]}
+              onLeadRequest={(interest) => {
+                setSimulatorOpen(false);
+                if (LEAD_CAPTURE_ENABLED) {
+                  setLeadInterest(interest);
+                  setLeadOpen(true);
+                }
+              }}
+            />
+          )}
+          {LEAD_CAPTURE_ENABLED && leadOpen && (
+            <LeadCaptureModal
+              isOpen={leadOpen}
+              selectedCar={carA}
+              source="simulator_result"
+              initialInterest={leadInterest}
+              onClose={() => setLeadOpen(false)}
+            />
+          )}
+        </Suspense>
       </div>
     </>
   );
