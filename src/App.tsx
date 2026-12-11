@@ -2,6 +2,7 @@ import React, { useMemo, useState, useEffect, useRef, lazy, Suspense } from 'rea
 import { Routes, Route, useLocation, useNavigate } from 'react-router-dom';
 import CarDetailPage from './pages/CatalogCarDetailPage';
 import CompareDetailPage from './pages/CompareDetailPage';
+import ComparePage from './pages/ComparePage';
 import PartnerApplicationsPage from './pages/PartnerApplicationsPage';
 import MethodologyPage from './pages/MethodologyPage';
 import AccessoriesPage from './pages/AccessoriesPage';
@@ -247,8 +248,7 @@ export default function App() {
       setIsCompareModalOpen(true);
       track('Comparison Start', { models: compareList.map(c => c.model).join(','), count: compareList.length });
     } else {
-      scrollToCatalog();
-      showToast(t('header.compareHint'));
+      navigate('/comparar');
     }
   };
   const setPowertrainChip = (pt: 'BEV' | 'PHEV' | 'HEV' | null) => {
@@ -1004,6 +1004,9 @@ export default function App() {
           />
         )}
       />
+      <Route path="/comparar" element={<ComparePage />} />
+      <Route path="/comparar/:pair" element={<CompareDetailPage />} />
+      {/* Rota legada do confronto; canonical aponta para o formato -vs- */}
       <Route path="/comparar/:slugA/:slugB" element={<CompareDetailPage />} />
       <Route path="/parceiros/*" element={<PartnerApplicationsPage />} />
       <Route path="/metodologia" element={<MethodologyPage />} />

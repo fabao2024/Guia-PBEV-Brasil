@@ -14,6 +14,7 @@ import { CAR_DB, isCarNew } from './src/constants';
 import { ANNOUNCED_CARS } from './src/constants/announcedVehicles';
 import { CATALOG_EVIDENCE } from './src/constants/catalogEvidence';
 import { toSlug } from './src/utils/slug';
+import { comparePath, popularComparePairs } from './src/utils/comparePairs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -35,6 +36,7 @@ const staticRoutes = [
   url(`${BASE_URL}/parceiros/`, '0.7', 'monthly'),
   url(`${BASE_URL}/metodologia/`, '0.5', 'yearly'),
   url(`${BASE_URL}/acessorios/`, '0.6', 'monthly'),
+  url(`${BASE_URL}/comparar/`, '0.7', 'weekly'),
   ...(leadCaptureEnabled ? [url(`${BASE_URL}/interesse`, '0.8', 'weekly')] : []),
   url(`${BASE_URL}/privacy.html`, '0.3', 'yearly'),
 ];
@@ -43,18 +45,21 @@ const carRoutes = [...CAR_DB, ...ANNOUNCED_CARS].map(car =>
   url(`${BASE_URL}/carro/${toSlug(car.brand, car.model)}`, '0.8', 'monthly')
 );
 
-// Comparison routes are pre-rendered for same-category catalog pairs by the
-// static route generator, but are intentionally omitted from the sitemap: the
-// Cartesian pair set is for direct shared links, not broad search discovery.
+// Only the automatic popular matchups enter the sitemap; the full
+// same-category pair set stays out (direct shared links, not discovery).
+const compareRoutes = popularComparePairs(CAR_DB, 12).map(({ a, b }) =>
+  url(`${BASE_URL}${comparePath(a, b)}`, '0.6', 'monthly')
+);
+
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${[...staticRoutes, ...carRoutes].join('\n')}
+${[...staticRoutes, ...carRoutes, ...compareRoutes].join('\n')}
 </urlset>
 `;
 
 const outPath = resolve(__dirname, 'public/sitemap.xml');
 writeFileSync(outPath, sitemap, 'utf-8');
-console.log(`✅ sitemap.xml gerado — ${carRoutes.length} veículos + ${staticRoutes.length} estáticas → ${outPath}`);
+console.log(`✅ sitemap.xml gerado — ${carRoutes.length} veículos + ${staticRoutes.length} estáticas + ${compareRoutes.length} comparativos → ${outPath}`);
 
 // ── Gera public/data/cars.json ────────────────────────────────────────────────
 

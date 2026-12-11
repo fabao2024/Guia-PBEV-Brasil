@@ -5,6 +5,7 @@ import { Car } from '../types';
 import { BRAND_URLS, isCarNew, CAR_DB } from '../constants';
 import { getPriceDelta } from '../constants/priceHistory';
 import { toSlug } from '../utils/slug';
+import { comparePath } from '../utils/comparePairs';
 import { getCarImageDimensions, resolveCarImageSrcSet, resolveCarImageUrl } from '../utils/imageUrl';
 import { powertrainOf, primaryCarMetric, combinedRangeOf } from '../utils/powertrain';
 import { powerLabelKey } from '../utils/power';
@@ -269,7 +270,7 @@ const CarCard: React.FC<CarCardProps> = ({
         {topSimilar && (
           <div onClick={e => e.stopPropagation()}>
             <Link
-              to={`/comparar/${carSlug}/${toSlug(topSimilar.brand, topSimilar.model)}`}
+              to={comparePath(car, topSimilar)}
               className="flex min-h-11 w-full items-center justify-center gap-1.5 rounded-pbev-sm border border-pbev-border px-2 py-2 text-center text-sm font-semibold text-pbev-muted transition-colors hover:border-pbev-cyan/40 hover:text-pbev-cyan-soft"
             >
               <Scale className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />

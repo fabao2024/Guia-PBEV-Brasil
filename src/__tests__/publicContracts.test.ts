@@ -18,9 +18,9 @@ describe('public route and share contracts', () => {
     expect(existsSync(resolve(ROOT, 'public/icon.svg'))).toBe(true);
   });
 
-  it('does not advertise client-only comparison routes in the sitemap', () => {
-    expect(sitemapGenerator).not.toContain('compareRoutes');
-    expect(sitemapGenerator).not.toContain('${BASE_URL}/comparar/');
-    expect(sitemapGenerator).toContain('${[...staticRoutes, ...carRoutes].join');
+  it('advertises only the compare index and popular matchups in the sitemap', () => {
+    expect(sitemapGenerator).toContain("url(`${BASE_URL}/comparar/`, '0.7', 'weekly')");
+    expect(sitemapGenerator).toContain('popularComparePairs(CAR_DB, 12)');
+    expect(sitemapGenerator).toContain('${[...staticRoutes, ...carRoutes, ...compareRoutes].join');
   });
 });
