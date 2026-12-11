@@ -320,7 +320,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
   const categories = ['carregador-portatil', 'wallbox-fixo', 'cabo', 'v2l', 'kit-porta-malas'];
 
   it('has the approved shortlist with unique ids and valid categories', () => {
-    expect(PRODUCT_AFFILIATE_LINKS).toHaveLength(21);
+    expect(PRODUCT_AFFILIATE_LINKS).toHaveLength(22);
     const ids = PRODUCT_AFFILIATE_LINKS.map((p) => p.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const product of PRODUCT_AFFILIATE_LINKS) {
@@ -333,7 +333,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
   it('has price reference and date for every product', () => {
     // Preços conferidos ao vivo em 09/12/2026 (ML) e 10/12/2026 (TAYNIU na
     // Amazon, R$ 1.505,75). A data deve ser uma das sessões de verificação.
-    const verifiedDates = ['09/12/2026', '10/12/2026'];
+    const verifiedDates = ['09/12/2026', '10/12/2026', '11/12/2026'];
     for (const product of PRODUCT_AFFILIATE_LINKS) {
       expect(product.priceRef, `${product.id}: sem preço de referência`).toMatch(/^R\$ /);
       expect(verifiedDates, `${product.id}: sem data da referência`).toContain(product.priceRefDate);
@@ -352,7 +352,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
     }
   });
 
-  it('fills Mercado Livre affiliate links (meli.la) for the 16 ML products', () => {
+  it('fills Mercado Livre affiliate links (meli.la) for the 17 ML products', () => {
     // Links gerados 09/12/2026 na Central de Afiliados e Criadores do ML
     // (etiqueta gf20261209162042740), preços conferidos ao vivo na sessão.
     const expected: Record<string, { url: string; priceRef: string }> = {
@@ -366,6 +366,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
       'adaptador-soprano-16a': { url: 'https://meli.la/1ywqRhb', priceRef: 'R$ 107' },
       'v2l-evsplugs': { url: 'https://meli.la/14xrJoP', priceRef: 'R$ 265' },
       'v2l-auxom-4kw': { url: 'https://meli.la/1RskXZR', priceRef: 'R$ 370' },
+      'v2l-gwm-ora5': { url: 'https://meli.la/2xqft93', priceRef: 'R$ 139' },
       'vonder-cav126': { url: 'https://meli.la/1VapTgi', priceRef: 'R$ 165' },
       'mini-compressor-usbc': { url: 'https://meli.la/1ezMRUz', priceRef: 'R$ 75' },
       'enelx-waybox-t2': { url: 'https://meli.la/1yVSU9p', priceRef: 'R$ 4.354' },
@@ -373,7 +374,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
       'weg-wemob-parking-g2-22kw': { url: 'https://meli.la/1ggkAYN', priceRef: 'R$ 5.699' },
       'neocharge-nc22b-22kw': { url: 'https://meli.la/2eUENTv', priceRef: 'R$ 3.932' },
     };
-    expect(Object.keys(expected)).toHaveLength(16);
+    expect(Object.keys(expected)).toHaveLength(17);
     for (const [id, { url, priceRef }] of Object.entries(expected)) {
       const product = PRODUCT_AFFILIATE_LINKS.find((p) => p.id === id);
       expect(product, `falta o produto ${id}`).toBeDefined();
@@ -400,7 +401,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
       expect(PRODUCT_AFFILIATE_LINKS.find((p) => p.id === id)!.url, `${id}: link Amazon`).toBe(url);
     }
     expect(PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'mfpower-portatil-35kw')).toBeUndefined();
-    expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.url !== '')).toHaveLength(21);
+    expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.url !== '')).toHaveLength(22);
   });
 
   it('uses real listing photos for every product', () => {
@@ -416,7 +417,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
       expect(typeof product.imageUrl, `${product.id}: imageUrl deve ser string`).toBe('string');
       expect(product.imageUrl, `${product.id}: foto real do anúncio`).toBe(`/images/affiliates/${product.id}.jpg`);
     }
-    expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.imageUrl !== '')).toHaveLength(21);
+    expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.imageUrl !== '')).toHaveLength(22);
   });
 
   it('includes the generic 7 kW portable (no defined brand) instead of a Feyree', () => {
@@ -440,7 +441,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
     expect(generic.imageUrl).toBe('/images/affiliates/generico-portatil-7kw.jpg');
   });
 
-  it('includes the seven remaining products of the revised shortlist (21 total)', () => {
+  it('includes the seven remaining products of the revised shortlist (22 total)', () => {
     // Shortlist revisada 09/12/2026 (critério novo: melhores e mais vendidos,
     // independente de assistência no Brasil): VIGOMOT, Brave Bull, Intelbras
     // Mini EVE, WEG WEMOB Wall G2 e Tramontina, mais os 2 acessórios da §6
@@ -466,7 +467,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
       expect(product!.imageUrl).toBe(`/images/affiliates/${id}.jpg`);
       expect(product!.note.length, `${id}: sem nota`).toBeGreaterThan(0);
     }
-    expect(PRODUCT_AFFILIATE_LINKS).toHaveLength(21);
+    expect(PRODUCT_AFFILIATE_LINKS).toHaveLength(22);
     const vigomot = PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'vigomot-portatil-7kw')!;
     expect(vigomot.note).toContain('mais vendido');
     expect(vigomot.note).toContain('tomada 20 A');

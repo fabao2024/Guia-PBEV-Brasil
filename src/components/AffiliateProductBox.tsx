@@ -148,7 +148,7 @@ export function supportsV2L(car: Car): boolean {
  *   confirmação. Universalidade NÃO comprovada — fora do registrado,
  *   não recomenda.
  * Modelo com V2L mas sem produto compatível registrado (MG, Omoda,
- * Leapmotor, Volvo, Kia, Hyundai, CAOA Chery, GWM, DENZA B5/Z9, Zeekr
+ * Leapmotor, Volvo, Kia, Hyundai, CAOA Chery, DENZA B5/Z9, Zeekr
  * etc.) fica SEM item V2L no box — nunca a versão de outra montadora.
  * Compatibilidade pode ser por marca inteira ou por modelo específico
  * (slug) — o caso DENZA D9 é por modelo, não pela marca.
@@ -159,6 +159,10 @@ export const V2L_PRODUCT_COMPATIBILITY: Record<
 > = {
   'v2l-evsplugs': { brands: ['Geely'] },
   'v2l-auxom-4kw': { brands: ['BYD'], modelSlugs: ['denza-d9-ev'] },
+  // Decisão de Fabio em 11/12/2026: produto do anúncio meli.la/2xqft93
+  // (título declara GWM) só para Ora 5 BEV45/BEV58 — nível de modelo,
+  // não GWM inteira (Haval H7 e Tank 400 ficam sem item).
+  'v2l-gwm-ora5': { brands: [], modelSlugs: ['gwm-ora-5', 'gwm-ora-5-bev45'] },
 };
 
 /**
