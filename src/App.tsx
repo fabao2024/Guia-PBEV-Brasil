@@ -616,6 +616,64 @@ export default function App() {
             </div>
           </section>
 
+          {/* Faixa Ecossistema compacta — serviços logo após o hero */}
+          <section aria-labelledby="ecosystem-title" className="mb-8 rounded-pbev-lg border border-pbev-cyan/25 bg-gradient-to-r from-[#07111f] via-pbev-panel to-[#002b44] p-4 md:p-5 shadow-[0_0_35px_rgba(0,180,255,0.08)]">
+            <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
+              <div className="min-w-0 xl:max-w-md">
+                <h2 id="ecosystem-title" className="font-display text-xl md:text-2xl font-bold text-white tracking-tight">{t('home.ecosystemTitle')}</h2>
+                <p className="text-sm text-pbev-muted mt-1 leading-relaxed">{t('home.ecosystemSubtitle')}</p>
+                {LEAD_CAPTURE_ENABLED && (
+                  <p className="text-xs text-pbev-faint mt-1.5">{t('home.ecosystemNote')}</p>
+                )}
+              </div>
+
+              <div className="grid grid-cols-2 gap-2 md:flex md:flex-wrap xl:max-w-2xl xl:justify-end">
+                {LEAD_CAPTURE_ENABLED && (
+                  <>
+                    <button
+                      onClick={() => openLeadModal('catalog_banner_solar', null, 'energia_solar_recarga')}
+                      className="min-h-11 bg-pbev-cyan hover:bg-pbev-cyan-strong text-black text-sm font-black px-3 md:px-4 py-2.5 rounded-xl transition active:scale-[0.98] shadow-[0_0_24px_rgba(0,180,255,0.25)]"
+                    >
+                      {t('home.leadSolar')}
+                    </button>
+                    <button
+                      onClick={() => openLeadModal('catalog_banner_wallbox', null, 'wallbox')}
+                      className="min-h-11 border border-pbev-cyan/40 hover:bg-pbev-cyan/10 text-pbev-cyan-soft text-sm font-black px-3 md:px-4 py-2.5 rounded-xl transition active:scale-[0.98]"
+                    >
+                      {t('home.leadWallbox')}
+                    </button>
+                    <button
+                      onClick={() => openLeadModal('catalog_banner_cleaning', null, 'limpeza_sistema_solar')}
+                      className="min-h-11 border border-pbev-cyan/40 hover:bg-pbev-cyan/10 text-pbev-cyan-soft text-sm font-black px-3 md:px-4 py-2.5 rounded-xl transition active:scale-[0.98]"
+                    >
+                      {t('home.leadCleaning')}
+                    </button>
+                  </>
+                )}
+                <WhatsAppCta
+                  placement={isLeadCapturePath(location.pathname) ? 'interest' : 'home'}
+                  className="min-h-11 w-full md:w-auto border border-pbev-green/40 bg-pbev-green/10 px-3 md:px-4 py-2.5 text-sm text-pbev-green hover:bg-pbev-green/20"
+                />
+                <a
+                  href="/acessorios"
+                  className="min-h-11 inline-flex items-center justify-center gap-2 rounded-xl border border-pbev-border bg-white/[0.03] hover:border-pbev-cyan/50 hover:bg-pbev-cyan/5 px-3 md:px-4 py-2.5 text-sm font-black text-white transition-all no-underline"
+                  title={t('home.accessoriesDesc')}
+                >
+                  <PlugZap className="w-4 h-4 text-pbev-cyan" aria-hidden="true" />
+                  <span>{t('header.accessories')}</span>
+                </a>
+                <a
+                  href="/parceiros/"
+                  className="min-h-11 inline-flex items-center justify-center gap-2 rounded-xl border border-pbev-border bg-white/[0.03] hover:border-pbev-cyan/50 hover:bg-pbev-cyan/5 px-3 md:px-4 py-2.5 text-sm font-black text-white transition-all no-underline"
+                  title={t('home.partnersDesc')}
+                >
+                  <Handshake className="w-4 h-4 text-pbev-cyan" aria-hidden="true" />
+                  <span>{t('header.partnersNav')}</span>
+                </a>
+              </div>
+            </div>
+          </section>
+
           {/* Cabeçalho do catálogo + ordenação */}
           <section ref={catalogRef} aria-labelledby="catalog-title" className="scroll-mt-4 mb-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
@@ -761,73 +819,6 @@ export default function App() {
               </div>
             </section>
           )}
-
-          {/* Faixa Ecossistema — consolida os banners comerciais depois da grade */}
-          <section aria-labelledby="ecosystem-title" className="mt-6 mb-10 rounded-pbev-lg border border-pbev-cyan/25 bg-gradient-to-r from-[#07111f] via-pbev-panel to-[#002b44] p-5 md:p-7 shadow-[0_0_35px_rgba(0,180,255,0.08)]">
-            <h2 id="ecosystem-title" className="font-display text-2xl md:text-3xl font-bold text-white tracking-tight">{t('home.ecosystemTitle')}</h2>
-            <p className="text-pbev-muted mt-2 max-w-2xl leading-relaxed">{t('home.ecosystemSubtitle')}</p>
-
-            {LEAD_CAPTURE_ENABLED && (
-              <>
-                <div className="mt-5 flex flex-col sm:flex-row sm:flex-wrap gap-2">
-                  <button
-                    onClick={() => openLeadModal('catalog_banner_solar', null, 'energia_solar_recarga')}
-                    className="bg-pbev-cyan hover:bg-pbev-cyan-strong text-black font-black px-5 py-3 rounded-xl transition active:scale-[0.98] whitespace-nowrap shadow-[0_0_24px_rgba(0,180,255,0.25)]"
-                  >
-                    {t('home.leadSolar')}
-                  </button>
-                  <button
-                    onClick={() => openLeadModal('catalog_banner_wallbox', null, 'wallbox')}
-                    className="border border-pbev-cyan/40 hover:bg-pbev-cyan/10 text-pbev-cyan-soft font-black px-5 py-3 rounded-xl transition active:scale-[0.98] whitespace-nowrap"
-                  >
-                    {t('home.leadWallbox')}
-                  </button>
-                  <button
-                    onClick={() => openLeadModal('catalog_banner_cleaning', null, 'limpeza_sistema_solar')}
-                    className="border border-pbev-cyan/40 hover:bg-pbev-cyan/10 text-pbev-cyan-soft font-black px-5 py-3 rounded-xl transition active:scale-[0.98] whitespace-nowrap"
-                  >
-                    {t('home.leadCleaning')}
-                  </button>
-                </div>
-                <p className="text-sm text-pbev-faint mt-3">{t('home.ecosystemNote')}</p>
-              </>
-            )}
-
-            <div className="mt-6 grid gap-3 sm:grid-cols-3">
-              <div className="rounded-pbev border border-pbev-border bg-white/[0.03] p-4 flex flex-col gap-2">
-                <p className="font-bold text-white">{t('home.humanSupport')}</p>
-                <p className="text-sm text-pbev-muted leading-relaxed flex-1">{t('home.humanSupportDesc')}</p>
-                <WhatsAppCta
-                  placement={isLeadCapturePath(location.pathname) ? 'interest' : 'home'}
-                  className="border border-pbev-green/40 bg-pbev-green/10 px-4 py-2.5 text-pbev-green hover:bg-pbev-green/20 whitespace-nowrap self-start"
-                />
-              </div>
-              <a
-                href="/acessorios"
-                className="rounded-pbev border border-pbev-border bg-white/[0.03] hover:border-pbev-cyan/50 hover:bg-pbev-cyan/5 p-4 flex flex-col gap-2 transition-all no-underline group"
-                title="Acessórios para carro elétrico — carregadores, cabos e V2L"
-              >
-                <span className="flex items-center justify-center w-10 h-10 rounded-xl bg-pbev-cyan/15 text-pbev-cyan">
-                  <PlugZap className="w-5 h-5" aria-hidden="true" />
-                </span>
-                <span className="font-bold text-white">{t('home.accessoriesTitle')}</span>
-                <span className="text-sm text-pbev-muted leading-relaxed flex-1">{t('home.accessoriesDesc')}</span>
-                <span className="text-sm font-black text-pbev-cyan group-hover:translate-x-0.5 transition-transform">Ver →</span>
-              </a>
-              <a
-                href="/parceiros/"
-                className="rounded-pbev border border-pbev-border bg-white/[0.03] hover:border-pbev-cyan/50 hover:bg-pbev-cyan/5 p-4 flex flex-col gap-2 transition-all no-underline group"
-                title="Programa de parceiros do Guia PBEV"
-              >
-                <span className="flex items-center justify-center w-10 h-10 rounded-xl bg-pbev-cyan/15 text-pbev-cyan">
-                  <Handshake className="w-5 h-5" aria-hidden="true" />
-                </span>
-                <span className="font-bold text-white">{t('header.partners')}</span>
-                <span className="text-sm text-pbev-muted leading-relaxed flex-1">{t('home.partnersDesc')}</span>
-                <span className="text-sm font-black text-pbev-cyan group-hover:translate-x-0.5 transition-transform">Ver →</span>
-              </a>
-            </div>
-          </section>
 
           <footer className="mt-auto text-center text-xs text-[#444444] border-t border-white/10 pt-8 pb-8">
             <p><strong className="text-[#666666]">{t('footer.dataSource')}</strong> {t('footer.dataDesc')}</p>
