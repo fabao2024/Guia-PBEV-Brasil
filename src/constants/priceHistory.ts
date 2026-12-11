@@ -208,8 +208,8 @@ export function getPriceDelta(model: string, currentPrice: number): number | nul
 
 /**
  * Most recent price-snapshot month in the dataset ('YYYY-MM'), derived from
- * PRICE_HISTORY itself — used by the home hero freshness stat so the date
- * always reflects real recorded data, never a hand-maintained string.
+ * PRICE_HISTORY itself. Kept as the data-derived floor for the manually
+ * maintained catalog update month shown in the home hero.
  */
 export const LATEST_PRICE_SNAPSHOT_MONTH = Object.values(PRICE_HISTORY)
   .flat()
