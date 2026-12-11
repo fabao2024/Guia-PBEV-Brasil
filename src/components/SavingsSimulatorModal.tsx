@@ -1,10 +1,11 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ChevronLeft, ChevronDown, Download, TrendingDown, Zap, Info } from 'lucide-react';
+import { ChevronDown, Download, TrendingDown, Zap, Info, X, ArrowLeft, ArrowRight, PlugZap } from 'lucide-react';
 import { CAR_DB } from '../constants';
 import { Car, LeadInterest } from '../types';
 import { IPVA_BY_STATE } from '../constants/ipvaByState';
 import IpvaEstimate from './IpvaEstimate';
+import WhatsAppCta from './WhatsAppCta';
 import { useSelectedState } from '../hooks/useSelectedState';
 import { SP_IPVA_REVIEWED } from '../utils/ipva';
 import { FUEL_PRICES_BY_STATE, FUEL_PRICES_UPDATED, getDefaultFuelPrice } from '../constants/fuelPricesByState';
@@ -91,13 +92,13 @@ function drawTCOImage(car: Car, tco: TCOResult, selectedState: string, fuelType:
     ctx.font = 'bold 18px system-ui, sans-serif';
     ctx.fillText(`R$ ${tco.costPerKmComb.toFixed(2).replace('.', ',')}${projectionMark}`, 296, 128);
 
-    ctx.fillStyle = 'rgba(0,229,160,0.12)';
+    ctx.fillStyle = 'rgba(0,180,255,0.12)';
     ctx.roundRect(536, 88, 332, 52, 10);
     ctx.fill();
-    ctx.fillStyle = 'rgba(0,229,160,0.6)';
+    ctx.fillStyle = 'rgba(0,180,255,0.6)';
     ctx.font = '10px system-ui, sans-serif';
     ctx.fillText('ECONOMIA EM 4 ANOS', 548, 106);
-    ctx.fillStyle = '#00e5a0';
+    ctx.fillStyle = '#00b4ff';
     ctx.font = 'bold 22px system-ui, sans-serif';
     ctx.fillText(`R$ ${tco.totalSavings4y.toLocaleString('pt-BR')}${projectionMark}`, 548, 130);
 
@@ -169,21 +170,21 @@ function drawTCOImage(car: Car, tco: TCOResult, selectedState: string, fuelType:
 
     // Savings row
     const savingsY = tableTop + rowH + rows.length * rowH * 2;
-    ctx.fillStyle = 'rgba(0,229,160,0.08)';
+    ctx.fillStyle = 'rgba(0,180,255,0.08)';
     ctx.fillRect(32, savingsY, W - 64, rowH);
-    ctx.strokeStyle = 'rgba(0,229,160,0.2)';
+    ctx.strokeStyle = 'rgba(0,180,255,0.2)';
     ctx.strokeRect(32, savingsY, W - 64, rowH);
-    ctx.fillStyle = '#00e5a0'; ctx.font = 'bold 12px system-ui, sans-serif';
+    ctx.fillStyle = '#00b4ff'; ctx.font = 'bold 12px system-ui, sans-serif';
     ctx.fillText('Economia EV', 44, savingsY + 22);
     tco.years.forEach((y, yi) => {
         ctx.textAlign = 'center';
         const x = labelW + 32 + yi * colW + colW / 2;
-        ctx.fillStyle = '#00e5a0'; ctx.font = 'bold 11px system-ui, sans-serif';
+        ctx.fillStyle = '#00b4ff'; ctx.font = 'bold 11px system-ui, sans-serif';
         ctx.fillText(`R$${Math.round(y.savingsEV).toLocaleString('pt-BR')}${y.ipvaProjection ? '*' : ''}`, x, savingsY + 22);
     });
     ctx.textAlign = 'center';
     const tx2 = labelW + 32 + 4 * colW + colW / 2;
-    ctx.fillStyle = '#00e5a0'; ctx.font = 'bold 13px system-ui, sans-serif';
+    ctx.fillStyle = '#00b4ff'; ctx.font = 'bold 13px system-ui, sans-serif';
     ctx.fillText(`R$${tco.totalSavings4y.toLocaleString('pt-BR')}${projectionMark}`, tx2, savingsY + 22);
     ctx.textAlign = 'left';
 
@@ -222,6 +223,49 @@ export default function SavingsSimulatorModal({ onClose, initialCars = [], onLea
     // ── Shared state ──────────────────────────────────────────────────────────
     const [selectedState, setSelectedState] = useSelectedState();
     const [tab, setTab] = useState<Tab>('savings');
+    // Fase 3 — fluxo guiado em 3 etapas (uso → veículo → resultado).
+    // Só experiência: nenhum cálculo muda; os mesmos estados alimentam
+    // calcMonthlyCost/calcTCO como antes.
+    const [step, setStep] = useState<1 | 2 | 3>(1);
+    const overlayRef = useRef<HTMLDivElement>(null);
+    const dialogRef = useRef<HTMLDivElement>(null);
+
+    const goToStep = useCallback((next: 1 | 2 | 3) => {
+        setStep(next);
+        track('Simulator Step', { step: next });
+        overlayRef.current?.scrollTo({ top: 0 });
+    }, []);
+
+    // Foco preso no overlay + retorno de foco ao fechar.
+    useEffect(() => {
+        const previouslyFocused = document.activeElement as HTMLElement | null;
+        dialogRef.current?.focus();
+        return () => { previouslyFocused?.focus?.(); };
+    }, []);
+
+    const handleOverlayKeyDown = (event: React.KeyboardEvent) => {
+        if (event.key === 'Escape') {
+            event.stopPropagation();
+            onClose();
+            return;
+        }
+        if (event.key !== 'Tab' || !dialogRef.current) return;
+        const focusable = Array.from(
+            dialogRef.current.querySelectorAll<HTMLElement>(
+                'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+            ),
+        ).filter(el => el.offsetParent !== null || el === document.activeElement);
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+        }
+    };
     const [projectIpvaBenefit, setProjectIpvaBenefit] = useState(true);
     const [kms, setKms] = useState<number>(1500);
     const [gasPrice, setGasPrice] = useState<number>(() => getDefaultFuelPrice(selectedState, 'gasoline'));
@@ -317,7 +361,7 @@ export default function SavingsSimulatorModal({ onClose, initialCars = [], onLea
         background: `linear-gradient(to right, #00b4ff ${(value - min) / (max - min) * 100}%, rgba(255,255,255,0.2) ${(value - min) / (max - min) * 100}%)`
     });
     const sliderThumbClasses = "hidden md:block w-full h-1.5 rounded-lg appearance-none cursor-pointer touch-pan-y [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:shadow-[0_0_10px_rgba(0,180,255,0.5)] [&::-webkit-slider-thumb]:cursor-pointer";
-    const stepBtn = "md:hidden w-8 h-8 flex items-center justify-center rounded-lg border border-white/15 bg-white/5 text-white font-bold text-base active:scale-95 transition-all select-none";
+    const stepBtn = "md:hidden w-11 h-11 shrink-0 flex items-center justify-center rounded-lg border border-white/15 bg-white/5 text-white font-bold text-base active:scale-95 transition-all select-none";
 
     const handleExportTCO = useCallback(() => {
         const cars = selectedCars.filter(Boolean) as Car[];
@@ -346,9 +390,9 @@ export default function SavingsSimulatorModal({ onClose, initialCars = [], onLea
     const fmtNum = (v: number) => Math.round(v).toLocaleString('pt-BR');
 
     return (
-        <div className="fixed inset-0 z-[70] flex items-start justify-center overflow-y-auto p-0 sm:p-6">
+        <div ref={overlayRef} onKeyDown={handleOverlayKeyDown} className="fixed inset-0 z-[70] flex items-start justify-center overflow-y-auto p-0 sm:p-6">
             <div className="fixed inset-0 bg-black/90 backdrop-blur-md" onClick={onClose} />
-            <div className="bg-[#0a0b12] w-full sm:max-w-md md:max-w-4xl sm:rounded-[40px] shadow-[0_0_50px_rgba(0,180,255,0.15)] relative z-10 flex flex-col border border-white/5 mx-auto my-0 sm:my-6">
+            <div ref={dialogRef} role="dialog" aria-modal="true" aria-label={t('simulator.title')} tabIndex={-1} className="bg-pbev-panel-2 w-full sm:max-w-md md:max-w-4xl sm:rounded-[40px] shadow-[0_0_50px_rgba(0,180,255,0.15)] relative z-10 flex flex-col border border-white/5 mx-auto my-0 sm:my-6 outline-none">
 
                 <div className="absolute inset-0 opacity-10 pointer-events-none sm:rounded-[40px]" style={{
                     backgroundImage: 'radial-gradient(#00b4ff 1px, transparent 1px)',
@@ -358,30 +402,64 @@ export default function SavingsSimulatorModal({ onClose, initialCars = [], onLea
                 <div className="relative z-10 p-5 md:p-8 flex flex-col">
 
                     {/* Header */}
-                    <div className="flex items-center justify-between mb-5">
-                        <button onClick={onClose} className="p-2 text-[#00b4ff] hover:text-white transition-colors">
-                            <ChevronLeft className="w-6 h-6" />
-                        </button>
-                        <h2 className="text-xl md:text-2xl font-black text-white text-center leading-tight">
-                            {t('simulator.title')}<br /><span className="hidden md:inline text-[#00b4ff]">{t('simulator.titlePBEV')}</span>
+                    <div className="flex items-start justify-between gap-3 mb-4">
+                        <h2 className="text-xl md:text-2xl font-black text-white leading-tight">
+                            {t('simulator.title')} <span className="hidden md:inline text-pbev-cyan">{t('simulator.titlePBEV')}</span>
                         </h2>
-                        <div className="w-10" />
+                        <button onClick={onClose} aria-label={t('simulator.close')} className="flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white hover:bg-white/10 transition-colors">
+                            <X className="w-5 h-5" aria-hidden="true" />
+                        </button>
                     </div>
 
-                    {/* Tab bar */}
+                    {/* Progresso das etapas */}
+                    <ol className="mb-5 flex items-center gap-2" aria-label={t('simulator.stepOf', { current: step, total: 3 })}>
+                        {([
+                            { n: 1 as const, label: t('simulator.step1Title') },
+                            { n: 2 as const, label: t('simulator.step2Title') },
+                            { n: 3 as const, label: t('simulator.step3Title') },
+                        ]).map(({ n, label }, i) => (
+                            <React.Fragment key={n}>
+                                {i > 0 && <span className={`h-px flex-1 ${step >= n ? 'bg-pbev-cyan/60' : 'bg-white/10'}`} aria-hidden="true" />}
+                                <li>
+                                    <button
+                                        type="button"
+                                        disabled={n > step}
+                                        onClick={() => goToStep(n)}
+                                        aria-current={step === n ? 'step' : undefined}
+                                        className={`flex min-h-11 items-center gap-2 rounded-full border px-3 py-2 text-xs font-bold transition-colors ${step === n ? 'border-pbev-cyan bg-pbev-cyan/10 text-pbev-cyan' : step > n ? 'border-pbev-cyan/40 text-pbev-cyan-soft hover:bg-pbev-cyan/10' : 'border-white/10 text-pbev-faint'}`}
+                                    >
+                                        <span className={`flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-black ${step >= n ? 'bg-pbev-cyan text-black' : 'bg-white/10 text-pbev-faint'}`}>{n}</span>
+                                        <span className="hidden sm:inline">{label}</span>
+                                    </button>
+                                </li>
+                            </React.Fragment>
+                        ))}
+                    </ol>
+
+                    <div className="mb-5">
+                        <h3 className="font-display text-lg md:text-xl font-bold text-white">
+                            {step === 1 ? t('simulator.step1Title') : step === 2 ? t('simulator.step2Title') : t('simulator.step3Title')}
+                        </h3>
+                        {step !== 3 && (
+                            <p className="mt-1 text-sm text-pbev-muted">{step === 1 ? t('simulator.step1Desc') : t('simulator.step2Desc')}</p>
+                        )}
+                    </div>
+
+                    {/* Tab bar — só no resultado */}
+                    {step === 3 && (<>
                     <div className="flex gap-2 mb-6 bg-[#111]/80 rounded-2xl p-1 border border-white/8">
                         <button
                             onClick={() => setTab('savings')}
                             className={`flex-1 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 ${tab === 'savings' ? 'bg-[#00b4ff] text-black shadow-[0_0_12px_rgba(0,180,255,0.4)]' : 'text-[#a0a0a0] hover:text-white'}`}
                         >
-                            <Zap className="w-3.5 h-3.5" />
+                            <Zap className="hidden sm:block w-3.5 h-3.5 shrink-0" />
                             {t('simulator.savingsTab')}
                         </button>
                         <button
                             onClick={() => setTab('tco')}
-                            className={`flex-1 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 ${tab === 'tco' ? 'bg-[#00e5a0] text-black shadow-[0_0_12px_rgba(0,229,160,0.4)]' : 'text-[#a0a0a0] hover:text-white'}`}
+                            className={`flex-1 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 ${tab === 'tco' ? 'bg-[#00b4ff] text-black shadow-[0_0_12px_rgba(0,180,255,0.4)]' : 'text-[#a0a0a0] hover:text-white'}`}
                         >
-                            <TrendingDown className="w-3.5 h-3.5" />
+                            <TrendingDown className="hidden sm:block w-3.5 h-3.5 shrink-0" />
                             {t('simulator.tcoTab')}
                         </button>
                     </div>
@@ -394,19 +472,22 @@ export default function SavingsSimulatorModal({ onClose, initialCars = [], onLea
                             <span className="text-xs text-white/18 line-through px-1.5 py-0.5 rounded-full border border-white/6">Manutenção</span>
                         </>) : (<>
                             {['Energia','Seguro','Manutenção','IPVA'].map(label => (
-                                <span key={label} className="flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded-full" style={{ color: '#00e5a0', background: 'rgba(0,229,160,0.08)', border: '1px solid rgba(0,229,160,0.2)' }}>{label}</span>
+                                <span key={label} className="flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded-full" style={{ color: '#00b4ff', background: 'rgba(0,180,255,0.08)', border: '1px solid rgba(0,180,255,0.2)' }}>{label}</span>
                             ))}
                         </>)}
                     </div>
 
+                    </>)}
+
                     {/* ── SHARED SLIDERS ─────────────────────────────────────────────────── */}
+                    {step === 1 && (
                     <div className="bg-[#111111]/80 backdrop-blur-md border-[2px] border-white/10 rounded-3xl p-5 md:p-6 mb-8 shadow-[inset_0_0_20px_rgba(255,255,255,0.05),0_0_30px_rgba(0,180,255,0.1)] space-y-6">
 
                         {/* State selector */}
                         <div>
-                            <div className="flex justify-between items-center mb-3">
+                            <div className="flex flex-wrap justify-between items-center gap-2 mb-3">
                                 <span className="text-white text-sm">{t(tab === 'tco' ? 'ipva.title' : 'ipva.selectState')}</span>
-                                {tab === 'tco' && <div className="bg-white/10 px-3 py-1 rounded-full border border-white/20 text-white font-mono text-sm">
+                                {tab === 'tco' && <div className="bg-white/10 px-3 py-1 rounded-full border border-white/20 text-white font-mono text-sm whitespace-nowrap">
                                     {t('ipva.byModel')}
                                 </div>}
                             </div>
@@ -431,11 +512,11 @@ export default function SavingsSimulatorModal({ onClose, initialCars = [], onLea
                         </div>
 
                         <div>
-                            <div className="flex justify-between items-center mb-3">
+                            <div className="flex flex-wrap justify-between items-center gap-2 mb-3">
                                 <span className="text-white text-sm">{t('simulator.monthlyKms')}</span>
                                 <div className="flex items-center gap-1.5">
                                     <button className={stepBtn} onClick={() => setKms(k => Math.max(100, k - 100))}>−</button>
-                                    <div className="bg-white/10 px-3 py-1 rounded-full border border-white/20 text-white font-mono text-sm">{kms.toLocaleString()} km</div>
+                                    <div className="bg-white/10 px-3 py-1 rounded-full border border-white/20 text-white font-mono text-sm whitespace-nowrap">{kms.toLocaleString()} km</div>
                                     <button className={stepBtn} onClick={() => setKms(k => Math.min(10000, k + 100))}>+</button>
                                 </div>
                             </div>
@@ -443,17 +524,17 @@ export default function SavingsSimulatorModal({ onClose, initialCars = [], onLea
                         </div>
 
                         <div>
-                            <div className="flex justify-between items-center mb-3">
+                            <div className="flex flex-wrap justify-between items-center gap-2 mb-3">
                                 <div className="flex items-center gap-2">
                                     <span className="text-white text-sm">{fuelType === 'ethanol' ? t('simulator.ethanolPrice') : t('simulator.gasPrice')}</span>
                                     <div className="flex bg-[#1a1a1a] rounded-lg p-0.5 border border-white/10">
                                         <button onClick={() => setFuelType('gasoline')} className={`px-2.5 py-1 rounded-md text-xs font-bold transition-all ${fuelType === 'gasoline' ? 'bg-[#ff8c52] text-black' : 'text-[#a0a0a0] hover:text-white'}`}>{t('simulator.gasoline')}</button>
-                                        <button onClick={() => setFuelType('ethanol')} className={`px-2.5 py-1 rounded-md text-xs font-bold transition-all ${fuelType === 'ethanol' ? 'bg-[#00e5a0] text-black' : 'text-[#a0a0a0] hover:text-white'}`}>{t('simulator.ethanol')}</button>
+                                        <button onClick={() => setFuelType('ethanol')} className={`px-2.5 py-1 rounded-md text-xs font-bold transition-all ${fuelType === 'ethanol' ? 'bg-pbev-orange text-black' : 'text-[#a0a0a0] hover:text-white'}`}>{t('simulator.ethanol')}</button>
                                     </div>
                                 </div>
                                 <div className="flex items-center gap-1.5">
                                     <button className={stepBtn} onClick={() => setGasPrice(p => Math.max(1, Math.round((p - 0.10) * 100) / 100))}>−</button>
-                                    <div className={`px-3 py-1 rounded-full font-mono text-sm transition-colors ${fuelType === 'ethanol' ? 'bg-[#00e5a0]/10 border border-[#00e5a0]/40 text-[#00e5a0]' : 'bg-[#ff8c52]/10 border border-[#ff8c52]/40 text-[#ff8c52]'}`}>R$ {gasPrice.toFixed(2).replace('.', ',')}</div>
+                                    <div className={`px-3 py-1 rounded-full font-mono text-sm transition-colors ${fuelType === 'ethanol' ? 'bg-pbev-orange/10 border border-pbev-orange/40 text-pbev-orange' : 'bg-[#ff8c52]/10 border border-[#ff8c52]/40 text-[#ff8c52]'}`}>R$ {gasPrice.toFixed(2).replace('.', ',')}</div>
                                     <button className={stepBtn} onClick={() => setGasPrice(p => Math.min(10, Math.round((p + 0.10) * 100) / 100))}>+</button>
                                 </div>
                             </div>
@@ -464,18 +545,18 @@ export default function SavingsSimulatorModal({ onClose, initialCars = [], onLea
                                 return (
                                     <p className="text-xs text-white/30 mt-1.5">
                                         Média {selectedState}: R$ {ref.toFixed(2).replace('.', ',')} /L ({label}) · ANP {FUEL_PRICES_UPDATED}
-                                        {fuelType === 'ethanol' && <span className="text-[#00e5a0]/60"> · +30% consumo vs. gasolina</span>}
+                                        {fuelType === 'ethanol' && <span className="text-pbev-orange/80"> · +30% consumo vs. gasolina</span>}
                                     </p>
                                 );
                             })()}
                         </div>
 
                         <div>
-                            <div className="flex justify-between items-center mb-3">
+                            <div className="flex flex-wrap justify-between items-center gap-2 mb-3">
                                 <span className="text-white text-sm">{t('simulator.kwhPrice')} /kWh</span>
                                 <div className="flex items-center gap-1.5">
                                     <button className={stepBtn} onClick={() => setKwhPrice(p => Math.max(0, Math.round((p - 0.05) * 100) / 100))}>−</button>
-                                    <div className="bg-white/10 px-3 py-1 rounded-full border border-white/20 text-white font-mono text-sm">R$ {kwhPrice.toFixed(2).replace('.', ',')}</div>
+                                    <div className="bg-white/10 px-3 py-1 rounded-full border border-white/20 text-white font-mono text-sm whitespace-nowrap">R$ {kwhPrice.toFixed(2).replace('.', ',')}</div>
                                     <button className={stepBtn} onClick={() => setKwhPrice(p => Math.min(10, Math.round((p + 0.05) * 100) / 100))}>+</button>
                                 </div>
                             </div>
@@ -486,11 +567,11 @@ export default function SavingsSimulatorModal({ onClose, initialCars = [], onLea
                         </div>
 
                         <div>
-                            <div className="flex justify-between items-center mb-3">
+                            <div className="flex flex-wrap justify-between items-center gap-2 mb-3">
                                 <span className="text-white text-sm">{t('simulator.dcKwhPrice')} /kWh</span>
                                 <div className="flex items-center gap-1.5">
                                     <button className={stepBtn} onClick={() => setDcKwhPrice(p => Math.max(0, Math.round((p - 0.05) * 100) / 100))}>−</button>
-                                    <div className="bg-white/10 px-3 py-1 rounded-full border border-white/20 text-white font-mono text-sm">R$ {dcKwhPrice.toFixed(2).replace('.', ',')}</div>
+                                    <div className="bg-white/10 px-3 py-1 rounded-full border border-white/20 text-white font-mono text-sm whitespace-nowrap">R$ {dcKwhPrice.toFixed(2).replace('.', ',')}</div>
                                     <button className={stepBtn} onClick={() => setDcKwhPrice(p => Math.min(10, Math.round((p + 0.05) * 100) / 100))}>+</button>
                                 </div>
                             </div>
@@ -498,11 +579,11 @@ export default function SavingsSimulatorModal({ onClose, initialCars = [], onLea
                         </div>
 
                         <div>
-                            <div className="flex justify-between items-center mb-3">
+                            <div className="flex flex-wrap justify-between items-center gap-2 mb-3">
                                 <span className="text-white text-sm">{t('simulator.dcPercent')}</span>
                                 <div className="flex items-center gap-1.5">
                                     <button className={stepBtn} onClick={() => setDcPercent(p => Math.max(0, p - 5))}>−</button>
-                                    <div className="bg-white/10 px-3 py-1 rounded-full border border-white/20 text-white font-mono text-sm">{dcPercent}%</div>
+                                    <div className="bg-white/10 px-3 py-1 rounded-full border border-white/20 text-white font-mono text-sm whitespace-nowrap">{dcPercent}%</div>
                                     <button className={stepBtn} onClick={() => setDcPercent(p => Math.min(100, p + 5))}>+</button>
                                 </div>
                             </div>
@@ -515,8 +596,55 @@ export default function SavingsSimulatorModal({ onClose, initialCars = [], onLea
 
                     </div>
 
+                    )}
+
+                    {/* ── ETAPA 2: seletores de veículo ─────────────────────────────── */}
+                    {step === 2 && (
+                        <div className="mb-8 space-y-3">
+                            {selectedCars.map((car, idx) => (
+                                <div key={idx} className={`rounded-3xl border p-4 md:p-5 ${idx === 0 ? 'border-pbev-cyan/40 bg-pbev-cyan/[0.04]' : 'border-white/10 bg-[#111111]'}`}>
+                                    <label htmlFor={`simulator-car-${idx}`} className="label-muted block mb-2">
+                                        {t('simulator.vehicleSlot', { n: idx + 1 })}{idx > 0 ? ` · ${t('simulator.optionalCompare')}` : ''}
+                                    </label>
+                                    <div className="relative">
+                                        <select
+                                            id={`simulator-car-${idx}`}
+                                            className="min-h-11 w-full appearance-none bg-[#1a1a1a] border border-white/20 text-white text-sm font-bold rounded-xl px-4 py-3 pr-8 focus:outline-none focus:border-pbev-cyan transition-colors truncate"
+                                            value={car?.model || ''}
+                                            onChange={e => handleCarSelect(idx, e.target.value)}
+                                        >
+                                            <option value="">{t('simulator.selectVehicle')}</option>
+                                            {CAR_DB.map(c => <option key={c.model} value={c.model}>{c.brand} {c.model}</option>)}
+                                        </select>
+                                        <ChevronDown className="w-4 h-4 text-pbev-faint absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
+                                    </div>
+                                    {car && (
+                                        <p className="mt-2 text-sm text-pbev-muted">
+                                            {car.brand} {car.model} · R$ {fmtNum(car.price)}
+                                        </p>
+                                    )}
+                                </div>
+                            ))}
+                            {!selectedCars.some(Boolean) && (
+                                <p role="alert" className="text-sm font-semibold text-pbev-orange">{t('simulator.needVehicle')}</p>
+                            )}
+                        </div>
+                    )}
+
                     {/* ── TAB: ECONOMIA MENSAL ───────────────────────────────────────────── */}
-                    {tab === 'savings' && (
+                    {step === 3 && tab === 'savings' && (
+                        <div className="space-y-4">
+                            {selectedCars[bestIndex] && maxSavings > 0 && (
+                                <section aria-label={t('simulator.bestResult')} className="rounded-3xl border border-pbev-cyan/35 bg-pbev-cyan/[0.06] p-5 text-center">
+                                    <p className="label-eyebrow">{t('simulator.bestResult')}</p>
+                                    <p className="mt-2 font-display text-4xl md:text-5xl font-bold text-pbev-cyan">
+                                        R$ {fmtNum(maxSavings)}<span className="text-base text-pbev-cyan-soft">{t('simulator.perYear')}</span>
+                                    </p>
+                                    <p className="mt-1 text-sm text-pbev-muted">
+                                        {selectedCars[bestIndex]!.brand} {selectedCars[bestIndex]!.model} · R$ {fmtNum(maxSavings / 12)}{t('simulator.perMonth')}
+                                    </p>
+                                </section>
+                            )}
                         <div className="flex flex-col md:flex-row gap-4">
                             {selectedCars.map((car, idx) => {
                                 const isBest = car && idx === bestIndex && maxSavings > 0;
@@ -563,23 +691,17 @@ export default function SavingsSimulatorModal({ onClose, initialCars = [], onLea
                                                         R$ {annualSavings.toLocaleString('pt-BR')}<span className="text-xs text-[#00b4ff]/80">{t('simulator.perYear')}</span>
                                                     </p>
                                                 </div>
-                                                <div className="flex items-end justify-center gap-3 md:gap-4 h-32 w-full mb-4 relative z-10">
-                                                    <div className="absolute inset-0 border-b border-white/10 z-0" />
-                                                    <div className="w-8 md:w-10 relative z-10 flex flex-col justify-end h-full">
-                                                        <div className="w-full bg-gradient-to-t from-[#00b4ff]/20 to-[#00b4ff] rounded-t-md transition-all duration-500 shadow-[0_0_15px_rgba(0,180,255,0.3)]" style={{ height: evHeight, minHeight: '10%' }} />
+                                                <div className="flex items-end justify-center gap-6 h-36 w-full mb-4 relative z-10" role="img" aria-label={`${t('simulator.energyCost')} R$ ${fmtNum(evCost)} · ${t('simulator.fuelCost')} R$ ${fmtNum(gasCost)}`}>
+                                                    <div className="absolute inset-x-0 bottom-7 border-b border-white/10 z-0" aria-hidden="true" />
+                                                    <div className="w-12 md:w-14 relative z-10 flex flex-col items-center justify-end h-full gap-1.5">
+                                                        <span className="text-xs font-black text-pbev-cyan">R$ {fmtNum(evCost)}</span>
+                                                        <div className="w-full bg-gradient-to-t from-pbev-cyan/20 to-pbev-cyan rounded-t-md transition-all duration-500" style={{ height: evHeight, minHeight: '8%' }} />
+                                                        <span className="text-[11px] font-semibold text-pbev-muted text-center leading-tight">{t('simulator.energyCost')}</span>
                                                     </div>
-                                                    <div className="w-8 md:w-10 relative z-10 flex flex-col justify-end h-full">
-                                                        <div className="w-full bg-gradient-to-t from-white/10 to-[#a0a0a0] rounded-t-md transition-all duration-500 shadow-[0_0_15px_rgba(255,255,255,0.1)]" style={{ height: gasHeight, minHeight: '20%' }} />
-                                                    </div>
-                                                </div>
-                                                <div className="flex justify-between w-full text-center mb-4 z-10 gap-2">
-                                                    <div className="flex-1">
-                                                        <p className="text-[#a0a0a0] leading-tight text-xs">{t('simulator.energyCost')}</p>
-                                                        <p className="text-[#00b4ff] font-bold text-sm">{evCost.toLocaleString('pt-BR')}</p>
-                                                    </div>
-                                                    <div className="flex-1">
-                                                        <p className="text-[#a0a0a0] leading-tight text-xs">{t('simulator.fuelCost')}</p>
-                                                        <p className="text-[#a0a0a0] font-bold text-sm">{gasCost.toLocaleString('pt-BR')}</p>
+                                                    <div className="w-12 md:w-14 relative z-10 flex flex-col items-center justify-end h-full gap-1.5">
+                                                        <span className="text-xs font-black text-pbev-orange">R$ {fmtNum(gasCost)}</span>
+                                                        <div className="w-full bg-gradient-to-t from-pbev-orange/15 to-pbev-orange/80 rounded-t-md transition-all duration-500" style={{ height: gasHeight, minHeight: '8%' }} />
+                                                        <span className="text-[11px] font-semibold text-pbev-muted text-center leading-tight">{t('simulator.fuelCost')}</span>
                                                     </div>
                                                 </div>
                                                 {car && hasPlugInRange(car) && (
@@ -676,7 +798,7 @@ export default function SavingsSimulatorModal({ onClose, initialCars = [], onLea
                                                                                 <span className="text-white/50 text-[10px]">Combustão <span className="text-white/25">km/L · {fuelType === 'ethanol' ? 'etanol' : 'gasolina'}</span></span>
                                                                                 <div className="flex items-center gap-1">
                                                                                     <button className={stepBtn} onClick={() => setCustomCombKmL(v => { const n=[...v]; n[idx]=Math.max(2,Math.round(((n[idx]??officialCombKmL)-0.5)*10)/10); return n; })}>−</button>
-                                                                                    <div className={`px-2 py-0.5 rounded-full font-mono text-[11px] flex items-center gap-1 transition-colors ${fuelType === 'ethanol' ? 'bg-[#00e5a0]/10 border border-[#00e5a0]/25 text-[#00e5a0]' : 'bg-[#ff8c52]/10 border border-[#ff8c52]/25 text-[#ff8c52]'}`}>
+                                                                                    <div className={`px-2 py-0.5 rounded-full font-mono text-[11px] flex items-center gap-1 transition-colors ${fuelType === 'ethanol' ? 'bg-pbev-orange/10 border border-pbev-orange/25 text-pbev-orange' : 'bg-[#ff8c52]/10 border border-[#ff8c52]/25 text-[#ff8c52]'}`}>
                                                                                         {combVal.toFixed(1)}
                                                                                         {customCombKmL[idx] !== null && <button onClick={() => setCustomCombKmL(v => { const n=[...v]; n[idx]=null; return n; })} className="text-white/30 hover:text-white/60" title="Resetar">↺</button>}
                                                                                     </div>
@@ -698,10 +820,11 @@ export default function SavingsSimulatorModal({ onClose, initialCars = [], onLea
                                 );
                             })}
                         </div>
+                        </div>
                     )}
 
                     {/* ── TAB: TCO 5 ANOS ───────────────────────────────────────────────── */}
-                    {tab === 'tco' && (
+                    {step === 3 && tab === 'tco' && (
                         <div ref={tcoRef} className="flex flex-col gap-6">
                             {selectedCars.map((car, idx) => {
                                 if (!car) return (
@@ -731,7 +854,7 @@ export default function SavingsSimulatorModal({ onClose, initialCars = [], onLea
                                 ];
 
                                 return (
-                                    <div key={idx} className={`bg-[#111] rounded-3xl overflow-hidden border ${isBest ? 'border-[#00e5a0] shadow-[0_0_20px_rgba(0,229,160,0.2)]' : 'border-white/10'}`}>
+                                    <div key={idx} className={`bg-[#111] rounded-3xl overflow-hidden border ${isBest ? 'border-[#00b4ff] shadow-[0_0_20px_rgba(0,180,255,0.2)]' : 'border-white/10'}`}>
 
                                         {/* Car selector */}
                                         <div className="px-5 pt-5 pb-3">
@@ -767,9 +890,9 @@ export default function SavingsSimulatorModal({ onClose, initialCars = [], onLea
                                                 <p className="text-[10px] uppercase tracking-widest text-white/30 mb-0.5">{t('simulator.totalComb4y')}</p>
                                                 <p className="text-sm font-black text-white/60">{fmtNum(tco.totalComb4y)}{projectionMark}</p>
                                             </div>
-                                            <div className="rounded-xl px-3 py-2.5 text-center" style={{ background: 'rgba(0,229,160,0.07)', border: '1px solid rgba(0,229,160,0.2)' }}>
-                                                <p className="text-[10px] uppercase tracking-widest mb-0.5 text-[#00e5a0]/60">{t('simulator.totalSavings4y')}</p>
-                                                <p className="text-sm font-black text-[#00e5a0]">{fmtNum(tco.totalSavings4y)}{projectionMark}</p>
+                                            <div className="rounded-xl px-3 py-2.5 text-center" style={{ background: 'rgba(0,180,255,0.07)', border: '1px solid rgba(0,180,255,0.2)' }}>
+                                                <p className="text-[10px] uppercase tracking-widest mb-0.5 text-pbev-orange/80">{t('simulator.totalSavings4y')}</p>
+                                                <p className="text-sm font-black text-[#00b4ff]">{fmtNum(tco.totalSavings4y)}{projectionMark}</p>
                                             </div>
                                         </div>
 
@@ -791,18 +914,18 @@ export default function SavingsSimulatorModal({ onClose, initialCars = [], onLea
                                                     </div>
                                                     <div className="col-span-2 sm:col-span-1 rounded-lg px-3 py-2 text-center" style={
                                                         tco.netAdvantageEV > 0
-                                                            ? { background: 'rgba(0,229,160,0.08)', border: '1px solid rgba(0,229,160,0.22)' }
+                                                            ? { background: 'rgba(0,180,255,0.08)', border: '1px solid rgba(0,180,255,0.22)' }
                                                             : tco.netAdvantageEV < -5000
                                                             ? { background: 'rgba(255,80,80,0.07)', border: '1px solid rgba(255,80,80,0.2)' }
                                                             : { background: 'rgba(255,180,0,0.07)', border: '1px solid rgba(255,180,0,0.2)' }
                                                     }>
                                                         <p className="text-[10px] uppercase tracking-widest mb-0.5" style={
-                                                            tco.netAdvantageEV > 0 ? { color: 'rgba(0,229,160,0.6)' }
+                                                            tco.netAdvantageEV > 0 ? { color: 'rgba(0,180,255,0.6)' }
                                                             : tco.netAdvantageEV < -5000 ? { color: 'rgba(255,100,100,0.7)' }
                                                             : { color: 'rgba(255,200,0,0.7)' }
                                                         }>{t('simulator.netAdvantageEV')}</p>
                                                         <p className="text-sm font-black" style={
-                                                            tco.netAdvantageEV > 0 ? { color: '#00e5a0' }
+                                                            tco.netAdvantageEV > 0 ? { color: '#00b4ff' }
                                                             : tco.netAdvantageEV < -5000 ? { color: '#ff6464' }
                                                             : { color: '#ffb800' }
                                                         }>
@@ -888,12 +1011,12 @@ export default function SavingsSimulatorModal({ onClose, initialCars = [], onLea
                                                     </tr>
 
                                                     {/* Savings row */}
-                                                    <tr className="border-t border-[#00e5a0]/20 bg-[#00e5a0]/5">
-                                                        <td className="py-2 pr-3 font-black text-xs uppercase tracking-wider text-[#00e5a0]">{t('simulator.savingsRow')}</td>
+                                                    <tr className="border-t border-[#00b4ff]/20 bg-[#00b4ff]/5">
+                                                        <td className="py-2 pr-3 font-black text-xs uppercase tracking-wider text-[#00b4ff]">{t('simulator.savingsRow')}</td>
                                                         {tco.years.map(y => (
-                                                            <td key={y.year} className="text-center py-2 px-2 font-black text-[#00e5a0]">{fmtNum(y.savingsEV)}{y.ipvaProjection ? '*' : ''}</td>
+                                                            <td key={y.year} className="text-center py-2 px-2 font-black text-[#00b4ff]">{fmtNum(y.savingsEV)}{y.ipvaProjection ? '*' : ''}</td>
                                                         ))}
-                                                        <td className="text-center py-2 px-2 font-black text-[#00e5a0] text-sm">{fmtNum(tco.totalSavings4y)}{projectionMark}</td>
+                                                        <td className="text-center py-2 px-2 font-black text-[#00b4ff] text-sm">{fmtNum(tco.totalSavings4y)}{projectionMark}</td>
                                                     </tr>
                                                 </tbody>
                                             </table>
@@ -920,7 +1043,7 @@ export default function SavingsSimulatorModal({ onClose, initialCars = [], onLea
                                 onClick={handleExportTCO}
                                 disabled={isExporting}
                                 className="w-full py-3.5 rounded-2xl font-bold uppercase tracking-wider text-xs flex items-center justify-center gap-2 transition-all hover:brightness-110 active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed"
-                                style={{ background: 'rgba(0,229,160,0.08)', border: '1px solid rgba(0,229,160,0.25)', color: '#00e5a0' }}
+                                style={{ background: 'rgba(0,180,255,0.08)', border: '1px solid rgba(0,180,255,0.25)', color: '#00b4ff' }}
                             >
                                 <Download className={`w-4 h-4 ${isExporting ? 'animate-bounce' : ''}`} />
                                 {isExporting ? 'Gerando imagem...' : t('simulator.exportBtn')}
@@ -929,20 +1052,38 @@ export default function SavingsSimulatorModal({ onClose, initialCars = [], onLea
                         </div>
                     )}
 
-                    {onLeadRequest && selectedState === 'SP' && (
-                        <section className="mt-6 rounded-2xl border border-[#00b4ff]/25 bg-[#00b4ff]/[0.06] p-4 md:p-5">
-                            <p className="text-xs font-black uppercase tracking-[0.18em] text-[#00b4ff]">Piloto com revisão humana</p>
-                            <h3 className="mt-1 text-lg font-black text-white">Planeje sua recarga residencial em SP</h3>
-                            <p className="mt-1 text-sm text-white/55">Peça uma avaliação para wallbox, energia solar ou limpeza de placas. Seus dados só seguem ao parceiro após qualificação e consentimento.</p>
-                            <div className="mt-4 flex flex-col sm:flex-row gap-2">
-                                <button onClick={() => onLeadRequest('wallbox')} className="rounded-xl bg-[#00b4ff] px-4 py-3 text-sm font-black text-black">Avaliar wallbox</button>
-                                <button onClick={() => onLeadRequest('energia_solar_recarga')} className="rounded-xl border border-[#00b4ff]/35 px-4 py-3 text-sm font-black text-[#72d7ff]">Avaliar energia solar</button>
-                                <button onClick={() => onLeadRequest('limpeza_sistema_solar')} className="rounded-xl border border-emerald-400/35 px-4 py-3 text-sm font-black text-emerald-300">Avaliar limpeza de placas</button>
+                    {step === 3 && (
+                        <section aria-label={t('simulator.nextStepsTitle')} className="mt-6 rounded-2xl border border-pbev-cyan/25 bg-pbev-cyan/[0.06] p-4 md:p-5">
+                            <h3 className="text-lg font-black text-white">{t('simulator.nextStepsTitle')}</h3>
+                            <p className="mt-1 text-sm text-pbev-muted">{t('simulator.nextStepsDesc')}</p>
+                            {onLeadRequest && selectedState === 'SP' && (
+                                <>
+                                    <p className="mt-3 text-xs font-black uppercase tracking-[0.18em] text-pbev-cyan">Piloto com revisão humana</p>
+                                    <p className="mt-1 text-sm text-white/55">Planeje sua recarga residencial em SP: peça uma avaliação para wallbox, energia solar ou limpeza de placas. Seus dados só seguem ao parceiro após qualificação e consentimento.</p>
+                                    <div className="mt-4 flex flex-col sm:flex-row gap-2">
+                                        <button onClick={() => onLeadRequest('wallbox')} className="min-h-11 rounded-xl bg-pbev-cyan px-4 py-3 text-sm font-black text-black">Avaliar wallbox</button>
+                                        <button onClick={() => onLeadRequest('energia_solar_recarga')} className="min-h-11 rounded-xl border border-pbev-cyan/35 px-4 py-3 text-sm font-black text-pbev-cyan-soft">Avaliar energia solar</button>
+                                        <button onClick={() => onLeadRequest('limpeza_sistema_solar')} className="min-h-11 rounded-xl border border-pbev-cyan/35 px-4 py-3 text-sm font-black text-pbev-cyan-soft">Avaliar limpeza de placas</button>
+                                    </div>
+                                </>
+                            )}
+                            <div className="mt-3 flex flex-col sm:flex-row gap-2">
+                                <WhatsAppCta
+                                    placement="simulator_result"
+                                    className="min-h-11 flex-1 border border-pbev-green/40 bg-pbev-green/10 px-4 py-3 text-sm text-pbev-green hover:bg-pbev-green/20"
+                                >
+                                    {t('simulator.whatsappCta')}
+                                </WhatsAppCta>
+                                <a href="/acessorios" className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.03] px-4 py-3 text-sm font-black text-white hover:border-pbev-cyan/50 hover:bg-pbev-cyan/5">
+                                    <PlugZap className="h-4 w-4 text-pbev-cyan" aria-hidden="true" />
+                                    {t('simulator.accessoriesCta')}
+                                </a>
                             </div>
                         </section>
                     )}
 
                     {/* ── COLLAPSIBLE METHODOLOGY NOTE ───────────────────────────────────── */}
+                    {step === 3 && (
                     <div className="mt-6 rounded-2xl border border-white/8 overflow-hidden">
                         <button
                             onClick={() => setMethodologyOpen(o => !o)}
@@ -972,7 +1113,7 @@ export default function SavingsSimulatorModal({ onClose, initialCars = [], onLea
                                                 <p key={idx} className="text-[10px] text-white/50">
                                                     <span className="text-white/70 font-semibold">{car!.brand} {car!.model}</span>
                                                     {evKwh !== null && <span> · EV: <span className="text-[#00b4ff]">{evKwh.toFixed(1)} kWh/100km</span></span>}
-                                                    {combKmL !== null && <span> · Comb.: <span className={fuelType === 'ethanol' ? 'text-[#00e5a0]' : 'text-[#ff8c52]'}>{combKmL.toFixed(1)} km/L</span></span>}
+                                                    {combKmL !== null && <span> · Comb.: <span className={'text-pbev-orange'}>{combKmL.toFixed(1)} km/L</span></span>}
                                                 </p>
                                             ))}
                                             {active.length < totalActive && (
@@ -1002,7 +1143,7 @@ export default function SavingsSimulatorModal({ onClose, initialCars = [], onLea
                                                 <p className="text-white/25 text-xs">
                                                     <span className="text-white/40 font-semibold">{fuelType === 'ethanol' ? 'Etanol' : 'Gasolina'}:</span>{' '}
                                                     R$ {refFuel.toFixed(2).replace('.', ',')} /L · ANP {FUEL_PRICES_UPDATED}
-                                                    {fuelType === 'ethanol' && <span className="text-[#00e5a0]/60"> · +30% consumo vs. gasolina</span>}
+                                                    {fuelType === 'ethanol' && <span className="text-pbev-orange/80"> · +30% consumo vs. gasolina</span>}
                                                     {fuelAdjusted && (
                                                         <span className="ml-1.5 text-[#f5c842]">⚠ usando R$ {gasPrice.toFixed(2).replace('.', ',')} /L (ajustado)</span>
                                                     )}
@@ -1026,11 +1167,11 @@ export default function SavingsSimulatorModal({ onClose, initialCars = [], onLea
                                     <div className="pt-3">
                                         <p className="font-bold text-white/60 mb-2">Aba TCO 4 Anos — o que está incluído</p>
                                         <div className="space-y-1.5">
-                                            <p className="flex gap-2"><span className="text-[#00e5a0]">✓</span><span className="text-white/50"><strong className="text-white/70">Energia:</strong> mesmo cálculo da aba mensal, anualizado (×12).</span></p>
-                                            <p className="flex gap-2"><span className="text-[#00e5a0]">✓</span><span className="text-white/50"><strong className="text-white/70">Seguro:</strong> 3,3% a.a. (EV) · 2,5% a.a. (combustão), sobre o valor depreciado de cada ano.</span></p>
-                                            <p className="flex gap-2"><span className="text-[#00e5a0]">✓</span><span className="text-white/50"><strong className="text-white/70">Manutenção:</strong> proporcional ao km — revisão a cada 20.000 km (EV), 15.000 km (PHEV, custo de revisão combustão) e 10.000 km (combustão e HEV), sem troca de óleo para EV. Custo por revisão estimado pela categoria do veículo (ex.: Urbano EV ~R$ 600, SUV EV ~R$ 1.200, Luxo EV ~R$ 2.800), baseado em planos oficiais BYD e dados de mercado 2025. Valores aproximados — variam por marca, concessionária e região.</span></p>
+                                            <p className="flex gap-2"><span className="text-[#00b4ff]">✓</span><span className="text-white/50"><strong className="text-white/70">Energia:</strong> mesmo cálculo da aba mensal, anualizado (×12).</span></p>
+                                            <p className="flex gap-2"><span className="text-[#00b4ff]">✓</span><span className="text-white/50"><strong className="text-white/70">Seguro:</strong> 3,3% a.a. (EV) · 2,5% a.a. (combustão), sobre o valor depreciado de cada ano.</span></p>
+                                            <p className="flex gap-2"><span className="text-[#00b4ff]">✓</span><span className="text-white/50"><strong className="text-white/70">Manutenção:</strong> proporcional ao km — revisão a cada 20.000 km (EV), 15.000 km (PHEV, custo de revisão combustão) e 10.000 km (combustão e HEV), sem troca de óleo para EV. Custo por revisão estimado pela categoria do veículo (ex.: Urbano EV ~R$ 600, SUV EV ~R$ 1.200, Luxo EV ~R$ 2.800), baseado em planos oficiais BYD e dados de mercado 2025. Valores aproximados — variam por marca, concessionária e região.</span></p>
                                             <p className="text-white/70">{t('ipva.tcoBasis')} {t('ipva.projectionHelp')} {t('ipva.projectionDisclaimer')} {t('ipva.projectionTotals')} {t('ipva.tcoScenario')} {t('ipva.tcoPartial')}</p>
-                                            <p className="flex gap-2"><span className="text-[#00e5a0]">✓</span><span className="text-white/50"><strong className="text-white/70">Depreciação:</strong> EV 9,5% a.a. · Combustão 7,0% a.a. (linear, base para seguro e IPVA).</span></p>
+                                            <p className="flex gap-2"><span className="text-[#00b4ff]">✓</span><span className="text-white/50"><strong className="text-white/70">Depreciação:</strong> EV 9,5% a.a. · Combustão 7,0% a.a. (linear, base para seguro e IPVA).</span></p>
                                         </div>
                                     </div>
                                     {(() => {
@@ -1044,7 +1185,7 @@ export default function SavingsSimulatorModal({ onClose, initialCars = [], onLea
                                                 <p className="text-white/25 text-xs">
                                                     <span className="text-white/40 font-semibold">{fuelType === 'ethanol' ? 'Etanol' : 'Gasolina'}:</span>{' '}
                                                     R$ {refFuel.toFixed(2).replace('.', ',')} /L · ANP {FUEL_PRICES_UPDATED}
-                                                    {fuelType === 'ethanol' && <span className="text-[#00e5a0]/60"> · +30% consumo vs. gasolina</span>}
+                                                    {fuelType === 'ethanol' && <span className="text-pbev-orange/80"> · +30% consumo vs. gasolina</span>}
                                                     {fuelAdjusted && (
                                                         <span className="ml-1.5 text-[#f5c842]">⚠ usando R$ {gasPrice.toFixed(2).replace('.', ',')} /L (ajustado)</span>
                                                     )}
@@ -1066,6 +1207,37 @@ export default function SavingsSimulatorModal({ onClose, initialCars = [], onLea
                                     </div>
                                 </>)}
                             </div>
+                        )}
+                    </div>
+                    )}
+
+                    {/* Navegação entre etapas */}
+                    <div className="sticky bottom-0 z-20 -mx-5 mt-6 flex items-center gap-2 border-t border-white/10 bg-pbev-panel-2/95 px-5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur md:-mx-8 md:px-8">
+                        {step > 1 ? (
+                            <button type="button" onClick={() => goToStep((step - 1) as 1 | 2)} className="flex min-h-11 items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-4 text-sm font-black text-white hover:bg-white/10">
+                                <ArrowLeft className="h-4 w-4" aria-hidden="true" /> {t('simulator.back')}
+                            </button>
+                        ) : (
+                            <span className="text-xs font-semibold text-pbev-faint">{t('simulator.stepOf', { current: step, total: 3 })}</span>
+                        )}
+                        {step === 3 && selectedCars[bestIndex] && maxSavings > 0 && (
+                            <span className="min-w-0 flex-1 whitespace-nowrap text-center text-xs sm:text-sm font-black text-pbev-cyan">
+                                R$ {fmtNum(maxSavings)}{t('simulator.perYear')}
+                            </span>
+                        )}
+                        {step < 3 ? (
+                            <button
+                                type="button"
+                                disabled={step === 2 && !selectedCars.some(Boolean)}
+                                onClick={() => goToStep((step + 1) as 2 | 3)}
+                                className="ml-auto flex min-h-11 items-center gap-1.5 rounded-xl bg-pbev-cyan px-5 text-sm font-black text-black shadow-[0_0_18px_rgba(0,180,255,0.3)] hover:bg-pbev-cyan-strong disabled:cursor-not-allowed disabled:opacity-40"
+                            >
+                                {step === 2 ? t('simulator.seeResult') : t('simulator.next')} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                            </button>
+                        ) : (
+                            <button type="button" onClick={() => goToStep(1)} className="ml-auto flex min-h-11 items-center rounded-xl border border-pbev-cyan/40 px-4 text-sm font-black text-pbev-cyan-soft hover:bg-pbev-cyan/10">
+                                {t('simulator.editUsage')}
+                            </button>
                         )}
                     </div>
                 </div>

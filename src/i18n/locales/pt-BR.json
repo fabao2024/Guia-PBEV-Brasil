@@ -108,7 +108,8 @@
     "newOnly": "Novidades",
     "newOnlyTooltip": "Modelos lançados nos últimos 3 meses",
     "fastChargeOnly": "Recarga Rápida DC",
-    "fastChargeOnlyTooltip": "Apenas veículos com suporte a carga rápida DC (CCS, CHAdeMO ou similar)"
+    "fastChargeOnlyTooltip": "Apenas veículos com suporte a carga rápida DC (CCS, CHAdeMO ou similar)",
+    "apply": "Aplicar filtros"
   },
   "card": {
     "manufacturerLink": "Ver no fabricante: {{brand}} {{model}}",
@@ -470,7 +471,27 @@
     "modeElectric": "Só elétrico",
     "modeFuel": "Só combustão",
     "hybridSplitElectric": "Eletricidade",
-    "hybridSplitFuel": "Combustível"
+    "hybridSplitFuel": "Combustível",
+    "step1Title": "Seu uso hoje",
+    "step1Desc": "Km por mês, combustível e preços de energia. Já vem com médias do seu estado — ajuste só se quiser.",
+    "step2Title": "O elétrico que você quer",
+    "step2Desc": "Escolha o modelo principal. Se quiser, adicione até dois para comparar.",
+    "step3Title": "Resultado",
+    "stepOf": "Etapa {{current}} de {{total}}",
+    "next": "Continuar",
+    "back": "Voltar",
+    "seeResult": "Ver resultado",
+    "close": "Fechar simulador",
+    "vehicleSlot": "Veículo {{n}}",
+    "optionalCompare": "Opcional — para comparar",
+    "needVehicle": "Selecione ao menos um veículo para ver o resultado.",
+    "nextStepsTitle": "Próximos passos",
+    "nextStepsDesc": "Com a economia estimada, planeje como carregar em casa.",
+    "whatsappCta": "Continuar no WhatsApp",
+    "accessoriesCta": "Ver acessórios para carregar em casa",
+    "editUsage": "Editar meu uso",
+    "bestResult": "Maior economia estimada",
+    "perMonth": "/mês"
   },
   "featureLabels": {
     "camera_re": "Câmera de Ré",

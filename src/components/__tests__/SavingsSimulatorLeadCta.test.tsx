@@ -21,6 +21,10 @@ describe('SavingsSimulatorModal lead CTA', () => {
       />,
     );
 
+    // Fase 3: o CTA final fica na etapa de resultado do fluxo guiado.
+    await user.click(screen.getByRole('button', { name: 'simulator.next' }));
+    await user.click(screen.getByRole('button', { name: 'simulator.seeResult' }));
+
     expect(screen.getByText(/planeje sua recarga residencial em sp/i)).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /avaliar wallbox/i }));
     await user.click(screen.getByRole('button', { name: /avaliar energia solar/i }));

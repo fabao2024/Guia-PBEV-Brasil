@@ -1,7 +1,7 @@
 export const WHATSAPP_NUMBER = '551133958879';
 
 export type WhatsAppAudience = 'consumer' | 'partner';
-export type WhatsAppPlacement = 'home' | 'interest' | 'partner' | 'chat_widget';
+export type WhatsAppPlacement = 'home' | 'interest' | 'partner' | 'chat_widget' | 'simulator_result';
 
 interface WhatsAppLinkOptions {
   audience: WhatsAppAudience;

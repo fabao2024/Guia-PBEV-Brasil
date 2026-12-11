@@ -5,30 +5,46 @@ import '../i18n';
 
 const car = CAR_DB.find(entry => entry.model === 'Corolla Cross Hybrid')!;
 
+// Fase 3: fluxo guiado — uso (etapa 1) -> veículo (2) -> resultado (3).
+const goToResult = () => {
+  fireEvent.click(screen.getByRole('button', { name: 'Continuar' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Ver resultado' }));
+};
+const goToUsage = () => {
+  fireEvent.click(screen.getByRole('button', { name: /Seu uso hoje/ }));
+};
+
 it('recomputes the selected UF and labels partial TCO without zero IPVA', () => {
   render(<SavingsSimulatorModal onClose={vi.fn()} initialCars={[car]} />);
   expect(screen.queryAllByText(/IPVA/)).toHaveLength(0);
   expect(screen.queryByText(/Elegibilidade não determinada/)).not.toBeInTheDocument();
+  goToResult();
   fireEvent.click(screen.getByRole('button', { name: 'Custo Total 4 Anos' }));
   expect(screen.getByText(/Isenção estimada — não confirmada/)).toBeInTheDocument();
+  goToUsage();
   fireEvent.change(screen.getByRole('combobox', { name: 'Selecione o Estado' }), { target: { value: 'MG' } });
+  goToResult();
   expect(screen.getByText('Cálculo indisponível')).toBeInTheDocument();
   expect(screen.getByText(/TCO parcial — IPVA indisponível/)).toBeInTheDocument();
-  const table = screen.getByRole('table');
-  expect(within(table).getByRole('columnheader', { name: '2026' })).toBeInTheDocument();
-  expect(within(table).getByRole('columnheader', { name: '2029' })).toBeInTheDocument();
-  expect(within(table).getAllByText('—')).toHaveLength(10);
+  const table = () => screen.getByRole('table');
+  expect(within(table()).getByRole('columnheader', { name: '2026' })).toBeInTheDocument();
+  expect(within(table()).getByRole('columnheader', { name: '2029' })).toBeInTheDocument();
+  expect(within(table()).getAllByText('—')).toHaveLength(10);
+  goToUsage();
   fireEvent.change(screen.getByRole('combobox', { name: 'Selecione o Estado' }), { target: { value: 'SP' } });
+  goToResult();
   expect(screen.queryByText(/TCO parcial — IPVA indisponível/)).not.toBeInTheDocument();
   expect(screen.getByText('TCO — projeção condicional')).toBeInTheDocument();
-  expect(within(table).queryByText('—')).not.toBeInTheDocument();
-  for (const rate of ['0%', '1%*', '2%*', '3%*']) expect(within(table).getByText(rate)).toBeInTheDocument();
-  expect(within(table).getByText('1%*').closest('td')).toHaveTextContent('2.046');
-  expect(within(table).getByText('2%*').closest('td')).toHaveTextContent('3.663');
-  expect(within(table).getByText('3%*').closest('td')).toHaveTextContent('4.850');
+  expect(within(table()).queryByText('—')).not.toBeInTheDocument();
+  for (const rate of ['0%', '1%*', '2%*', '3%*']) expect(within(table()).getByText(rate)).toBeInTheDocument();
+  expect(within(table()).getByText('1%*').closest('td')).toHaveTextContent('2.046');
+  expect(within(table()).getByText('2%*').closest('td')).toHaveTextContent('3.663');
+  expect(within(table()).getByText('3%*').closest('td')).toHaveTextContent('4.850');
+  goToUsage();
   fireEvent.click(screen.getByRole('checkbox', { name: 'Projetar continuidade do benefício de IPVA' }));
+  goToResult();
   expect(screen.getByText(/TCO parcial — IPVA indisponível/)).toBeInTheDocument();
-  expect(within(table).getAllByText('—')).toHaveLength(8);
+  expect(within(table()).getAllByText('—')).toHaveLength(8);
   fireEvent.click(screen.getByRole('button', { name: 'Economia Mensal/Anual' }));
   expect(screen.queryAllByText(/IPVA/)).toHaveLength(0);
   expect(screen.queryByText(/Elegibilidade não determinada/)).not.toBeInTheDocument();
@@ -36,6 +52,7 @@ it('recomputes the selected UF and labels partial TCO without zero IPVA', () => 
 
 it('recomputes projections when switching between an eligible, pending and gasoline model', () => {
   render(<SavingsSimulatorModal onClose={vi.fn()} initialCars={[car]} />);
+  goToResult();
   fireEvent.click(screen.getByRole('button', { name: 'Custo Total 4 Anos' }));
   const picker = screen.getAllByRole('combobox').find(select => (select as HTMLSelectElement).value === car.model)!;
   fireEvent.change(picker, { target: { value: 'Song Pro GL' } });
@@ -58,8 +75,13 @@ it.each([['MG', 10, true], ['SP', 0, true], ['SP', 8, false]] as const)('exports
   const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
   try {
     render(<SavingsSimulatorModal onClose={vi.fn()} initialCars={[car]} />);
+    goToResult();
     fireEvent.click(screen.getByRole('button', { name: 'Custo Total 4 Anos' }));
-    if (!project) fireEvent.click(screen.getByRole('checkbox', { name: 'Projetar continuidade do benefício de IPVA' }));
+    if (!project) {
+      goToUsage();
+      fireEvent.click(screen.getByRole('checkbox', { name: 'Projetar continuidade do benefício de IPVA' }));
+      goToResult();
+    }
     fireEvent.click(screen.getByRole('button', { name: /Exportar/ }));
     const texts = fillText.mock.calls.map(args => String(args[0]));
     expect(texts.filter(text => text === '—')).toHaveLength(dashes);
