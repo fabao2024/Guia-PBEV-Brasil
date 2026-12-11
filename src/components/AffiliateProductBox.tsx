@@ -48,7 +48,8 @@ export const FE_YR_EE_IDS = ['vedo-portatil-35kw', 'generico-portatil-7kw', 'ved
  * brand+model). O catálogo não tem campo v2l — a lista é curada em duas
  * fontes: 31 modelos confirmados no campo `features` do catálogo e o
  * restante verificado em fontes externas em 09/12/2026 (MG4/MGS5 com V2L
- * de série, Dolphin Mini/Dolphin com V2L, EX5, Ora 03/05, adaptador
+ * de série, Dolphin Mini/Dolphin com V2L, EX5, Ora 5 BEV45/BEV58
+ * (Ora 03 NÃO tem V2L — correção de Fabio em 11/12/2026), adaptador
  * oficial Leapmotor para C10/B10). Na dúvida, o modelo fica FORA — o box
  * nunca recomenda V2L para um carro sem suporte confirmado.
  */
@@ -86,7 +87,8 @@ export const V2L_SUPPORTED_MODELS = new Set<string>([
   'dfm-box-urban',
   'dfm-vigo-urban-plus',
   // Verificado em fontes externas (09/12/2026): BYD e-Platform 3.0, V2L de
-  // série na linha MG, Geely EX5, GWM Ora e adaptador oficial Leapmotor.
+  // série na linha MG, Geely EX5, GWM Ora 5 BEV45/BEV58 (Ora 03 fora:
+  // sem V2L — correção de Fabio em 11/12/2026) e adaptador Leapmotor.
   'byd-dolphin-mini-gs',
   'byd-dolphin-mini-gl',
   'byd-dolphin-gs',
@@ -109,9 +111,9 @@ export const V2L_SUPPORTED_MODELS = new Set<string>([
   'mg-motor-im6-performance-signature',
   'geely-ex5-max',
   'geely-ex5-pro',
-  'gwm-ora-03-skin-bev48',
-  'gwm-ora-03-skin-bev58',
-  'gwm-ora-03-gt-bev63',
+  'gwm-ora-5-bev45',
+  // Ora 5 BEV58: slug canônico 'gwm-ora-5' preservado em toSlug
+  // (src/utils/slug.ts) — não é desencontro com o catálogo.
   'gwm-ora-5',
   'leapmotor-c10-bev',
   'leapmotor-c10-reev',
