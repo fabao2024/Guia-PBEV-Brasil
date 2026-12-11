@@ -4,11 +4,37 @@
 @theme {
   --font-sans: "Sora", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-display: "Chakra Petch", "Sora", ui-sans-serif, sans-serif;
+
+  /* Design tokens — Fase 1 do redesign (home + header).
+     Ciano é a cor primária; verde fica reservado a WhatsApp/sucesso;
+     laranja/vermelho/amarelo são apenas status (pré-lançamento, fora de
+     linha, novidade). Texto secundário com contraste reforçado sobre o
+     fundo escuro (muted ≈ 10:1, faint ≈ 7:1). */
+  --color-pbev-bg: #05080d;
+  --color-pbev-panel: #0b1119;
+  --color-pbev-panel-2: #0a0b12;
+  --color-pbev-border: rgba(255, 255, 255, 0.1);
+  --color-pbev-text: #f4f8fb;
+  --color-pbev-muted: #aebccb;
+  --color-pbev-faint: #8fa1b3;
+  --color-pbev-cyan: #00b4ff;
+  --color-pbev-cyan-strong: #33c9ff;
+  --color-pbev-cyan-soft: #72d7ff;
+  --color-pbev-green: #2ee66b;
+  --color-pbev-orange: #ff8c52;
+  --color-pbev-red: #ef4444;
+  --color-pbev-yellow: #f5c518;
+
+  --radius-pbev-sm: 0.75rem;
+  --radius-pbev: 1rem;
+  --radius-pbev-lg: 1.25rem;
 }
 
 @layer base {
   body {
-    @apply font-sans text-white bg-black antialiased;
+    @apply font-sans antialiased;
+    background-color: var(--color-pbev-bg);
+    color: var(--color-pbev-text);
   }
 
   /* Visible keyboard-focus ring in brand color */
@@ -17,6 +43,26 @@
     outline-offset: 2px;
     border-radius: 6px;
   }
+}
+
+/* Rótulo editorial (eyebrow) — substitui os micro-rótulos de 9–11px de
+   baixo contraste: 12px, peso 700, tracking largo, cor com contraste AA. */
+.label-eyebrow {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-pbev-cyan);
+}
+
+.label-muted {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-pbev-faint);
 }
 
 /* Blueprint grid texture — subtle EV-cockpit backdrop */

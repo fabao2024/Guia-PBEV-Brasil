@@ -28,7 +28,7 @@ const SavingsSimulatorModal = lazy(() => import('./components/SavingsSimulatorMo
 const ChargingMapModal = lazy(() => import('./components/ChargingMapModal').then(m => ({ default: m.ChargingMapModal })));
 const RoutePlannerModal = lazy(() => import('./components/RoutePlannerModal').then(m => ({ default: m.RoutePlannerModal })));
 import { isLeadCapturePath, LEAD_CAPTURE_ENABLED } from './config/leadCapture';
-import { Zap, Printer, Search, SlidersHorizontal, X, Heart, BarChart2, Lightbulb, XCircle, MapPin, Route as RouteIcon, ArrowDownUp, PlugZap } from 'lucide-react';
+import { Zap, Printer, Search, SlidersHorizontal, X, Heart, BarChart2, Lightbulb, XCircle, MapPin, Route as RouteIcon, ArrowDownUp, PlugZap, Handshake } from 'lucide-react';
 import { useCarFilter } from './hooks/useCarFilter';
 import { useFavorites } from './hooks/useFavorites';
 import { useCompare } from './hooks/useCompare';
@@ -225,6 +225,30 @@ export default function App() {
     clearSearch();
   };
 
+  // Redesign Fase 1 — hero/editorial home helpers
+  const catalogRef = useRef<HTMLElement | null>(null);
+  const scrollToCatalog = () => {
+    catalogRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  const handleNavCompare = () => {
+    if (compareList.length > 0) {
+      setIsCompareModalOpen(true);
+      track('Comparison Start', { models: compareList.map(c => c.model).join(','), count: compareList.length });
+    } else {
+      scrollToCatalog();
+      showToast(t('header.compareHint'));
+    }
+  };
+  const setPowertrainChip = (pt: 'BEV' | 'PHEV' | 'HEV' | null) => {
+    setFilters(prev => ({ ...prev, powertrains: pt ? [pt] : [...ALL_POWERTRAINS] }));
+    if (pt) track('Filter Applied', { filter_type: 'powertrain', value: pt, source: 'hero_chip' });
+  };
+  const heroStats = [
+    { value: CATALOG_ENTRIES.length, label: t('home.statsVehicles') },
+    { value: allBrands.length, label: t('home.statsBrands') },
+    { value: ANNOUNCED_CARS.length, label: t('home.statsAnnounced') },
+  ];
+
   // True when any filter (besides defaults) is active
   const hasActiveFilters =
     filters.brands.length > 0 ||
@@ -275,77 +299,104 @@ export default function App() {
         <div className="max-w-[1600px] mx-auto w-full flex flex-wrap items-center justify-between gap-3">
 
           {/* Logo */}
-          <div className="flex items-center gap-2 md:gap-4 min-w-0">
-            <div className="bg-[#1a1a1a] border border-[#00b4ff]/30 text-[#00b4ff] p-2 md:p-3 rounded-xl shadow-[0_0_15px_rgba(0,180,255,0.2)] flex-shrink-0">
-              <Zap className="w-5 h-5 md:w-6 md:h-6 fill-current animate-pulse opacity-90" />
+          <div className="flex items-center gap-2 md:gap-3 min-w-0">
+            <div className="bg-pbev-panel border border-pbev-cyan/30 text-pbev-cyan p-2 md:p-2.5 rounded-pbev-sm shadow-[0_0_15px_rgba(0,180,255,0.2)] flex-shrink-0">
+              <Zap className="w-5 h-5 md:w-6 md:h-6 fill-current" aria-hidden="true" />
             </div>
             <div>
-              <h1 className="font-display text-base md:text-2xl font-bold text-white tracking-tight leading-tight whitespace-nowrap">Guia PBEV <span className="block sm:inline text-[#00b4ff]">{t('header.titleSuffix')}</span></h1>
-              <p className="hidden md:block text-[11px] text-[#a0a0a0] font-semibold uppercase tracking-[0.2em] mt-1">{t('header.subtitle')}</p>
+              <p className="font-display text-base md:text-2xl font-bold text-white tracking-tight leading-tight whitespace-nowrap">Guia PBEV <span className="text-pbev-cyan">{t('header.titleSuffix')}</span></p>
+              <p className="hidden md:block label-muted mt-1">{t('header.subtitle')}</p>
             </div>
           </div>
+
+          {/* Navegação principal (desktop) */}
+          <nav aria-label={t('header.mainNav')} className="hidden lg:flex items-center gap-1 text-sm font-semibold">
+            <button
+              onClick={scrollToCatalog}
+              className="px-3 py-2 rounded-lg text-white hover:text-pbev-cyan hover:bg-pbev-cyan/10 transition-colors"
+              aria-current="page"
+            >
+              {t('header.catalog')}
+            </button>
+            <button
+              onClick={handleNavCompare}
+              className="px-3 py-2 rounded-lg text-pbev-muted hover:text-pbev-cyan hover:bg-pbev-cyan/10 transition-colors"
+            >
+              {t('header.compare')}
+              {compareList.length > 0 && (
+                <span className="ml-1.5 bg-pbev-cyan text-black text-[10px] font-black px-1.5 py-0.5 rounded-full">{compareList.length}</span>
+              )}
+            </button>
+            <a
+              href="/acessorios"
+              className="px-3 py-2 rounded-lg text-pbev-muted hover:text-pbev-cyan hover:bg-pbev-cyan/10 transition-colors"
+              title="Acessórios para carro elétrico — carregadores, cabos e V2L"
+            >
+              {t('header.accessories')}
+            </a>
+            <a
+              href="/parceiros/"
+              className="px-3 py-2 rounded-lg text-pbev-muted hover:text-pbev-cyan hover:bg-pbev-cyan/10 transition-colors"
+              title="Programa de parceiros do Guia PBEV"
+            >
+              {t('header.partnersNav')}
+            </a>
+            <a
+              href="/metodologia"
+              className="px-3 py-2 rounded-lg text-pbev-muted hover:text-pbev-cyan hover:bg-pbev-cyan/10 transition-colors"
+              title="Metodologia de cálculo do Guia PBEV"
+            >
+              {t('header.methodology')}
+            </a>
+          </nav>
 
           {/* Actions */}
           <div className="flex items-center gap-2 md:gap-3 flex-shrink-0">
 
             {/* Secondary tools — grouped icon rail (desktop only) */}
-            <div className="hidden md:flex items-center bg-white/5 border border-white/10 rounded-xl p-1 gap-0.5">
+            <div className="hidden md:flex items-center bg-white/5 border border-pbev-border rounded-xl p-1 gap-0.5">
               <button
                 onClick={() => setIsChargingMapOpen(true)}
-                className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-white/60 hover:text-[#00b4ff] hover:bg-[#00b4ff]/10 transition-all text-xs font-bold"
+                className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-pbev-muted hover:text-pbev-cyan hover:bg-pbev-cyan/10 transition-all text-xs font-bold"
                 title={t('chargingMap.title')}
+                aria-label={t('chargingMap.title')}
               >
-                <MapPin className="w-4 h-4" />
-                <span className="hidden xl:inline">{t('chargingMap.mapBtn')}</span>
+                <MapPin className="w-4 h-4" aria-hidden="true" />
+                <span className="hidden 2xl:inline">{t('chargingMap.mapBtn')}</span>
               </button>
-              <div className="w-px h-5 bg-white/10" />
+              <div className="w-px h-5 bg-white/10" aria-hidden="true" />
               <button
                 onClick={() => setIsRoutePlannerOpen(true)}
-                className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-white/60 hover:text-[#00b4ff] hover:bg-[#00b4ff]/10 transition-all text-xs font-bold"
-                title="Planejar rota EV"
+                className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-pbev-muted hover:text-pbev-cyan hover:bg-pbev-cyan/10 transition-all text-xs font-bold"
+                title={t('header.routeEvTitle')}
+                aria-label={t('header.routeEvTitle')}
               >
-                <RouteIcon className="w-4 h-4" />
-                <span className="hidden xl:inline">Rota EV</span>
+                <RouteIcon className="w-4 h-4" aria-hidden="true" />
+                <span className="hidden 2xl:inline">{t('header.routeEv')}</span>
               </button>
-              <div className="w-px h-5 bg-white/10" />
-              <a
-                href="/parceiros/"
-                className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-[#37f29b]/80 hover:text-[#37f29b] hover:bg-[#37f29b]/10 transition-all text-xs font-bold"
-                title="Programa de parceiros do Guia PBEV"
-              >
-                <span aria-hidden="true">🤝</span>
-                <span className="hidden xl:inline">Parceiros</span>
-              </a>
-              <div className="w-px h-5 bg-white/10" />
-              <a
-                href="/acessorios"
-                className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-white/60 hover:text-[#00e5a0] hover:bg-[#00e5a0]/10 transition-all text-xs font-bold"
-                title="Acessórios para carro elétrico — carregadores, cabos e V2L"
-              >
-                <span aria-hidden="true">🔌</span>
-                <span className="hidden md:inline">Acessórios</span>
-              </a>
-              <div className="w-px h-5 bg-white/10" />
+              <div className="w-px h-5 bg-white/10" aria-hidden="true" />
               <a
                 href="https://instagram.com/guiapbevbrasil"
                 target="_blank"
                 rel="noopener noreferrer"
-                title="@guiapbevbrasil no Instagram"
-                className="flex items-center px-3 py-2 rounded-lg text-white/60 hover:text-[#E1306C] hover:bg-[#E1306C]/10 transition-all"
+                title={t('header.instagram')}
+                aria-label={t('header.instagram')}
+                className="flex items-center px-3 py-2 rounded-lg text-pbev-muted hover:text-[#E1306C] hover:bg-[#E1306C]/10 transition-all"
               >
-                <svg className="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <svg className="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
                   <circle cx="12" cy="12" r="4"/>
                   <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/>
                 </svg>
               </a>
-              <div className="w-px h-5 bg-white/10" />
+              <div className="w-px h-5 bg-white/10" aria-hidden="true" />
               <button
                 onClick={() => window.print()}
-                className="flex items-center px-3 py-2 rounded-lg text-white/60 hover:text-white hover:bg-white/10 transition-all"
+                className="flex items-center px-3 py-2 rounded-lg text-pbev-muted hover:text-white hover:bg-white/10 transition-all"
                 title={t('header.print')}
+                aria-label={t('header.print')}
               >
-                <Printer className="w-4 h-4" />
+                <Printer className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
 
@@ -358,7 +409,7 @@ export default function App() {
               aria-pressed={showFavoritesOnly}
             >
               <Heart className={`w-4 h-4 md:w-5 md:h-5 ${showFavoritesOnly ? 'fill-current' : ''}`} />
-              <span className="text-sm font-bold hidden lg:inline">{t('header.favorites')}</span>
+              <span className="text-sm font-bold hidden 2xl:inline">{t('header.favorites')}</span>
               {favorites.length > 0 && (
                 <span className="bg-[#00b4ff] text-black text-[10px] font-black px-1.5 py-0.5 rounded-full">{favorites.length}</span>
               )}
@@ -372,14 +423,14 @@ export default function App() {
             {/* Simulator — desktop only (mobile has it in the sticky bar below) */}
             <button
               onClick={() => setIsSimulatorModalOpen(true)}
-              className="hidden md:flex items-center gap-2 px-4 py-2.5 bg-[#00b4ff] hover:bg-[#33c9ff] hover:-translate-y-0.5 text-black rounded-xl font-black transition-all shadow-[0_0_20px_rgba(0,180,255,0.3)] uppercase tracking-widest text-xs"
+              className="hidden md:flex items-center gap-2 px-4 py-2.5 bg-pbev-cyan hover:bg-pbev-cyan-strong hover:-translate-y-0.5 text-black rounded-xl font-black transition-all shadow-[0_0_20px_rgba(0,180,255,0.3)] text-sm"
             >
-              <BarChart2 className="w-4 h-4" />
-              {t('simulator.headerBtn', 'Simulador')}
+              <BarChart2 className="w-4 h-4" aria-hidden="true" />
+              {t('header.simulatorTco')}
             </button>
 
             {/* Suggest EV — secondary mobile actions live in the compact menu */}
-            <MobileHeaderMenu onSuggestChat={() => setTriggerSuggestChat(true)} />
+            <MobileHeaderMenu onSuggestChat={() => setTriggerSuggestChat(true)} onCompare={handleNavCompare} />
             <div className="relative hidden md:block">
               <button
                 onClick={() => setShowSuggestMenu(prev => !prev)}
@@ -387,7 +438,7 @@ export default function App() {
                 title={t('addVehicle.headerBtn')}
               >
                 <Lightbulb className="w-4 h-4 md:w-5 md:h-5" />
-                <span className="hidden xl:inline uppercase text-sm tracking-wide">{t('addVehicle.headerBtn')}</span>
+                <span className="hidden 2xl:inline uppercase text-sm tracking-wide">{t('addVehicle.headerBtn')}</span>
               </button>
 
               {showSuggestMenu && (
@@ -468,7 +519,7 @@ export default function App() {
             </button>
             <a
               href="/acessorios"
-              className="col-span-2 sm:col-span-1 min-w-0 min-h-11 bg-[#00e5a0]/10 border border-[#00e5a0]/30 text-[#00e5a0] font-black py-3 px-3 rounded-xl shadow-lg flex items-center justify-center gap-1.5 hover:bg-[#00e5a0]/20 active:scale-95 transition-all whitespace-nowrap"
+              className="col-span-2 sm:col-span-1 min-w-0 min-h-11 bg-pbev-cyan/10 border border-pbev-cyan/30 text-pbev-cyan font-black py-3 px-3 rounded-xl shadow-lg flex items-center justify-center gap-1.5 hover:bg-pbev-cyan/20 active:scale-95 transition-all whitespace-nowrap"
               title="Acessórios para carro elétrico — carregadores, cabos e V2L"
             >
               <PlugZap className="w-4 h-4" />
@@ -476,148 +527,118 @@ export default function App() {
             </a>
           </div>
 
-          {/* Dashboard stats strip + partners CTA */}
-          <div className="grid grid-cols-3 gap-2 sm:gap-3 mb-4 mt-1">
-            {[
-              { value: resultCount, total: CATALOG_ENTRIES.length, label: t('header.vehiclesInDb'), accent: true },
-              { value: new Set([...filteredCars, ...announcedCars].map(c => c.brand)).size, total: allBrands.length, label: t('sidebar.brands'), accent: false },
-            ].map((stat, i) => (
-              <div
-                key={i}
-                className="rounded-xl border border-white/8 bg-[#0a0b12]/70 backdrop-blur-sm px-3 sm:px-4 py-2.5 sm:py-3 relative overflow-hidden"
-              >
-                <div className={`absolute top-0 left-0 h-[2px] w-8 ${stat.accent ? 'bg-[#00b4ff]' : 'bg-white/20'}`} />
-                <div className="font-display text-lg sm:text-2xl font-bold leading-none text-white">
-                  {stat.value.toLocaleString('pt-BR')}
-                  {stat.total !== undefined && stat.value !== stat.total && (
-                    <span className="text-[11px] sm:text-sm font-medium text-white/30">/{stat.total}</span>
+          {/* HERO editorial — proposta de valor, busca, chips e estatísticas reais */}
+          <section aria-labelledby="home-headline" className="relative mb-8 mt-2 md:mt-6">
+            <div className="absolute -top-10 left-0 w-[560px] max-w-full h-[260px] bg-pbev-cyan/10 rounded-full blur-[120px] pointer-events-none" aria-hidden="true" />
+            <div className="relative">
+              <p className="label-eyebrow">{t('home.eyebrow')}</p>
+              <h1 id="home-headline" className="font-display text-4xl md:text-6xl font-bold leading-[1.05] tracking-tight text-white mt-3 max-w-3xl">
+                {t('home.headline')}
+              </h1>
+              <p className="text-pbev-muted text-base md:text-lg leading-relaxed mt-4 max-w-2xl">
+                {t('home.subheadline')}
+              </p>
+
+              {/* Search — ligada ao estado de busca existente */}
+              <div className="mt-6 max-w-2xl relative">
+                <div className="relative flex items-center">
+                  <Search className={`absolute left-5 w-5 h-5 transition-colors pointer-events-none ${query.length > 0 ? 'text-pbev-cyan' : 'text-pbev-faint'}`} aria-hidden="true" />
+                  <input
+                    type="search"
+                    autoComplete="off"
+                    value={query}
+                    onChange={e => setQuery(e.target.value)}
+                    placeholder={t('search.placeholder')}
+                    aria-label={t('search.placeholder')}
+                    className="w-full bg-pbev-panel/90 backdrop-blur-xl border border-pbev-border rounded-full pl-12 pr-12 py-3.5 text-white placeholder-pbev-faint text-base focus:outline-none focus:border-pbev-cyan/60 focus:ring-2 focus:ring-pbev-cyan/30 transition-all"
+                  />
+                  {query.length > 0 && (
+                    <button
+                      onClick={clearSearch}
+                      className="absolute right-4 text-pbev-faint hover:text-white transition-colors"
+                      title={t('search.clearSearch')}
+                      aria-label={t('search.clearSearch')}
+                    >
+                      <X className="w-5 h-5" aria-hidden="true" />
+                    </button>
                   )}
                 </div>
-                <div className="text-[9px] sm:text-[10px] uppercase tracking-[0.18em] text-white/35 font-semibold mt-1 truncate">{stat.label}</div>
+                {isSearching && (
+                  <p className="text-sm text-pbev-muted mt-2 ml-2">
+                    {resultCount > 0
+                      ? t('search.resultsFor', { count: resultCount, query: query.trim() })
+                      : t('search.noResults', { query: query.trim() })}
+                  </p>
+                )}
               </div>
-            ))}
-            <a
-              href="/parceiros/"
-              title="Programa de parceiros do Guia PBEV"
-              className="rounded-xl border border-[#37f29b]/30 bg-[#37f29b]/8 hover:bg-[#37f29b]/15 hover:border-[#37f29b]/50 backdrop-blur-sm px-3 sm:px-4 py-2.5 sm:py-3 relative overflow-hidden flex flex-col justify-center transition-all group"
-            >
-              <div className="absolute top-0 left-0 h-[2px] w-8 bg-[#37f29b]" />
-              <div className="font-display text-sm sm:text-lg font-bold leading-none text-[#37f29b] flex items-center gap-1.5">
-                <span aria-hidden="true">🤝</span>
-                <span>Parceiros</span>
+
+              {/* Chips de propulsão — ligados aos filtros existentes */}
+              <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label={t('home.chipsLabel')}>
+                {([
+                  { pt: null, label: t('home.chipsAll') },
+                  { pt: 'BEV' as const, label: t('home.chipBev') },
+                  { pt: 'PHEV' as const, label: t('home.chipPhev') },
+                  { pt: 'HEV' as const, label: t('home.chipHev') },
+                ]).map(chip => {
+                  const active = chip.pt === null
+                    ? filters.powertrains.length === ALL_POWERTRAINS.length
+                    : filters.powertrains.length === 1 && filters.powertrains.includes(chip.pt);
+                  return (
+                    <button
+                      key={chip.label}
+                      onClick={() => setPowertrainChip(chip.pt)}
+                      aria-pressed={active}
+                      className={`min-h-11 px-4 py-2 rounded-full text-sm font-semibold border transition-all ${active
+                        ? 'bg-pbev-cyan text-black border-pbev-cyan shadow-[0_0_18px_rgba(0,180,255,0.35)]'
+                        : 'bg-white/5 text-pbev-muted border-pbev-border hover:text-white hover:border-pbev-cyan/50'}`}
+                    >
+                      {chip.label}
+                    </button>
+                  );
+                })}
               </div>
-              <div className="text-[9px] sm:text-[10px] uppercase tracking-[0.18em] text-[#37f29b]/50 font-semibold mt-1 truncate group-hover:text-[#37f29b]/80 transition-colors">Seja um parceiro</div>
-            </a>
-          </div>
 
-          {/* Accessories CTA — catálogo de afiliados */}
-          <a
-            href="/acessorios"
-            className="mb-4 flex items-center gap-3 rounded-xl border border-[#00e5a0]/30 bg-[#00e5a0]/8 hover:bg-[#00e5a0]/15 hover:border-[#00e5a0]/50 backdrop-blur-sm px-4 py-3 transition-all group no-underline"
-            title="Acessórios para carro elétrico — carregadores, cabos e V2L"
-          >
-            <span className="shrink-0 flex items-center justify-center w-10 h-10 rounded-xl bg-[#00e5a0]/15 text-[#00e5a0]">
-              <PlugZap className="w-5 h-5" />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block text-sm font-bold text-white leading-snug">Acessórios para carro elétrico</span>
-              <span className="block text-xs text-white/50 leading-snug mt-0.5">Carregadores, cabos, V2L e kit porta-malas — curadoria do Guia PBEV</span>
-            </span>
-            <span className="shrink-0 text-xs font-black uppercase tracking-wide text-[#00e5a0] group-hover:translate-x-0.5 transition-transform">Ver →</span>
-          </a>
+              {/* Estatísticas reais computadas dos dados */}
+              <div className="mt-8 flex flex-wrap gap-x-10 gap-y-4">
+                {heroStats.map(stat => (
+                  <div key={stat.label}>
+                    <p className="font-display text-3xl md:text-4xl font-bold leading-none text-white">
+                      {stat.value.toLocaleString('pt-BR')}
+                    </p>
+                    <p className="label-muted mt-1.5">{stat.label}</p>
+                  </div>
+                ))}
+              </div>
 
-          <DataEvidence />
-
-          {/* Search Bar */}
-          <div className="mb-4 relative">
-            <div className="relative flex items-center">
-              <Search className={`absolute left-4 w-4 h-4 transition-colors pointer-events-none ${query.length > 0 ? 'text-[#00b4ff]' : 'text-[#888]'}`} />
-              <input
-                type="search"
-                autoComplete="off"
-                value={query}
-                onChange={e => setQuery(e.target.value)}
-                placeholder={t('search.placeholder')}
-                className="w-full bg-[#0a0b12]/80 backdrop-blur-xl border border-white/10 rounded-xl pl-11 pr-10 py-3 text-white placeholder-[#888] text-sm focus:outline-none focus:border-[#00b4ff]/50 focus:ring-1 focus:ring-[#00b4ff]/30 transition-all"
-              />
-              {query.length > 0 && (
-                <button
-                  onClick={clearSearch}
-                  className="absolute right-3 text-[#666] hover:text-white transition-colors"
-                  title={t('search.clearSearch')}
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              )}
+              <div className="mt-6 max-w-3xl">
+                <DataEvidence compact />
+              </div>
             </div>
-            {isSearching && (
-              <p className="text-xs text-[#a0a0a0] mt-1.5 ml-1">
-                {resultCount > 0
-                  ? t('search.resultsFor', { count: resultCount, query: query.trim() })
-                  : t('search.noResults', { query: query.trim() })}
-              </p>
-            )}
-          </div>
-
-          <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center gap-2 text-xs text-white/45">
-              <ArrowDownUp className="h-3.5 w-3.5 text-[#00b4ff]" aria-hidden="true" />
-              <label htmlFor="catalog-rank" className="font-semibold">Ordenar catálogo</label>
-            </div>
-            <select
-              id="catalog-rank"
-              value={rankMode}
-              onChange={event => setRankMode(event.target.value as RankMode)}
-              className="w-full sm:w-auto rounded-xl border border-white/10 bg-[#0a0b12]/80 px-3 py-2 text-sm font-semibold text-white/75 focus:border-[#00b4ff]/50 focus:outline-none"
-            >
-              <option value="catalog">Ordem do catálogo</option>
-              <option value="price-asc">Menor preço</option>
-              <option value="range-desc">Maior autonomia</option>
-              <option value="efficiency-asc">Menor consumo PBE</option>
-              <option value="power-desc">Maior potência</option>
-            </select>
-          </div>
-
-          <section className="mb-4 rounded-2xl border border-[#37f29b]/20 bg-gradient-to-r from-[#071f18] via-[#0a0b12] to-[#003a2b] p-4 md:p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-3 flex-wrap">
-            <div>
-              <p className="text-xs font-black uppercase tracking-[0.24em] text-[#37f29b] mb-1">Atendimento humano</p>
-              <p className="text-sm text-white/70">Prefere conversar antes de preencher? Fale com a Guia PBEV pelo WhatsApp.</p>
-            </div>
-            <WhatsAppCta
-              placement={isLeadCapturePath(location.pathname) ? 'interest' : 'home'}
-              className="border border-[#37f29b]/40 bg-[#37f29b]/10 px-4 py-2.5 text-[#8affc7] hover:bg-[#37f29b]/20 whitespace-nowrap"
-            />
           </section>
 
-          {LEAD_CAPTURE_ENABLED && (
-            <section className="mb-4 rounded-2xl border border-[#00b4ff]/20 bg-gradient-to-r from-[#07111f] via-[#0a0b12] to-[#002b44] p-5 md:p-6 shadow-[0_0_35px_rgba(0,180,255,0.10)] flex flex-col md:flex-row md:items-center md:justify-between gap-4 flex-wrap">
-              <div>
-                <p className="text-xs font-black uppercase tracking-[0.24em] text-[#00b4ff] mb-2">Ecossistema para seu EV</p>
-                <h2 className="font-display text-xl md:text-2xl font-bold leading-tight text-white">Energia solar, wallbox e limpeza de placas com atendimento qualificado</h2>
-                <p className="text-sm text-white/60 mt-1">Piloto regional com revisão humana antes do encaminhamento ao parceiro.</p>
-              </div>
-              <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2">
-                <button
-                  onClick={() => openLeadModal('catalog_banner_solar', null, 'energia_solar_recarga')}
-                  className="bg-[#00b4ff] hover:bg-[#33c9ff] text-black font-black px-5 py-3 rounded-xl transition active:scale-[0.98] whitespace-nowrap shadow-[0_0_24px_rgba(0,180,255,0.25)]"
-                >
-                  Quero energia solar
-                </button>
-                <button
-                  onClick={() => openLeadModal('catalog_banner_wallbox', null, 'wallbox')}
-                  className="border border-[#00b4ff]/40 hover:bg-[#00b4ff]/10 text-[#72d7ff] font-black px-5 py-3 rounded-xl transition active:scale-[0.98] whitespace-nowrap"
-                >
-                  Quero wallbox
-                </button>
-                <button
-                  onClick={() => openLeadModal('catalog_banner_cleaning', null, 'limpeza_sistema_solar')}
-                  className="border border-emerald-400/40 hover:bg-emerald-400/10 text-emerald-300 font-black px-5 py-3 rounded-xl transition active:scale-[0.98] whitespace-nowrap"
-                >
-                  Quero limpeza de placas
-                </button>
-              </div>
-            </section>
-          )}
+          {/* Cabeçalho do catálogo + ordenação */}
+          <section ref={catalogRef} aria-labelledby="catalog-title" className="scroll-mt-4 mb-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h2 id="catalog-title" className="font-display text-2xl md:text-3xl font-bold text-white tracking-tight">{t('home.catalogTitle')}</h2>
+              <p className="text-sm text-pbev-faint mt-1">{t('home.resultsCount', { count: resultCount })}</p>
+            </div>
+            <div className="flex items-center gap-2">
+              <ArrowDownUp className="h-4 w-4 text-pbev-cyan" aria-hidden="true" />
+              <label htmlFor="catalog-rank" className="text-sm font-semibold text-pbev-muted">{t('home.sortLabel')}</label>
+              <select
+                id="catalog-rank"
+                value={rankMode}
+                onChange={event => setRankMode(event.target.value as RankMode)}
+                className="rounded-xl border border-pbev-border bg-pbev-panel px-3 py-2.5 text-sm font-semibold text-white focus:border-pbev-cyan/60 focus:outline-none"
+              >
+                <option value="catalog">Ordem do catálogo</option>
+                <option value="price-asc">Menor preço</option>
+                <option value="range-desc">Maior autonomia</option>
+                <option value="efficiency-asc">Menor consumo PBE</option>
+                <option value="power-desc">Maior potência</option>
+              </select>
+            </div>
+          </section>
 
           {/* Active Filters Bar */}
           {hasActiveFilters && (
@@ -680,16 +701,6 @@ export default function App() {
             </div>
           )}
 
-          {announcedCars.length > 0 && (
-            <section aria-labelledby="announced-catalog" className="mb-6">
-              <h2 id="announced-catalog" className="font-display text-lg font-bold text-[#ff8c52]">{t('announced.section')}</h2>
-              <p className="mb-4 mt-1 text-xs leading-relaxed text-white/60">{t('announced.sectionNote')}</p>
-              <div className="grid gap-4">
-                {announcedCars.map(car => <AnnouncedCarCard key={`${car.brand}-${car.model}`} car={car} />)}
-              </div>
-            </section>
-          )}
-
           {/* Grid — apenas modelos com preço participam do ranking e da comparação. */}
           <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-3 sm:gap-6 pb-20">
             {rankedCars.map((car, index) => (
@@ -740,6 +751,84 @@ export default function App() {
             </div>
           )}
 
+          {/* Pré-lançamentos — depois do catálogo (conteúdo preservado) */}
+          {announcedCars.length > 0 && (
+            <section aria-labelledby="announced-catalog" className="mb-6">
+              <h2 id="announced-catalog" className="font-display text-lg font-bold text-[#ff8c52]">{t('announced.section')}</h2>
+              <p className="mb-4 mt-1 text-xs leading-relaxed text-white/60">{t('announced.sectionNote')}</p>
+              <div className="grid gap-4">
+                {announcedCars.map(car => <AnnouncedCarCard key={`${car.brand}-${car.model}`} car={car} />)}
+              </div>
+            </section>
+          )}
+
+          {/* Faixa Ecossistema — consolida os banners comerciais depois da grade */}
+          <section aria-labelledby="ecosystem-title" className="mt-6 mb-10 rounded-pbev-lg border border-pbev-cyan/25 bg-gradient-to-r from-[#07111f] via-pbev-panel to-[#002b44] p-5 md:p-7 shadow-[0_0_35px_rgba(0,180,255,0.08)]">
+            <h2 id="ecosystem-title" className="font-display text-2xl md:text-3xl font-bold text-white tracking-tight">{t('home.ecosystemTitle')}</h2>
+            <p className="text-pbev-muted mt-2 max-w-2xl leading-relaxed">{t('home.ecosystemSubtitle')}</p>
+
+            {LEAD_CAPTURE_ENABLED && (
+              <>
+                <div className="mt-5 flex flex-col sm:flex-row sm:flex-wrap gap-2">
+                  <button
+                    onClick={() => openLeadModal('catalog_banner_solar', null, 'energia_solar_recarga')}
+                    className="bg-pbev-cyan hover:bg-pbev-cyan-strong text-black font-black px-5 py-3 rounded-xl transition active:scale-[0.98] whitespace-nowrap shadow-[0_0_24px_rgba(0,180,255,0.25)]"
+                  >
+                    {t('home.leadSolar')}
+                  </button>
+                  <button
+                    onClick={() => openLeadModal('catalog_banner_wallbox', null, 'wallbox')}
+                    className="border border-pbev-cyan/40 hover:bg-pbev-cyan/10 text-pbev-cyan-soft font-black px-5 py-3 rounded-xl transition active:scale-[0.98] whitespace-nowrap"
+                  >
+                    {t('home.leadWallbox')}
+                  </button>
+                  <button
+                    onClick={() => openLeadModal('catalog_banner_cleaning', null, 'limpeza_sistema_solar')}
+                    className="border border-pbev-cyan/40 hover:bg-pbev-cyan/10 text-pbev-cyan-soft font-black px-5 py-3 rounded-xl transition active:scale-[0.98] whitespace-nowrap"
+                  >
+                    {t('home.leadCleaning')}
+                  </button>
+                </div>
+                <p className="text-sm text-pbev-faint mt-3">{t('home.ecosystemNote')}</p>
+              </>
+            )}
+
+            <div className="mt-6 grid gap-3 sm:grid-cols-3">
+              <div className="rounded-pbev border border-pbev-border bg-white/[0.03] p-4 flex flex-col gap-2">
+                <p className="font-bold text-white">{t('home.humanSupport')}</p>
+                <p className="text-sm text-pbev-muted leading-relaxed flex-1">{t('home.humanSupportDesc')}</p>
+                <WhatsAppCta
+                  placement={isLeadCapturePath(location.pathname) ? 'interest' : 'home'}
+                  className="border border-pbev-green/40 bg-pbev-green/10 px-4 py-2.5 text-pbev-green hover:bg-pbev-green/20 whitespace-nowrap self-start"
+                />
+              </div>
+              <a
+                href="/acessorios"
+                className="rounded-pbev border border-pbev-border bg-white/[0.03] hover:border-pbev-cyan/50 hover:bg-pbev-cyan/5 p-4 flex flex-col gap-2 transition-all no-underline group"
+                title="Acessórios para carro elétrico — carregadores, cabos e V2L"
+              >
+                <span className="flex items-center justify-center w-10 h-10 rounded-xl bg-pbev-cyan/15 text-pbev-cyan">
+                  <PlugZap className="w-5 h-5" aria-hidden="true" />
+                </span>
+                <span className="font-bold text-white">{t('home.accessoriesTitle')}</span>
+                <span className="text-sm text-pbev-muted leading-relaxed flex-1">{t('home.accessoriesDesc')}</span>
+                <span className="text-sm font-black text-pbev-cyan group-hover:translate-x-0.5 transition-transform">Ver →</span>
+              </a>
+              <a
+                href="/parceiros/"
+                className="rounded-pbev border border-pbev-border bg-white/[0.03] hover:border-pbev-cyan/50 hover:bg-pbev-cyan/5 p-4 flex flex-col gap-2 transition-all no-underline group"
+                title="Programa de parceiros do Guia PBEV"
+              >
+                <span className="flex items-center justify-center w-10 h-10 rounded-xl bg-pbev-cyan/15 text-pbev-cyan">
+                  <Handshake className="w-5 h-5" aria-hidden="true" />
+                </span>
+                <span className="font-bold text-white">{t('header.partners')}</span>
+                <span className="text-sm text-pbev-muted leading-relaxed flex-1">{t('home.partnersDesc')}</span>
+                <span className="text-sm font-black text-pbev-cyan group-hover:translate-x-0.5 transition-transform">Ver →</span>
+              </a>
+            </div>
+          </section>
+
           <footer className="mt-auto text-center text-xs text-[#444444] border-t border-white/10 pt-8 pb-8">
             <p><strong className="text-[#666666]">{t('footer.dataSource')}</strong> {t('footer.dataDesc')}</p>
             <p className="mt-2 text-[#333333]">{t('footer.disclaimer')}</p>
@@ -776,7 +865,7 @@ export default function App() {
               <span className="text-[#222222]">·</span>
               <a
                 href="/parceiros/"
-                className="text-[#333333] hover:text-[#37f29b] transition-colors"
+                className="text-[#333333] hover:text-pbev-cyan transition-colors"
                 title="Programa de parceiros do Guia PBEV"
               >
                 Parceiros
@@ -784,7 +873,7 @@ export default function App() {
               <span className="text-[#222222]">·</span>
               <a
                 href="/acessorios"
-                className="text-[#333333] hover:text-[#00e5a0] transition-colors"
+                className="text-[#333333] hover:text-pbev-cyan transition-colors"
                 title="Acessórios para carro elétrico — carregadores, cabos e V2L"
               >
                 Acessórios

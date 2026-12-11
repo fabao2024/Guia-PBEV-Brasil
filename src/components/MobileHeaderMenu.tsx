@@ -3,7 +3,7 @@ import { Menu, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import LanguageToggle from './LanguageToggle';
 
-export default function MobileHeaderMenu({ onSuggestChat }: { onSuggestChat: () => void }) {
+export default function MobileHeaderMenu({ onSuggestChat, onCompare }: { onSuggestChat: () => void; onCompare?: () => void }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
@@ -36,8 +36,13 @@ export default function MobileHeaderMenu({ onSuggestChat }: { onSuggestChat: () 
       </button>
       {open && <nav id={panelId} aria-label={t('header.moreOptions')}
         className="absolute right-0 top-full z-50 mt-2 flex w-64 max-w-[calc(100vw-2rem)] flex-col gap-1 rounded-2xl border border-white/15 bg-[#10121b] p-2 shadow-xl">
+        <a className={item} href="/" onClick={() => setOpen(false)}>{t('header.catalog')}</a>
+        {onCompare && (
+          <button type="button" className={item} onClick={() => { setOpen(false); onCompare(); }}>{t('header.compare')}</button>
+        )}
         <a className={item} href="/parceiros/" onClick={() => setOpen(false)}>{t('header.partners')}</a>
         <a className={item} href="/acessorios" onClick={() => setOpen(false)}>{t('header.accessories', 'Acessórios')}</a>
+        <a className={item} href="/metodologia" onClick={() => setOpen(false)}>{t('header.methodology')}</a>
         <a className={item} href="https://github.com/fabao2024/Guia-PBEV-Brasil/issues/new?template=sugestao-ev.yml"
           target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>{t('header.suggestGithub')}</a>
         <button type="button" className={item} onClick={() => { setOpen(false); onSuggestChat(); }}>{t('header.suggestChat')}</button>
