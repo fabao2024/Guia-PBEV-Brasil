@@ -50,7 +50,10 @@ export const FE_YR_EE_IDS = ['vedo-portatil-35kw', 'generico-portatil-7kw', 'ved
  * restante verificado em fontes externas em 09/12/2026 (MG4/MGS5 com V2L
  * de série, Dolphin Mini/Dolphin com V2L, EX5, Ora 5 BEV45/BEV58
  * (Ora 03 NÃO tem V2L — correção de Fabio em 11/12/2026), adaptador
- * oficial Leapmotor para C10/B10). Na dúvida, o modelo fica FORA — o box
+ * oficial Leapmotor para C10/B10) e GAC Aion UT Premium/Elite, Aion Y
+ * Elite e BAIC Arcfox T1 Pro/Max (imprensa de lançamento; escopo de
+ * entrada aprovado por Fabio em 12/12/2026). Na dúvida, o modelo fica
+ * FORA — o box
  * nunca recomenda V2L para um carro sem suporte confirmado.
  */
 export const V2L_SUPPORTED_MODELS = new Set<string>([
@@ -120,6 +123,12 @@ export const V2L_SUPPORTED_MODELS = new Set<string>([
   'leapmotor-b10-bev',
   'leapmotor-b10-reev',
   'omoda-omoda-e5',
+  // Escopo de entrada (12/12/2026): V2L na imprensa de lançamento.
+  'gac-aion-ut-premium',
+  'gac-aion-ut-elite',
+  'gac-aion-y-elite',
+  'baic-arcfox-t1-pro',
+  'baic-arcfox-t1-max',
 ]);
 
 /** O modelo tem suporte a V2L confirmado (lista curada — ver acima). */
@@ -155,7 +164,12 @@ export function supportsV2L(car: Car): boolean {
  */
 export const V2L_PRODUCT_COMPATIBILITY: Record<
   string,
-  { brands: readonly string[]; modelSlugs?: readonly string[] }
+  {
+    brands: readonly string[];
+    modelSlugs?: readonly string[];
+    /** Nota exibida no box só para estes slugs (substitui a do produto). */
+    modelNotes?: Readonly<Record<string, string>>;
+  }
 > = {
   'v2l-evsplugs': { brands: ['Geely'] },
   'v2l-auxom-4kw': { brands: ['BYD'], modelSlugs: ['denza-d9-ev'] },
@@ -163,6 +177,27 @@ export const V2L_PRODUCT_COMPATIBILITY: Record<
   // (título declara GWM) só para Ora 5 BEV45/BEV58 — nível de modelo,
   // não GWM inteira (Haval H7 e Tank 400 ficam sem item).
   'v2l-gwm-ora5': { brands: [], modelSlugs: ['gwm-ora-5', 'gwm-ora-5-bev45'] },
+  // Aprovado por Fabio em 12/12/2026 após verificar o anúncio CVLITE
+  // (MLB7514967710) no Chrome logado dele e gerar o link meli.la/2A9V6mZ:
+  // só os 5 modelos do escopo de entrada, nível de modelo — nenhum outro
+  // GAC/BAIC. O T1 entrega ~218 V/50 Hz (teste em vídeo): o aviso de
+  // 50 Hz aparece só no box do T1, sem afirmar 50 Hz para os GAC.
+  'v2l-cvlite-gac-baic': {
+    brands: [],
+    modelSlugs: [
+      'gac-aion-ut-premium',
+      'gac-aion-ut-elite',
+      'gac-aion-y-elite',
+      'baic-arcfox-t1-pro',
+      'baic-arcfox-t1-max',
+    ],
+    modelNotes: {
+      'baic-arcfox-t1-pro':
+        'Usa a bateria do carro como tomada. Atenção: no Arcfox T1 a saída V2L medida é de ~218 V/50 Hz — aparelhos com motor feitos para 60 Hz podem não funcionar direito; confira antes de comprar.',
+      'baic-arcfox-t1-max':
+        'Usa a bateria do carro como tomada. Atenção: no Arcfox T1 a saída V2L medida é de ~218 V/50 Hz — aparelhos com motor feitos para 60 Hz podem não funcionar direito; confira antes de comprar.',
+    },
+  },
 };
 
 /**
@@ -179,7 +214,10 @@ export function v2lProductForCar(car: Car): ProductAffiliateLink | undefined {
       (compat.modelSlugs?.includes(slug) ?? false),
   );
   if (!entry) return undefined;
-  return PRODUCT_AFFILIATE_LINKS.find((product) => product.id === entry[0]);
+  const product = PRODUCT_AFFILIATE_LINKS.find((p) => p.id === entry[0]);
+  if (!product) return undefined;
+  const modelNote = entry[1].modelNotes?.[slug];
+  return modelNote ? { ...product, note: modelNote } : product;
 }
 
 /** Primeiro da lista de prioridade que já tem link de afiliado. */
