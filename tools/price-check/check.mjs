@@ -120,6 +120,12 @@ const SLOTS = {
       'v2l-gwm-ora5': { role: 'box-pick', note: 'Anúncio declara GWM; mapeado só para Ora 5 BEV45/BEV58 por decisão de Fabio em 11/12/2026; não é universal nem substituto das versões Geely/BYD.', },
     },
   },
+  'v2l-gac-baic': {
+    label: 'V2L GAC/BAIC de entrada (só Aion UT Premium/Elite, Aion Y Elite, Arcfox T1 Pro/Max)',
+    members: {
+      'v2l-cvlite-gac-baic': { role: 'box-pick', note: 'CVLITE aprovado por Fabio em 12/12/2026; mapeado só para os 5 modelos do escopo; não é universal nem substituto das demais versões V2L.', },
+    },
+  },
   cabo: {
     label: 'Cabos e adaptadores (só /acessorios)',
     members: {

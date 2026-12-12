@@ -53,6 +53,13 @@ const carTank400 = CAR_DB.find((car) => car.model === 'Tank 400 Hi4-T')!;
 const carDenzaD9 = CAR_DB.find((car) => car.brand === 'DENZA' && car.model === 'D9 EV')!;
 const carDenzaB5 = CAR_DB.find((car) => car.brand === 'DENZA' && car.model === 'B5 GL')!;
 const carDenzaZ9 = CAR_DB.find((car) => car.brand === 'DENZA' && car.model === 'Z9GT EV')!;
+const carAionUTPremium = CAR_DB.find((car) => car.brand === 'GAC' && car.model === 'Aion UT Premium')!;
+const carAionUTElite = CAR_DB.find((car) => car.brand === 'GAC' && car.model === 'Aion UT Elite')!;
+const carAionYElite = CAR_DB.find((car) => car.brand === 'GAC' && car.model === 'Aion Y Elite')!;
+const carAionVElite = CAR_DB.find((car) => car.brand === 'GAC' && car.model === 'Aion V Elite')!;
+const carT1Pro = CAR_DB.find((car) => car.brand === 'BAIC' && car.model === 'Arcfox T1 Pro')!;
+const carT1Max = CAR_DB.find((car) => car.brand === 'BAIC' && car.model === 'Arcfox T1 Max')!;
+const carT5 = CAR_DB.find((car) => car.brand === 'BAIC' && car.model === 'Arcfox T5')!;
 
 describe('selectProductsForCar — estratégia por propulsão + AC (revisão 09/12/2026)', () => {
   it('returns nothing for HEV (sem plugue, sem box)', () => {
@@ -175,6 +182,29 @@ describe('selectProductsForCar — estratégia por propulsão + AC (revisão 09/
     expect(v2lProductForCar(carDenzaZ9)).toBeUndefined();
   });
 
+  it('CVLITE só nos 5 do escopo de entrada (GAC Aion UT/Y Elite, BAIC T1), com aviso 50 Hz só no T1', () => {
+    // Aprovado por Fabio em 12/12/2026 após verificar o anúncio no Chrome
+    // dele e gerar o link meli.la/2A9V6mZ. Nível de modelo: nenhum outro
+    // GAC/BAIC recebe o item.
+    for (const car of [carAionUTPremium, carAionUTElite, carAionYElite, carT1Pro, carT1Max]) {
+      expect(supportsV2L(car), `${car.brand} ${car.model}`).toBe(true);
+      expect(v2lProductForCar(car)?.id, `${car.brand} ${car.model}`).toBe('v2l-cvlite-gac-baic');
+      expect(selectProductsForCar(car).map((p) => p.id)).toContain('v2l-cvlite-gac-baic');
+    }
+    // Aviso de 50 Hz só no box do T1 — nunca afirmado para os GAC.
+    expect(v2lProductForCar(carT1Pro)?.note).toContain('50 Hz');
+    expect(v2lProductForCar(carT1Max)?.note).toContain('50 Hz');
+    expect(v2lProductForCar(carAionUTPremium)?.note).not.toContain('50 Hz');
+    expect(v2lProductForCar(carAionYElite)?.note).not.toContain('50 Hz');
+    // Fora do escopo: Aion V e Arcfox T5 sem item (sem suporte confirmado
+    // na lista curada e sem compatibilidade registrada).
+    for (const car of [carAionVElite, carT5]) {
+      expect(supportsV2L(car), `${car.brand} ${car.model}`).toBe(false);
+      expect(v2lProductForCar(car), `${car.brand} ${car.model}`).toBeUndefined();
+      expect(selectProductsForCar(car).map((p) => p.id)).not.toContain('v2l-cvlite-gac-baic');
+    }
+  });
+
   it('catalog-wide: a V2L item only appears for allowlisted models with registered compatibility', () => {
     let withV2lItem = 0;
     for (const car of CAR_DB) {
@@ -194,13 +224,23 @@ describe('selectProductsForCar — estratégia por propulsão + AC (revisão 09/
         expect(['gwm-ora-5', 'gwm-ora-5-bev45'], slug).toContain(slug);
         expect(v2l.id, slug).toBe('v2l-gwm-ora5');
       }
+      // GAC/BAIC só nos 5 do escopo de entrada (decisão de Fabio em
+      // 12/12/2026), sempre o CVLITE.
+      if (car.brand === 'GAC' || car.brand === 'BAIC') {
+        expect(
+          ['gac-aion-ut-premium', 'gac-aion-ut-elite', 'gac-aion-y-elite', 'baic-arcfox-t1-pro', 'baic-arcfox-t1-max'],
+          slug,
+        ).toContain(slug);
+        expect(v2l.id, slug).toBe('v2l-cvlite-gac-baic');
+      }
     }
-    // 60 modelos com suporte (62 − 3 Ora 03 sem V2L + Ora 5 BEV45;
-    // Ora 5 BEV58 já estava como 'gwm-ora-5'); só 25 têm produto
-    // compatível registrado (5 Geely -> EVSPLUGS, 17 BYD + DENZA D9 ->
-    // Auxom, Ora 5 BEV45/BEV58 -> plugue GWM/Ora 5).
-    expect(V2L_SUPPORTED_MODELS.size).toBe(60);
-    expect(withV2lItem).toBe(25);
+    // 65 modelos com suporte (60 + 5 do escopo de entrada GAC/BAIC de
+    // 12/12/2026); 30 têm produto compatível registrado (5 Geely ->
+    // EVSPLUGS, 17 BYD + DENZA D9 -> Auxom, Ora 5 BEV45/BEV58 -> plugue
+    // GWM/Ora 5, Aion UT Premium/Elite + Aion Y Elite + Arcfox T1
+    // Pro/Max -> CVLITE).
+    expect(V2L_SUPPORTED_MODELS.size).toBe(65);
+    expect(withV2lItem).toBe(30);
   });
 
   it('every V2L allowlist slug maps to a real car in the catalog', () => {
