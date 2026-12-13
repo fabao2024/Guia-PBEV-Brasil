@@ -42,7 +42,7 @@ export const AFFILIATE_DISCLOSURE =
 export interface ProductAffiliateLink {
   id: string;                 // slug estável, ex.: 'tayniu-portatil-7kw'
   name: string;               // ex.: 'TAYNIU Carregador Portátil 7 kW'
-  category: 'carregador-portatil' | 'wallbox-fixo' | 'cabo' | 'v2l' | 'kit-porta-malas';
+  category: 'carregador-portatil' | 'wallbox-fixo' | 'cabo' | 'v2l' | 'kit-porta-malas' | 'tapetes';
   priceRef: string;           // referência 09/12/2026, ex.: 'R$ 1.536'
   priceRefDate: string;       // '09/12/2026'
   url: string;                // '' = placeholder (Amazon pendente); links ML preenchidos 09/12/2026
@@ -75,6 +75,7 @@ export const PRODUCT_AFFILIATE_LINKS: ProductAffiliateLink[] = [
   { id: 'v2l-cvlite-gac-baic', name: 'Adaptador V2L Tipo 2 CVLITE — GAC Aion UT/Y e BAIC Arcfox T1', category: 'v2l', priceRef: 'R$ 256', priceRefDate: '12/12/2026', url: 'https://meli.la/2A9V6mZ', imageUrl: '/images/affiliates/v2l-cvlite-gac-baic.jpg', note: 'Usa a bateria do carro como tomada. Compatibilidade verificada para GAC Aion UT Premium/Elite, Aion Y Elite e BAIC Arcfox T1 Pro/Max; adaptador V2L não é universal — confira a versão do seu carro antes de comprar.', fixedWallbox: false },
   { id: 'vonder-cav126', name: 'Compressor de pneu Vonder CAV126 12 V', category: 'kit-porta-malas', priceRef: 'R$ 165', priceRefDate: '09/12/2026', url: 'https://meli.la/1VapTgi', imageUrl: '/images/affiliates/vonder-cav126.jpg', note: 'Marca nacional; item de kit porta-malas.', fixedWallbox: false },
   { id: 'mini-compressor-usbc', name: 'Mini compressor USB-C recarregável 150 PSI', category: 'kit-porta-malas', priceRef: 'R$ 75', priceRefDate: '09/12/2026', url: 'https://meli.la/1ezMRUz', imageUrl: '/images/affiliates/mini-compressor-usbc.jpg', note: 'Só em lista — comissão irrisória sozinho.', fixedWallbox: false },
+  { id: 'tapete-dolphin-mini', name: 'Tapete Bandeja Premium 4 Peças — Dolphin Mini (A1)', category: 'tapetes', priceRef: 'R$ 297', priceRefDate: '13/12/2026', url: 'https://meli.la/2ogKL1s', imageUrl: '/images/affiliates/tapete-dolphin-mini.jpg', note: 'Sob medida para o Dolphin Mini (GL e GS), 4 peças tipo bandeja. +100 vendidos, nota 4,9 (38 opiniões), vendedor MercadoLíder Platinum, frete grátis Full.', fixedWallbox: false },
 ];
 
 export const BRAND_URLS: Record<string, string> = {

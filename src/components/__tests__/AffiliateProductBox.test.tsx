@@ -243,6 +243,24 @@ describe('selectProductsForCar — estratégia por propulsão + AC (revisão 09/
     expect(withV2lItem).toBe(30);
   });
 
+  it('tapete sob medida só nos Dolphin Mini GL/GS — nenhum outro modelo', () => {
+    // Piloto aprovado por Fabio em 13/12/2026: Tapete Bandeja Premium
+    // 4 Peças Dolphin Mini (A1, MLB4752548237, +100 vendidos, 4,9,
+    // MercadoLíder Platinum). Dolphin e Song Pro fora por vendas baixas.
+    const miniGS = CAR_DB.find((car) => car.model === 'Dolphin Mini GS')!;
+    for (const car of [carDolphinMiniGL, miniGS]) {
+      expect(selectProductsForCar(car).map((p) => p.id), `${car.brand} ${car.model}`).toContain('tapete-dolphin-mini');
+    }
+    // Catálogo inteiro: o tapete só aparece nos dois slugs do Dolphin Mini.
+    let withTapete = 0;
+    for (const car of CAR_DB) {
+      if (!selectProductsForCar(car).some((p) => p.id === 'tapete-dolphin-mini')) continue;
+      withTapete += 1;
+      expect(['byd-dolphin-mini-gl', 'byd-dolphin-mini-gs'], `${car.brand} ${car.model}`).toContain(toSlug(car.brand, car.model));
+    }
+    expect(withTapete).toBe(2);
+  });
+
   it('every V2L allowlist slug maps to a real car in the catalog', () => {
     for (const slug of V2L_SUPPORTED_MODELS) {
       expect(findCarBySlug(slug, CAR_DB), slug).toBeDefined();

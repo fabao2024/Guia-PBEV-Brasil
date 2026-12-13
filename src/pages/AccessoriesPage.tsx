@@ -11,6 +11,7 @@ const CATEGORY_ORDER: ProductAffiliateLink['category'][] = [
   'cabo',
   'v2l',
   'kit-porta-malas',
+  'tapetes',
 ];
 
 const CATEGORY_TITLES: Record<ProductAffiliateLink['category'], string> = {
@@ -19,6 +20,7 @@ const CATEGORY_TITLES: Record<ProductAffiliateLink['category'], string> = {
   cabo: 'accessories.catCable',
   v2l: 'accessories.catV2l',
   'kit-porta-malas': 'accessories.catKit',
+  tapetes: 'accessories.catTapetes',
 };
 
 const CATEGORY_DEFAULTS: Record<ProductAffiliateLink['category'], string> = {
@@ -27,6 +29,7 @@ const CATEGORY_DEFAULTS: Record<ProductAffiliateLink['category'], string> = {
   cabo: 'Cabos e extensores',
   v2l: 'V2L — energia do carro',
   'kit-porta-malas': 'Kit porta-malas',
+  tapetes: 'Tapetes sob medida',
 };
 
 export default function AccessoriesPage() {
