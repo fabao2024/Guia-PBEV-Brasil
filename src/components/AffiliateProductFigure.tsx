@@ -41,6 +41,8 @@ const FIGURE_BY_CATEGORY: Record<
   cabo: 'extensor',
   v2l: 'v2l-plugue',
   'kit-porta-malas': 'compressor',
+  // Tapetes têm foto real do anúncio; a figura é só fallback.
+  tapetes: 'compressor',
 };
 
 /** Figura a desenhar para o produto: por id, com fallback pela categoria. */

@@ -140,6 +140,14 @@ const SLOTS = {
       'mini-compressor-usbc': { role: 'accessories' },
     },
   },
+  // Tapete sob medida é por modelo (13/12/2026): pick só do Dolphin Mini
+  // GL/GS, sem disputa com tapete de outro carro.
+  'tapete-dolphin-mini': {
+    label: 'Tapete sob medida Dolphin Mini (só Dolphin Mini GL/GS)',
+    members: {
+      'tapete-dolphin-mini': { role: 'box-pick', note: 'Piloto aprovado por Fabio em 13/12/2026 (+100 vendidos, 4,9, MercadoLíder Platinum); Dolphin e Song Pro fora por vendas baixas.' },
+    },
+  },
 };
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

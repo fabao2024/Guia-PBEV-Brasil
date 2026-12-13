@@ -220,6 +220,26 @@ export function v2lProductForCar(car: Car): ProductAffiliateLink | undefined {
   return modelNote ? { ...product, note: modelNote } : product;
 }
 
+/**
+ * Acessórios sob medida por modelo (slug): produto desenhado para um carro
+ * específico só aparece na ficha desse carro — nunca em outro modelo, nem
+ * da mesma marca/família (piloto aprovado por Fabio em 13/12/2026: tapete
+ * bandeja só Dolphin Mini GL/GS; Dolphin e Song Pro ficaram fora por
+ * vendas baixas e não recebem item).
+ */
+export const MODEL_ACCESSORY_PRODUCTS: Readonly<Record<string, readonly string[]>> = {
+  'byd-dolphin-mini-gl': ['tapete-dolphin-mini'],
+  'byd-dolphin-mini-gs': ['tapete-dolphin-mini'],
+};
+
+/** Acessórios sob medida do modelo exato (slug), se houver. */
+export function modelAccessoriesForCar(car: Car): ProductAffiliateLink[] {
+  const ids = MODEL_ACCESSORY_PRODUCTS[toSlug(car.brand, car.model)] ?? [];
+  return ids
+    .map((id) => PRODUCT_AFFILIATE_LINKS.find((product) => product.id === id))
+    .filter((product): product is ProductAffiliateLink => Boolean(product?.url));
+}
+
 /** Primeiro da lista de prioridade que já tem link de afiliado. */
 function firstWithUrl(ids: string[]): ProductAffiliateLink | undefined {
   return ids
@@ -281,7 +301,8 @@ export function selectProductsForCar(car: Car): ProductAffiliateLink[] {
     }
   }
   const v2l = v2lProductForCar(car);
-  return [portable, wallbox, v2l].filter(
+  const modelAccessories = modelAccessoriesForCar(car);
+  return [portable, wallbox, v2l, ...modelAccessories].filter(
     (product): product is ProductAffiliateLink => product !== undefined,
   );
 }
