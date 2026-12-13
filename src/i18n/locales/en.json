@@ -809,6 +809,7 @@
     "nextStepsTitle": "Next steps",
     "nextStepsText": "See what each one costs to run for your usage and plan how to charge at home.",
     "simulatorCta": "Simulate running costs (TCO)",
+    "accessoriesForCar": "Accessories for {{car}}",
     "moreComparisons": "More comparisons with {{car}}",
     "notFoundTitle": "Comparison not found",
     "notFoundText": "One of the models in this address is not in the catalog. Pick two cars on the comparisons page or explore the popular matchups.",

@@ -465,27 +465,35 @@ interface AffiliateProductBoxProps {
   placement: AffiliatePlacement;
   /** No modal: abre o LeadCaptureModal direto (mesmo handler do botão wallbox). */
   onInstallRequest?: () => void;
+  /**
+   * Título do box. Na comparação, cada carro tem o seu box rotulado com o
+   * modelo ("Acessórios para <modelo>") para nunca misturar recomendação
+   * de um carro com o outro; na ficha, o padrão é "Para carregar em casa".
+   */
+  title?: string;
 }
 
 export default function AffiliateProductBox({
   car,
   placement,
   onInstallRequest,
+  title,
 }: AffiliateProductBoxProps) {
   const { t } = useTranslation();
   const products = selectProductsForCar(car);
   // HEV não tem plugue: o box não aparece na ficha do veículo.
   if (products.length === 0) return null;
   const vehicle = `${car.brand} ${car.model}`;
+  const boxTitle = title ?? t('details.chargingBoxTitle', 'Para carregar em casa');
 
   return (
     <section
-      aria-label={t('details.chargingBoxTitle', 'Para carregar em casa')}
+      aria-label={boxTitle}
       className="flex w-full flex-col gap-3 rounded-pbev-lg border border-pbev-cyan/25 bg-pbev-cyan/[0.04] p-4"
     >
       <h2 className="label-eyebrow m-0 flex items-center gap-2">
         <PlugZap className="h-4 w-4" aria-hidden="true" />
-        {t('details.chargingBoxTitle', 'Para carregar em casa')}
+        {boxTitle}
       </h2>
       {products.map((product) => (
         <AffiliateProductItem
