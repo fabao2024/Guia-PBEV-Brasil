@@ -809,6 +809,7 @@
     "nextStepsTitle": "Próximos passos",
     "nextStepsText": "Veja quanto cada um custa para rodar no seu uso e planeje como carregar em casa.",
     "simulatorCta": "Simular custo de uso (TCO)",
+    "accessoriesForCar": "Acessórios para {{car}}",
     "moreComparisons": "Outros comparativos com {{car}}",
     "notFoundTitle": "Comparativo não encontrado",
     "notFoundText": "Um dos modelos desse endereço não está no catálogo. Escolha dois carros na página de comparações ou explore os confrontos populares.",

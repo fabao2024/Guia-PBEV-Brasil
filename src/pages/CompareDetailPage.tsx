@@ -14,7 +14,7 @@ import { LEAD_CAPTURE_ENABLED } from '../config/leadCapture';
 import { track } from '../utils/analytics';
 import DataEvidence from '../components/DataEvidence';
 import CarPicker from '../components/CarPicker';
-import AffiliateProductBox from '../components/AffiliateProductBox';
+import AffiliateProductBox, { selectProductsForCar } from '../components/AffiliateProductBox';
 
 const SavingsSimulatorModal = lazy(() => import('../components/SavingsSimulatorModal'));
 const LeadCaptureModal = lazy(() => import('../components/LeadCaptureModal'));
@@ -377,9 +377,38 @@ export default function CompareDetailPage() {
               <Calculator className="h-4 w-4" aria-hidden="true" />
               {t('comparePage.simulatorCta')}
             </button>
-            <div className="mt-5">
-              <AffiliateProductBox car={carA} placement="compare" />
-            </div>
+            {/*
+              Acessórios compatíveis por carro (ideia aprovada por Fabio em
+              13/12/2026): cada lado mostra só o que serve para o seu
+              modelo exato — mesma seleção da ficha (propulsão+AC, V2L por
+              compatibilidade exata, acessório sob medida). Carro sem item
+              (ex.: HEV, sem plugue) fica sem box; nunca o item do outro
+              carro nem genérico. O selo de afiliado vai em cada box.
+            */}
+            {(() => {
+              const carsWithAccessories = [carA, carB].filter(
+                (car) => selectProductsForCar(car).length > 0,
+              );
+              if (carsWithAccessories.length === 0) return null;
+              return (
+                <div
+                  className={`mt-5 grid grid-cols-1 items-start gap-3 ${
+                    carsWithAccessories.length > 1 ? 'lg:grid-cols-2' : ''
+                  }`}
+                >
+                  {carsWithAccessories.map((car) => (
+                    <AffiliateProductBox
+                      key={carSlug(car)}
+                      car={car}
+                      placement="compare"
+                      title={t('comparePage.accessoriesForCar', {
+                        car: `${car.brand} ${car.model}`,
+                      })}
+                    />
+                  ))}
+                </div>
+              );
+            })()}
           </section>
 
           {/* Outros confrontos */}

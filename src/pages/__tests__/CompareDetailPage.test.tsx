@@ -1,5 +1,5 @@
 import { describe, expect, it, beforeEach } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { HelmetProvider } from 'react-helmet-async';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import CompareDetailPage from '../CompareDetailPage';
@@ -55,8 +55,67 @@ describe('CompareDetailPage (/comparar/:a-vs-:b)', () => {
     renderAt('/comparar/byd-dolphin-mini-gs-vs-renault-kwid-e-tech');
 
     expect(screen.getByRole('button', { name: /simular custo de uso/i })).toBeInTheDocument();
-    expect(screen.getByText(/links de afiliado/i)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /ver todos os acessórios/i })).toBeInTheDocument();
+    // Um box por carro, cada um com o selo de afiliado e o "ver todos".
+    expect(screen.getAllByText(/links de afiliado/i)).toHaveLength(2);
+    expect(screen.getAllByRole('link', { name: /ver todos os acessórios/i })).toHaveLength(2);
+  });
+
+  it('acessórios por carro: item sob medida só no lado do modelo exato', () => {
+    renderAt('/comparar/byd-dolphin-mini-gs-vs-renault-kwid-e-tech');
+
+    const dolphinBox = screen.getByRole('region', {
+      name: 'Acessórios para BYD Dolphin Mini GS',
+    });
+    const kwidBox = screen.getByRole('region', {
+      name: 'Acessórios para Renault Kwid E-Tech',
+    });
+
+    // Tapete sob medida e V2L versão BYD são do Dolphin Mini — nunca do Kwid.
+    expect(within(dolphinBox).getByText(/tapete bandeja premium/i)).toBeInTheDocument();
+    expect(within(dolphinBox).getByText(/cabo v2l auxom/i)).toBeInTheDocument();
+    expect(within(kwidBox).queryByText(/tapete/i)).not.toBeInTheDocument();
+    expect(within(kwidBox).queryByText(/v2l/i)).not.toBeInTheDocument();
+
+    // Selo de afiliado visível nos dois boxes.
+    for (const box of [dolphinBox, kwidBox]) {
+      expect(
+        within(box).getByText(
+          'Links de afiliado: se você comprar por este link, o Guia PBEV pode receber uma comissão, sem custo extra para você.',
+        ),
+      ).toBeInTheDocument();
+    }
+  });
+
+  it('carro com V2L mas sem produto compatível não recebe V2L de outra marca', () => {
+    // Omoda E5 tem suporte a V2L, mas não há produto compatível registrado:
+    // o box dele existe (portátil/wallbox) sem item V2L e sem o tapete do
+    // Dolphin Mini do outro lado.
+    renderAt('/comparar/omoda-omoda-e5-vs-byd-dolphin-mini-gl');
+
+    const omodaBox = screen.getByRole('region', {
+      name: 'Acessórios para Omoda Omoda E5',
+    });
+    expect(within(omodaBox).queryByText(/v2l/i)).not.toBeInTheDocument();
+    expect(within(omodaBox).queryByText(/tapete/i)).not.toBeInTheDocument();
+
+    const dolphinBox = screen.getByRole('region', {
+      name: 'Acessórios para BYD Dolphin Mini GL',
+    });
+    expect(within(dolphinBox).getByText(/tapete bandeja premium/i)).toBeInTheDocument();
+  });
+
+  it('HEV fica sem box de acessórios (sem plugue, sem recomendação)', () => {
+    renderAt('/comparar/toyota-corolla-cross-hybrid-vs-byd-dolphin-mini-gl');
+
+    expect(
+      screen.queryByRole('region', { name: /acessórios para toyota/i }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByRole('region', { name: 'Acessórios para BYD Dolphin Mini GL' }),
+    ).toBeInTheDocument();
+    // Só um box no confronto: um selo, um "ver todos".
+    expect(screen.getAllByText(/links de afiliado/i)).toHaveLength(1);
+    expect(screen.getAllByRole('link', { name: /ver todos os acessórios/i })).toHaveLength(1);
   });
 
   it('links de outros confrontos usam o formato -vs-', () => {
