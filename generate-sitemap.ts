@@ -3,6 +3,9 @@
  * Runs at build time (before vite build) to produce:
  *  - public/sitemap.xml  — all public static + vehicle routes
  *  - public/data/cars.json — full catalog as structured JSON (consumed by external systems)
+ *  - public/data/consultor-context.json — contexto do consultor de IA no
+ *    servidor (catálogo resumido + afiliados pré-computados por slug;
+ *    ver src/utils/consultorContext.ts). Versionado como cars.json.
  *
  * Usage: npx tsx generate-sitemap.ts
  */
@@ -15,6 +18,7 @@ import { ANNOUNCED_CARS } from './src/constants/announcedVehicles';
 import { CATALOG_EVIDENCE } from './src/constants/catalogEvidence';
 import { toSlug } from './src/utils/slug';
 import { comparePath, popularComparePairs } from './src/utils/comparePairs';
+import { buildConsultorContext } from './src/utils/consultorContext';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -141,6 +145,17 @@ const carsJson = {
 const jsonPath = resolve(dataDir, 'cars.json');
 writeFileSync(jsonPath, JSON.stringify(carsJson, null, 2), 'utf-8');
 console.log(`✅ cars.json gerado — ${carsJson.total} veículos → ${jsonPath}`);
+
+// ── Gera public/data/consultor-context.json ─────────────────────────────────
+// Fonte única do consultor de IA no servidor: mesmo catálogo e mesma
+// seleção de afiliados da ficha/comparação (selectProductsForCar).
+const consultorContext = buildConsultorContext();
+const consultorPath = resolve(dataDir, 'consultor-context.json');
+writeFileSync(consultorPath, JSON.stringify(consultorContext, null, 2), 'utf-8');
+console.log(
+  `✅ consultor-context.json gerado — ${consultorContext.totalCarros} veículos, ` +
+  `hash ${consultorContext.contentHash.slice(0, 12)}… → ${consultorPath}`,
+);
 
 // ── Atualiza contagem no README.md automaticamente ────────────────────────────
 
