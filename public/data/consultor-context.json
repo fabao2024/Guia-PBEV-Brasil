@@ -1,15 +1,16 @@
 {
   "schemaVersion": 1,
-  "geradoEm": "2026-12-14T13:48:03.747Z",
+  "geradoEm": "2026-12-14T16:14:47.021Z",
   "databaseUpdatedMonth": "2026-12",
-  "contentHash": "fd13c0b3fb12725312bf8465016d43228a31193f813bd4b85ed46cf46f3f0610",
+  "contentHash": "9da665901e74c2062a9aca0f5c4c4724d46df68fc1ac38117165157c0fd877a6",
   "fonte": {
     "catalogo": "PBEV/Inmetro",
     "referenciaCatalogo": "Tabela PBEV 2026_25_AGO",
     "avisoPreco": "Preço de referência do catálogo (base indicada em databaseUpdatedMonth); pode variar na concessionária.",
     "avisoAutonomia": "Autonomia PBEV/Inmetro; o uso real varia com condução, clima e carga.",
     "avisoV2l": "v2l=true é suporte confirmado na lista curada do Guia; v2l=false é ausência de confirmação, não prova de ausência do recurso.",
-    "avisoTempoRecarga": "tempoRecargaAcEstimado (0→100%) e tempoRecargaDcEstimado (10→80%) são estimativas da ficha, não tempos homologados."
+    "avisoTempoRecarga": "tempoRecargaAcEstimado (0→100%) e tempoRecargaDcEstimado (10→80%) são estimativas da ficha, não tempos homologados.",
+    "avisoFipe": "fipe só aparece nas versões com correspondência exata na Tabela FIPE (mais vendidas); campo ausente = sem dado FIPE no Guia, nunca estimar nem usar a FIPE de outra versão. retencao1Ano = ano-modelo anterior ÷ zero km na mesma referência; desvalorizacaoAnualObservada = 1 − retenção, limitada a 3–20%/ano. Sem ano-modelo anterior, retenção e taxa são omitidas. Sempre citar fonte e mês de referência (fipe.fonte/fipe.mesReferencia)."
   },
   "totalCarros": 206,
   "carros": [
@@ -92,7 +93,24 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~6h45",
       "tempoRecargaDcEstimado": "~65min",
-      "tracao": "FWD"
+      "tracao": "FWD",
+      "fipe": {
+        "codigoFipe": "095010-6",
+        "modeloFipe": "Dolphin Mini GS (Elétrico)",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2027,
+          "valorBrl": 113374
+        },
+        "valorZeroKmBrl": 120722,
+        "anoModeloAnterior": {
+          "anoModelo": 2026,
+          "valorBrl": 108823
+        },
+        "retencao1Ano": 0.9014347012143603,
+        "desvalorizacaoAnualObservada": 0.09856529878563969
+      }
     },
     {
       "slug": "byd-dolphin-mini-gl",
@@ -112,7 +130,24 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~5h15",
       "tempoRecargaDcEstimado": "~65min",
-      "tracao": "FWD"
+      "tracao": "FWD",
+      "fipe": {
+        "codigoFipe": "095022-0",
+        "modeloFipe": "Dolphin Mini GL",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2027,
+          "valorBrl": 110020
+        },
+        "valorZeroKmBrl": 115985,
+        "anoModeloAnterior": {
+          "anoModelo": 2026,
+          "valorBrl": 104528
+        },
+        "retencao1Ano": 0.9012199853429322,
+        "desvalorizacaoAnualObservada": 0.09878001465706776
+      }
     },
     {
       "slug": "gac-aion-ut-premium",
@@ -172,7 +207,18 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~6h45",
       "tempoRecargaDcEstimado": "~35min",
-      "tracao": "RWD"
+      "tracao": "RWD",
+      "fipe": {
+        "codigoFipe": "088006-0",
+        "modeloFipe": "EX2 MAX",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2026,
+          "valorBrl": 128838
+        },
+        "valorZeroKmBrl": 138777
+      }
     },
     {
       "slug": "geely-ex2-pro",
@@ -192,7 +238,18 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~6h45",
       "tempoRecargaDcEstimado": "~35min",
-      "tracao": "RWD"
+      "tracao": "RWD",
+      "fipe": {
+        "codigoFipe": "088005-1",
+        "modeloFipe": "EX2 PRO",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2026,
+          "valorBrl": 115403
+        },
+        "valorZeroKmBrl": 125323
+      }
     },
     {
       "slug": "neta-aya-luxury",
@@ -339,7 +396,24 @@
       "bateriaKwh": 1.53,
       "consumoCombustivelKmL": 15.8,
       "consumoEtanolKmL": 10.2,
-      "combustivel": "flex"
+      "combustivel": "flex",
+      "fipe": {
+        "codigoFipe": "096001-2",
+        "modeloFipe": "Haval H6 2 1.5 (Hibrido)",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2027,
+          "valorBrl": 204869
+        },
+        "valorZeroKmBrl": 225000,
+        "anoModeloAnterior": {
+          "anoModelo": 2026,
+          "valorBrl": 192543
+        },
+        "retencao1Ano": 0.8557466666666667,
+        "desvalorizacaoAnualObservada": 0.14425333333333334
+      }
     },
     {
       "slug": "gwm-haval-h6-phev19",
@@ -362,7 +436,24 @@
       "tempoRecargaDcEstimado": "~35min",
       "consumoCombustivelKmL": 14.7,
       "consumoEtanolKmL": 10,
-      "combustivel": "flex"
+      "combustivel": "flex",
+      "fipe": {
+        "codigoFipe": "096008-0",
+        "modeloFipe": "Haval H6 19 1.5 (Hibrido)",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2027,
+          "valorBrl": 230811
+        },
+        "valorZeroKmBrl": 250027,
+        "anoModeloAnterior": {
+          "anoModelo": 2026,
+          "valorBrl": 214858
+        },
+        "retencao1Ano": 0.8593391913673323,
+        "desvalorizacaoAnualObservada": 0.14066080863266772
+      }
     },
     {
       "slug": "gwm-haval-h6-phev35",
@@ -385,7 +476,24 @@
       "tempoRecargaDcEstimado": "~45min",
       "consumoCombustivelKmL": 12.5,
       "consumoEtanolKmL": 9.2,
-      "combustivel": "flex"
+      "combustivel": "flex",
+      "fipe": {
+        "codigoFipe": "096016-0",
+        "modeloFipe": "Haval H6 35 1.5 AWD",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2027,
+          "valorBrl": 269575
+        },
+        "valorZeroKmBrl": 290178,
+        "anoModeloAnterior": {
+          "anoModelo": 2026,
+          "valorBrl": 239687
+        },
+        "retencao1Ano": 0.8259999035075023,
+        "desvalorizacaoAnualObservada": 0.1740000964924977
+      }
     },
     {
       "slug": "gwm-haval-h6-gt",
@@ -540,7 +648,24 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~7h45",
       "tempoRecargaDcEstimado": "~50min",
-      "tracao": "FWD"
+      "tracao": "FWD",
+      "fipe": {
+        "codigoFipe": "095007-6",
+        "modeloFipe": "Dolphin EV GS (Elétrico)",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2027,
+          "valorBrl": 129837
+        },
+        "valorZeroKmBrl": 147634,
+        "anoModeloAnterior": {
+          "anoModelo": 2026,
+          "valorBrl": 125997
+        },
+        "retencao1Ano": 0.8534416191392227,
+        "desvalorizacaoAnualObservada": 0.14655838086077733
+      }
     },
     {
       "slug": "fiat-500e-icon",
@@ -1021,7 +1146,18 @@
       "tempoRecargaDcEstimado": "~30min",
       "tracao": "FWD",
       "consumoCombustivelKmL": 15.1,
-      "combustivel": "gasolina"
+      "combustivel": "gasolina",
+      "fipe": {
+        "codigoFipe": "303003-2",
+        "modeloFipe": "7 Elite 1.5 TB 16v Aut 5p (Híbrido)",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2027,
+          "valorBrl": 175540
+        },
+        "valorZeroKmBrl": 190517
+      }
     },
     {
       "slug": "jaecoo-jaecoo-7-luxury",
@@ -1042,7 +1178,24 @@
       "tempoRecargaDcEstimado": "~30min",
       "tracao": "FWD",
       "consumoCombustivelKmL": 15.1,
-      "combustivel": "gasolina"
+      "combustivel": "gasolina",
+      "fipe": {
+        "codigoFipe": "303001-6",
+        "modeloFipe": "7 Luxury 1.5 TB 16v Aut 5p (Híbrido)",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2027,
+          "valorBrl": 205683
+        },
+        "valorZeroKmBrl": 232692,
+        "anoModeloAnterior": {
+          "anoModelo": 2026,
+          "valorBrl": 187217
+        },
+        "retencao1Ano": 0.8045699895140357,
+        "desvalorizacaoAnualObservada": 0.1954300104859643
+      }
     },
     {
       "slug": "jaecoo-jaecoo-7-prestige",
@@ -1326,7 +1479,24 @@
       "tempoRecargaDcEstimado": "~95min",
       "tracao": "FWD",
       "consumoCombustivelKmL": 15,
-      "combustivel": "gasolina"
+      "combustivel": "gasolina",
+      "fipe": {
+        "codigoFipe": "095005-0",
+        "modeloFipe": "Song Plus 1.5 16V Aut. (Hibrido)",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2027,
+          "valorBrl": 228464
+        },
+        "valorZeroKmBrl": 249405,
+        "anoModeloAnterior": {
+          "anoModelo": 2026,
+          "valorBrl": 209028
+        },
+        "retencao1Ano": 0.8381066939315571,
+        "desvalorizacaoAnualObservada": 0.16189330606844288
+      }
     },
     {
       "slug": "byd-song-plus-premium",
@@ -1369,7 +1539,24 @@
       "tempoRecargaAcEstimado": "~2h45",
       "tracao": "FWD",
       "consumoCombustivelKmL": 17.1,
-      "combustivel": "gasolina"
+      "combustivel": "gasolina",
+      "fipe": {
+        "codigoFipe": "095012-2",
+        "modeloFipe": "King GL 1.5 16V Aut. (Hibrido)",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2027,
+          "valorBrl": 149895
+        },
+        "valorZeroKmBrl": 159010,
+        "anoModeloAnterior": {
+          "anoModelo": 2026,
+          "valorBrl": 142596
+        },
+        "retencao1Ano": 0.8967737878120873,
+        "desvalorizacaoAnualObservada": 0.10322621218791272
+      }
     },
     {
       "slug": "byd-king-gs",
@@ -1389,7 +1576,24 @@
       "tempoRecargaAcEstimado": "~3h15",
       "tracao": "FWD",
       "consumoCombustivelKmL": 16.4,
-      "combustivel": "gasolina"
+      "combustivel": "gasolina",
+      "fipe": {
+        "codigoFipe": "095011-4",
+        "modeloFipe": "King GS 1.5 16V Aut. (Hibrido)",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2027,
+          "valorBrl": 160535
+        },
+        "valorZeroKmBrl": 175951,
+        "anoModeloAnterior": {
+          "anoModelo": 2026,
+          "valorBrl": 148659
+        },
+        "retencao1Ano": 0.8448886337673557,
+        "desvalorizacaoAnualObservada": 0.15511136623264432
+      }
     },
     {
       "slug": "toyota-corolla-gli-hybrid",
@@ -1489,7 +1693,18 @@
       "tracao": "FWD",
       "consumoCombustivelKmL": 15.5,
       "consumoEtanolKmL": 11.8,
-      "combustivel": "flex"
+      "combustivel": "flex",
+      "fipe": {
+        "codigoFipe": "095023-8",
+        "modeloFipe": "Atto 2 GS 1.5 16V Aut.",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2027,
+          "valorBrl": 153201
+        },
+        "valorZeroKmBrl": 170833
+      }
     },
     {
       "slug": "byd-atto-8",
@@ -2201,7 +2416,24 @@
       "potenciaCv": 111,
       "consumoCombustivelKmL": 17.9,
       "consumoEtanolKmL": 13.2,
-      "combustivel": "flex"
+      "combustivel": "flex",
+      "fipe": {
+        "codigoFipe": "002225-0",
+        "modeloFipe": "YARIS Cross XRE 1.5 16V 5p Aut. (Híbrido)",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2027,
+          "valorBrl": 160020
+        },
+        "valorZeroKmBrl": 168682,
+        "anoModeloAnterior": {
+          "anoModelo": 2026,
+          "valorBrl": 152398
+        },
+        "retencao1Ano": 0.9034633215162258,
+        "desvalorizacaoAnualObservada": 0.09653667848377423
+      }
     },
     {
       "slug": "toyota-yaris-cross-xrx-hybrid",
@@ -8082,7 +8314,10 @@
       "Economia mensal (R$) = custo a combustão − custo elétrico; economia anual = economia mensal × 12",
       "PHEV/REEV combinado: fração elétrica α = autonomia elétrica PBEV ÷ autonomia combinada; custo = α × custo elétrico + (1 − α) × custo a combustão (km/L oficial em sustentação)",
       "HEV: só combustão (sem recarga externa)",
-      "Consumo elétrico oficial do carro: energyMJkm (Inmetro/PBEV) convertido para kWh/100km; sem dado oficial, usa a eficiência da categoria"
+      "Consumo elétrico oficial do carro: energyMJkm (Inmetro/PBEV) convertido para kWh/100km; sem dado oficial, usa a eficiência da categoria",
+      "TCO/desvalorização linear: valor no início do ano Y (1 a 4) = preço × (1 − taxa anual × (Y − 1)); residual ao fim de 4 anos = preço × (1 − taxa anual × 4). A mesma taxa alimenta seguro, base do IPVA e residual no simulador",
+      "Taxa anual do lado eletrificado: se o carro tem fipe.desvalorizacaoAnualObservada, essa é a taxa (observada na FIPE, limitada a 3–20%/ano — rotular como FIPE com fonte e mês de referência); sem esse campo, vale a premissa padrão de 9,5%/ano (premissas.desvalorizacaoAnualPadraoEletrificado — rotular como premissa padrão do Guia). Nunca aplicar a taxa FIPE de outro modelo/versão",
+      "Comparador a combustão: taxa padrão de 7,0%/ano (premissas.desvalorizacaoAnualPadraoCombustao), linear"
     ],
     "eficienciaPorCategoriaKwh100km": {
       "Urbano": 12,
@@ -8103,7 +8338,16 @@
     "premissas": {
       "fracaoUtilBateria": 0.93,
       "fatorConsumoEtanol": 1.3,
-      "nota": "Premissas do simulador/TCO do site (src/utils/hybridCost.ts e src/utils/tco.ts); cálculo personalizado fica no simulador da página inicial."
+      "desvalorizacaoAnualPadraoEletrificado": 0.095,
+      "desvalorizacaoAnualPadraoCombustao": 0.07,
+      "desvalorizacaoFipe": {
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "referencia": "dez/2026",
+        "faixaMinimaAnual": 0.03,
+        "faixaMaximaAnual": 0.2,
+        "nota": "Onde o carro tem fipe.desvalorizacaoAnualObservada, o TCO usa essa taxa observada (limitada à faixa acima) no lugar da premissa padrão de 9,5%/ano; sem o campo, vale a premissa padrão. Mesma regra do simulador (src/utils/tco.ts e src/utils/fipe.ts)."
+      },
+      "nota": "Premissas do simulador/TCO do site (src/utils/hybridCost.ts, src/utils/tco.ts e src/utils/fipe.ts); cálculo personalizado fica no simulador da página inicial."
     }
   }
 }

@@ -3,7 +3,19 @@ import { CAR_DB, AFFILIATE_DISCLOSURE } from '../../constants';
 import { ANNOUNCED_CARS } from '../../constants/announcedVehicles';
 import { CATALOG_EVIDENCE } from '../../constants/catalogEvidence';
 import { ELECTRICITY_PRICES_BY_STATE } from '../../constants/electricityPricesByState';
+import {
+  FIPE_REFERENCE_LABEL,
+  FIPE_SOURCE_LABEL,
+  FIPE_VALUES,
+} from '../../constants/fipeValues';
 import { selectProductsForCar, supportsV2L } from '../affiliateSelection';
+import {
+  FIPE_DEPR_MAX,
+  FIPE_DEPR_MIN,
+  fipeObservedAnnualDepreciation,
+  fipeRetention,
+} from '../fipe';
+import { COMB_DEPR_ANNUAL, EV_DEPR_ANNUAL } from '../tco';
 import { toSlug } from '../slug';
 import {
   buildConsultorContext,
@@ -179,6 +191,109 @@ describe('buildConsultorContext — exportação de contexto do consultor (fase 
     expect(ctx.simulador.eficienciaPorCategoriaKwh100km.SUV).toBeGreaterThan(0);
   });
 
+  it('FIPE só nas 15 versões com correspondência exata, valores == fipeValues.ts', () => {
+    const ctx = build();
+    // Pinado (dez/2026): qualquer versão a mais/menos quebra aqui e exige
+    // revisão explícita — FIPE nunca é estimada nem herdada de outra versão.
+    const expectedFipeSlugs = [
+      'byd-atto-2-gs',
+      'byd-dolphin-gs',
+      'byd-dolphin-mini-gl',
+      'byd-dolphin-mini-gs',
+      'byd-king-gl',
+      'byd-king-gs',
+      'byd-song-plus',
+      'geely-ex2-max',
+      'geely-ex2-pro',
+      'gwm-haval-h6-hev2',
+      'gwm-haval-h6-phev19',
+      'gwm-haval-h6-phev35',
+      'jaecoo-jaecoo-7-elite',
+      'jaecoo-jaecoo-7-luxury',
+      'toyota-yaris-cross-xre-hybrid',
+    ];
+    expect(Object.keys(FIPE_VALUES).sort()).toEqual(expectedFipeSlugs);
+
+    const withFipe = ctx.carros.filter((car) => car.fipe !== undefined);
+    expect(withFipe.map((car) => car.slug).sort()).toEqual(expectedFipeSlugs);
+    // Sem correspondência: campo omitido (nem null nem zero), inclusive
+    // pré-lançamentos.
+    for (const car of ctx.carros) {
+      if (!expectedFipeSlugs.includes(car.slug)) {
+        expect(car, car.slug).not.toHaveProperty('fipe');
+      }
+    }
+    for (const announced of ctx.preLancamentos) {
+      expect(announced, announced.slug).not.toHaveProperty('fipe');
+    }
+
+    let withRetention = 0;
+    for (const car of withFipe) {
+      const entry = FIPE_VALUES[car.slug];
+      const fipe = car.fipe!;
+      expect(fipe.codigoFipe, car.slug).toBe(entry.fipeCode);
+      expect(fipe.modeloFipe, car.slug).toBe(entry.fipeModelName);
+      expect(fipe.fonte, car.slug).toBe(FIPE_SOURCE_LABEL);
+      expect(fipe.mesReferencia, car.slug).toBe(entry.referenceMonth);
+      expect(fipe.anoModeloAtual, car.slug).toEqual({
+        anoModelo: entry.current.modelYear,
+        valorBrl: entry.current.value,
+      });
+      expect(fipe.valorZeroKmBrl, car.slug).toBe(entry.zeroKm.value);
+      if (entry.previous) {
+        expect(fipe.anoModeloAnterior, car.slug).toEqual({
+          anoModelo: entry.previous.modelYear,
+          valorBrl: entry.previous.value,
+        });
+      } else {
+        expect(fipe, car.slug).not.toHaveProperty('anoModeloAnterior');
+      }
+      // Retenção/taxa só quando calculáveis (ano anterior presente),
+      // exatamente as funções da ficha/TCO — sem duplicar valores.
+      const retention = fipeRetention(entry);
+      const observedRate = fipeObservedAnnualDepreciation(entry);
+      if (retention !== null && observedRate !== null) {
+        withRetention += 1;
+        expect(fipe.retencao1Ano, car.slug).toBe(retention);
+        expect(fipe.desvalorizacaoAnualObservada, car.slug).toBe(observedRate);
+        expect(fipe.retencao1Ano, car.slug).toBeCloseTo(
+          entry.previous!.value / entry.zeroKm.value,
+          12,
+        );
+      } else {
+        expect(fipe, car.slug).not.toHaveProperty('retencao1Ano');
+        expect(fipe, car.slug).not.toHaveProperty(
+          'desvalorizacaoAnualObservada',
+        );
+      }
+    }
+    // Dez/2026: 11 das 15 têm ano-modelo anterior (Atto 2 GS, EX2
+    // Pro/Max e Jaecoo 7 Elite ainda não).
+    expect(withRetention).toBe(11);
+    expect(ctx.fonte.avisoFipe).toMatch(/correspondência exata/);
+    expect(ctx.fonte.avisoFipe).toMatch(/nunca estimar/);
+  });
+
+  it('TCO: taxa FIPE observada onde há, premissa padrão rotulada nos demais', () => {
+    const ctx = build();
+    const { premissas, formulas } = ctx.simulador;
+
+    expect(premissas.desvalorizacaoAnualPadraoEletrificado).toBe(EV_DEPR_ANNUAL);
+    expect(premissas.desvalorizacaoAnualPadraoEletrificado).toBeCloseTo(0.095, 12);
+    expect(premissas.desvalorizacaoAnualPadraoCombustao).toBe(COMB_DEPR_ANNUAL);
+    expect(premissas.desvalorizacaoFipe.fonte).toBe(FIPE_SOURCE_LABEL);
+    expect(premissas.desvalorizacaoFipe.referencia).toBe(FIPE_REFERENCE_LABEL);
+    expect(premissas.desvalorizacaoFipe.faixaMinimaAnual).toBe(FIPE_DEPR_MIN);
+    expect(premissas.desvalorizacaoFipe.faixaMaximaAnual).toBe(FIPE_DEPR_MAX);
+    expect(premissas.desvalorizacaoFipe.nota).toMatch(/9,5%\/ano/);
+
+    const text = formulas.join('\n');
+    expect(text).toMatch(/fipe\.desvalorizacaoAnualObservada/);
+    expect(text).toMatch(/premissa padrão de 9,5%\/ano/);
+    expect(text).toMatch(/7,0%\/ano/);
+    expect(text).toMatch(/Nunca aplicar a taxa FIPE de outro modelo/);
+  });
+
   it('hash do conteúdo é estável entre gerações e ignora geradoEm', () => {
     const first = build();
     const second = buildConsultorContext(new Date('2027-01-01T00:00:00.000Z'));
@@ -189,6 +304,10 @@ describe('buildConsultorContext — exportação de contexto do consultor (fase 
       .update(canonicalConsultorContent(first))
       .digest('hex');
     expect(first.contentHash).toBe(expected);
+    // FIPE entra no conteúdo hasheado: mudar valor/taxa muda o hash.
+    const canonical = canonicalConsultorContent(first);
+    expect(canonical).toContain(FIPE_VALUES['byd-dolphin-mini-gs'].fipeCode);
+    expect(canonical).toContain('desvalorizacaoAnualObservada');
   });
 
   it('JSON serializável sem undefined (campo sem dado é omitido)', () => {

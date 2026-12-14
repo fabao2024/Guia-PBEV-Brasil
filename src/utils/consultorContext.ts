@@ -18,6 +18,11 @@
  *   servidor anexa o UTM do chat sem alterar o link em si. Produto sem
  *   link cadastrado sai sem `link` e não deve ser recomendado com compra.
  * - `wallboxFixo: true` exige o CTA de instalação ao lado, sempre.
+ * - `fipe` só aparece nas versões com correspondência exata em
+ *   src/constants/fipeValues.ts (15 mais vendidas, referência dez/2026);
+ *   sem correspondência, o campo é omitido — nunca estimado nem herdado
+ *   de outra versão. `retencao1Ano`/`desvalorizacaoAnualObservada` só
+ *   existem quando há ano-modelo anterior (src/utils/fipe.ts).
  * - `contentHash` é o SHA-256 do conteúdo canônico (chaves ordenadas),
  *   excluindo `geradoEm` e o próprio hash: muda só quando o conteúdo muda.
  */
@@ -30,15 +35,51 @@ import {
   ELECTRICITY_PRICES_UPDATED,
 } from '../constants/electricityPricesByState';
 import {
+  FIPE_REFERENCE_LABEL,
+  FIPE_SOURCE_LABEL,
+} from '../constants/fipeValues';
+import {
   FUEL_PRICES_BY_STATE,
   FUEL_PRICES_UPDATED,
 } from '../constants/fuelPricesByState';
 import type { AnnouncedCar, Car } from '../types';
 import { powertrainOf } from '../types';
 import { selectProductsForCar, supportsV2L } from './affiliateSelection';
+import {
+  FIPE_DEPR_MAX,
+  FIPE_DEPR_MIN,
+  fipeObservedAnnualDepreciation,
+  fipeRetention,
+  getFipeEntry,
+} from './fipe';
 import { ETHANOL_FACTOR, USABLE_BATTERY_FACTOR } from './hybridCost';
 import { toSlug } from './slug';
-import { TCO_BY_CATEGORY } from './tco';
+import { COMB_DEPR_ANNUAL, EV_DEPR_ANNUAL, TCO_BY_CATEGORY } from './tco';
+
+export interface ConsultorFipeSummary {
+  /** CodigoFipe da Tabela FIPE. */
+  codigoFipe: string;
+  /** Nome da versão na Tabela FIPE (correspondência exata com o slug). */
+  modeloFipe: string;
+  fonte: string;
+  /** Mês de referência da tabela (ex.: "dezembro de 2026"). */
+  mesReferencia: string;
+  anoModeloAtual: { anoModelo: number; valorBrl: number };
+  /** Omitido quando a tabela não tem ano-modelo anterior. */
+  anoModeloAnterior?: { anoModelo: number; valorBrl: number };
+  valorZeroKmBrl: number;
+  /**
+   * Retenção observada de 1 ano (fração 0–1): ano-modelo anterior ÷
+   * zero km, mesma referência. Omitida sem ano-modelo anterior.
+   */
+  retencao1Ano?: number;
+  /**
+   * Desvalorização anual observada (fração/ano): 1 − retenção, limitada
+   * a 3–20%/ano — a mesma taxa que o TCO do site aplica a esta versão.
+   * Omitida sem retenção calculável.
+   */
+  desvalorizacaoAnualObservada?: number;
+}
 
 export interface ConsultorCarSummary {
   slug: string;
@@ -67,6 +108,8 @@ export interface ConsultorCarSummary {
   consumoEtanolKmL?: number;
   combustivel?: string;
   foraDeLinha?: boolean;
+  /** Só nas versões com correspondência FIPE exata; ausente = sem dado. */
+  fipe?: ConsultorFipeSummary;
 }
 
 export interface ConsultorAnnouncedSummary extends ConsultorCarSummary {
@@ -100,6 +143,7 @@ export interface ConsultorContext {
     avisoAutonomia: string;
     avisoV2l: string;
     avisoTempoRecarga: string;
+    avisoFipe: string;
   };
   totalCarros: number;
   carros: ConsultorCarSummary[];
@@ -123,6 +167,18 @@ export interface ConsultorContext {
     premissas: {
       fracaoUtilBateria: number;
       fatorConsumoEtanol: number;
+      /** Taxa anual padrão (fração/ano) do lado eletrificado sem FIPE. */
+      desvalorizacaoAnualPadraoEletrificado: number;
+      /** Taxa anual padrão (fração/ano) do comparador a combustão. */
+      desvalorizacaoAnualPadraoCombustao: number;
+      desvalorizacaoFipe: {
+        fonte: string;
+        referencia: string;
+        /** Faixa sã da taxa observada aplicada no TCO (fração/ano). */
+        faixaMinimaAnual: number;
+        faixaMaximaAnual: number;
+        nota: string;
+      };
       nota: string;
     };
   };
@@ -152,6 +208,41 @@ function chargeTimeEstimates(car: Car): {
     result.tempoRecargaDcEstimado = `~${rounded}min`;
   }
   return result;
+}
+
+/**
+ * FIPE da versão, só com correspondência exata (getFipeEntry por slug):
+ * valores de src/constants/fipeValues.ts e retenção/taxa de
+ * src/utils/fipe.ts, sem duplicar nem estimar. Sem entrada, undefined e
+ * o campo é omitido do JSON.
+ */
+function summarizeFipe(car: Car): ConsultorFipeSummary | undefined {
+  const entry = getFipeEntry(car);
+  if (!entry) return undefined;
+  const summary: ConsultorFipeSummary = {
+    codigoFipe: entry.fipeCode,
+    modeloFipe: entry.fipeModelName,
+    fonte: FIPE_SOURCE_LABEL,
+    mesReferencia: entry.referenceMonth,
+    anoModeloAtual: {
+      anoModelo: entry.current.modelYear,
+      valorBrl: entry.current.value,
+    },
+    valorZeroKmBrl: entry.zeroKm.value,
+  };
+  if (entry.previous) {
+    summary.anoModeloAnterior = {
+      anoModelo: entry.previous.modelYear,
+      valorBrl: entry.previous.value,
+    };
+  }
+  const retention = fipeRetention(entry);
+  if (retention !== null) summary.retencao1Ano = retention;
+  const observedRate = fipeObservedAnnualDepreciation(entry);
+  if (observedRate !== null) {
+    summary.desvalorizacaoAnualObservada = observedRate;
+  }
+  return summary;
 }
 
 function summarizeCar(car: Car): ConsultorCarSummary {
@@ -189,6 +280,8 @@ function summarizeCar(car: Car): ConsultorCarSummary {
   }
   if (car.fuelType2) summary.combustivel = car.fuelType2;
   if (car.discontinued) summary.foraDeLinha = true;
+  const fipe = summarizeFipe(car);
+  if (fipe) summary.fipe = fipe;
   return summary;
 }
 
@@ -196,6 +289,8 @@ function summarizeAnnounced(car: AnnouncedCar): ConsultorAnnouncedSummary {
   // Pré-lançamento: preço/autonomia pendentes nunca viram zero nem base de
   // cálculo; sem afiliado pré-computado (fora do CAR_DB).
   const base = summarizeCar(car as unknown as Car);
+  // Pré-lançamento nunca carrega FIPE (fora do CAR_DB, sem correspondência).
+  delete base.fipe;
   if (car.price == null) delete base.precoReferenciaBrl;
   if (car.range == null) {
     delete base.autonomiaPbevKm;
@@ -260,6 +355,8 @@ export function buildConsultorContext(generatedAt: Date = new Date()): Consultor
         'v2l=true é suporte confirmado na lista curada do Guia; v2l=false é ausência de confirmação, não prova de ausência do recurso.',
       avisoTempoRecarga:
         'tempoRecargaAcEstimado (0→100%) e tempoRecargaDcEstimado (10→80%) são estimativas da ficha, não tempos homologados.',
+      avisoFipe:
+        'fipe só aparece nas versões com correspondência exata na Tabela FIPE (mais vendidas); campo ausente = sem dado FIPE no Guia, nunca estimar nem usar a FIPE de outra versão. retencao1Ano = ano-modelo anterior ÷ zero km na mesma referência; desvalorizacaoAnualObservada = 1 − retenção, limitada a 3–20%/ano. Sem ano-modelo anterior, retenção e taxa são omitidas. Sempre citar fonte e mês de referência (fipe.fonte/fipe.mesReferencia).',
     },
     totalCarros: carros.length,
     carros,
@@ -289,6 +386,9 @@ export function buildConsultorContext(generatedAt: Date = new Date()): Consultor
         'PHEV/REEV combinado: fração elétrica α = autonomia elétrica PBEV ÷ autonomia combinada; custo = α × custo elétrico + (1 − α) × custo a combustão (km/L oficial em sustentação)',
         'HEV: só combustão (sem recarga externa)',
         'Consumo elétrico oficial do carro: energyMJkm (Inmetro/PBEV) convertido para kWh/100km; sem dado oficial, usa a eficiência da categoria',
+        'TCO/desvalorização linear: valor no início do ano Y (1 a 4) = preço × (1 − taxa anual × (Y − 1)); residual ao fim de 4 anos = preço × (1 − taxa anual × 4). A mesma taxa alimenta seguro, base do IPVA e residual no simulador',
+        'Taxa anual do lado eletrificado: se o carro tem fipe.desvalorizacaoAnualObservada, essa é a taxa (observada na FIPE, limitada a 3–20%/ano — rotular como FIPE com fonte e mês de referência); sem esse campo, vale a premissa padrão de 9,5%/ano (premissas.desvalorizacaoAnualPadraoEletrificado — rotular como premissa padrão do Guia). Nunca aplicar a taxa FIPE de outro modelo/versão',
+        'Comparador a combustão: taxa padrão de 7,0%/ano (premissas.desvalorizacaoAnualPadraoCombustao), linear',
       ],
       eficienciaPorCategoriaKwh100km: Object.fromEntries(
         Object.entries(TCO_BY_CATEGORY).map(([cat, values]) => [cat, values.efficiencyKwh]),
@@ -299,7 +399,16 @@ export function buildConsultorContext(generatedAt: Date = new Date()): Consultor
       premissas: {
         fracaoUtilBateria: USABLE_BATTERY_FACTOR,
         fatorConsumoEtanol: ETHANOL_FACTOR,
-        nota: 'Premissas do simulador/TCO do site (src/utils/hybridCost.ts e src/utils/tco.ts); cálculo personalizado fica no simulador da página inicial.',
+        desvalorizacaoAnualPadraoEletrificado: EV_DEPR_ANNUAL,
+        desvalorizacaoAnualPadraoCombustao: COMB_DEPR_ANNUAL,
+        desvalorizacaoFipe: {
+          fonte: FIPE_SOURCE_LABEL,
+          referencia: FIPE_REFERENCE_LABEL,
+          faixaMinimaAnual: FIPE_DEPR_MIN,
+          faixaMaximaAnual: FIPE_DEPR_MAX,
+          nota: 'Onde o carro tem fipe.desvalorizacaoAnualObservada, o TCO usa essa taxa observada (limitada à faixa acima) no lugar da premissa padrão de 9,5%/ano; sem o campo, vale a premissa padrão. Mesma regra do simulador (src/utils/tco.ts e src/utils/fipe.ts).',
+        },
+        nota: 'Premissas do simulador/TCO do site (src/utils/hybridCost.ts, src/utils/tco.ts e src/utils/fipe.ts); cálculo personalizado fica no simulador da página inicial.',
       },
     },
   };
