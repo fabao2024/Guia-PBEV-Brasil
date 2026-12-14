@@ -243,14 +243,26 @@ function firstWithUrl(ids: string[]): ProductAffiliateLink | undefined {
 }
 
 /**
- * 2–3 produtos para a ficha do veículo, conforme a ficha técnica do carro
+ * Teto de preço da frente de acurácia de acessórios (decisão de Fabio em
+ * 14/12/2026: "deixar de fora os de mais de 250.000"). As regras novas da
+ * fase 1 (BEV 11 kW com wallbox padrão + upgrade trifásica; PHEV/REEV
+ * ≥6,6 kW com wallbox opcional) valem só até este preço; acima dele o box
+ * segue exatamente a regra anterior.
+ */
+export const ACCESSORY_ACCURACY_PRICE_CAP_BRL = 250_000;
+
+/**
+ * Produtos para a ficha do veículo, conforme a ficha técnica do carro
  * (propulsão + carregador AC onboard) — estratégia revisada por Fabio em
- * 09/12/2026. HEV não tem plugue: sem box. O wallbox acompanha o AC do
- * carro (7,4 / 11 / 22 kW); V2L só para modelos com suporte confirmado
- * E produto compatível com a marca/modelo (ver V2L_PRODUCT_COMPATIBILITY).
- * AC ausente no dado: PHEV/REEV assume 3,5 kW (conservador, a maioria é
- * 3,3 kW); BEV assume a banda de 7 kW (o wallbox 7,4 kW carrega qualquer
- * BEV, só mais devagar que o máximo do carro).
+ * 09/12/2026 e fase 1 de acurácia em 14/12/2026 (só ≤ R$ 250 mil, ver
+ * ACCESSORY_ACCURACY_PRICE_CAP_BRL). HEV não tem plugue: sem box. O
+ * wallbox acompanha o AC do carro (7,4 / 11 / 22 kW); V2L só para modelos
+ * com suporte confirmado E produto compatível com a marca/modelo (ver
+ * V2L_PRODUCT_COMPATIBILITY). AC ausente no dado: PHEV/REEV assume
+ * 3,5 kW (conservador, a maioria é 3,3 kW); BEV assume a banda de 7 kW
+ * (o wallbox 7,4 kW carrega qualquer BEV, só mais devagar que o máximo
+ * do carro). Wallbox fixo sempre junto ao CTA de instalação (regra da
+ * UI) e com o selo de afiliado do box.
  */
 export function selectProductsForCar(car: Car): ProductAffiliateLink[] {
   const byId = (id: string) =>
@@ -272,13 +284,34 @@ export function selectProductsForCar(car: Car): ProductAffiliateLink[] {
   const portable35kw =
     firstWithUrl(['vedo-portatil-35kw']) ?? byId('vedo-portatil-35kw');
 
+  const inAccuracyScope = car.price <= ACCESSORY_ACCURACY_PRICE_CAP_BRL;
+  const mfWallbox = byId('mfpower-wallbox-7kw');
+  const withNote = (
+    product: ProductAffiliateLink | undefined,
+    note: string,
+  ): ProductAffiliateLink | undefined =>
+    product ? { ...product, note } : undefined;
+
   let portable: ProductAffiliateLink | undefined;
-  let wallbox: ProductAffiliateLink | undefined;
+  let wallboxes: ProductAffiliateLink[] = [];
   if (powertrain === 'PHEV' || powertrain === 'REEV') {
-    // PHEV/REEV: o onboard limita (3,3 kW típico em tomada 20 A). Wallbox
-    // só vale a pena a partir de 7 kW onboard.
+    // PHEV/REEV: o onboard limita (3,3 kW típico em tomada 20 A).
     portable = (ac ?? 0) <= 3.7 ? portable35kw : portable7kw;
-    wallbox = (ac ?? 0) >= 7 ? byId('mfpower-wallbox-7kw') : undefined;
+    if (inAccuracyScope && (ac ?? 0) >= 6.6) {
+      // Fase 1 (14/12/2026): quem carrega toda noite em casa ganha o
+      // wallbox fixo como opção além do portátil — vale também para o
+      // Tiggo 8 Pro (7 kW), que era o único PHEV com wallbox e destoava
+      // dos 6,6 kW por 0,4 kW de ficha.
+      wallboxes = [
+        withNote(
+          mfWallbox,
+          'Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação.',
+        ),
+      ].filter((p): p is ProductAffiliateLink => p !== undefined);
+    } else if (!inAccuracyScope && (ac ?? 0) >= 7) {
+      // Acima de R$ 250 mil: regra anterior, sem mudança.
+      wallboxes = mfWallbox ? [mfWallbox] : [];
+    }
   } else {
     // BEV: o wallbox acompanha o AC do carro.
     if ((ac ?? 7) <= 3.7) {
@@ -286,18 +319,37 @@ export function selectProductsForCar(car: Car): ProductAffiliateLink[] {
     } else {
       portable = portable7kw;
       if (ac === undefined || ac < 11) {
-        wallbox = byId('mfpower-wallbox-7kw');
+        wallboxes = mfWallbox ? [mfWallbox] : [];
       } else if (ac < 22) {
-        // 11/11,5 kW: Waybox — o único flexível (7,2 kW mono / 11 kW trifásico).
-        wallbox = byId('enelx-waybox-t2');
+        if (inAccuracyScope) {
+          // Fase 1 (14/12/2026): 11 kW só aparece em rede trifásica
+          // 380 V. Em casa monofásica 220 V o padrão é o wallbox 7 kW
+          // (bem mais barato, mesmo ritmo prático); o Waybox entra como
+          // upgrade rotulado para quem tem trifásica.
+          wallboxes = [
+            withNote(
+              mfWallbox,
+              'Padrão para casa monofásica 220 V: fixo 7 kW com app e RFID; +1.000 vendidos. Seu carro aceita 11 kW, mas isso só aparece em rede trifásica — em monofásica este carrega no mesmo ritmo prático, por bem menos. Requer instalação.',
+            ),
+            withNote(
+              byId('enelx-waybox-t2'),
+              'Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação.',
+            ),
+          ].filter((p): p is ProductAffiliateLink => p !== undefined);
+        } else {
+          // Acima de R$ 250 mil: regra anterior (só o Waybox flexível).
+          const waybox = byId('enelx-waybox-t2');
+          wallboxes = waybox ? [waybox] : [];
+        }
       } else {
-        wallbox = byId('weg-wemob-parking-g2-22kw');
+        const weg = byId('weg-wemob-parking-g2-22kw');
+        wallboxes = weg ? [weg] : [];
       }
     }
   }
   const v2l = v2lProductForCar(car);
   const modelAccessories = modelAccessoriesForCar(car);
-  return [portable, wallbox, v2l, ...modelAccessories].filter(
+  return [portable, ...wallboxes, v2l, ...modelAccessories].filter(
     (product): product is ProductAffiliateLink => product !== undefined,
   );
 }

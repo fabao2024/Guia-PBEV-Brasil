@@ -60,6 +60,10 @@ const carAionVElite = CAR_DB.find((car) => car.brand === 'GAC' && car.model === 
 const carT1Pro = CAR_DB.find((car) => car.brand === 'BAIC' && car.model === 'Arcfox T1 Pro')!;
 const carT1Max = CAR_DB.find((car) => car.brand === 'BAIC' && car.model === 'Arcfox T1 Max')!;
 const carT5 = CAR_DB.find((car) => car.brand === 'BAIC' && car.model === 'Arcfox T5')!;
+const carH6PHEV19 = CAR_DB.find((car) => car.model === 'Haval H6 PHEV19')!;
+const carSongPlus = CAR_DB.find((car) => car.brand === 'BYD' && car.model === 'Song Plus')!;
+const carTiggo8PHEV = CAR_DB.find((car) => car.model === 'Tiggo 8 Pro PHEV')!;
+const carJaecoo7Elite = CAR_DB.find((car) => car.model === 'Jaecoo 7 Elite')!;
 
 describe('selectProductsForCar — estratégia por propulsão + AC (revisão 09/12/2026)', () => {
   it('returns nothing for HEV (sem plugue, sem box)', () => {
@@ -91,13 +95,96 @@ describe('selectProductsForCar — estratégia por propulsão + AC (revisão 09/
     ]);
   });
 
-  it('picks the Waybox for an 11 kW BEV (MG4 tem V2L, mas sem produto compatível: sem item V2L)', () => {
+  it('BEV 11 kW ≤ R$ 250 mil: wallbox 7 kW padrão (monofásica) + Waybox upgrade trifásica (MG4 sem item V2L)', () => {
     expect(carMG4Urban.chargeAC).toBe(11);
+    expect(carMG4Urban.price).toBeLessThanOrEqual(250_000);
     expect(supportsV2L(carMG4Urban)).toBe(true);
-    expect(selectProductsForCar(carMG4Urban).map((p) => p.id)).toEqual([
+    const products = selectProductsForCar(carMG4Urban);
+    expect(products.map((p) => p.id)).toEqual([
+      'vigomot-portatil-7kw',
+      'mfpower-wallbox-7kw',
+      'enelx-waybox-t2',
+    ]);
+    // Padrão monofásica primeiro; upgrade rotulado com o aviso trifásica.
+    expect(products[1].note).toContain('monofásica');
+    expect(products[2].note).toContain('Upgrade para rede trifásica 380 V');
+    expect(products[1].fixedWallbox).toBe(true);
+    expect(products[2].fixedWallbox).toBe(true);
+  });
+
+  it('BEV 11 kW acima de R$ 250 mil: regra anterior intacta (só o Waybox)', () => {
+    const expensive = { ...carMG4Urban, price: 250_001 };
+    expect(selectProductsForCar(expensive).map((p) => p.id)).toEqual([
       'vigomot-portatil-7kw',
       'enelx-waybox-t2',
     ]);
+  });
+
+  it('PHEV 6,6 kW ≤ R$ 250 mil ganha wallbox opcional além do portátil (H6 PHEV19 no teto, Song Plus)', () => {
+    expect(carH6PHEV19.price).toBe(250_000);
+    expect(carH6PHEV19.chargeAC).toBe(6.6);
+    const h6 = selectProductsForCar(carH6PHEV19);
+    expect(h6.map((p) => p.id)).toEqual([
+      'vigomot-portatil-7kw',
+      'mfpower-wallbox-7kw',
+    ]);
+    expect(h6[1].note).toContain('Opcional');
+    expect(selectProductsForCar(carSongPlus).map((p) => p.id)).toEqual([
+      'vigomot-portatil-7kw',
+      'mfpower-wallbox-7kw',
+      'v2l-auxom-4kw',
+    ]);
+  });
+
+  it('Tiggo 8 Pro PHEV (7 kW) entra na mesma regra opcional dos 6,6 kW — sem inconsistência', () => {
+    expect(carTiggo8PHEV.chargeAC).toBe(7);
+    const products = selectProductsForCar(carTiggo8PHEV);
+    expect(products.map((p) => p.id)).toContain('mfpower-wallbox-7kw');
+    expect(products.find((p) => p.id === 'mfpower-wallbox-7kw')!.note).toContain(
+      'Opcional',
+    );
+  });
+
+  it('AC preenchido com fonte (14/12/2026): Jaecoo 7, EX5 EM-i e C10 REEV são 6,6 kW; Tiggo 7 Pro PHEV é 7 kW', () => {
+    const byModel = (model: string) => CAR_DB.find((car) => car.model === model)!;
+    for (const model of [
+      'Jaecoo 7 Elite',
+      'Jaecoo 7 Luxury',
+      'EX5 EM-i Pro',
+      'EX5 EM-i Max',
+      'EX5 EM-i Ultra',
+      'C10 REEV',
+    ]) {
+      expect(byModel(model).chargeAC, model).toBe(6.6);
+    }
+    // Efeito no box: Jaecoo 7 sai do portátil 3,5 kW chutado para
+    // portátil 7 kW + wallbox opcional.
+    expect(selectProductsForCar(carJaecoo7Elite).map((p) => p.id)).toEqual([
+      'vigomot-portatil-7kw',
+      'mfpower-wallbox-7kw',
+    ]);
+    expect(byModel('Tiggo 7 Pro PHEV').chargeAC).toBe(7);
+  });
+
+  it('AC preenchido com fonte (14/12/2026): Arcfox T1 Pro/Max são 6,6 kW; T5 sem fonte primária fica sem dado', () => {
+    // T1: ficha oficial BAIC Brasil via rede. T5: só fonte secundária
+    // (Quatro Rodas) e guarda existente do catálogo — não preencher.
+    expect(carT1Pro.chargeAC).toBe(6.6);
+    expect(carT1Max.chargeAC).toBe(6.6);
+    expect(carT5.chargeAC).toBeUndefined();
+    expect(selectProductsForCar(carT1Pro).map((p) => p.id)).toEqual([
+      'vigomot-portatil-7kw',
+      'mfpower-wallbox-7kw',
+      'v2l-cvlite-gac-baic',
+    ]);
+  });
+
+  it('PHEV 6,6 kW acima de R$ 250 mil: sem wallbox, como antes (Song Plus Premium)', () => {
+    expect(carSongPlusPremium.price).toBeGreaterThan(250_000);
+    expect(carSongPlusPremium.chargeAC).toBe(6.6);
+    expect(
+      selectProductsForCar(carSongPlusPremium).map((p) => p.id),
+    ).not.toContain('mfpower-wallbox-7kw');
   });
 
   it('picks the WEG Parking 22 kW for a 22 kW BEV (Zeekr tem V2L, mas sem produto compatível: sem item V2L)', () => {
@@ -337,17 +424,20 @@ describe('AffiliateProductBox', () => {
 
     expect(screen.getByText('Para carregar em casa')).toBeInTheDocument();
     expect(screen.getByText('VIGOMOT Carregador Portátil 7 kW')).toBeInTheDocument();
+    // Dolphin Plus é BEV 11 kW ≤ R$ 250 mil: wallbox 7 kW padrão
+    // (monofásica) + Waybox upgrade trifásica (fase 1, 14/12/2026).
+    expect(screen.getByText('MF Power Wallbox 7 kW')).toBeInTheDocument();
     expect(screen.getByText('Enel X Waybox T2 (7,2–22 kW)')).toBeInTheDocument();
     expect(screen.getByText('Cabo V2L Auxom 4.000 W — 5 m (BYD/DENZA D9)')).toBeInTheDocument();
     expect(screen.queryByText(/EVSPLUGS/)).not.toBeInTheDocument();
-    // VIGOMOT e o cabo V2L já têm link ML; o wallbox tem link, mas sem CTA de
-    // instalação neste render o botão de compra não aparece ("Em breve").
+    // VIGOMOT e o cabo V2L já têm link ML; os wallbox têm link, mas sem CTA
+    // de instalação neste render o botão de compra não aparece ("Em breve").
     expect(screen.getAllByRole('link', { name: /comprar/i })).toHaveLength(2);
-    expect(screen.getAllByText('Em breve')).toHaveLength(1);
-    // Foto real do ML (imageUrl) vence a figura SVG: os 3 produtos do box
-    // (VIGOMOT, Waybox, cabo V2L) têm foto real, então 3 <img> são renderizados.
-    expect(container.querySelectorAll('img')).toHaveLength(3);
-    expect(screen.getAllByRole('img')).toHaveLength(3);
+    expect(screen.getAllByText('Em breve')).toHaveLength(2);
+    // Foto real do ML (imageUrl) vence a figura SVG: os 4 produtos do box
+    // têm foto real, então 4 <img> são renderizados.
+    expect(container.querySelectorAll('img')).toHaveLength(4);
+    expect(screen.getAllByRole('img')).toHaveLength(4);
     expect(screen.getByRole('img', { name: 'VIGOMOT Carregador Portátil 7 kW' })).toHaveAttribute(
       'src',
       '/images/affiliates/vigomot-portatil-7kw.jpg',
@@ -382,8 +472,13 @@ describe('AffiliateProductBox', () => {
       <AffiliateProductBox car={carDolphinPlus} placement="vehicle-page" onInstallRequest={onInstallRequest} />,
     );
 
-    const installCta = screen.getByRole('button', { name: /solicitar instalação do wallbox/i });
-    await user.click(installCta);
+    // Dois wallbox fixos no box (padrão + upgrade): cada um com seu CTA
+    // de instalação — nunca link de compra sozinho.
+    const installCtas = screen.getAllByRole('button', {
+      name: /solicitar instalação do wallbox/i,
+    });
+    expect(installCtas).toHaveLength(2);
+    await user.click(installCtas[0]);
     expect(onInstallRequest).toHaveBeenCalledTimes(1);
   });
 });

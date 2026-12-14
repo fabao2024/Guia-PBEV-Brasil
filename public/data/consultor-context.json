@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "geradoEm": "2026-12-14T16:14:47.021Z",
+  "geradoEm": "2026-12-14T20:14:27.661Z",
   "databaseUpdatedMonth": "2026-12",
-  "contentHash": "9da665901e74c2062a9aca0f5c4c4724d46df68fc1ac38117165157c0fd877a6",
+  "contentHash": "07b6f85505f4d587ec621deb48cda88042b692b2d402850cfd8724fe5b0d2aca",
   "fonte": {
     "catalogo": "PBEV/Inmetro",
     "referenciaCatalogo": "Tabela PBEV 2026_25_AGO",
@@ -1141,8 +1141,10 @@
       "autonomiaCombinadaKm": 1200,
       "potenciaCv": 339,
       "bateriaKwh": 18.3,
+      "recargaAcKw": 6.6,
       "recargaDcKw": 40,
       "suportaRecargaDc": true,
+      "tempoRecargaAcEstimado": "~3h15",
       "tempoRecargaDcEstimado": "~30min",
       "tracao": "FWD",
       "consumoCombustivelKmL": 15.1,
@@ -1173,8 +1175,10 @@
       "autonomiaCombinadaKm": 1200,
       "potenciaCv": 339,
       "bateriaKwh": 18.3,
+      "recargaAcKw": 6.6,
       "recargaDcKw": 40,
       "suportaRecargaDc": true,
+      "tempoRecargaAcEstimado": "~3h15",
       "tempoRecargaDcEstimado": "~30min",
       "tracao": "FWD",
       "consumoCombustivelKmL": 15.1,
@@ -1272,8 +1276,10 @@
       "autonomiaCombinadaKm": 1245,
       "potenciaCv": 262,
       "bateriaKwh": 18.4,
+      "recargaAcKw": 6.6,
       "recargaDcKw": 30,
       "suportaRecargaDc": true,
+      "tempoRecargaAcEstimado": "~3h15",
       "tempoRecargaDcEstimado": "~40min",
       "consumoCombustivelKmL": 14.6,
       "combustivel": "gasolina"
@@ -1292,8 +1298,10 @@
       "autonomiaCombinadaKm": 1245,
       "potenciaCv": 262,
       "bateriaKwh": 18.4,
+      "recargaAcKw": 6.6,
       "recargaDcKw": 30,
       "suportaRecargaDc": true,
+      "tempoRecargaAcEstimado": "~3h15",
       "tempoRecargaDcEstimado": "~40min",
       "consumoCombustivelKmL": 14.6,
       "combustivel": "gasolina"
@@ -1312,8 +1320,10 @@
       "autonomiaCombinadaKm": 1300,
       "potenciaCv": 262,
       "bateriaKwh": 29.8,
+      "recargaAcKw": 6.6,
       "recargaDcKw": 60,
       "suportaRecargaDc": true,
+      "tempoRecargaAcEstimado": "~5h15",
       "tempoRecargaDcEstimado": "~30min",
       "consumoCombustivelKmL": 14.8,
       "combustivel": "gasolina"
@@ -2536,6 +2546,8 @@
       "autonomiaCombinadaKm": 1200,
       "potenciaCv": 279,
       "bateriaKwh": 18.4,
+      "recargaAcKw": 7,
+      "tempoRecargaAcEstimado": "~3h",
       "tracao": "FWD",
       "consumoCombustivelKmL": 15.4,
       "combustivel": "gasolina"
@@ -2621,8 +2633,10 @@
       "autonomiaCombinadaKm": 950,
       "potenciaCv": 215,
       "bateriaKwh": 28.4,
+      "recargaAcKw": 6.6,
       "recargaDcKw": 65,
       "suportaRecargaDc": true,
+      "tempoRecargaAcEstimado": "~5h",
       "tempoRecargaDcEstimado": "~30min",
       "tracao": "RWD",
       "consumoCombustivelKmL": 12,
@@ -4237,6 +4251,8 @@
       "autonomiaEletricaKm": 283,
       "potenciaCv": 95,
       "bateriaKwh": 42.3,
+      "recargaAcKw": 6.6,
+      "tempoRecargaAcEstimado": "~7h15",
       "tracao": "FWD"
     },
     {
@@ -4252,6 +4268,8 @@
       "autonomiaEletricaKm": 283,
       "potenciaCv": 95,
       "bateriaKwh": 42.3,
+      "recargaAcKw": 6.6,
+      "tempoRecargaAcEstimado": "~7h15",
       "tracao": "FWD"
     },
     {
@@ -4585,6 +4603,16 @@
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
+        "id": "mfpower-wallbox-7kw",
+        "produto": "MF Power Wallbox 7 kW",
+        "categoria": "wallbox-fixo",
+        "precoAPartirDe": "R$ 1.841",
+        "precoReferenciaData": "10/12/2026",
+        "link": "https://link.amazon/B06gueoDI",
+        "wallboxFixo": true,
+        "nota": "Padrão para casa monofásica 220 V: fixo 7 kW com app e RFID; +1.000 vendidos. Seu carro aceita 11 kW, mas isso só aparece em rede trifásica — em monofásica este carrega no mesmo ritmo prático, por bem menos. Requer instalação."
+      },
+      {
         "id": "enelx-waybox-t2",
         "produto": "Enel X Waybox T2 (7,2–22 kW)",
         "categoria": "wallbox-fixo",
@@ -4592,7 +4620,7 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
       }
     ],
     "gwm-ora-03-skin-bev58": [
@@ -4607,6 +4635,16 @@
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
+        "id": "mfpower-wallbox-7kw",
+        "produto": "MF Power Wallbox 7 kW",
+        "categoria": "wallbox-fixo",
+        "precoAPartirDe": "R$ 1.841",
+        "precoReferenciaData": "10/12/2026",
+        "link": "https://link.amazon/B06gueoDI",
+        "wallboxFixo": true,
+        "nota": "Padrão para casa monofásica 220 V: fixo 7 kW com app e RFID; +1.000 vendidos. Seu carro aceita 11 kW, mas isso só aparece em rede trifásica — em monofásica este carrega no mesmo ritmo prático, por bem menos. Requer instalação."
+      },
+      {
         "id": "enelx-waybox-t2",
         "produto": "Enel X Waybox T2 (7,2–22 kW)",
         "categoria": "wallbox-fixo",
@@ -4614,7 +4652,7 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
       }
     ],
     "gwm-ora-03-gt-bev63": [
@@ -4629,6 +4667,16 @@
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
+        "id": "mfpower-wallbox-7kw",
+        "produto": "MF Power Wallbox 7 kW",
+        "categoria": "wallbox-fixo",
+        "precoAPartirDe": "R$ 1.841",
+        "precoReferenciaData": "10/12/2026",
+        "link": "https://link.amazon/B06gueoDI",
+        "wallboxFixo": true,
+        "nota": "Padrão para casa monofásica 220 V: fixo 7 kW com app e RFID; +1.000 vendidos. Seu carro aceita 11 kW, mas isso só aparece em rede trifásica — em monofásica este carrega no mesmo ritmo prático, por bem menos. Requer instalação."
+      },
+      {
         "id": "enelx-waybox-t2",
         "produto": "Enel X Waybox T2 (7,2–22 kW)",
         "categoria": "wallbox-fixo",
@@ -4636,7 +4684,7 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
       }
     ],
     "gwm-ora-5-bev45": [
@@ -4715,6 +4763,16 @@
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
+      },
+      {
+        "id": "mfpower-wallbox-7kw",
+        "produto": "MF Power Wallbox 7 kW",
+        "categoria": "wallbox-fixo",
+        "precoAPartirDe": "R$ 1.841",
+        "precoReferenciaData": "10/12/2026",
+        "link": "https://link.amazon/B06gueoDI",
+        "wallboxFixo": true,
+        "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
       }
     ],
     "gwm-haval-h6-phev35": [
@@ -4855,6 +4913,16 @@
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
+        "id": "mfpower-wallbox-7kw",
+        "produto": "MF Power Wallbox 7 kW",
+        "categoria": "wallbox-fixo",
+        "precoAPartirDe": "R$ 1.841",
+        "precoReferenciaData": "10/12/2026",
+        "link": "https://link.amazon/B06gueoDI",
+        "wallboxFixo": true,
+        "nota": "Padrão para casa monofásica 220 V: fixo 7 kW com app e RFID; +1.000 vendidos. Seu carro aceita 11 kW, mas isso só aparece em rede trifásica — em monofásica este carrega no mesmo ritmo prático, por bem menos. Requer instalação."
+      },
+      {
         "id": "enelx-waybox-t2",
         "produto": "Enel X Waybox T2 (7,2–22 kW)",
         "categoria": "wallbox-fixo",
@@ -4862,7 +4930,7 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
       }
     ],
     "peugeot-e-208-gt": [
@@ -4877,6 +4945,16 @@
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
+        "id": "mfpower-wallbox-7kw",
+        "produto": "MF Power Wallbox 7 kW",
+        "categoria": "wallbox-fixo",
+        "precoAPartirDe": "R$ 1.841",
+        "precoReferenciaData": "10/12/2026",
+        "link": "https://link.amazon/B06gueoDI",
+        "wallboxFixo": true,
+        "nota": "Padrão para casa monofásica 220 V: fixo 7 kW com app e RFID; +1.000 vendidos. Seu carro aceita 11 kW, mas isso só aparece em rede trifásica — em monofásica este carrega no mesmo ritmo prático, por bem menos. Requer instalação."
+      },
+      {
         "id": "enelx-waybox-t2",
         "produto": "Enel X Waybox T2 (7,2–22 kW)",
         "categoria": "wallbox-fixo",
@@ -4884,7 +4962,7 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
       }
     ],
     "mini-cooper-e": [
@@ -4987,6 +5065,16 @@
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
+        "id": "mfpower-wallbox-7kw",
+        "produto": "MF Power Wallbox 7 kW",
+        "categoria": "wallbox-fixo",
+        "precoAPartirDe": "R$ 1.841",
+        "precoReferenciaData": "10/12/2026",
+        "link": "https://link.amazon/B06gueoDI",
+        "wallboxFixo": true,
+        "nota": "Padrão para casa monofásica 220 V: fixo 7 kW com app e RFID; +1.000 vendidos. Seu carro aceita 11 kW, mas isso só aparece em rede trifásica — em monofásica este carrega no mesmo ritmo prático, por bem menos. Requer instalação."
+      },
+      {
         "id": "enelx-waybox-t2",
         "produto": "Enel X Waybox T2 (7,2–22 kW)",
         "categoria": "wallbox-fixo",
@@ -4994,7 +5082,7 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
       },
       {
         "id": "v2l-auxom-4kw",
@@ -5149,6 +5237,16 @@
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
+        "id": "mfpower-wallbox-7kw",
+        "produto": "MF Power Wallbox 7 kW",
+        "categoria": "wallbox-fixo",
+        "precoAPartirDe": "R$ 1.841",
+        "precoReferenciaData": "10/12/2026",
+        "link": "https://link.amazon/B06gueoDI",
+        "wallboxFixo": true,
+        "nota": "Padrão para casa monofásica 220 V: fixo 7 kW com app e RFID; +1.000 vendidos. Seu carro aceita 11 kW, mas isso só aparece em rede trifásica — em monofásica este carrega no mesmo ritmo prático, por bem menos. Requer instalação."
+      },
+      {
         "id": "enelx-waybox-t2",
         "produto": "Enel X Waybox T2 (7,2–22 kW)",
         "categoria": "wallbox-fixo",
@@ -5156,7 +5254,7 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
       }
     ],
     "leapmotor-b10-reev": [
@@ -5169,6 +5267,16 @@
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
+      },
+      {
+        "id": "mfpower-wallbox-7kw",
+        "produto": "MF Power Wallbox 7 kW",
+        "categoria": "wallbox-fixo",
+        "precoAPartirDe": "R$ 1.841",
+        "precoReferenciaData": "10/12/2026",
+        "link": "https://link.amazon/B06gueoDI",
+        "wallboxFixo": true,
+        "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
       }
     ],
     "leapmotor-c10-bev": [
@@ -5183,6 +5291,16 @@
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
+        "id": "mfpower-wallbox-7kw",
+        "produto": "MF Power Wallbox 7 kW",
+        "categoria": "wallbox-fixo",
+        "precoAPartirDe": "R$ 1.841",
+        "precoReferenciaData": "10/12/2026",
+        "link": "https://link.amazon/B06gueoDI",
+        "wallboxFixo": true,
+        "nota": "Padrão para casa monofásica 220 V: fixo 7 kW com app e RFID; +1.000 vendidos. Seu carro aceita 11 kW, mas isso só aparece em rede trifásica — em monofásica este carrega no mesmo ritmo prático, por bem menos. Requer instalação."
+      },
+      {
         "id": "enelx-waybox-t2",
         "produto": "Enel X Waybox T2 (7,2–22 kW)",
         "categoria": "wallbox-fixo",
@@ -5190,7 +5308,7 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
       }
     ],
     "chevrolet-captiva-ev": [
@@ -5227,6 +5345,16 @@
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
+        "id": "mfpower-wallbox-7kw",
+        "produto": "MF Power Wallbox 7 kW",
+        "categoria": "wallbox-fixo",
+        "precoAPartirDe": "R$ 1.841",
+        "precoReferenciaData": "10/12/2026",
+        "link": "https://link.amazon/B06gueoDI",
+        "wallboxFixo": true,
+        "nota": "Padrão para casa monofásica 220 V: fixo 7 kW com app e RFID; +1.000 vendidos. Seu carro aceita 11 kW, mas isso só aparece em rede trifásica — em monofásica este carrega no mesmo ritmo prático, por bem menos. Requer instalação."
+      },
+      {
         "id": "enelx-waybox-t2",
         "produto": "Enel X Waybox T2 (7,2–22 kW)",
         "categoria": "wallbox-fixo",
@@ -5234,7 +5362,7 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
       }
     ],
     "omoda-omoda-e5-elite": [
@@ -5271,6 +5399,16 @@
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
+        "id": "mfpower-wallbox-7kw",
+        "produto": "MF Power Wallbox 7 kW",
+        "categoria": "wallbox-fixo",
+        "precoAPartirDe": "R$ 1.841",
+        "precoReferenciaData": "10/12/2026",
+        "link": "https://link.amazon/B06gueoDI",
+        "wallboxFixo": true,
+        "nota": "Padrão para casa monofásica 220 V: fixo 7 kW com app e RFID; +1.000 vendidos. Seu carro aceita 11 kW, mas isso só aparece em rede trifásica — em monofásica este carrega no mesmo ritmo prático, por bem menos. Requer instalação."
+      },
+      {
         "id": "enelx-waybox-t2",
         "produto": "Enel X Waybox T2 (7,2–22 kW)",
         "categoria": "wallbox-fixo",
@@ -5278,7 +5416,7 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
       }
     ],
     "omoda-omoda-7-luxury": [
@@ -5309,26 +5447,46 @@
     "omoda-omoda-5-shs-h-prestige": [],
     "jaecoo-jaecoo-7-elite": [
       {
-        "id": "vedo-portatil-35kw",
-        "produto": "VEDO Carregador Portátil 3,5 kW",
+        "id": "vigomot-portatil-7kw",
+        "produto": "VIGOMOT Carregador Portátil 7 kW",
         "categoria": "carregador-portatil",
-        "precoAPartirDe": "R$ 700",
-        "precoReferenciaData": "10/12/2026",
-        "link": "https://link.amazon/B03NZ1B7L",
+        "precoAPartirDe": "R$ 481",
+        "precoReferenciaData": "09/12/2026",
+        "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
-        "nota": "Portátil 8–16 A ajustável, Tipo 2, cabo de 5 m; marca importada sem assistência local clara no Brasil — suporte via vendedor."
+        "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
+      },
+      {
+        "id": "mfpower-wallbox-7kw",
+        "produto": "MF Power Wallbox 7 kW",
+        "categoria": "wallbox-fixo",
+        "precoAPartirDe": "R$ 1.841",
+        "precoReferenciaData": "10/12/2026",
+        "link": "https://link.amazon/B06gueoDI",
+        "wallboxFixo": true,
+        "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
       }
     ],
     "jaecoo-jaecoo-7-luxury": [
       {
-        "id": "vedo-portatil-35kw",
-        "produto": "VEDO Carregador Portátil 3,5 kW",
+        "id": "vigomot-portatil-7kw",
+        "produto": "VIGOMOT Carregador Portátil 7 kW",
         "categoria": "carregador-portatil",
-        "precoAPartirDe": "R$ 700",
-        "precoReferenciaData": "10/12/2026",
-        "link": "https://link.amazon/B03NZ1B7L",
+        "precoAPartirDe": "R$ 481",
+        "precoReferenciaData": "09/12/2026",
+        "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
-        "nota": "Portátil 8–16 A ajustável, Tipo 2, cabo de 5 m; marca importada sem assistência local clara no Brasil — suporte via vendedor."
+        "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
+      },
+      {
+        "id": "mfpower-wallbox-7kw",
+        "produto": "MF Power Wallbox 7 kW",
+        "categoria": "wallbox-fixo",
+        "precoAPartirDe": "R$ 1.841",
+        "precoReferenciaData": "10/12/2026",
+        "link": "https://link.amazon/B06gueoDI",
+        "wallboxFixo": true,
+        "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
       }
     ],
     "jaecoo-jaecoo-7-prestige": [
@@ -5355,6 +5513,16 @@
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
+        "id": "mfpower-wallbox-7kw",
+        "produto": "MF Power Wallbox 7 kW",
+        "categoria": "wallbox-fixo",
+        "precoAPartirDe": "R$ 1.841",
+        "precoReferenciaData": "10/12/2026",
+        "link": "https://link.amazon/B06gueoDI",
+        "wallboxFixo": true,
+        "nota": "Padrão para casa monofásica 220 V: fixo 7 kW com app e RFID; +1.000 vendidos. Seu carro aceita 11 kW, mas isso só aparece em rede trifásica — em monofásica este carrega no mesmo ritmo prático, por bem menos. Requer instalação."
+      },
+      {
         "id": "enelx-waybox-t2",
         "produto": "Enel X Waybox T2 (7,2–22 kW)",
         "categoria": "wallbox-fixo",
@@ -5362,7 +5530,7 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
       },
       {
         "id": "v2l-evsplugs",
@@ -5387,6 +5555,16 @@
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
+        "id": "mfpower-wallbox-7kw",
+        "produto": "MF Power Wallbox 7 kW",
+        "categoria": "wallbox-fixo",
+        "precoAPartirDe": "R$ 1.841",
+        "precoReferenciaData": "10/12/2026",
+        "link": "https://link.amazon/B06gueoDI",
+        "wallboxFixo": true,
+        "nota": "Padrão para casa monofásica 220 V: fixo 7 kW com app e RFID; +1.000 vendidos. Seu carro aceita 11 kW, mas isso só aparece em rede trifásica — em monofásica este carrega no mesmo ritmo prático, por bem menos. Requer instalação."
+      },
+      {
         "id": "enelx-waybox-t2",
         "produto": "Enel X Waybox T2 (7,2–22 kW)",
         "categoria": "wallbox-fixo",
@@ -5394,7 +5572,7 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
       },
       {
         "id": "v2l-evsplugs",
@@ -5409,14 +5587,24 @@
     ],
     "geely-ex5-em-i-pro": [
       {
-        "id": "vedo-portatil-35kw",
-        "produto": "VEDO Carregador Portátil 3,5 kW",
+        "id": "vigomot-portatil-7kw",
+        "produto": "VIGOMOT Carregador Portátil 7 kW",
         "categoria": "carregador-portatil",
-        "precoAPartirDe": "R$ 700",
-        "precoReferenciaData": "10/12/2026",
-        "link": "https://link.amazon/B03NZ1B7L",
+        "precoAPartirDe": "R$ 481",
+        "precoReferenciaData": "09/12/2026",
+        "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
-        "nota": "Portátil 8–16 A ajustável, Tipo 2, cabo de 5 m; marca importada sem assistência local clara no Brasil — suporte via vendedor."
+        "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
+      },
+      {
+        "id": "mfpower-wallbox-7kw",
+        "produto": "MF Power Wallbox 7 kW",
+        "categoria": "wallbox-fixo",
+        "precoAPartirDe": "R$ 1.841",
+        "precoReferenciaData": "10/12/2026",
+        "link": "https://link.amazon/B06gueoDI",
+        "wallboxFixo": true,
+        "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
       },
       {
         "id": "v2l-evsplugs",
@@ -5431,14 +5619,24 @@
     ],
     "geely-ex5-em-i-max": [
       {
-        "id": "vedo-portatil-35kw",
-        "produto": "VEDO Carregador Portátil 3,5 kW",
+        "id": "vigomot-portatil-7kw",
+        "produto": "VIGOMOT Carregador Portátil 7 kW",
         "categoria": "carregador-portatil",
-        "precoAPartirDe": "R$ 700",
-        "precoReferenciaData": "10/12/2026",
-        "link": "https://link.amazon/B03NZ1B7L",
+        "precoAPartirDe": "R$ 481",
+        "precoReferenciaData": "09/12/2026",
+        "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
-        "nota": "Portátil 8–16 A ajustável, Tipo 2, cabo de 5 m; marca importada sem assistência local clara no Brasil — suporte via vendedor."
+        "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
+      },
+      {
+        "id": "mfpower-wallbox-7kw",
+        "produto": "MF Power Wallbox 7 kW",
+        "categoria": "wallbox-fixo",
+        "precoAPartirDe": "R$ 1.841",
+        "precoReferenciaData": "10/12/2026",
+        "link": "https://link.amazon/B06gueoDI",
+        "wallboxFixo": true,
+        "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
       },
       {
         "id": "v2l-evsplugs",
@@ -5453,14 +5651,24 @@
     ],
     "geely-ex5-em-i-ultra": [
       {
-        "id": "vedo-portatil-35kw",
-        "produto": "VEDO Carregador Portátil 3,5 kW",
+        "id": "vigomot-portatil-7kw",
+        "produto": "VIGOMOT Carregador Portátil 7 kW",
         "categoria": "carregador-portatil",
-        "precoAPartirDe": "R$ 700",
-        "precoReferenciaData": "10/12/2026",
-        "link": "https://link.amazon/B03NZ1B7L",
+        "precoAPartirDe": "R$ 481",
+        "precoReferenciaData": "09/12/2026",
+        "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
-        "nota": "Portátil 8–16 A ajustável, Tipo 2, cabo de 5 m; marca importada sem assistência local clara no Brasil — suporte via vendedor."
+        "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
+      },
+      {
+        "id": "mfpower-wallbox-7kw",
+        "produto": "MF Power Wallbox 7 kW",
+        "categoria": "wallbox-fixo",
+        "precoAPartirDe": "R$ 1.841",
+        "precoReferenciaData": "10/12/2026",
+        "link": "https://link.amazon/B06gueoDI",
+        "wallboxFixo": true,
+        "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
       },
       {
         "id": "v2l-evsplugs",
@@ -5485,6 +5693,16 @@
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
+        "id": "mfpower-wallbox-7kw",
+        "produto": "MF Power Wallbox 7 kW",
+        "categoria": "wallbox-fixo",
+        "precoAPartirDe": "R$ 1.841",
+        "precoReferenciaData": "10/12/2026",
+        "link": "https://link.amazon/B06gueoDI",
+        "wallboxFixo": true,
+        "nota": "Padrão para casa monofásica 220 V: fixo 7 kW com app e RFID; +1.000 vendidos. Seu carro aceita 11 kW, mas isso só aparece em rede trifásica — em monofásica este carrega no mesmo ritmo prático, por bem menos. Requer instalação."
+      },
+      {
         "id": "enelx-waybox-t2",
         "produto": "Enel X Waybox T2 (7,2–22 kW)",
         "categoria": "wallbox-fixo",
@@ -5492,7 +5710,7 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
       }
     ],
     "byd-yuan-plus": [
@@ -5571,6 +5789,16 @@
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
+        "id": "mfpower-wallbox-7kw",
+        "produto": "MF Power Wallbox 7 kW",
+        "categoria": "wallbox-fixo",
+        "precoAPartirDe": "R$ 1.841",
+        "precoReferenciaData": "10/12/2026",
+        "link": "https://link.amazon/B06gueoDI",
+        "wallboxFixo": true,
+        "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
+      },
+      {
         "id": "v2l-auxom-4kw",
         "produto": "Cabo V2L Auxom 4.000 W — 5 m (BYD/DENZA D9)",
         "categoria": "v2l",
@@ -5591,6 +5819,16 @@
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
+      },
+      {
+        "id": "mfpower-wallbox-7kw",
+        "produto": "MF Power Wallbox 7 kW",
+        "categoria": "wallbox-fixo",
+        "precoAPartirDe": "R$ 1.841",
+        "precoReferenciaData": "10/12/2026",
+        "link": "https://link.amazon/B06gueoDI",
+        "wallboxFixo": true,
+        "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
       },
       {
         "id": "v2l-auxom-4kw",
@@ -5636,6 +5874,16 @@
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
+      },
+      {
+        "id": "mfpower-wallbox-7kw",
+        "produto": "MF Power Wallbox 7 kW",
+        "categoria": "wallbox-fixo",
+        "precoAPartirDe": "R$ 1.841",
+        "precoReferenciaData": "10/12/2026",
+        "link": "https://link.amazon/B06gueoDI",
+        "wallboxFixo": true,
+        "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
       },
       {
         "id": "v2l-auxom-4kw",
@@ -5692,6 +5940,16 @@
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
+      },
+      {
+        "id": "mfpower-wallbox-7kw",
+        "produto": "MF Power Wallbox 7 kW",
+        "categoria": "wallbox-fixo",
+        "precoAPartirDe": "R$ 1.841",
+        "precoReferenciaData": "10/12/2026",
+        "link": "https://link.amazon/B06gueoDI",
+        "wallboxFixo": true,
+        "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
       }
     ],
     "toyota-corolla-gli-hybrid": [],
@@ -5730,6 +5988,16 @@
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
+      },
+      {
+        "id": "mfpower-wallbox-7kw",
+        "produto": "MF Power Wallbox 7 kW",
+        "categoria": "wallbox-fixo",
+        "precoAPartirDe": "R$ 1.841",
+        "precoReferenciaData": "10/12/2026",
+        "link": "https://link.amazon/B06gueoDI",
+        "wallboxFixo": true,
+        "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
       },
       {
         "id": "v2l-auxom-4kw",
@@ -5864,6 +6132,16 @@
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
+        "id": "mfpower-wallbox-7kw",
+        "produto": "MF Power Wallbox 7 kW",
+        "categoria": "wallbox-fixo",
+        "precoAPartirDe": "R$ 1.841",
+        "precoReferenciaData": "10/12/2026",
+        "link": "https://link.amazon/B06gueoDI",
+        "wallboxFixo": true,
+        "nota": "Padrão para casa monofásica 220 V: fixo 7 kW com app e RFID; +1.000 vendidos. Seu carro aceita 11 kW, mas isso só aparece em rede trifásica — em monofásica este carrega no mesmo ritmo prático, por bem menos. Requer instalação."
+      },
+      {
         "id": "enelx-waybox-t2",
         "produto": "Enel X Waybox T2 (7,2–22 kW)",
         "categoria": "wallbox-fixo",
@@ -5871,7 +6149,7 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
       }
     ],
     "volvo-ex30-ultra": [
@@ -6510,14 +6788,24 @@
     "hyundai-kona-hybrid": [],
     "caoa-chery-tiggo-7-pro-phev": [
       {
-        "id": "vedo-portatil-35kw",
-        "produto": "VEDO Carregador Portátil 3,5 kW",
+        "id": "vigomot-portatil-7kw",
+        "produto": "VIGOMOT Carregador Portátil 7 kW",
         "categoria": "carregador-portatil",
-        "precoAPartirDe": "R$ 700",
-        "precoReferenciaData": "10/12/2026",
-        "link": "https://link.amazon/B03NZ1B7L",
+        "precoAPartirDe": "R$ 481",
+        "precoReferenciaData": "09/12/2026",
+        "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
-        "nota": "Portátil 8–16 A ajustável, Tipo 2, cabo de 5 m; marca importada sem assistência local clara no Brasil — suporte via vendedor."
+        "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
+      },
+      {
+        "id": "mfpower-wallbox-7kw",
+        "produto": "MF Power Wallbox 7 kW",
+        "categoria": "wallbox-fixo",
+        "precoAPartirDe": "R$ 1.841",
+        "precoReferenciaData": "10/12/2026",
+        "link": "https://link.amazon/B06gueoDI",
+        "wallboxFixo": true,
+        "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
       }
     ],
     "caoa-chery-tiggo-8-pro-phev": [
@@ -6539,7 +6827,7 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
-        "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
+        "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
       }
     ],
     "caoa-chery-tiggo-9-phev": [
@@ -6568,14 +6856,24 @@
     ],
     "leapmotor-c10-reev": [
       {
-        "id": "vedo-portatil-35kw",
-        "produto": "VEDO Carregador Portátil 3,5 kW",
+        "id": "vigomot-portatil-7kw",
+        "produto": "VIGOMOT Carregador Portátil 7 kW",
         "categoria": "carregador-portatil",
-        "precoAPartirDe": "R$ 700",
-        "precoReferenciaData": "10/12/2026",
-        "link": "https://link.amazon/B03NZ1B7L",
+        "precoAPartirDe": "R$ 481",
+        "precoReferenciaData": "09/12/2026",
+        "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
-        "nota": "Portátil 8–16 A ajustável, Tipo 2, cabo de 5 m; marca importada sem assistência local clara no Brasil — suporte via vendedor."
+        "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
+      },
+      {
+        "id": "mfpower-wallbox-7kw",
+        "produto": "MF Power Wallbox 7 kW",
+        "categoria": "wallbox-fixo",
+        "precoAPartirDe": "R$ 1.841",
+        "precoReferenciaData": "10/12/2026",
+        "link": "https://link.amazon/B06gueoDI",
+        "wallboxFixo": true,
+        "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
       }
     ],
     "volvo-xc60-t8-plus": [
@@ -6717,6 +7015,16 @@
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
+      },
+      {
+        "id": "mfpower-wallbox-7kw",
+        "produto": "MF Power Wallbox 7 kW",
+        "categoria": "wallbox-fixo",
+        "precoAPartirDe": "R$ 1.841",
+        "precoReferenciaData": "10/12/2026",
+        "link": "https://link.amazon/B06gueoDI",
+        "wallboxFixo": true,
+        "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
       }
     ],
     "jetour-s06-premium": [
@@ -6729,6 +7037,16 @@
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
+      },
+      {
+        "id": "mfpower-wallbox-7kw",
+        "produto": "MF Power Wallbox 7 kW",
+        "categoria": "wallbox-fixo",
+        "precoAPartirDe": "R$ 1.841",
+        "precoReferenciaData": "10/12/2026",
+        "link": "https://link.amazon/B06gueoDI",
+        "wallboxFixo": true,
+        "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
       }
     ],
     "jetour-t1-advance": [
@@ -6741,6 +7059,16 @@
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
+      },
+      {
+        "id": "mfpower-wallbox-7kw",
+        "produto": "MF Power Wallbox 7 kW",
+        "categoria": "wallbox-fixo",
+        "precoAPartirDe": "R$ 1.841",
+        "precoReferenciaData": "10/12/2026",
+        "link": "https://link.amazon/B06gueoDI",
+        "wallboxFixo": true,
+        "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
       }
     ],
     "jetour-t1-premium": [
@@ -7542,6 +7870,16 @@
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
+        "id": "mfpower-wallbox-7kw",
+        "produto": "MF Power Wallbox 7 kW",
+        "categoria": "wallbox-fixo",
+        "precoAPartirDe": "R$ 1.841",
+        "precoReferenciaData": "10/12/2026",
+        "link": "https://link.amazon/B06gueoDI",
+        "wallboxFixo": true,
+        "nota": "Padrão para casa monofásica 220 V: fixo 7 kW com app e RFID; +1.000 vendidos. Seu carro aceita 11 kW, mas isso só aparece em rede trifásica — em monofásica este carrega no mesmo ritmo prático, por bem menos. Requer instalação."
+      },
+      {
         "id": "enelx-waybox-t2",
         "produto": "Enel X Waybox T2 (7,2–22 kW)",
         "categoria": "wallbox-fixo",
@@ -7549,7 +7887,7 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
       }
     ],
     "mg-motor-mg4-urban-luxury": [
@@ -7564,6 +7902,16 @@
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
+        "id": "mfpower-wallbox-7kw",
+        "produto": "MF Power Wallbox 7 kW",
+        "categoria": "wallbox-fixo",
+        "precoAPartirDe": "R$ 1.841",
+        "precoReferenciaData": "10/12/2026",
+        "link": "https://link.amazon/B06gueoDI",
+        "wallboxFixo": true,
+        "nota": "Padrão para casa monofásica 220 V: fixo 7 kW com app e RFID; +1.000 vendidos. Seu carro aceita 11 kW, mas isso só aparece em rede trifásica — em monofásica este carrega no mesmo ritmo prático, por bem menos. Requer instalação."
+      },
+      {
         "id": "enelx-waybox-t2",
         "produto": "Enel X Waybox T2 (7,2–22 kW)",
         "categoria": "wallbox-fixo",
@@ -7571,7 +7919,7 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
       }
     ],
     "mg-motor-mg4-urban-luxury-54kwh": [
@@ -7586,6 +7934,16 @@
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
+        "id": "mfpower-wallbox-7kw",
+        "produto": "MF Power Wallbox 7 kW",
+        "categoria": "wallbox-fixo",
+        "precoAPartirDe": "R$ 1.841",
+        "precoReferenciaData": "10/12/2026",
+        "link": "https://link.amazon/B06gueoDI",
+        "wallboxFixo": true,
+        "nota": "Padrão para casa monofásica 220 V: fixo 7 kW com app e RFID; +1.000 vendidos. Seu carro aceita 11 kW, mas isso só aparece em rede trifásica — em monofásica este carrega no mesmo ritmo prático, por bem menos. Requer instalação."
+      },
+      {
         "id": "enelx-waybox-t2",
         "produto": "Enel X Waybox T2 (7,2–22 kW)",
         "categoria": "wallbox-fixo",
@@ -7593,7 +7951,7 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
       }
     ],
     "mg-motor-mg4-comfort": [
@@ -7608,6 +7966,16 @@
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
+        "id": "mfpower-wallbox-7kw",
+        "produto": "MF Power Wallbox 7 kW",
+        "categoria": "wallbox-fixo",
+        "precoAPartirDe": "R$ 1.841",
+        "precoReferenciaData": "10/12/2026",
+        "link": "https://link.amazon/B06gueoDI",
+        "wallboxFixo": true,
+        "nota": "Padrão para casa monofásica 220 V: fixo 7 kW com app e RFID; +1.000 vendidos. Seu carro aceita 11 kW, mas isso só aparece em rede trifásica — em monofásica este carrega no mesmo ritmo prático, por bem menos. Requer instalação."
+      },
+      {
         "id": "enelx-waybox-t2",
         "produto": "Enel X Waybox T2 (7,2–22 kW)",
         "categoria": "wallbox-fixo",
@@ -7615,7 +7983,7 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
       }
     ],
     "mg-motor-mg4-luxury": [
@@ -7630,6 +7998,16 @@
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
+        "id": "mfpower-wallbox-7kw",
+        "produto": "MF Power Wallbox 7 kW",
+        "categoria": "wallbox-fixo",
+        "precoAPartirDe": "R$ 1.841",
+        "precoReferenciaData": "10/12/2026",
+        "link": "https://link.amazon/B06gueoDI",
+        "wallboxFixo": true,
+        "nota": "Padrão para casa monofásica 220 V: fixo 7 kW com app e RFID; +1.000 vendidos. Seu carro aceita 11 kW, mas isso só aparece em rede trifásica — em monofásica este carrega no mesmo ritmo prático, por bem menos. Requer instalação."
+      },
+      {
         "id": "enelx-waybox-t2",
         "produto": "Enel X Waybox T2 (7,2–22 kW)",
         "categoria": "wallbox-fixo",
@@ -7637,7 +8015,7 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
       }
     ],
     "mg-motor-mg4-xpower": [
@@ -7652,6 +8030,16 @@
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
+        "id": "mfpower-wallbox-7kw",
+        "produto": "MF Power Wallbox 7 kW",
+        "categoria": "wallbox-fixo",
+        "precoAPartirDe": "R$ 1.841",
+        "precoReferenciaData": "10/12/2026",
+        "link": "https://link.amazon/B06gueoDI",
+        "wallboxFixo": true,
+        "nota": "Padrão para casa monofásica 220 V: fixo 7 kW com app e RFID; +1.000 vendidos. Seu carro aceita 11 kW, mas isso só aparece em rede trifásica — em monofásica este carrega no mesmo ritmo prático, por bem menos. Requer instalação."
+      },
+      {
         "id": "enelx-waybox-t2",
         "produto": "Enel X Waybox T2 (7,2–22 kW)",
         "categoria": "wallbox-fixo",
@@ -7659,7 +8047,7 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
       }
     ],
     "mg-motor-mgs5-comfort": [
@@ -7828,6 +8216,16 @@
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
+        "id": "mfpower-wallbox-7kw",
+        "produto": "MF Power Wallbox 7 kW",
+        "categoria": "wallbox-fixo",
+        "precoAPartirDe": "R$ 1.841",
+        "precoReferenciaData": "10/12/2026",
+        "link": "https://link.amazon/B06gueoDI",
+        "wallboxFixo": true,
+        "nota": "Padrão para casa monofásica 220 V: fixo 7 kW com app e RFID; +1.000 vendidos. Seu carro aceita 11 kW, mas isso só aparece em rede trifásica — em monofásica este carrega no mesmo ritmo prático, por bem menos. Requer instalação."
+      },
+      {
         "id": "enelx-waybox-t2",
         "produto": "Enel X Waybox T2 (7,2–22 kW)",
         "categoria": "wallbox-fixo",
@@ -7835,7 +8233,7 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
       }
     ],
     "farizon-supervan-sv": [
@@ -8024,6 +8422,16 @@
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
+      },
+      {
+        "id": "mfpower-wallbox-7kw",
+        "produto": "MF Power Wallbox 7 kW",
+        "categoria": "wallbox-fixo",
+        "precoAPartirDe": "R$ 1.841",
+        "precoReferenciaData": "10/12/2026",
+        "link": "https://link.amazon/B06gueoDI",
+        "wallboxFixo": true,
+        "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
       }
     ],
     "jaecoo-jaecoo-5-comfort": [],
