@@ -1,5 +1,5 @@
 import { CAR_DB } from '../constants';
-import { calcTCO, EV_DEPR_ANNUAL } from '../utils/tco';
+import { calcTCO } from '../utils/tco';
 import { resolveIpva } from '../utils/ipva';
 import { IPVA_BY_STATE } from '../constants/ipvaByState';
 
@@ -17,7 +17,9 @@ describe('annual IPVA projections in TCO', () => {
     expect(result.years.map(year => year.ipvaProjection?.rate ?? year.ipvaEstimate.rate)).toEqual([0, 0.01, 0.02, 0.03]);
     for (const [index, year] of result.years.entries()) {
       expect(year.calendarYear).toBe(2026 + index);
-      expect(year.ipvaEV).toBe(Math.round(car.price * (1 - EV_DEPR_ANNUAL * index) * index / 100));
+      // Base do IPVA segue a taxa de desvalorização efetiva (FIPE nos
+      // modelos mapeados, premissa padrão nos demais).
+      expect(year.ipvaEV).toBe(Math.round(car.price * (1 - result.evDepreciationRate * index) * index / 100));
       expect(year.totalEV).toBe(year.energyEV + year.insuranceEV + year.maintEV + year.ipvaEV!);
       expect(year.totalComb).toBe(year.energyComb + year.insuranceComb + year.maintComb + year.ipvaComb!);
       expect(year.savingsEV).toBe(year.totalComb - year.totalEV);

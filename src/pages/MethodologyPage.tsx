@@ -205,6 +205,7 @@ export default function MethodologyPage() {
             <p className="text-sm text-[#a0a0a0] leading-relaxed mb-4">{t('methodology.tcoIntro', '')}</p>
             <ul className="space-y-2 text-sm text-white/80 leading-relaxed mb-4">
               <li>{t('methodology.tcoDeprEv', { value: pct(EV_DEPR_ANNUAL), defaultValue: 'Depreciação EV: {{value}} ao ano.' })}</li>
+              <li>{t('methodology.tcoDeprFipe', '')}</li>
               <li>{t('methodology.tcoDeprComb', { value: pct(COMB_DEPR_ANNUAL), defaultValue: 'Depreciação combustão: {{value}} ao ano.' })}</li>
               <li>{t('methodology.tcoInsEv', { value: pct(EV_INS_RATE), defaultValue: 'Seguro EV: {{value}} ao ano.' })}</li>
               <li>{t('methodology.tcoInsComb', { value: pct(COMB_INS_RATE), defaultValue: 'Seguro combustão: {{value}} ao ano.' })}</li>

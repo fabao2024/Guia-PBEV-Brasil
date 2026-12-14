@@ -5,6 +5,8 @@ import {
   calcMonthlyCost,
   hasPlugInRange,
 } from './hybridCost';
+import { FIPE_REFERENCE_LABEL } from '../constants/fipeValues';
+import { fipeObservedAnnualDepreciation, getFipeEntry } from './fipe';
 
 export type { FuelType } from './hybridCost';
 export { ETHANOL_FACTOR };
@@ -25,7 +27,10 @@ export interface TCOParams {
   customCombKmL?: number | null; // override km/L (já efetivo, com etanol ajustado se aplicável)
 }
 
-// Depreciação linear ao longo de 4 anos
+// Depreciação linear ao longo de 4 anos (premissa padrão do Guia).
+// Quando a versão tem retenção observada na Tabela FIPE (ano-modelo
+// anterior vs zero km), a taxa do lado EV é a observada, limitada a
+// 3–20%/ano (ver utils/fipe.ts); sem dado FIPE, vale a premissa padrão.
 export const EV_DEPR_ANNUAL   = 0.38 / 4; // 9,5% ao ano
 export const COMB_DEPR_ANNUAL = 0.28 / 4; // 7,0% ao ano
 
@@ -99,15 +104,24 @@ export interface TCOResult {
   residualValueEV: number;   // estimated resale value after 4 years (EV)
   residualValueComb: number; // estimated resale value after 4 years (combustion)
   netAdvantageEV: number;    // totalSavings4y − extra depreciation loss; positive = EV wins total
+  // Premissa de desvalorização do lado EV efetivamente aplicada
+  evDepreciationRate: number;                 // taxa anual linear usada
+  evDepreciationSource: 'fipe' | 'default';   // observada na FIPE ou premissa padrão
+  fipeReferenceLabel: string | null;          // ex.: 'dez/2026' quando source = 'fipe'
 }
 
 export function calcTCO(car: Car, params: TCOParams): TCOResult {
   const cat = TCO_BY_CATEGORY[car.cat] ?? TCO_BY_CATEGORY['Compacto'];
   const startYear = params.startYear ?? IPVA_REFERENCE_YEAR;
+  // Taxa do lado EV: observada na FIPE quando há retenção; senão, padrão.
+  // A mesma taxa alimenta valor depreciado, seguro, base do IPVA e residual.
+  const fipeEntry = getFipeEntry(car);
+  const fipeRate = fipeEntry ? fipeObservedAnnualDepreciation(fipeEntry) : null;
+  const evDeprAnnual = fipeRate ?? EV_DEPR_ANNUAL;
   const ipvaEstimates = Array.from({ length: 4 }, (_, i) => resolveIpva(car, params.selectedState, {
     year: startYear + i,
     // Preservar centavos na comparação com o teto: arredondar só o imposto/exibição.
-    baseValue: depreciatedValue(car.price, EV_DEPR_ANNUAL, i + 1),
+    baseValue: depreciatedValue(car.price, evDeprAnnual, i + 1),
   }));
   // Só projetar continuidade para um modelo já enquadrado pelos dados de referência.
   // Não congelar o teto de 2026, nem inventar enquadramento para modelos pendentes/acima dele.
@@ -147,7 +161,7 @@ export function calcTCO(car: Car, params: TCOParams): TCOResult {
   const years: TCOYearBreakdown[] = [];
 
   for (let y = 1; y <= 4; y++) {
-    const evValue   = Math.round(depreciatedValue(car.price, EV_DEPR_ANNUAL,   y));
+    const evValue   = Math.round(depreciatedValue(car.price, evDeprAnnual,   y));
     const combValue = Math.round(depreciatedValue(car.price, COMB_DEPR_ANNUAL, y));
 
     const insuranceEV   = Math.round(evValue   * EV_INS_RATE);
@@ -181,7 +195,7 @@ export function calcTCO(car: Car, params: TCOParams): TCOResult {
   const totalKms4y  = annualKms * 4;
 
   // Resale value at END of year 4 (after 4 full years of depreciation)
-  const residualValueEV   = Math.round(Math.max(0, car.price * (1 - EV_DEPR_ANNUAL   * 4)));
+  const residualValueEV   = Math.round(Math.max(0, car.price * (1 - evDeprAnnual   * 4)));
   const residualValueComb = Math.round(Math.max(0, car.price * (1 - COMB_DEPR_ANNUAL * 4)));
   const totalSavings4y    = totalComb4y - totalEV4y;
   // Net advantage = operating savings minus the extra depreciation loss vs combustion
@@ -201,5 +215,8 @@ export function calcTCO(car: Car, params: TCOParams): TCOResult {
     residualValueEV,
     residualValueComb,
     netAdvantageEV,
+    evDepreciationRate: evDeprAnnual,
+    evDepreciationSource: fipeRate !== null ? 'fipe' : 'default',
+    fipeReferenceLabel: fipeRate !== null ? FIPE_REFERENCE_LABEL : null,
   };
 }

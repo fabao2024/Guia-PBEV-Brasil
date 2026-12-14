@@ -44,7 +44,7 @@ function drawTCOImage(car: Car, tco: TCOResult, selectedState: string, fuelType:
     const rowH = 34;
     const numDataRows = 4; // Energia, Seguro, Manutenção, IPVA
     const tableHeight = rowH + numDataRows * rowH * 2 + rowH; // header + data pairs + savings
-    const W = 900, H = tableTop + tableHeight + 240;
+    const W = 900, H = tableTop + tableHeight + 264;
     const canvas = document.createElement('canvas');
     canvas.width = W; canvas.height = H;
     const ctx = canvas.getContext('2d')!;
@@ -191,7 +191,11 @@ function drawTCOImage(car: Car, tco: TCOResult, selectedState: string, fuelType:
     // Footer
     ctx.fillStyle = '#cbd5e1';
     ctx.font = '11px system-ui, sans-serif';
+    const evDeprPct = (tco.evDepreciationRate * 100).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
     const notes = [
+        tco.evDepreciationSource === 'fipe'
+            ? `Desvalorização do EV estimada pela Tabela FIPE ref. ${tco.fipeReferenceLabel} (via API Parallelum): ${evDeprPct}%/ano; combustão: 7,0%/ano.`
+            : `Desvalorização do EV pela premissa padrão do Guia: ${evDeprPct}%/ano; combustão: 7,0%/ano.`,
         tco.ipvaIncluded ? 'IPVA estimado sobre depreciação, não valor fiscal. Cenário anual de uso particular.' : 'TCO PARCIAL: anos com — excluem IPVA de ambos os veículos; totais, economia e custo/km incluem só exercícios calculáveis.',
         ...(tco.ipvaProjected ? ['* Continuidade do benefício: teto futuro não confirmado. Valores condicionais, não lançamento da Sefaz.', 'Totais, economia e custo/km com * incluem IPVA projetado; desligue a projeção para comparação parcial.'] : []),
         ...(!tco.ipvaIncluded && tco.ipvaScenario ? ['Elegibilidade ou teto anual pendente: sem cálculo nesses exercícios. Não presumimos 4% nem isenção não comprovada.'] : []),
@@ -901,7 +905,9 @@ export default function SavingsSimulatorModal({ onClose, initialCars = [], onLea
                                             <div className="rounded-xl border border-white/6 bg-white/2 px-3 py-2.5">
                                                 <p className="text-[10px] uppercase tracking-widest text-white/25 mb-2 flex items-center gap-1.5">
                                                     {t('simulator.resaleTitle')}
-                                                    <span className="text-white/20 cursor-help" title={t('simulator.resaleTooltip')}>ⓘ</span>
+                                                    <span className="text-white/20 cursor-help" title={tco.evDepreciationSource === 'fipe'
+                                                        ? t('simulator.resaleTooltipFipe', { rate: (tco.evDepreciationRate * 100).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }), reference: tco.fipeReferenceLabel })
+                                                        : t('simulator.resaleTooltip')}>ⓘ</span>
                                                 </p>
                                                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                                                     <div className="rounded-lg px-3 py-2 text-center" style={{ background: 'rgba(0,180,255,0.06)', border: '1px solid rgba(0,180,255,0.14)' }}>
@@ -1030,7 +1036,9 @@ export default function SavingsSimulatorModal({ onClose, initialCars = [], onLea
 
                                         {/* Notes */}
                                         <div className="px-5 pb-4 space-y-1">
-                                            <p className="text-xs text-white/25">{t('simulator.deprNote')}</p>
+                                            <p className="text-xs text-white/25">{tco.evDepreciationSource === 'fipe'
+                                                ? t('simulator.deprNoteFipe', { rate: (tco.evDepreciationRate * 100).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }), reference: tco.fipeReferenceLabel })
+                                                : t('simulator.deprNote')}</p>
                                             <p className="text-xs text-white/25">{t('simulator.insNote')}</p>
                                             <p className="text-xs text-white/25">{t('simulator.maintNote')}</p>
                                         </div>
