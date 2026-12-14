@@ -1112,6 +1112,8 @@ export const CAR_DB: Car[] = [
     img: "/car-images/jaecoo-7-elite.png",
     power: 339, torque: 52.0, traction: 'FWD', battery: 18.3,
     chargeDC: 40,
+    // AC 6,6 kW: imprensa especializada (Autoesporte) e ficha do clube Omoda/Jaecoo, conferido em 14/12/2026.
+    chargeAC: 6.6,
     features: [
       "SUV híbrido plug-in (SHS) — 1.5 TGDI 135 cv + elétrico 204 cv/310 Nm, 339 cv / 52 kgfm combinados",
       "Bateria LFP de 18,3 kWh; autonomia elétrica PBEV de 79 km; combinada de 1.200 km",
@@ -1132,6 +1134,8 @@ export const CAR_DB: Car[] = [
     img: "/car-images/jaecoo-7-luxury.png",
     power: 339, torque: 52.0, traction: 'FWD', battery: 18.3,
     chargeDC: 40,
+    // AC 6,6 kW: imprensa especializada (Autoesporte) e ficha do clube Omoda/Jaecoo, conferido em 14/12/2026.
+    chargeAC: 6.6,
     features: [
       "SUV híbrido plug-in (SHS) — 1.5 TGDI 135 cv + elétrico 204 cv/310 Nm, 339 cv / 52 kgfm combinados",
       "Bateria LFP de 18,3 kWh; autonomia elétrica PBEV de 79 km; combinada de 1.200 km",
@@ -1222,6 +1226,8 @@ export const CAR_DB: Car[] = [
     fuelConsumptionKml: 14.6,
     pbeRating: 'A',
     chargeDC: 30,
+    // AC 6,6 kW: ficha técnica oficial Geely Brasil (via Primo Auto/Webmotors), conferido em 14/12/2026.
+    chargeAC: 6.6,
     warrantyYears: 6, warrantyBatteryYears: 8,
     lengthMm: 4740, widthMm: 1900, heightMm: 1680, wheelbaseMm: 2755, groundClearanceMm: 172, trunkLiters: 428,
   },
@@ -1243,6 +1249,8 @@ export const CAR_DB: Car[] = [
     fuelConsumptionKml: 14.6,
     pbeRating: 'A',
     chargeDC: 30,
+    // AC 6,6 kW: ficha técnica oficial Geely Brasil (via Primo Auto/Webmotors), conferido em 14/12/2026.
+    chargeAC: 6.6,
     warrantyYears: 6, warrantyBatteryYears: 8,
     lengthMm: 4740, widthMm: 1900, heightMm: 1680, wheelbaseMm: 2755, groundClearanceMm: 172, trunkLiters: 428,
   },
@@ -1264,6 +1272,8 @@ export const CAR_DB: Car[] = [
     fuelConsumptionKml: 14.8,
     pbeRating: 'A',
     chargeDC: 60,
+    // AC 6,6 kW: ficha técnica oficial Geely Brasil (via Primo Auto/Webmotors), conferido em 14/12/2026.
+    chargeAC: 6.6,
     warrantyYears: 6, warrantyBatteryYears: 8,
     lengthMm: 4740, widthMm: 1900, heightMm: 1680, wheelbaseMm: 2755, groundClearanceMm: 172, trunkLiters: 428,
   },
@@ -2452,6 +2462,10 @@ weightKg: 2340, trunkLiters: 616,
     url: "https://caoachery.com.br/novos/tiggo-7-pro-plug-in-hybrid",
     img: "/car-images/caoachery-tiggo7-phev.jpg",
     power: 279, torque: 37.2, traction: 'FWD', battery: 18.4,
+    // AC 7 kW: imprensa brasileira (Auto+, linha 2027: "suporta até 7 kW
+    // (AC) e 50 kW (DC)"), conferido em 14/12/2026; página oficial CAOA
+    // não expõe o valor. Mesmo valor já registrado no Tiggo 8 Pro PHEV.
+    chargeAC: 7,
     features: [
       "SUV híbrido plug-in (Super Hybrid) — 279 cv / 37,2 kgfm",
       "Bateria 18,4 kWh; autonomia elétrica PBEV de 68 km; combinada acima de 1.200 km",
@@ -2535,6 +2549,8 @@ weightKg: 2340, trunkLiters: 616,
     energyMJkm: 0.65,
     fuelConsumptionKml: 12.0,
     chargeDC: 65,
+    // AC 6,6 kW: ficha do lançamento brasileiro (Autoentusiastas/Mobiauto), conferido em 14/12/2026.
+    chargeAC: 6.6,
     warrantyYears: 4, warrantyBatteryYears: 8,
     lengthMm: 4739, widthMm: 1900, heightMm: 1680, wheelbaseMm: 2825, trunkLiters: 435,
   },
@@ -4088,6 +4104,10 @@ weightKg: 2340, trunkLiters: 616,
     powertrain: 'BEV',
     img: "/car-images/baic-arcfox-t1.png",
     power: 95, torque: 17.9, traction: 'FWD', battery: 42.3,
+    // AC 6,6 kW: ficha oficial BAIC Brasil (comunicado 006/2026, 30/10/2026)
+    // reproduzida pela rede (baicrj.com.br; conheca.carrera.com.br/baic),
+    // conferido em 14/12/2026. DC não confirmado na mesma ficha.
+    chargeAC: 6.6,
     lengthMm: 4337, widthMm: 1860, heightMm: 1572, wheelbaseMm: 2770, trunkLiters: 459,
     features: [
       "Preço promocional de lançamento até 31/12/2026 ou 600 unidades",
@@ -4104,6 +4124,9 @@ weightKg: 2340, trunkLiters: 616,
     powertrain: 'BEV',
     img: "/car-images/baic-arcfox-t1.png",
     power: 95, torque: 17.9, traction: 'FWD', battery: 42.3,
+    // AC 6,6 kW: mesma ficha oficial BAIC Brasil do T1 Pro (Pro/Max
+    // compartilham propulsão/bateria/recarga), conferido em 14/12/2026.
+    chargeAC: 6.6,
     lengthMm: 4337, widthMm: 1860, heightMm: 1572, wheelbaseMm: 2770, trunkLiters: 459,
     features: [
       "Bateria LFP de 42,3 kWh e autonomia PBEV de até 283 km",
