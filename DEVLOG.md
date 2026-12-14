@@ -2,6 +2,11 @@
 
 Notas técnicas selecionadas do produto público. Este documento não registra infraestrutura privada, dashboards administrativos, parceiros individuais, credenciais, dados pessoais ou runbooks operacionais.
 
+## 14/12/2026 — Consultor: botões de link rotulados e sem URL crua
+
+- Resposta do consultor com links estruturados não mostra mais a URL crua (com UTM) no corpo quando já existe botão para o destino; botões duplicados para a mesma ficha (UTM diferente) viram um só. O rótulo com o modelo (ex.: "Ficha do MG4 Urban Comfort") vem do servidor.
+- Testes de regressão cobrindo rótulos distintos por modelo, dedupe por destino e remoção da URL crua.
+
 ## 09/12/2026 — Nomenclatura ORA 5 BEV58 (alteração local)
 
 - Versão antes exibida como “Ora 5” renomeada para “Ora 5 BEV58”, distinguindo seus 204 cv e bateria de 58,3 kWh do BEV45 de 177 cv. Dados técnicos e preços preservados.
