@@ -1,0 +1,44 @@
+import { render, screen } from '@testing-library/react';
+import FipeValueBox from '../FipeValueBox';
+import { CAR_DB } from '../../constants';
+import '../../i18n';
+
+const miniGs = CAR_DB.find(car => car.model === 'Dolphin Mini GS')!;
+const atto2 = CAR_DB.find(car => car.model === 'Atto 2 GS')!;
+const kwid = CAR_DB.find(car => car.model === 'Kwid E-Tech')!;
+const ora5 = CAR_DB.find(car => car.model === 'Ora 5 BEV58')!;
+
+describe('FipeValueBox', () => {
+  it('shows current/previous/zero-km values, retention, code and labeled source', () => {
+    render(<FipeValueBox car={miniGs} />);
+    expect(screen.getByRole('heading', { name: /Tabela FIPE.*dez\/2026/ })).toBeInTheDocument();
+    expect(screen.getByText(/ano-modelo 2027/)).toBeInTheDocument();
+    expect(screen.getByText('R$ 113.374')).toBeInTheDocument();
+    expect(screen.getByText(/vs\. preço de catálogo do Guia/)).toBeInTheDocument();
+    expect(screen.getByText('R$ 120.722')).toBeInTheDocument(); // zero km
+    expect(screen.getByText(/ano-modelo 2026/)).toBeInTheDocument();
+    expect(screen.getByText('R$ 108.823')).toBeInTheDocument();
+    expect(screen.getByText(/Retenção de 1 ano: 90,1% do zero km/)).toBeInTheDocument();
+    expect(screen.getByText(/desvalorização observada de 9,9%\/ano/)).toBeInTheDocument();
+    expect(screen.getByText(/Tabela FIPE, referência dez\/2026, via API Parallelum/)).toBeInTheDocument();
+    expect(screen.getByText(/095010-6/)).toBeInTheDocument();
+  });
+
+  it('shows FIPE without retention when there is no previous model year', () => {
+    render(<FipeValueBox car={atto2} />);
+    expect(screen.getByText('R$ 153.201')).toBeInTheDocument();
+    expect(screen.getByText('R$ 170.833')).toBeInTheDocument();
+    expect(screen.getByText(/Sem ano-modelo anterior/)).toBeInTheDocument();
+    expect(screen.queryByText(/Retenção de 1 ano/)).not.toBeInTheDocument();
+  });
+
+  it('renders nothing for cars without FIPE data', () => {
+    const { container } = render(<FipeValueBox car={kwid} />);
+    expect(container).toBeEmptyDOMElement();
+  });
+
+  it('renders nothing for the ambiguous Ora 5 mapping', () => {
+    const { container } = render(<FipeValueBox car={ora5} />);
+    expect(container).toBeEmptyDOMElement();
+  });
+});

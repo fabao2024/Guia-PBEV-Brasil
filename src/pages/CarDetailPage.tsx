@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { IPVA_BY_STATE } from '../constants/ipvaByState';
 import IpvaEstimate from '../components/IpvaEstimate';
+import FipeValueBox from '../components/FipeValueBox';
 import { useSelectedState } from '../hooks/useSelectedState';
 import { getPriceDelta, getLastSnapshot } from '../constants/priceHistory';
 import { track } from '../utils/analytics';
@@ -518,6 +519,9 @@ export default function CarDetailPage({
             </div>
             <IpvaEstimate car={car} state={selectedState} />
           </section>
+
+          {/* Tabela FIPE (só versões com correspondência inequívoca) */}
+          <FipeValueBox car={car} />
 
           {/* Features list */}
           <section className="mb-10">

@@ -38,4 +38,5 @@ dist-ssr
 *.internal.md
 /docs/internal/
 /tools/internal/
+/tools/fipe-check/reports/
 
