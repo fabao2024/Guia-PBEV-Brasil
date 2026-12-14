@@ -783,7 +783,10 @@
     "catV2l": "V2L — energia do carro",
     "catKit": "Kit porta-malas",
     "catTapetes": "Tapetes sob medida",
-    "eyebrow": "Curadoria Guia PBEV"
+    "eyebrow": "Curadoria Guia PBEV",
+    "nivelRecomendado": "Recomendado pelo Guia",
+    "nivelCompativel": "Compatível com o seu modelo",
+    "nivelCompativelCaveat": "\"Compatível\" = encaixe confirmado para este modelo e preço justo, mas ainda sem histórico de vendas no Guia. \"Recomendado\" = preço, vendas e reputação do vendedor já comprovados."
   },
   "comparePage": {
     "eyebrow": "Comparativo lado a lado",

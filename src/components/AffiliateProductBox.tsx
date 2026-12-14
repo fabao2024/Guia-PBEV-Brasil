@@ -3,7 +3,13 @@ import { useTranslation } from 'react-i18next';
 import { PlugZap, ArrowUpRight, ArrowRight, Wrench } from 'lucide-react';
 import AffiliateProductFigure from './AffiliateProductFigure';
 import type { Car } from '../types';
-import { AFFILIATE_DISCLOSURE, type ProductAffiliateLink } from '../constants';
+import {
+  AFFILIATE_COMPATIVEL_CAVEAT,
+  AFFILIATE_DISCLOSURE,
+  AFFILIATE_NIVEL_LABELS,
+  type AffiliateNivel,
+  type ProductAffiliateLink,
+} from '../constants';
 import { LEAD_CAPTURE_ENABLED } from '../config/leadCapture';
 import { track } from '../utils/analytics';
 import {
@@ -17,6 +23,8 @@ import {
 export {
   AFFILIATE_UTM,
   FE_YR_EE_IDS,
+  applyAffiliateNivelRules,
+  sortByAffiliateNivel,
   MODEL_ACCESSORY_PRODUCTS,
   V2L_PRODUCT_COMPATIBILITY,
   V2L_SUPPORTED_MODELS,
@@ -28,6 +36,44 @@ export {
 } from '../utils/affiliateSelection';
 
 export type AffiliatePlacement = 'vehicle-page' | 'accessories' | 'compare';
+
+/**
+ * Selo de nível (regra de dois níveis, 14/12/2026) junto ao produto:
+ * Recomendado = selo forte (ciano sólido, texto preto); Compatível =
+ * contorno ciano sem preenchimento — promessa menor, visual menor.
+ */
+export function AffiliateNivelBadge({ nivel }: { nivel: AffiliateNivel }) {
+  const { t } = useTranslation();
+  const label =
+    nivel === 'recomendado'
+      ? t('accessories.nivelRecomendado', AFFILIATE_NIVEL_LABELS.recomendado)
+      : t('accessories.nivelCompativel', AFFILIATE_NIVEL_LABELS.compativel);
+  return (
+    <span
+      data-affiliate-nivel={nivel}
+      className={
+        nivel === 'recomendado'
+          ? 'inline-flex w-fit items-center rounded-full bg-pbev-cyan px-2 py-0.5 text-[11px] font-black uppercase tracking-wide text-black'
+          : 'inline-flex w-fit items-center rounded-full border border-pbev-cyan/50 px-2 py-0.5 text-[11px] font-black uppercase tracking-wide text-pbev-cyan-soft'
+      }
+    >
+      {label}
+    </span>
+  );
+}
+
+/**
+ * Ressalva única por box/seção quando há produto Compatível (texto exato
+ * aprovado em 14/12/2026). O selo de afiliado continua onde já estava.
+ */
+export function AffiliateCompativelCaveat({ className = '' }: { className?: string }) {
+  const { t } = useTranslation();
+  return (
+    <p className={`m-0 text-xs leading-relaxed text-pbev-faint ${className}`}>
+      {t('accessories.nivelCompativelCaveat', AFFILIATE_COMPATIVEL_CAVEAT)}
+    </p>
+  );
+}
 
 interface AffiliateProductItemProps {
   product: ProductAffiliateLink;
@@ -142,6 +188,7 @@ export function AffiliateProductItem({
           )}
         </div>
         <h3 className="m-0 text-base font-bold leading-snug text-pbev-text">{product.name}</h3>
+        <AffiliateNivelBadge nivel={product.nivel} />
         <p className="m-0 text-sm leading-relaxed text-pbev-muted">{product.note}</p>
         <p className="m-0 mt-auto pt-1">
           <span className="block text-xs font-semibold uppercase tracking-[0.12em] text-pbev-faint">
@@ -165,6 +212,7 @@ export function AffiliateProductItem({
         </span>
         <div className="flex min-w-0 flex-1 flex-col gap-1.5">
           <p className="m-0 text-sm font-semibold leading-snug text-pbev-text">{product.name}</p>
+          <AffiliateNivelBadge nivel={product.nivel} />
           <p className="m-0 text-base font-bold text-pbev-cyan-strong">
             <span className="text-xs font-semibold uppercase tracking-wide text-pbev-faint">
               {t('accessories.from', 'a partir de')}{' '}
@@ -237,6 +285,9 @@ export default function AffiliateProductBox({
         {t('accessories.viewAll', 'Ver todos os acessórios')}
         <ArrowRight className="w-3.5 h-3.5" />
       </a>
+      {products.some((product) => product.nivel === 'compativel') && (
+        <AffiliateCompativelCaveat className="text-center" />
+      )}
       <p className="m-0 text-center text-xs leading-relaxed text-pbev-faint">
         {t('details.affiliateDisclosure', AFFILIATE_DISCLOSURE)}
       </p>

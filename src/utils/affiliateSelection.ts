@@ -235,6 +235,60 @@ export function modelAccessoriesForCar(car: Car): ProductAffiliateLink[] {
     .filter((product): product is ProductAffiliateLink => Boolean(product?.url));
 }
 
+/** Slot do box = categoria do produto (portátil, wallbox, V2L, tapetes…). */
+export function affiliateSlotOf(product: ProductAffiliateLink): string {
+  return product.category;
+}
+
+/**
+ * Ordenação por nível, estável: Recomendado antes de Compatível,
+ * preservando a ordem de prioridade dentro de cada nível. Usada na lista
+ * de uma categoria em /acessorios (sem teto — lá o catálogo inteiro é
+ * exibido, inclusive Compatíveis de modelos diferentes).
+ */
+export function sortByAffiliateNivel(
+  products: ProductAffiliateLink[],
+): ProductAffiliateLink[] {
+  return [...products].sort(
+    (a, b) =>
+      (a.nivel === 'compativel' ? 1 : 0) - (b.nivel === 'compativel' ? 1 : 0),
+  );
+}
+
+/**
+ * Regra de dois níveis na seleção de um carro (14/12/2026): dentro de
+ * cada slot, Recomendado antes de Compatível; no máximo UM Compatível
+ * por slot/modelo (o primeiro na ordem de prioridade) — o box não vira
+ * vitrine de opções ainda não provadas. A ordem dos slots é a da
+ * primeira aparição na seleção (portátil → wallbox → V2L → sob medida).
+ */
+export function applyAffiliateNivelRules(
+  products: ProductAffiliateLink[],
+): ProductAffiliateLink[] {
+  const slotOrder: string[] = [];
+  const bySlot = new Map<string, ProductAffiliateLink[]>();
+  for (const product of products) {
+    const slot = affiliateSlotOf(product);
+    if (!bySlot.has(slot)) {
+      bySlot.set(slot, []);
+      slotOrder.push(slot);
+    }
+    bySlot.get(slot)!.push(product);
+  }
+  const result: ProductAffiliateLink[] = [];
+  for (const slot of slotOrder) {
+    let compativelKept = false;
+    for (const product of sortByAffiliateNivel(bySlot.get(slot)!)) {
+      if (product.nivel === 'compativel') {
+        if (compativelKept) continue;
+        compativelKept = true;
+      }
+      result.push(product);
+    }
+  }
+  return result;
+}
+
 /** Primeiro da lista de prioridade que já tem link de afiliado. */
 function firstWithUrl(ids: string[]): ProductAffiliateLink | undefined {
   return ids
@@ -349,7 +403,12 @@ export function selectProductsForCar(car: Car): ProductAffiliateLink[] {
   }
   const v2l = v2lProductForCar(car);
   const modelAccessories = modelAccessoriesForCar(car);
-  return [portable, ...wallboxes, v2l, ...modelAccessories].filter(
-    (product): product is ProductAffiliateLink => product !== undefined,
+  // Dois níveis: o nível viaja com o produto (campo do catálogo) e a
+  // seleção final aplica ordenação Recomendado→Compatível por slot e o
+  // teto de um Compatível por slot/modelo.
+  return applyAffiliateNivelRules(
+    [portable, ...wallboxes, v2l, ...modelAccessories].filter(
+      (product): product is ProductAffiliateLink => product !== undefined,
+    ),
   );
 }

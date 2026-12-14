@@ -3,6 +3,8 @@ import userEvent from '@testing-library/user-event';
 import AffiliateProductBox, {
   AffiliateProductItem,
   FE_YR_EE_IDS,
+  applyAffiliateNivelRules,
+  sortByAffiliateNivel,
   V2L_PRODUCT_COMPATIBILITY,
   V2L_SUPPORTED_MODELS,
   buildAffiliateUrl,
@@ -10,7 +12,13 @@ import AffiliateProductBox, {
   supportsV2L,
   v2lProductForCar,
 } from '../AffiliateProductBox';
-import { AFFILIATE_DISCLOSURE, CAR_DB, PRODUCT_AFFILIATE_LINKS, type ProductAffiliateLink } from '../../constants';
+import {
+  AFFILIATE_COMPATIVEL_CAVEAT,
+  AFFILIATE_DISCLOSURE,
+  CAR_DB,
+  PRODUCT_AFFILIATE_LINKS,
+  type ProductAffiliateLink,
+} from '../../constants';
 import { powertrainOf } from '../../types';
 import { findCarBySlug, toSlug } from '../../utils/slug';
 
@@ -564,5 +572,118 @@ describe('AffiliateProductItem', () => {
 
     expect(screen.queryByRole('link', { name: /comprar/i })).not.toBeInTheDocument();
     expect(screen.getByText('Em breve')).toBeInTheDocument();
+  });
+});
+
+describe('dois níveis — selo, ressalva, ordenação e teto (14/12/2026)', () => {
+  const byId = (id: string) => PRODUCT_AFFILIATE_LINKS.find((p) => p.id === id)!;
+  // Fixture no formato de um candidato futuro da fase 2 (bandeja sob
+  // medida entrando como Compatível) — caminho pronto sem publicar os 6
+  // candidatos, cujos links dependem da sessão logada de Fabio.
+  const bandejaCompativel: ProductAffiliateLink = {
+    ...byId('tapete-dolphin-mini'),
+    id: 'tapete-fixture-compativel',
+    name: 'Tapete Bandeja Sob Medida — Fixture (Compatível)',
+    nivel: 'compativel',
+    nivelDesde: '2026-12-14',
+  };
+
+  it('box do Ora 5: selo Recomendado nos provados, Compatível no plugue e ressalva única', () => {
+    const products = selectProductsForCar(carOra5BEV45);
+    expect(products.map((p) => p.id)).toContain('v2l-gwm-ora5');
+    expect(products.find((p) => p.id === 'v2l-gwm-ora5')!.nivel).toBe('compativel');
+
+    render(<AffiliateProductBox car={carOra5BEV45} placement="vehicle-page" />);
+    expect(screen.getByText('Compatível com o seu modelo')).toBeInTheDocument();
+    expect(screen.getAllByText('Recomendado pelo Guia').length).toBe(
+      products.filter((p) => p.nivel === 'recomendado').length,
+    );
+    // Ressalva uma única vez por box, texto exato; selo de afiliado intacto.
+    expect(screen.getAllByText(AFFILIATE_COMPATIVEL_CAVEAT)).toHaveLength(1);
+    expect(screen.getByText(AFFILIATE_DISCLOSURE)).toBeInTheDocument();
+  });
+
+  it('box só com Recomendados não mostra ressalva nem selo Compatível', () => {
+    render(<AffiliateProductBox car={carDolphinPlus} placement="vehicle-page" />);
+    expect(screen.queryByText(AFFILIATE_COMPATIVEL_CAVEAT)).not.toBeInTheDocument();
+    expect(screen.queryByText('Compatível com o seu modelo')).not.toBeInTheDocument();
+    expect(screen.getAllByText('Recomendado pelo Guia').length).toBeGreaterThan(0);
+  });
+
+  it('card de /acessorios mostra o selo do nível (fixture Compatível e Recomendado)', () => {
+    const { rerender } = render(
+      <AffiliateProductItem
+        product={bandejaCompativel}
+        vehicle="none"
+        placement="accessories"
+        figureSize="large"
+        variant="card"
+      />,
+    );
+    expect(screen.getByText('Compatível com o seu modelo')).toBeInTheDocument();
+    rerender(
+      <AffiliateProductItem
+        product={byId('tapete-dolphin-mini')}
+        vehicle="none"
+        placement="accessories"
+        figureSize="large"
+        variant="card"
+      />,
+    );
+    expect(screen.getByText('Recomendado pelo Guia')).toBeInTheDocument();
+  });
+
+  it('ordenação: Recomendado antes de Compatível no mesmo slot, estável', () => {
+    const rec = byId('tapete-dolphin-mini');
+    expect(sortByAffiliateNivel([bandejaCompativel, rec]).map((p) => p.id)).toEqual([
+      'tapete-dolphin-mini',
+      'tapete-fixture-compativel',
+    ]);
+    // Slots diferentes não se misturam: a ordem dos slots é preservada.
+    const v2lCompativel = byId('v2l-gwm-ora5');
+    const portatil = byId('vigomot-portatil-7kw');
+    expect(
+      applyAffiliateNivelRules([portatil, v2lCompativel, bandejaCompativel]).map(
+        (p) => p.id,
+      ),
+    ).toEqual(['vigomot-portatil-7kw', 'v2l-gwm-ora5', 'tapete-fixture-compativel']);
+  });
+
+  it('teto: no máximo um Compatível por slot/modelo (fica o primeiro da prioridade)', () => {
+    const outroCompativel: ProductAffiliateLink = {
+      ...bandejaCompativel,
+      id: 'tapete-fixture-compativel-2',
+    };
+    const rec = byId('tapete-dolphin-mini');
+    expect(
+      applyAffiliateNivelRules([bandejaCompativel, outroCompativel, rec]).map(
+        (p) => p.id,
+      ),
+    ).toEqual(['tapete-dolphin-mini', 'tapete-fixture-compativel']);
+    // Compatíveis em slots diferentes coexistem.
+    expect(
+      applyAffiliateNivelRules([byId('v2l-gwm-ora5'), bandejaCompativel]).map(
+        (p) => p.id,
+      ),
+    ).toEqual(['v2l-gwm-ora5', 'tapete-fixture-compativel']);
+  });
+
+  it('seleção de todo o catálogo respeita o teto de um Compatível por slot', () => {
+    for (const car of CAR_DB) {
+      const selected = selectProductsForCar(car);
+      const bySlot = new Map<string, number>();
+      for (const product of selected) {
+        if (product.nivel !== 'compativel') continue;
+        bySlot.set(product.category, (bySlot.get(product.category) ?? 0) + 1);
+      }
+      for (const [slot, count] of bySlot) {
+        expect(count, `${car.brand} ${car.model} slot ${slot}`).toBeLessThanOrEqual(1);
+      }
+      // Nível sempre presente e válido na seleção (ficha/comparar/consultor).
+      for (const product of selected) {
+        expect(['recomendado', 'compativel']).toContain(product.nivel);
+        expect(product.nivelDesde).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      }
+    }
   });
 });

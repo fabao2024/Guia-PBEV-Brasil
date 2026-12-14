@@ -2,6 +2,12 @@
 
 Notas técnicas selecionadas do produto público. Este documento não registra infraestrutura privada, dashboards administrativos, parceiros individuais, credenciais, dados pessoais ou runbooks operacionais.
 
+## 14/12/2026 — Acessórios: regra de dois níveis (Recomendado × Compatível)
+
+- Catálogo de afiliados ganha `nivel` (`recomendado` | `compativel`) e `nivelDesde` (entrada no nível). Recomendado mantém a régua antiga (preço, vendas e reputação comprovados); Compatível exige encaixe exato para o modelo, preço defensável e vendedor sem sinal negativo, com janela de avaliação de 45/90 dias. Produtos atuais são Recomendados, exceto o plugue V2L do Ora 5, Compatível formal.
+- Selo de nível junto ao produto na ficha, em `/acessorios` e na comparação; ressalva única por box/seção quando há Compatível, explicando a diferença. Selo de afiliado e CTA de instalação do wallbox inalterados. Na seleção por carro, Recomendado vem antes de Compatível no mesmo slot e há no máximo um Compatível por slot/modelo.
+- Contexto exportado do consultor passa a levar `nivel`/`nivelDesde` por produto em `afiliadosPorSlug`, com aviso de linguagem (Compatível nunca é chamado de recomendado/mais vendido). Checagem mensal de preços lista a janela 45/90 dias dos Compatíveis para proposta de destino no mesmo PR.
+
 ## 14/12/2026 — Consultor: botões de link rotulados e sem URL crua
 
 - Resposta do consultor com links estruturados não mostra mais a URL crua (com UTM) no corpo quando já existe botão para o destino; botões duplicados para a mesma ficha (UTM diferente) viram um só. O rótulo com o modelo (ex.: "Ficha do MG4 Urban Comfort") vem do servidor.
