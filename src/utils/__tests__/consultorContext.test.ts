@@ -1,0 +1,200 @@
+import { createHash } from 'crypto';
+import { CAR_DB, AFFILIATE_DISCLOSURE } from '../../constants';
+import { ANNOUNCED_CARS } from '../../constants/announcedVehicles';
+import { CATALOG_EVIDENCE } from '../../constants/catalogEvidence';
+import { ELECTRICITY_PRICES_BY_STATE } from '../../constants/electricityPricesByState';
+import { selectProductsForCar, supportsV2L } from '../affiliateSelection';
+import { toSlug } from '../slug';
+import {
+  buildConsultorContext,
+  canonicalConsultorContent,
+  type ConsultorContext,
+} from '../consultorContext';
+
+const FIXED_DATE = new Date('2026-12-14T12:00:00.000Z');
+
+function build(): ConsultorContext {
+  return buildConsultorContext(FIXED_DATE);
+}
+
+describe('buildConsultorContext — exportação de contexto do consultor (fase 1)', () => {
+  it('cobre todos os slugs do catálogo, sem duplicar, e separa pré-lançamentos', () => {
+    const ctx = build();
+    const expectedSlugs = CAR_DB.map((car) => toSlug(car.brand, car.model));
+
+    expect(ctx.schemaVersion).toBe(1);
+    expect(ctx.geradoEm).toBe(FIXED_DATE.toISOString());
+    expect(ctx.databaseUpdatedMonth).toBe(CATALOG_EVIDENCE.databaseUpdatedMonth);
+    expect(ctx.carros).toHaveLength(CAR_DB.length);
+    expect(ctx.carros.map((car) => car.slug)).toEqual(expectedSlugs);
+    expect(new Set(ctx.carros.map((car) => car.slug)).size).toBe(expectedSlugs.length);
+
+    expect(ctx.preLancamentos).toHaveLength(ANNOUNCED_CARS.length);
+    expect(ctx.preLancamentos.map((car) => car.slug)).toEqual(
+      ANNOUNCED_CARS.map((car) => toSlug(car.brand, car.model)),
+    );
+    // Pré-lançamento não entra no catálogo nem recebe afiliado pré-computado.
+    for (const announced of ctx.preLancamentos) {
+      expect(expectedSlugs).not.toContain(announced.slug);
+      expect(ctx.afiliadosPorSlug[announced.slug]).toBeUndefined();
+    }
+  });
+
+  it('afiliado por slug é exatamente selectProductsForCar (mesma função da ficha/comparação)', () => {
+    const ctx = build();
+
+    expect(Object.keys(ctx.afiliadosPorSlug).sort()).toEqual(
+      CAR_DB.map((car) => toSlug(car.brand, car.model)).sort(),
+    );
+    for (const car of CAR_DB) {
+      const slug = toSlug(car.brand, car.model);
+      const expected = selectProductsForCar(car);
+      const exported = ctx.afiliadosPorSlug[slug];
+      expect(exported.map((p) => p.id), slug).toEqual(expected.map((p) => p.id));
+      exported.forEach((product, index) => {
+        const source = expected[index];
+        expect(product.produto, slug).toBe(source.name);
+        expect(product.categoria, slug).toBe(source.category);
+        expect(product.precoAPartirDe, slug).toBe(source.priceRef);
+        expect(product.precoReferenciaData, slug).toBe(source.priceRefDate);
+        expect(product.wallboxFixo, slug).toBe(source.fixedWallbox);
+        expect(product.nota, slug).toBe(source.note);
+        if (source.url) {
+          expect(product.link, slug).toBe(source.url);
+        } else {
+          expect(product.link, slug).toBeUndefined();
+        }
+      });
+    }
+    expect(ctx.seloAfiliado).toBe(AFFILIATE_DISCLOSURE);
+  });
+
+  it('nenhum produto incompatível: tapete só Dolphin Mini GL/GS e V2L só modelos suportados', () => {
+    const ctx = build();
+
+    const tapeteSlugs = Object.entries(ctx.afiliadosPorSlug)
+      .filter(([, products]) => products.some((p) => p.id === 'tapete-dolphin-mini'))
+      .map(([slug]) => slug)
+      .sort();
+    expect(tapeteSlugs).toEqual(['byd-dolphin-mini-gl', 'byd-dolphin-mini-gs']);
+
+    for (const car of CAR_DB) {
+      const slug = toSlug(car.brand, car.model);
+      const exportedCar = ctx.carros.find((c) => c.slug === slug)!;
+      expect(exportedCar.v2l, slug).toBe(supportsV2L(car));
+      const v2lProducts = ctx.afiliadosPorSlug[slug].filter((p) => p.categoria === 'v2l');
+      if (v2lProducts.length > 0) {
+        expect(supportsV2L(car), slug).toBe(true);
+        expect(exportedCar.v2l, slug).toBe(true);
+      }
+    }
+    // Ora 03 não tem V2L; Ora 5 tem (correção de Fabio em 11/12/2026).
+    const ora03 = ctx.carros.filter((c) => c.modelo.startsWith('Ora 03'));
+    expect(ora03.length).toBeGreaterThan(0);
+    for (const car of ora03) {
+      expect(car.v2l, car.slug).toBe(false);
+      expect(
+        ctx.afiliadosPorSlug[car.slug].some((p) => p.categoria === 'v2l'),
+        car.slug,
+      ).toBe(false);
+    }
+  });
+
+  it('campos de recarga/bateria presentes quando há dado e omitidos quando não há (nunca estimados)', () => {
+    const ctx = build();
+    const bySlug = new Map(ctx.carros.map((car) => [car.slug, car]));
+
+    for (const car of CAR_DB) {
+      const slug = toSlug(car.brand, car.model);
+      const exported = bySlug.get(slug)!;
+      expect(exported.marca, slug).toBe(car.brand);
+      expect(exported.modelo, slug).toBe(car.model);
+      expect(exported.precoReferenciaBrl, slug).toBe(car.price);
+      expect(exported.categoria, slug).toBe(car.cat);
+      expect(exported.propulsao, slug).toBe(car.powertrain ?? 'BEV');
+      expect(exported.fichaUrl, slug).toBe(`https://guiapbev.cloud/carro/${slug}`);
+
+      if (car.battery != null) {
+        expect(exported.bateriaKwh, slug).toBe(car.battery);
+      } else {
+        expect(exported.bateriaKwh, slug).toBeUndefined();
+      }
+      if (car.chargeAC != null) {
+        expect(exported.recargaAcKw, slug).toBe(car.chargeAC);
+      } else {
+        expect(exported.recargaAcKw, slug).toBeUndefined();
+      }
+      if (car.chargeDC != null) {
+        expect(exported.recargaDcKw, slug).toBe(car.chargeDC);
+        expect(exported.suportaRecargaDc, slug).toBe(true);
+      } else if (car.chargeDC === null) {
+        // null no catálogo = não suporta DC (dado), diferente de campo ausente.
+        expect(exported.recargaDcKw, slug).toBeUndefined();
+        expect(exported.suportaRecargaDc, slug).toBe(false);
+      } else {
+        expect(exported.recargaDcKw, slug).toBeUndefined();
+        expect(exported.suportaRecargaDc, slug).toBeUndefined();
+      }
+      // Tempo de carga só como estimativa rotulada, e só com bateria + potência.
+      if (car.battery != null && car.chargeAC != null) {
+        expect(exported.tempoRecargaAcEstimado, slug).toMatch(/^~\d+h(\d+)?$/);
+      } else {
+        expect(exported.tempoRecargaAcEstimado, slug).toBeUndefined();
+      }
+      if (car.battery != null && car.chargeDC != null) {
+        expect(exported.tempoRecargaDcEstimado, slug).toMatch(/^~\d+min$/);
+      } else {
+        expect(exported.tempoRecargaDcEstimado, slug).toBeUndefined();
+      }
+      if (car.power != null) {
+        expect(exported.potenciaCv, slug).toBe(car.power);
+      } else {
+        expect(exported.potenciaCv, slug).toBeUndefined();
+      }
+      if (car.range > 0) {
+        expect(exported.autonomiaPbevKm, slug).toBe(car.range);
+      } else {
+        expect(exported.autonomiaPbevKm, slug).toBeUndefined();
+      }
+      if (car.electricRangeKm != null) {
+        expect(exported.autonomiaEletricaKm, slug).toBe(car.electricRangeKm);
+      }
+      if (car.combinedRangeKm != null) {
+        expect(exported.autonomiaCombinadaKm, slug).toBe(car.combinedRangeKm);
+      } else {
+        expect(exported.autonomiaCombinadaKm, slug).toBeUndefined();
+      }
+    }
+  });
+
+  it('inclui preços de energia/combustível por estado e fórmulas do simulador', () => {
+    const ctx = build();
+
+    expect(ctx.precosEnergiaPorEstado.unidade).toBe('R$/kWh');
+    expect(ctx.precosEnergiaPorEstado.precos).toEqual(ELECTRICITY_PRICES_BY_STATE);
+    expect(ctx.precosCombustivelPorEstado.precos.SP.gasolina).toBeGreaterThan(0);
+    expect(ctx.precosCombustivelPorEstado.precos.SP.etanol).toBeGreaterThan(0);
+    expect(ctx.simulador.formulas.length).toBeGreaterThan(0);
+    expect(ctx.simulador.formulas.join('\n')).toMatch(/kWh\/100km/);
+    expect(ctx.simulador.eficienciaPorCategoriaKwh100km.SUV).toBeGreaterThan(0);
+  });
+
+  it('hash do conteúdo é estável entre gerações e ignora geradoEm', () => {
+    const first = build();
+    const second = buildConsultorContext(new Date('2027-01-01T00:00:00.000Z'));
+
+    expect(first.contentHash).toMatch(/^[0-9a-f]{64}$/);
+    expect(second.contentHash).toBe(first.contentHash);
+    const expected = createHash('sha256')
+      .update(canonicalConsultorContent(first))
+      .digest('hex');
+    expect(first.contentHash).toBe(expected);
+  });
+
+  it('JSON serializável sem undefined (campo sem dado é omitido)', () => {
+    const ctx = build();
+    const roundTripped = JSON.parse(JSON.stringify(ctx)) as ConsultorContext;
+    expect(roundTripped).toEqual(ctx);
+    expect(JSON.stringify(ctx)).not.toContain('undefined');
+  });
+});
