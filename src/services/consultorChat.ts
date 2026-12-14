@@ -52,12 +52,93 @@ export class ConsultorChatError extends Error {
 
 function parseLinks(value: unknown): ConsultorLink[] {
   if (!Array.isArray(value)) return [];
-  return value.flatMap((entry) => {
-    if (!entry || typeof entry !== 'object') return [];
-    const { url, label } = entry as { url?: unknown; label?: unknown };
-    if (typeof url !== 'string' || !url) return [];
-    return [{ url, ...(typeof label === 'string' && label ? { label } : {}) }];
-  });
+  return dedupeConsultorLinks(
+    value.flatMap((entry) => {
+      if (!entry || typeof entry !== 'object') return [];
+      const { url, label } = entry as { url?: unknown; label?: unknown };
+      if (typeof url !== 'string' || !url) return [];
+      return [{ url, ...(typeof label === 'string' && label ? { label } : {}) }];
+    }),
+  );
+}
+
+/**
+ * Destino do link sem parâmetros de medição (utm_*): duas URLs da mesma
+ * ficha com UTM diferente são o mesmo botão.
+ */
+export function consultorLinkDestination(url: string): string {
+  try {
+    const parsed = new URL(url);
+    const params = [...parsed.searchParams.entries()]
+      .filter(([key]) => !key.startsWith('utm_'))
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([key, value]) => `${key}=${value}`)
+      .join('&');
+    const path = parsed.pathname.replace(/\/+$/, '') || '/';
+    return `${parsed.host.toLowerCase()}${path}${params ? `?${params}` : ''}`;
+  } catch {
+    return url;
+  }
+}
+
+/**
+ * Botões sem duplicar destino (regressão 14/12/2026: 4 botões idênticos
+ * "Ficha do modelo"). O rótulo com o modelo vem do servidor; aqui só
+ * garantimos um botão por destino, preferindo a entrada rotulada.
+ */
+export function dedupeConsultorLinks(links: ConsultorLink[]): ConsultorLink[] {
+  const byDestination = new Map<string, ConsultorLink>();
+  for (const link of links) {
+    const key = consultorLinkDestination(link.url);
+    const existing = byDestination.get(key);
+    if (!existing) {
+      byDestination.set(key, link);
+    } else if (!existing.label && link.label) {
+      byDestination.set(key, link);
+    }
+  }
+  return [...byDestination.values()];
+}
+
+const MARKDOWN_LINK_RE = /\[([^\]]*)\]\((https?:\/\/[^)\s]+)\)/g;
+const RAW_URL_RE = /https?:\/\/[^\s<>"')\]]+/g;
+
+/**
+ * Remove a URL crua do corpo quando já existe botão para o destino — o
+ * visitante vê o botão rotulado ("Ficha do MG4 Urban Comfort"), não o
+ * link com UTM no meio do texto. URL sem botão correspondente fica.
+ */
+export function stripRawLinkUrls(text: string, links: ConsultorLink[]): string {
+  if (!links.length) return text;
+  const destinations = new Set(links.map((link) => consultorLinkDestination(link.url)));
+  const cleanedLines: string[] = [];
+  for (const line of text.split('\n')) {
+    let changed = false;
+    let cleaned = line.replace(MARKDOWN_LINK_RE, (match, label: string, url: string) => {
+      if (!destinations.has(consultorLinkDestination(url))) return match;
+      changed = true;
+      return label && !/^https?:\/\//.test(label) ? label : '';
+    });
+    cleaned = cleaned.replace(RAW_URL_RE, (match) => {
+      const url = match.replace(/[.,;:!?]+$/, '');
+      if (!destinations.has(consultorLinkDestination(url))) return match;
+      changed = true;
+      return match.slice(url.length);
+    });
+    if (!changed) {
+      cleanedLines.push(line);
+      continue;
+    }
+    cleaned = cleaned
+      .replace(/\(\s*\)/g, '')
+      .replace(/[ \t]{2,}/g, ' ')
+      .replace(/\s+([.,;:!?])/g, '$1')
+      .trim();
+    // Linha que era só o rótulo do link ("Ficha completa:") some junto.
+    if (!cleaned || (cleaned.endsWith(':') && cleaned.length <= 60)) continue;
+    cleanedLines.push(cleaned);
+  }
+  return cleanedLines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
 }
 
 export async function sendConsultorMessage(
@@ -115,11 +196,12 @@ export async function sendConsultorMessage(
   if (typeof data.reply !== 'string' || !data.reply.trim()) {
     throw new ConsultorChatError('Resposta do consultor sem texto.');
   }
+  const links = parseLinks(data.links);
   return {
-    reply: data.reply,
+    reply: stripRawLinkUrls(data.reply, links),
     hasAffiliateLink: data.has_affiliate_link === true,
     fallback: data.fallback === true,
-    links: parseLinks(data.links),
+    links,
   };
 }
 

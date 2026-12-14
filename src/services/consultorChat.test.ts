@@ -2,7 +2,9 @@ import { describe, expect, it, vi } from 'vitest';
 import {
   CONSULTOR_CHAT_URL,
   ConsultorChatError,
+  dedupeConsultorLinks,
   sendConsultorMessage,
+  stripRawLinkUrls,
 } from './consultorChat';
 
 const CONVERSATION_ID = '123e4567-e89b-42d3-a456-426614174000';
@@ -94,5 +96,70 @@ describe('sendConsultorMessage — contrato POST /api/consultor/chat', () => {
         fetchMock as unknown as typeof fetch,
       ),
     ).rejects.toBeInstanceOf(ConsultorChatError);
+  });
+});
+
+describe('links do consultor — rótulos distintos, sem duplicar, sem URL crua', () => {
+  const fichaMg4 =
+    'https://guiapbev.cloud/carro/mg-mg4-urban-comfort?utm_source=chat&utm_medium=consultor&utm_content=v2l';
+  const fichaMg4OutroUtm =
+    'https://guiapbev.cloud/carro/mg-mg4-urban-comfort?utm_source=chat&utm_medium=consultor&utm_content=geral';
+  const fichaOra5 =
+    'https://guiapbev.cloud/carro/gwm-ora-5-bev45?utm_source=chat&utm_medium=consultor&utm_content=v2l';
+
+  it('dedupe por destino ignora UTM e mantém rótulos por modelo', () => {
+    const links = dedupeConsultorLinks([
+      { url: fichaMg4, label: 'Ficha do MG4 Urban Comfort' },
+      { url: fichaOra5, label: 'Ficha do Ora 5 BEV45' },
+      { url: fichaMg4OutroUtm, label: 'Ficha do MG4 Urban Comfort' },
+      { url: fichaMg4, label: 'Ficha do MG4 Urban Comfort' },
+    ]);
+    expect(links.map((link) => link.label)).toEqual([
+      'Ficha do MG4 Urban Comfort',
+      'Ficha do Ora 5 BEV45',
+    ]);
+  });
+
+  it('remove URL crua do texto quando há botão para o destino', () => {
+    const links = [
+      { url: fichaMg4, label: 'Ficha do MG4 Urban Comfort' },
+      { url: fichaOra5, label: 'Ficha do Ora 5 BEV45' },
+    ];
+    const text = [
+      'Ambos têm V2L.',
+      `Ficha completa: ${fichaMg4OutroUtm}`,
+      `Veja também ${fichaOra5} para comparar.`,
+      'Fonte externa: https://example.com/v2l',
+    ].join('\n');
+    const cleaned = stripRawLinkUrls(text, links);
+    expect(cleaned).not.toContain('guiapbev.cloud/carro/');
+    expect(cleaned).not.toContain('Ficha completa:');
+    expect(cleaned).toContain('Ambos têm V2L.');
+    expect(cleaned).toContain('Veja também para comparar.');
+    expect(cleaned).toContain('https://example.com/v2l');
+  });
+
+  it('resposta do servidor chega sem URL crua e com botões únicos', async () => {
+    const fetchMock = vi.fn(async () =>
+      jsonResponse({
+        reply: `O MG4 Urban Comfort tem V2L. Ficha: ${fichaMg4}`,
+        has_affiliate_link: false,
+        fallback: false,
+        links: [
+          { url: fichaMg4, label: 'Ficha do MG4 Urban Comfort' },
+          { url: fichaMg4OutroUtm, label: 'Ficha do MG4 Urban Comfort' },
+          { url: fichaOra5, label: 'Ficha do Ora 5 BEV45' },
+        ],
+      }),
+    );
+    const result = await sendConsultorMessage(
+      { conversationId: CONVERSATION_ID, message: 'Meu carro tem V2L?', history: [] },
+      fetchMock as unknown as typeof fetch,
+    );
+    expect(result.reply).not.toContain('https://');
+    expect(result.links.map((link) => link.label)).toEqual([
+      'Ficha do MG4 Urban Comfort',
+      'Ficha do Ora 5 BEV45',
+    ]);
   });
 });
