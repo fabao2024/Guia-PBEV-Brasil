@@ -7,6 +7,11 @@
  *  - preços ao vivo vs priceRef (propostas de atualização de priceRef)
  *  - propostas de troca do pick do box (quando um desafiante do mesmo slot
  *    fica >= 5% mais barato e passa no filtro de qualidade)
+ *  - janela dos produtos Compatíveis (regra de dois níveis, 14/12/2026):
+ *    leitura intermediária aos 45 dias e decisão aos 90 dias desde
+ *    nivelDesde — o relatório lista cada Compatível com dias no nível e
+ *    o marco vencendo/perto, para a proposta de destino ir no mesmo PR
+ *    (promover/manter/sair, sempre com aprovação de Fabio)
  *
  * NÃO altera src/constants.ts e NÃO abre PR — só relatório.
  * Uso: node tools/price-check/check.mjs [--out <caminho-do-relatorio.md>]
@@ -168,10 +173,10 @@ function fmtBRL(n) {
   return 'R$ ' + n.toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
 }
 
-function readProducts() {
+export function readProducts() {
   const src = readFileSync(CONSTANTS, 'utf8');
   const re =
-    /\{\s*id:\s*'([^']+)',\s*name:\s*'([^']*)',\s*category:\s*'([^']+)',\s*priceRef:\s*'([^']*)',\s*priceRefDate:\s*'([^']*)',\s*url:\s*'([^']*)',\s*imageUrl:\s*'([^']*)',\s*note:\s*'([^']*)',\s*fixedWallbox:\s*(true|false)\s*\}/g;
+    /\{\s*id:\s*'([^']+)',\s*name:\s*'([^']*)',\s*category:\s*'([^']+)',\s*priceRef:\s*'([^']*)',\s*priceRefDate:\s*'([^']*)',\s*url:\s*'([^']*)',\s*imageUrl:\s*'([^']*)',\s*note:\s*'([^']*)',\s*fixedWallbox:\s*(true|false),\s*nivel:\s*'(recomendado|compativel)',\s*nivelDesde:\s*'(\d{4}-\d{2}-\d{2})'\s*\}/g;
   const products = [];
   for (const m of src.matchAll(re)) {
     products.push({
@@ -184,10 +189,60 @@ function readProducts() {
       imageUrl: m[7],
       note: m[8],
       fixedWallbox: m[9] === 'true',
+      nivel: m[10],
+      nivelDesde: m[11],
     });
   }
   if (products.length === 0) throw new Error('nenhum produto lido de src/constants.ts');
   return products;
+}
+
+/** Marcos da janela de avaliação do nível Compatível (dias desde nivelDesde). */
+export const COMPATIVEL_MILESTONES = [45, 90];
+/** "Perto" de um marco = faltam no máximo estes dias (cadência mensal). */
+export const COMPATIVEL_NEAR_DAYS = 15;
+
+/**
+ * Janela dos Compatíveis (regra de dois níveis, 14/12/2026): para cada
+ * produto 'compativel', dias no nível e o marco de 45/90 dias
+ * vencendo/perto. Status:
+ * - 'vencida-90': janela de 90 dias vencida — propor destino no PR
+ *   (promover a Recomendado / manter mais um ciclo / sair), Fabio aprova;
+ * - 'perto-90': faltam ≤15 dias para os 90;
+ * - 'leitura-45': leitura intermediária de 45 dias devida;
+ * - 'perto-45': faltam ≤15 dias para os 45;
+ * - 'em-janela': ainda longe do primeiro marco.
+ * Função pura (todayISO injetável) para teste sem rede.
+ */
+export function compativelWindow(products, todayISO) {
+  const today = Date.parse(`${todayISO}T00:00:00Z`);
+  return products
+    .filter((product) => product.nivel === 'compativel')
+    .map((product) => {
+      const dias = Math.floor(
+        (today - Date.parse(`${product.nivelDesde}T00:00:00Z`)) / 86_400_000,
+      );
+      let status;
+      let marco;
+      if (dias >= 90) {
+        status = 'vencida-90';
+        marco = 'janela de 90 dias VENCIDA — propor destino (promover/manter/sair) neste PR';
+      } else if (90 - dias <= COMPATIVEL_NEAR_DAYS) {
+        status = 'perto-90';
+        marco = `perto dos 90 dias (faltam ${90 - dias}) — preparar proposta de destino`;
+      } else if (dias >= 45) {
+        status = 'leitura-45';
+        marco = 'leitura intermediária de 45 dias devida (cliques/vendas/reclamações)';
+      } else if (45 - dias <= COMPATIVEL_NEAR_DAYS) {
+        status = 'perto-45';
+        marco = `perto da leitura de 45 dias (faltam ${45 - dias})`;
+      } else {
+        status = 'em-janela';
+        marco = `em janela (leitura de 45 dias em ${45 - dias} dias)`;
+      }
+      return { id: product.id, name: product.name, nivelDesde: product.nivelDesde, dias, status, marco };
+    })
+    .sort((a, b) => b.dias - a.dias);
 }
 
 async function fetchHtml(url) {
@@ -454,8 +509,8 @@ async function main() {
     if (members.length === 0) continue;
     lines.push(`### ${slot.label}`);
     lines.push('');
-    lines.push('| Produto | Papel | priceRef | Ao vivo | Variação | Avaliação | Obs |');
-    lines.push('|---|---|---|---|---|---|---|');
+    lines.push('| Produto | Nível | Papel | priceRef | Ao vivo | Variação | Avaliação | Obs |');
+    lines.push('|---|---|---|---|---|---|---|---|');
     for (const m of members) {
       const live = m.live?.price ? fmtBRL(m.live.price) : '—';
       const delta =
@@ -471,7 +526,7 @@ async function main() {
       ]
         .filter(Boolean)
         .join(' ');
-      lines.push(`| ${m.name} | ${m.role} | ${m.priceRef} (${m.priceRefDate}) | ${live} | ${delta} | ${rating} | ${obs} |`);
+      lines.push(`| ${m.name} | ${m.nivel} (desde ${m.nivelDesde}) | ${m.role} | ${m.priceRef} (${m.priceRefDate}) | ${live} | ${delta} | ${rating} | ${obs} |`);
     }
     lines.push('');
   }
@@ -523,6 +578,20 @@ async function main() {
     }
   }
   lines.push('');
+  const window = compativelWindow(products, today);
+  lines.push('## Janela dos Compatíveis (45/90 dias)');
+  lines.push('');
+  lines.push('> Regra de dois níveis (14/12/2026): Compatível tem leitura intermediária aos 45 dias e decisão aos 90 dias desde `nivelDesde`, com cliques (Plausible), vendas (CSV importado) e reclamações do período. Promover/manter/sair vai como proposta neste PR — nada muda automaticamente, Fabio aprova.');
+  lines.push('');
+  if (window.length === 0) lines.push('Nenhum produto Compatível no catálogo.');
+  else {
+    lines.push('| Produto | nivelDesde | Dias no nível | Marco |');
+    lines.push('|---|---|---|---|');
+    for (const w of window) {
+      lines.push(`| ${w.name} (\`${w.id}\`) | ${w.nivelDesde} | ${w.dias} | ${w.marco} |`);
+    }
+  }
+  lines.push('');
   lines.push('## Falhas de coleta');
   lines.push('');
   const failed = results.filter((r) => !r.live?.price);
@@ -544,7 +613,7 @@ async function main() {
   const jsonPath = outPath.replace(/\.md$/, '.json');
   writeFileSync(
     jsonPath,
-    JSON.stringify({ date: today, okCount, failCount, results, priceUpdates: priceUpdates.map((u) => u.id), swapProposals, needsManualCheck }, null, 2),
+    JSON.stringify({ date: today, okCount, failCount, results, priceUpdates: priceUpdates.map((u) => u.id), swapProposals, needsManualCheck, compativelWindow: window }, null, 2),
     'utf8',
   );
   console.log(`\nRelatório: ${outPath}`);
@@ -552,7 +621,10 @@ async function main() {
   console.log(`Coletados: ${okCount}/${results.length} · priceRef a atualizar: ${priceUpdates.length} · trocas propostas: ${swapProposals.length} · verificação manual: ${needsManualCheck.length}`);
 }
 
-main().catch((e) => {
-  console.error(e);
-  process.exit(1);
-});
+// Só roda a coleta quando executado direto (import em teste não dispara rede).
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((e) => {
+    console.error(e);
+    process.exit(1);
+  });
+}

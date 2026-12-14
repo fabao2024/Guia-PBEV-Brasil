@@ -18,6 +18,11 @@
  *   servidor anexa o UTM do chat sem alterar o link em si. Produto sem
  *   link cadastrado sai sem `link` e não deve ser recomendado com compra.
  * - `wallboxFixo: true` exige o CTA de instalação ao lado, sempre.
+ * - `nivel` (regra de dois níveis, 14/12/2026): 'recomendado' = preço,
+ *   vendas e reputação comprovados; 'compativel' = encaixe exato e preço
+ *   justo, ainda sem histórico de vendas no Guia — nunca chamar um
+ *   'compativel' de recomendado/mais vendido. `nivelDesde` é a data ISO
+ *   de entrada no nível (janela de avaliação de 45/90 dias).
  * - `fipe` só aparece nas versões com correspondência exata em
  *   src/constants/fipeValues.ts (15 mais vendidas, referência dez/2026);
  *   sem correspondência, o campo é omitido — nunca estimado nem herdado
@@ -27,7 +32,7 @@
  *   excluindo `geradoEm` e o próprio hash: muda só quando o conteúdo muda.
  */
 import { createHash } from 'crypto';
-import { AFFILIATE_DISCLOSURE, CAR_DB } from '../constants';
+import { AFFILIATE_DISCLOSURE, CAR_DB, type AffiliateNivel } from '../constants';
 import { ANNOUNCED_CARS } from '../constants/announcedVehicles';
 import { CATALOG_EVIDENCE } from '../constants/catalogEvidence';
 import {
@@ -128,6 +133,13 @@ export interface ConsultorAffiliateProduct {
   /** Link de afiliado como cadastrado (sem UTM); ausente = sem link. */
   link?: string;
   wallboxFixo: boolean;
+  /**
+   * Nível do produto (contrato com o servidor do consultor):
+   * 'recomendado' | 'compativel' — ver cabeçalho do módulo.
+   */
+  nivel: AffiliateNivel;
+  /** Data ISO de entrada no nível (janela de 45/90 dias do Compatível). */
+  nivelDesde: string;
   nota: string;
 }
 
@@ -144,6 +156,7 @@ export interface ConsultorContext {
     avisoV2l: string;
     avisoTempoRecarga: string;
     avisoFipe: string;
+    avisoNivelAfiliado: string;
   };
   totalCarros: number;
   carros: ConsultorCarSummary[];
@@ -334,6 +347,8 @@ export function buildConsultorContext(generatedAt: Date = new Date()): Consultor
         precoReferenciaData: product.priceRefDate,
         ...(product.url ? { link: product.url } : {}),
         wallboxFixo: product.fixedWallbox,
+        nivel: product.nivel,
+        nivelDesde: product.nivelDesde,
         nota: product.note,
       }),
     );
@@ -357,6 +372,8 @@ export function buildConsultorContext(generatedAt: Date = new Date()): Consultor
         'tempoRecargaAcEstimado (0→100%) e tempoRecargaDcEstimado (10→80%) são estimativas da ficha, não tempos homologados.',
       avisoFipe:
         'fipe só aparece nas versões com correspondência exata na Tabela FIPE (mais vendidas); campo ausente = sem dado FIPE no Guia, nunca estimar nem usar a FIPE de outra versão. retencao1Ano = ano-modelo anterior ÷ zero km na mesma referência; desvalorizacaoAnualObservada = 1 − retenção, limitada a 3–20%/ano. Sem ano-modelo anterior, retenção e taxa são omitidas. Sempre citar fonte e mês de referência (fipe.fonte/fipe.mesReferencia).',
+      avisoNivelAfiliado:
+        'nivel=recomendado: preço, vendas e reputação do vendedor comprovados. nivel=compativel: encaixe confirmado para o modelo e preço justo, mas ainda sem histórico de vendas no Guia — ao indicar um compativel, dizer isso e nunca chamá-lo de recomendado ou mais vendido. nivelDesde é a entrada no nível (janela de avaliação de 45/90 dias).',
     },
     totalCarros: carros.length,
     carros,

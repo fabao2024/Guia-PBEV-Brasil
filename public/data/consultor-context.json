@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "geradoEm": "2026-12-14T20:14:27.661Z",
+  "geradoEm": "2026-12-14T21:26:51.489Z",
   "databaseUpdatedMonth": "2026-12",
-  "contentHash": "07b6f85505f4d587ec621deb48cda88042b692b2d402850cfd8724fe5b0d2aca",
+  "contentHash": "46dcc46fa650e1b247eaab5ffa3fad188d7428953c50942cd99bb73ba8bc4dd9",
   "fonte": {
     "catalogo": "PBEV/Inmetro",
     "referenciaCatalogo": "Tabela PBEV 2026_25_AGO",
@@ -10,7 +10,8 @@
     "avisoAutonomia": "Autonomia PBEV/Inmetro; o uso real varia com condução, clima e carga.",
     "avisoV2l": "v2l=true é suporte confirmado na lista curada do Guia; v2l=false é ausência de confirmação, não prova de ausência do recurso.",
     "avisoTempoRecarga": "tempoRecargaAcEstimado (0→100%) e tempoRecargaDcEstimado (10→80%) são estimativas da ficha, não tempos homologados.",
-    "avisoFipe": "fipe só aparece nas versões com correspondência exata na Tabela FIPE (mais vendidas); campo ausente = sem dado FIPE no Guia, nunca estimar nem usar a FIPE de outra versão. retencao1Ano = ano-modelo anterior ÷ zero km na mesma referência; desvalorizacaoAnualObservada = 1 − retenção, limitada a 3–20%/ano. Sem ano-modelo anterior, retenção e taxa são omitidas. Sempre citar fonte e mês de referência (fipe.fonte/fipe.mesReferencia)."
+    "avisoFipe": "fipe só aparece nas versões com correspondência exata na Tabela FIPE (mais vendidas); campo ausente = sem dado FIPE no Guia, nunca estimar nem usar a FIPE de outra versão. retencao1Ano = ano-modelo anterior ÷ zero km na mesma referência; desvalorizacaoAnualObservada = 1 − retenção, limitada a 3–20%/ano. Sem ano-modelo anterior, retenção e taxa são omitidas. Sempre citar fonte e mês de referência (fipe.fonte/fipe.mesReferencia).",
+    "avisoNivelAfiliado": "nivel=recomendado: preço, vendas e reputação do vendedor comprovados. nivel=compativel: encaixe confirmado para o modelo e preço justo, mas ainda sem histórico de vendas no Guia — ao indicar um compativel, dizer isso e nunca chamá-lo de recomendado ou mais vendido. nivelDesde é a entrada no nível (janela de avaliação de 45/90 dias)."
   },
   "totalCarros": 206,
   "carros": [
@@ -4320,6 +4321,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -4330,6 +4333,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       }
     ],
@@ -4342,6 +4347,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -4352,6 +4359,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       }
     ],
@@ -4364,6 +4373,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -4374,6 +4385,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       }
     ],
@@ -4386,6 +4399,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -4396,6 +4411,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       },
       {
@@ -4406,6 +4423,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1RskXZR",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Cabo V2L de 5 m para uso externo, versão BYD — compatível com BYD e DENZA D9; adaptador V2L não é universal (cobertura GWM Ora/Haval não confirmada); confira a compatibilidade com o seu modelo antes de comprar."
       },
       {
@@ -4416,6 +4435,8 @@
         "precoReferenciaData": "13/12/2026",
         "link": "https://meli.la/2ogKL1s",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-13",
         "nota": "Sob medida para o Dolphin Mini (GL e GS), 4 peças tipo bandeja. +100 vendidos, nota 4,9 (38 opiniões), vendedor MercadoLíder Platinum, frete grátis Full."
       }
     ],
@@ -4428,6 +4449,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -4438,6 +4461,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       },
       {
@@ -4448,6 +4473,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1RskXZR",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Cabo V2L de 5 m para uso externo, versão BYD — compatível com BYD e DENZA D9; adaptador V2L não é universal (cobertura GWM Ora/Haval não confirmada); confira a compatibilidade com o seu modelo antes de comprar."
       },
       {
@@ -4458,6 +4485,8 @@
         "precoReferenciaData": "13/12/2026",
         "link": "https://meli.la/2ogKL1s",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-13",
         "nota": "Sob medida para o Dolphin Mini (GL e GS), 4 peças tipo bandeja. +100 vendidos, nota 4,9 (38 opiniões), vendedor MercadoLíder Platinum, frete grátis Full."
       }
     ],
@@ -4470,6 +4499,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -4480,6 +4511,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       },
       {
@@ -4490,6 +4523,8 @@
         "precoReferenciaData": "12/12/2026",
         "link": "https://meli.la/2A9V6mZ",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-12",
         "nota": "Usa a bateria do carro como tomada. Compatibilidade verificada para GAC Aion UT Premium/Elite, Aion Y Elite e BAIC Arcfox T1 Pro/Max; adaptador V2L não é universal — confira a versão do seu carro antes de comprar."
       }
     ],
@@ -4502,6 +4537,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -4512,6 +4549,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       },
       {
@@ -4522,6 +4561,8 @@
         "precoReferenciaData": "12/12/2026",
         "link": "https://meli.la/2A9V6mZ",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-12",
         "nota": "Usa a bateria do carro como tomada. Compatibilidade verificada para GAC Aion UT Premium/Elite, Aion Y Elite e BAIC Arcfox T1 Pro/Max; adaptador V2L não é universal — confira a versão do seu carro antes de comprar."
       }
     ],
@@ -4534,6 +4575,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -4544,6 +4587,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       }
     ],
@@ -4556,6 +4601,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -4566,6 +4613,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       }
     ],
@@ -4578,6 +4627,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -4588,6 +4639,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       }
     ],
@@ -4600,6 +4653,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -4610,6 +4665,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Padrão para casa monofásica 220 V: fixo 7 kW com app e RFID; +1.000 vendidos. Seu carro aceita 11 kW, mas isso só aparece em rede trifásica — em monofásica este carrega no mesmo ritmo prático, por bem menos. Requer instalação."
       },
       {
@@ -4620,6 +4677,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
       }
     ],
@@ -4632,6 +4691,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -4642,6 +4703,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Padrão para casa monofásica 220 V: fixo 7 kW com app e RFID; +1.000 vendidos. Seu carro aceita 11 kW, mas isso só aparece em rede trifásica — em monofásica este carrega no mesmo ritmo prático, por bem menos. Requer instalação."
       },
       {
@@ -4652,6 +4715,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
       }
     ],
@@ -4664,6 +4729,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -4674,6 +4741,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Padrão para casa monofásica 220 V: fixo 7 kW com app e RFID; +1.000 vendidos. Seu carro aceita 11 kW, mas isso só aparece em rede trifásica — em monofásica este carrega no mesmo ritmo prático, por bem menos. Requer instalação."
       },
       {
@@ -4684,6 +4753,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
       }
     ],
@@ -4696,6 +4767,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -4706,6 +4779,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       },
       {
@@ -4716,6 +4791,8 @@
         "precoReferenciaData": "11/12/2026",
         "link": "https://meli.la/2xqft93",
         "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-11",
         "nota": "Usa a bateria do carro como tomada. Anúncio declara compatibilidade GWM; adaptador V2L não é universal — confira a versão do seu carro antes de comprar."
       }
     ],
@@ -4728,6 +4805,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -4738,6 +4817,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       },
       {
@@ -4748,6 +4829,8 @@
         "precoReferenciaData": "11/12/2026",
         "link": "https://meli.la/2xqft93",
         "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-11",
         "nota": "Usa a bateria do carro como tomada. Anúncio declara compatibilidade GWM; adaptador V2L não é universal — confira a versão do seu carro antes de comprar."
       }
     ],
@@ -4762,6 +4845,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -4772,6 +4857,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
       }
     ],
@@ -4784,6 +4871,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       }
     ],
@@ -4796,6 +4885,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       }
     ],
@@ -4808,6 +4899,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       }
     ],
@@ -4820,6 +4913,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       }
     ],
@@ -4832,6 +4927,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       }
     ],
@@ -4844,6 +4941,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       }
     ],
@@ -4856,6 +4955,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -4866,6 +4967,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       }
     ],
@@ -4878,6 +4981,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -4888,6 +4993,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       },
       {
@@ -4898,6 +5005,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1RskXZR",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Cabo V2L de 5 m para uso externo, versão BYD — compatível com BYD e DENZA D9; adaptador V2L não é universal (cobertura GWM Ora/Haval não confirmada); confira a compatibilidade com o seu modelo antes de comprar."
       }
     ],
@@ -4910,6 +5019,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -4920,6 +5031,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Padrão para casa monofásica 220 V: fixo 7 kW com app e RFID; +1.000 vendidos. Seu carro aceita 11 kW, mas isso só aparece em rede trifásica — em monofásica este carrega no mesmo ritmo prático, por bem menos. Requer instalação."
       },
       {
@@ -4930,6 +5043,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
       }
     ],
@@ -4942,6 +5057,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -4952,6 +5069,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Padrão para casa monofásica 220 V: fixo 7 kW com app e RFID; +1.000 vendidos. Seu carro aceita 11 kW, mas isso só aparece em rede trifásica — em monofásica este carrega no mesmo ritmo prático, por bem menos. Requer instalação."
       },
       {
@@ -4962,6 +5081,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
       }
     ],
@@ -4974,6 +5095,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -4984,6 +5107,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -4996,6 +5121,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -5006,6 +5133,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -5018,6 +5147,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -5028,6 +5159,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -5040,6 +5173,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -5050,6 +5185,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -5062,6 +5199,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -5072,6 +5211,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Padrão para casa monofásica 220 V: fixo 7 kW com app e RFID; +1.000 vendidos. Seu carro aceita 11 kW, mas isso só aparece em rede trifásica — em monofásica este carrega no mesmo ritmo prático, por bem menos. Requer instalação."
       },
       {
@@ -5082,6 +5223,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
       },
       {
@@ -5092,6 +5235,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1RskXZR",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Cabo V2L de 5 m para uso externo, versão BYD — compatível com BYD e DENZA D9; adaptador V2L não é universal (cobertura GWM Ora/Haval não confirmada); confira a compatibilidade com o seu modelo antes de comprar."
       }
     ],
@@ -5104,6 +5249,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -5114,6 +5261,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       },
       {
@@ -5124,6 +5273,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1RskXZR",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Cabo V2L de 5 m para uso externo, versão BYD — compatível com BYD e DENZA D9; adaptador V2L não é universal (cobertura GWM Ora/Haval não confirmada); confira a compatibilidade com o seu modelo antes de comprar."
       }
     ],
@@ -5136,6 +5287,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -5146,6 +5299,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       }
     ],
@@ -5158,6 +5313,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -5168,6 +5325,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       }
     ],
@@ -5180,6 +5339,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -5190,6 +5351,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       },
       {
@@ -5200,6 +5363,8 @@
         "precoReferenciaData": "12/12/2026",
         "link": "https://meli.la/2A9V6mZ",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-12",
         "nota": "Usa a bateria do carro como tomada. Compatibilidade verificada para GAC Aion UT Premium/Elite, Aion Y Elite e BAIC Arcfox T1 Pro/Max; adaptador V2L não é universal — confira a versão do seu carro antes de comprar."
       }
     ],
@@ -5212,6 +5377,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -5222,6 +5389,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       }
     ],
@@ -5234,6 +5403,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -5244,6 +5415,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Padrão para casa monofásica 220 V: fixo 7 kW com app e RFID; +1.000 vendidos. Seu carro aceita 11 kW, mas isso só aparece em rede trifásica — em monofásica este carrega no mesmo ritmo prático, por bem menos. Requer instalação."
       },
       {
@@ -5254,6 +5427,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
       }
     ],
@@ -5266,6 +5441,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -5276,6 +5453,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
       }
     ],
@@ -5288,6 +5467,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -5298,6 +5479,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Padrão para casa monofásica 220 V: fixo 7 kW com app e RFID; +1.000 vendidos. Seu carro aceita 11 kW, mas isso só aparece em rede trifásica — em monofásica este carrega no mesmo ritmo prático, por bem menos. Requer instalação."
       },
       {
@@ -5308,6 +5491,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
       }
     ],
@@ -5320,6 +5505,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -5330,6 +5517,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       }
     ],
@@ -5342,6 +5531,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -5352,6 +5543,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Padrão para casa monofásica 220 V: fixo 7 kW com app e RFID; +1.000 vendidos. Seu carro aceita 11 kW, mas isso só aparece em rede trifásica — em monofásica este carrega no mesmo ritmo prático, por bem menos. Requer instalação."
       },
       {
@@ -5362,6 +5555,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
       }
     ],
@@ -5374,6 +5569,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -5384,6 +5581,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       }
     ],
@@ -5396,6 +5595,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -5406,6 +5607,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Padrão para casa monofásica 220 V: fixo 7 kW com app e RFID; +1.000 vendidos. Seu carro aceita 11 kW, mas isso só aparece em rede trifásica — em monofásica este carrega no mesmo ritmo prático, por bem menos. Requer instalação."
       },
       {
@@ -5416,6 +5619,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
       }
     ],
@@ -5428,6 +5633,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       }
     ],
@@ -5440,6 +5647,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       }
     ],
@@ -5454,6 +5663,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -5464,6 +5675,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
       }
     ],
@@ -5476,6 +5689,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -5486,6 +5701,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
       }
     ],
@@ -5498,6 +5715,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B03NZ1B7L",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-10",
         "nota": "Portátil 8–16 A ajustável, Tipo 2, cabo de 5 m; marca importada sem assistência local clara no Brasil — suporte via vendedor."
       }
     ],
@@ -5510,6 +5729,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -5520,6 +5741,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Padrão para casa monofásica 220 V: fixo 7 kW com app e RFID; +1.000 vendidos. Seu carro aceita 11 kW, mas isso só aparece em rede trifásica — em monofásica este carrega no mesmo ritmo prático, por bem menos. Requer instalação."
       },
       {
@@ -5530,6 +5753,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
       },
       {
@@ -5540,6 +5765,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/14xrJoP",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Usa a bateria do carro como tomada; 1.000+ vendidos, nota 4,9. Versão Geely — incompatível com Ora, King GL, Volvo, BMW, Omoda, Jaecoo e Leapmotor; confira a versão da sua marca antes de comprar."
       }
     ],
@@ -5552,6 +5779,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -5562,6 +5791,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Padrão para casa monofásica 220 V: fixo 7 kW com app e RFID; +1.000 vendidos. Seu carro aceita 11 kW, mas isso só aparece em rede trifásica — em monofásica este carrega no mesmo ritmo prático, por bem menos. Requer instalação."
       },
       {
@@ -5572,6 +5803,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
       },
       {
@@ -5582,6 +5815,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/14xrJoP",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Usa a bateria do carro como tomada; 1.000+ vendidos, nota 4,9. Versão Geely — incompatível com Ora, King GL, Volvo, BMW, Omoda, Jaecoo e Leapmotor; confira a versão da sua marca antes de comprar."
       }
     ],
@@ -5594,6 +5829,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -5604,6 +5841,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
       },
       {
@@ -5614,6 +5853,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/14xrJoP",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Usa a bateria do carro como tomada; 1.000+ vendidos, nota 4,9. Versão Geely — incompatível com Ora, King GL, Volvo, BMW, Omoda, Jaecoo e Leapmotor; confira a versão da sua marca antes de comprar."
       }
     ],
@@ -5626,6 +5867,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -5636,6 +5879,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
       },
       {
@@ -5646,6 +5891,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/14xrJoP",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Usa a bateria do carro como tomada; 1.000+ vendidos, nota 4,9. Versão Geely — incompatível com Ora, King GL, Volvo, BMW, Omoda, Jaecoo e Leapmotor; confira a versão da sua marca antes de comprar."
       }
     ],
@@ -5658,6 +5905,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -5668,6 +5917,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
       },
       {
@@ -5678,6 +5929,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/14xrJoP",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Usa a bateria do carro como tomada; 1.000+ vendidos, nota 4,9. Versão Geely — incompatível com Ora, King GL, Volvo, BMW, Omoda, Jaecoo e Leapmotor; confira a versão da sua marca antes de comprar."
       }
     ],
@@ -5690,6 +5943,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -5700,6 +5955,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Padrão para casa monofásica 220 V: fixo 7 kW com app e RFID; +1.000 vendidos. Seu carro aceita 11 kW, mas isso só aparece em rede trifásica — em monofásica este carrega no mesmo ritmo prático, por bem menos. Requer instalação."
       },
       {
@@ -5710,6 +5967,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
       }
     ],
@@ -5722,6 +5981,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -5732,6 +5993,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       },
       {
@@ -5742,6 +6005,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1RskXZR",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Cabo V2L de 5 m para uso externo, versão BYD — compatível com BYD e DENZA D9; adaptador V2L não é universal (cobertura GWM Ora/Haval não confirmada); confira a compatibilidade com o seu modelo antes de comprar."
       }
     ],
@@ -5754,6 +6019,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -5764,6 +6031,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       },
       {
@@ -5774,6 +6043,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1RskXZR",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Cabo V2L de 5 m para uso externo, versão BYD — compatível com BYD e DENZA D9; adaptador V2L não é universal (cobertura GWM Ora/Haval não confirmada); confira a compatibilidade com o seu modelo antes de comprar."
       }
     ],
@@ -5786,6 +6057,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -5796,6 +6069,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
       },
       {
@@ -5806,6 +6081,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1RskXZR",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Cabo V2L de 5 m para uso externo, versão BYD — compatível com BYD e DENZA D9; adaptador V2L não é universal (cobertura GWM Ora/Haval não confirmada); confira a compatibilidade com o seu modelo antes de comprar."
       }
     ],
@@ -5818,6 +6095,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -5828,6 +6107,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
       },
       {
@@ -5838,6 +6119,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1RskXZR",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Cabo V2L de 5 m para uso externo, versão BYD — compatível com BYD e DENZA D9; adaptador V2L não é universal (cobertura GWM Ora/Haval não confirmada); confira a compatibilidade com o seu modelo antes de comprar."
       }
     ],
@@ -5850,6 +6133,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -5860,6 +6145,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1RskXZR",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Cabo V2L de 5 m para uso externo, versão BYD — compatível com BYD e DENZA D9; adaptador V2L não é universal (cobertura GWM Ora/Haval não confirmada); confira a compatibilidade com o seu modelo antes de comprar."
       }
     ],
@@ -5873,6 +6160,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -5883,6 +6172,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
       },
       {
@@ -5893,6 +6184,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1RskXZR",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Cabo V2L de 5 m para uso externo, versão BYD — compatível com BYD e DENZA D9; adaptador V2L não é universal (cobertura GWM Ora/Haval não confirmada); confira a compatibilidade com o seu modelo antes de comprar."
       }
     ],
@@ -5905,6 +6198,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -5915,6 +6210,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1RskXZR",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Cabo V2L de 5 m para uso externo, versão BYD — compatível com BYD e DENZA D9; adaptador V2L não é universal (cobertura GWM Ora/Haval não confirmada); confira a compatibilidade com o seu modelo antes de comprar."
       }
     ],
@@ -5927,6 +6224,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B03NZ1B7L",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-10",
         "nota": "Portátil 8–16 A ajustável, Tipo 2, cabo de 5 m; marca importada sem assistência local clara no Brasil — suporte via vendedor."
       }
     ],
@@ -5939,6 +6238,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -5949,6 +6250,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
       }
     ],
@@ -5964,6 +6267,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -5974,6 +6279,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       }
     ],
@@ -5987,6 +6294,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -5997,6 +6306,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
       },
       {
@@ -6007,6 +6318,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1RskXZR",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Cabo V2L de 5 m para uso externo, versão BYD — compatível com BYD e DENZA D9; adaptador V2L não é universal (cobertura GWM Ora/Haval não confirmada); confira a compatibilidade com o seu modelo antes de comprar."
       }
     ],
@@ -6019,6 +6332,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       }
     ],
@@ -6031,6 +6346,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -6041,6 +6358,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       }
     ],
@@ -6053,6 +6372,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -6063,6 +6384,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       }
     ],
@@ -6075,6 +6398,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -6085,6 +6410,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -6097,6 +6424,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -6107,6 +6436,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       },
       {
@@ -6117,6 +6448,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1RskXZR",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Cabo V2L de 5 m para uso externo, versão BYD — compatível com BYD e DENZA D9; adaptador V2L não é universal (cobertura GWM Ora/Haval não confirmada); confira a compatibilidade com o seu modelo antes de comprar."
       }
     ],
@@ -6129,6 +6462,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -6139,6 +6474,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Padrão para casa monofásica 220 V: fixo 7 kW com app e RFID; +1.000 vendidos. Seu carro aceita 11 kW, mas isso só aparece em rede trifásica — em monofásica este carrega no mesmo ritmo prático, por bem menos. Requer instalação."
       },
       {
@@ -6149,6 +6486,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
       }
     ],
@@ -6161,6 +6500,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -6171,6 +6512,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -6183,6 +6526,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -6193,6 +6538,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -6205,6 +6552,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -6215,6 +6564,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1ggkAYN",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O melhor wallbox 22 kW avaliado; marca nacional, Inmetro, RFID/Wi-Fi, RCD integrado. Só entrega 22 kW com rede trifásica 380 V — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -6227,6 +6578,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -6237,6 +6590,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -6249,6 +6604,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -6259,6 +6616,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -6271,6 +6630,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -6281,6 +6642,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -6293,6 +6656,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -6303,6 +6668,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       },
       {
@@ -6313,6 +6680,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1RskXZR",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Cabo V2L de 5 m para uso externo, versão BYD — compatível com BYD e DENZA D9; adaptador V2L não é universal (cobertura GWM Ora/Haval não confirmada); confira a compatibilidade com o seu modelo antes de comprar."
       }
     ],
@@ -6325,6 +6694,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -6335,6 +6706,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -6347,6 +6720,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -6357,6 +6732,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -6369,6 +6746,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -6379,6 +6758,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -6391,6 +6772,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -6401,6 +6784,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -6413,6 +6798,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -6423,6 +6810,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -6435,6 +6824,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -6445,6 +6836,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -6457,6 +6850,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -6467,6 +6862,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -6479,6 +6876,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -6489,6 +6888,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -6501,6 +6902,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -6511,6 +6914,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -6523,6 +6928,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -6533,6 +6940,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1ggkAYN",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O melhor wallbox 22 kW avaliado; marca nacional, Inmetro, RFID/Wi-Fi, RCD integrado. Só entrega 22 kW com rede trifásica 380 V — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -6545,6 +6954,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -6555,6 +6966,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       }
     ],
@@ -6567,6 +6980,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -6577,6 +6992,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       }
     ],
@@ -6589,6 +7006,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -6599,6 +7018,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       }
     ],
@@ -6611,6 +7032,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -6621,6 +7044,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       }
     ],
@@ -6633,6 +7058,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -6643,6 +7070,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -6655,6 +7084,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -6665,6 +7096,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1ggkAYN",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O melhor wallbox 22 kW avaliado; marca nacional, Inmetro, RFID/Wi-Fi, RCD integrado. Só entrega 22 kW com rede trifásica 380 V — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -6677,6 +7110,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -6687,6 +7122,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -6699,6 +7136,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -6709,6 +7148,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       }
     ],
@@ -6721,6 +7162,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -6731,6 +7174,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -6743,6 +7188,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -6753,6 +7200,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       }
     ],
@@ -6765,6 +7214,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -6775,6 +7226,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       }
     ],
@@ -6795,6 +7248,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -6805,6 +7260,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
       }
     ],
@@ -6817,6 +7274,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -6827,6 +7286,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
       }
     ],
@@ -6839,6 +7300,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       }
     ],
@@ -6851,6 +7314,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B03NZ1B7L",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-10",
         "nota": "Portátil 8–16 A ajustável, Tipo 2, cabo de 5 m; marca importada sem assistência local clara no Brasil — suporte via vendedor."
       }
     ],
@@ -6863,6 +7328,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -6873,6 +7340,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
       }
     ],
@@ -6885,6 +7354,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       }
     ],
@@ -6897,6 +7368,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B03NZ1B7L",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-10",
         "nota": "Portátil 8–16 A ajustável, Tipo 2, cabo de 5 m; marca importada sem assistência local clara no Brasil — suporte via vendedor."
       }
     ],
@@ -6911,6 +7384,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B03NZ1B7L",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-10",
         "nota": "Portátil 8–16 A ajustável, Tipo 2, cabo de 5 m; marca importada sem assistência local clara no Brasil — suporte via vendedor."
       }
     ],
@@ -6924,6 +7399,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B03NZ1B7L",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-10",
         "nota": "Portátil 8–16 A ajustável, Tipo 2, cabo de 5 m; marca importada sem assistência local clara no Brasil — suporte via vendedor."
       }
     ],
@@ -6936,6 +7413,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B03NZ1B7L",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-10",
         "nota": "Portátil 8–16 A ajustável, Tipo 2, cabo de 5 m; marca importada sem assistência local clara no Brasil — suporte via vendedor."
       }
     ],
@@ -6948,6 +7427,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -6958,6 +7439,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       }
     ],
@@ -6970,6 +7453,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -6980,6 +7465,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       }
     ],
@@ -6992,6 +7479,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -7002,6 +7491,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       }
     ],
@@ -7014,6 +7505,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -7024,6 +7517,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
       }
     ],
@@ -7036,6 +7531,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -7046,6 +7543,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
       }
     ],
@@ -7058,6 +7557,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -7068,6 +7569,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
       }
     ],
@@ -7080,6 +7583,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       }
     ],
@@ -7092,6 +7597,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -7102,6 +7609,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       }
     ],
@@ -7114,6 +7623,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -7124,6 +7635,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       }
     ],
@@ -7136,6 +7649,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B03NZ1B7L",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-10",
         "nota": "Portátil 8–16 A ajustável, Tipo 2, cabo de 5 m; marca importada sem assistência local clara no Brasil — suporte via vendedor."
       }
     ],
@@ -7148,6 +7663,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       }
     ],
@@ -7160,6 +7677,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -7170,6 +7689,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       },
       {
@@ -7180,6 +7701,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1RskXZR",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Cabo V2L de 5 m para uso externo, versão BYD — compatível com BYD e DENZA D9; adaptador V2L não é universal (cobertura GWM Ora/Haval não confirmada); confira a compatibilidade com o seu modelo antes de comprar."
       }
     ],
@@ -7192,6 +7715,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -7202,6 +7727,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -7214,6 +7741,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -7224,6 +7753,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -7236,6 +7767,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -7246,6 +7779,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -7258,6 +7793,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -7268,6 +7805,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -7280,6 +7819,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -7290,6 +7831,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -7302,6 +7845,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -7312,6 +7857,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       },
       {
@@ -7322,6 +7869,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1RskXZR",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Cabo V2L de 5 m para uso externo, versão BYD — compatível com BYD e DENZA D9; adaptador V2L não é universal (cobertura GWM Ora/Haval não confirmada); confira a compatibilidade com o seu modelo antes de comprar."
       }
     ],
@@ -7334,6 +7883,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -7344,6 +7895,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       },
       {
@@ -7354,6 +7907,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1RskXZR",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Cabo V2L de 5 m para uso externo, versão BYD — compatível com BYD e DENZA D9; adaptador V2L não é universal (cobertura GWM Ora/Haval não confirmada); confira a compatibilidade com o seu modelo antes de comprar."
       }
     ],
@@ -7366,6 +7921,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -7376,6 +7933,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -7388,6 +7947,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -7398,6 +7959,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1ggkAYN",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O melhor wallbox 22 kW avaliado; marca nacional, Inmetro, RFID/Wi-Fi, RCD integrado. Só entrega 22 kW com rede trifásica 380 V — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -7410,6 +7973,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -7420,6 +7985,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -7432,6 +7999,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -7442,6 +8011,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -7454,6 +8025,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -7464,6 +8037,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -7476,6 +8051,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -7486,6 +8063,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -7498,6 +8077,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -7508,6 +8089,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -7520,6 +8103,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -7530,6 +8115,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -7542,6 +8129,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -7552,6 +8141,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -7564,6 +8155,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -7574,6 +8167,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -7589,6 +8184,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -7599,6 +8196,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       }
     ],
@@ -7613,6 +8212,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       }
     ],
@@ -7625,6 +8226,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -7635,6 +8238,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -7647,6 +8252,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -7657,6 +8264,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -7669,6 +8278,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -7679,6 +8290,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -7691,6 +8304,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -7701,6 +8316,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -7713,6 +8330,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -7723,6 +8342,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -7735,6 +8356,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -7745,6 +8368,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -7757,6 +8382,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -7767,6 +8394,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -7779,6 +8408,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -7789,6 +8420,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       }
     ],
@@ -7801,6 +8434,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -7811,6 +8446,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -7823,6 +8460,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -7833,6 +8472,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -7845,6 +8486,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -7855,6 +8498,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -7867,6 +8512,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -7877,6 +8524,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Padrão para casa monofásica 220 V: fixo 7 kW com app e RFID; +1.000 vendidos. Seu carro aceita 11 kW, mas isso só aparece em rede trifásica — em monofásica este carrega no mesmo ritmo prático, por bem menos. Requer instalação."
       },
       {
@@ -7887,6 +8536,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
       }
     ],
@@ -7899,6 +8550,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -7909,6 +8562,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Padrão para casa monofásica 220 V: fixo 7 kW com app e RFID; +1.000 vendidos. Seu carro aceita 11 kW, mas isso só aparece em rede trifásica — em monofásica este carrega no mesmo ritmo prático, por bem menos. Requer instalação."
       },
       {
@@ -7919,6 +8574,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
       }
     ],
@@ -7931,6 +8588,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -7941,6 +8600,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Padrão para casa monofásica 220 V: fixo 7 kW com app e RFID; +1.000 vendidos. Seu carro aceita 11 kW, mas isso só aparece em rede trifásica — em monofásica este carrega no mesmo ritmo prático, por bem menos. Requer instalação."
       },
       {
@@ -7951,6 +8612,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
       }
     ],
@@ -7963,6 +8626,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -7973,6 +8638,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Padrão para casa monofásica 220 V: fixo 7 kW com app e RFID; +1.000 vendidos. Seu carro aceita 11 kW, mas isso só aparece em rede trifásica — em monofásica este carrega no mesmo ritmo prático, por bem menos. Requer instalação."
       },
       {
@@ -7983,6 +8650,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
       }
     ],
@@ -7995,6 +8664,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -8005,6 +8676,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Padrão para casa monofásica 220 V: fixo 7 kW com app e RFID; +1.000 vendidos. Seu carro aceita 11 kW, mas isso só aparece em rede trifásica — em monofásica este carrega no mesmo ritmo prático, por bem menos. Requer instalação."
       },
       {
@@ -8015,6 +8688,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
       }
     ],
@@ -8027,6 +8702,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -8037,6 +8714,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Padrão para casa monofásica 220 V: fixo 7 kW com app e RFID; +1.000 vendidos. Seu carro aceita 11 kW, mas isso só aparece em rede trifásica — em monofásica este carrega no mesmo ritmo prático, por bem menos. Requer instalação."
       },
       {
@@ -8047,6 +8726,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
       }
     ],
@@ -8059,6 +8740,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -8069,6 +8752,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       }
     ],
@@ -8081,6 +8766,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -8091,6 +8778,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       }
     ],
@@ -8103,6 +8792,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -8113,6 +8804,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -8125,6 +8818,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -8135,6 +8830,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       }
     ],
@@ -8147,6 +8844,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -8157,6 +8856,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       }
     ],
@@ -8169,6 +8870,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -8179,6 +8882,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -8191,6 +8896,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -8201,6 +8908,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       }
     ],
@@ -8213,6 +8922,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -8223,6 +8934,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Padrão para casa monofásica 220 V: fixo 7 kW com app e RFID; +1.000 vendidos. Seu carro aceita 11 kW, mas isso só aparece em rede trifásica — em monofásica este carrega no mesmo ritmo prático, por bem menos. Requer instalação."
       },
       {
@@ -8233,6 +8946,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
       }
     ],
@@ -8245,6 +8960,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -8255,6 +8972,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1yVSU9p",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -8267,6 +8986,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -8277,6 +8998,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       }
     ],
@@ -8289,6 +9012,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -8299,6 +9024,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       }
     ],
@@ -8311,6 +9038,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -8321,6 +9050,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       }
     ],
@@ -8333,6 +9064,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -8343,6 +9076,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       }
     ],
@@ -8355,6 +9090,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -8365,6 +9102,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1ggkAYN",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O melhor wallbox 22 kW avaliado; marca nacional, Inmetro, RFID/Wi-Fi, RCD integrado. Só entrega 22 kW com rede trifásica 380 V — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -8377,6 +9116,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -8387,6 +9128,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/1ggkAYN",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O melhor wallbox 22 kW avaliado; marca nacional, Inmetro, RFID/Wi-Fi, RCD integrado. Só entrega 22 kW com rede trifásica 380 V — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
@@ -8399,6 +9142,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -8409,6 +9154,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       }
     ],
@@ -8421,6 +9168,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -8431,6 +9180,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
       }
     ],
@@ -8445,6 +9196,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -8455,6 +9208,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       }
     ],
@@ -8467,6 +9222,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -8477,6 +9234,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       }
     ],
@@ -8489,6 +9248,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -8499,6 +9260,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       },
       {
@@ -8509,6 +9272,8 @@
         "precoReferenciaData": "12/12/2026",
         "link": "https://meli.la/2A9V6mZ",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-12",
         "nota": "Usa a bateria do carro como tomada. Atenção: no Arcfox T1 a saída V2L medida é de ~218 V/50 Hz — aparelhos com motor feitos para 60 Hz podem não funcionar direito; confira antes de comprar."
       }
     ],
@@ -8521,6 +9286,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -8531,6 +9298,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       },
       {
@@ -8541,6 +9310,8 @@
         "precoReferenciaData": "12/12/2026",
         "link": "https://meli.la/2A9V6mZ",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-12",
         "nota": "Usa a bateria do carro como tomada. Atenção: no Arcfox T1 a saída V2L medida é de ~218 V/50 Hz — aparelhos com motor feitos para 60 Hz podem não funcionar direito; confira antes de comprar."
       }
     ],
@@ -8553,6 +9324,8 @@
         "precoReferenciaData": "09/12/2026",
         "link": "https://meli.la/2h4aiEe",
         "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       },
       {
@@ -8563,6 +9336,8 @@
         "precoReferenciaData": "10/12/2026",
         "link": "https://link.amazon/B06gueoDI",
         "wallboxFixo": true,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       }
     ]

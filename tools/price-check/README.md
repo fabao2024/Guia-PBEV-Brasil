@@ -9,6 +9,10 @@ Nada muda no ar sem aprovação dele (PR).
 - `check.mjs` — checker em Node (sem dependências, usa `fetch` nativo).
   Lê `src/constants.ts`, coleta o preço ao vivo de cada anúncio com link,
   compara por slot e gera relatório markdown + JSON em `reports/`.
+  O relatório também lista a **janela dos Compatíveis** (regra de dois
+  níveis, 14/12/2026): cada produto `nivel: 'compativel'` com dias desde
+  `nivelDesde` e o marco vencendo/perto — leitura intermediária aos 45
+  dias, decisão (promover/manter/sair, proposta no mesmo PR) aos 90.
   **Não altera `src/constants.ts` e não abre PR.**
 - `reports/` — relatórios gerados (não commitados; o checker os recria
   a cada rodada).

@@ -70,6 +70,8 @@ describe('buildConsultorContext — exportação de contexto do consultor (fase 
         expect(product.precoAPartirDe, slug).toBe(source.priceRef);
         expect(product.precoReferenciaData, slug).toBe(source.priceRefDate);
         expect(product.wallboxFixo, slug).toBe(source.fixedWallbox);
+        expect(product.nivel, slug).toBe(source.nivel);
+        expect(product.nivelDesde, slug).toBe(source.nivelDesde);
         expect(product.nota, slug).toBe(source.note);
         if (source.url) {
           expect(product.link, slug).toBe(source.url);
@@ -79,6 +81,23 @@ describe('buildConsultorContext — exportação de contexto do consultor (fase 
       });
     }
     expect(ctx.seloAfiliado).toBe(AFFILIATE_DISCLOSURE);
+  });
+
+  it('exporta nivel/nivelDesde por produto (contrato dois níveis com o bot)', () => {
+    const ctx = build();
+    for (const products of Object.values(ctx.afiliadosPorSlug)) {
+      for (const product of products) {
+        expect(['recomendado', 'compativel']).toContain(product.nivel);
+        expect(product.nivelDesde).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      }
+    }
+    // Plugue V2L do Ora 5: único Compatível formal, desde a entrada.
+    const ora5 = ctx.afiliadosPorSlug['gwm-ora-5-bev45'];
+    const plugue = ora5.find((p) => p.id === 'v2l-gwm-ora5')!;
+    expect(plugue.nivel).toBe('compativel');
+    expect(plugue.nivelDesde).toBe('2026-12-11');
+    expect(ora5.filter((p) => p.nivel === 'recomendado').length).toBeGreaterThan(0);
+    expect(ctx.fonte.avisoNivelAfiliado).toMatch(/nunca chamá-lo de recomendado/);
   });
 
   it('nenhum produto incompatível: tapete só Dolphin Mini GL/GS e V2L só modelos suportados', () => {

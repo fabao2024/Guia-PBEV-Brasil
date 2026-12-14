@@ -1,4 +1,12 @@
-import { BRAND_URLS, CAR_DB, isCarNew, AFFILIATE_DISCLOSURE, PRODUCT_AFFILIATE_LINKS } from '../constants';
+import {
+  BRAND_URLS,
+  CAR_DB,
+  isCarNew,
+  AFFILIATE_COMPATIVEL_CAVEAT,
+  AFFILIATE_DISCLOSURE,
+  AFFILIATE_NIVEL_LABELS,
+  PRODUCT_AFFILIATE_LINKS,
+} from '../constants';
 import type { Car } from '../types';
 import { ALL_POWERTRAINS, DEFAULT_MIN_RANGE } from '../types';
 
@@ -509,6 +517,35 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
       expect(product!.note).toContain('7,4 kW carrega mais rápido');
     }
     expect(PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'enelx-waybox-t2')!.note).toContain('flexível');
+  });
+
+  it('classifica os produtos nos dois níveis (regra de 14/12/2026)', () => {
+    // Atuais = Recomendado (regra antiga), exceto o plugue V2L do Ora 5,
+    // exceção nomeada de Fabio em 11/12/2026, agora Compatível formal.
+    const compativeis = PRODUCT_AFFILIATE_LINKS.filter((p) => p.nivel === 'compativel');
+    expect(compativeis.map((p) => p.id)).toEqual(['v2l-gwm-ora5']);
+    expect(
+      PRODUCT_AFFILIATE_LINKS.filter((p) => p.nivel === 'recomendado'),
+    ).toHaveLength(23);
+    for (const product of PRODUCT_AFFILIATE_LINKS) {
+      expect(['recomendado', 'compativel'], product.id).toContain(product.nivel);
+      // nivelDesde ISO = entrada no catálogo (histórico do repo).
+      expect(product.nivelDesde, product.id).toMatch(/^2026-12-\d{2}$/);
+    }
+    const byId = (id: string) => PRODUCT_AFFILIATE_LINKS.find((p) => p.id === id)!;
+    expect(byId('v2l-gwm-ora5').nivelDesde).toBe('2026-12-11');
+    expect(byId('tapete-dolphin-mini').nivelDesde).toBe('2026-12-13');
+    expect(byId('v2l-cvlite-gac-baic').nivelDesde).toBe('2026-12-12');
+    expect(byId('vedo-portatil-35kw').nivelDesde).toBe('2026-12-10');
+    expect(byId('vigomot-portatil-7kw').nivelDesde).toBe('2026-12-09');
+    // Textos exatos aprovados.
+    expect(AFFILIATE_NIVEL_LABELS).toEqual({
+      recomendado: 'Recomendado pelo Guia',
+      compativel: 'Compatível com o seu modelo',
+    });
+    expect(AFFILIATE_COMPATIVEL_CAVEAT).toBe(
+      '"Compatível" = encaixe confirmado para este modelo e preço justo, mas ainda sem histórico de vendas no Guia. "Recomendado" = preço, vendas e reputação do vendedor já comprovados.',
+    );
   });
 
   it('has the approved affiliate disclosure text', () => {

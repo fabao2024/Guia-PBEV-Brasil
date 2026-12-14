@@ -3,7 +3,11 @@ import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import { ArrowLeft, Zap, PlugZap } from 'lucide-react';
 import { AFFILIATE_DISCLOSURE, PRODUCT_AFFILIATE_LINKS, type ProductAffiliateLink } from '../constants';
-import { AffiliateProductItem } from '../components/AffiliateProductBox';
+import {
+  AffiliateCompativelCaveat,
+  AffiliateProductItem,
+  sortByAffiliateNivel,
+} from '../components/AffiliateProductBox';
 
 const CATEGORY_ORDER: ProductAffiliateLink['category'][] = [
   'carregador-portatil',
@@ -92,7 +96,11 @@ export default function AccessoriesPage() {
           </header>
 
           {CATEGORY_ORDER.map((category) => {
-            const products = PRODUCT_AFFILIATE_LINKS.filter((p) => p.category === category);
+            // Dois níveis: Recomendado antes de Compatível na categoria
+            // (sem teto aqui — /acessorios lista o catálogo inteiro).
+            const products = sortByAffiliateNivel(
+              PRODUCT_AFFILIATE_LINKS.filter((p) => p.category === category),
+            );
             if (products.length === 0) return null;
             return (
               <section key={category} className="mb-12" aria-labelledby={`accessories-${category}`}>
@@ -111,6 +119,9 @@ export default function AccessoriesPage() {
                     />
                   ))}
                 </div>
+                {products.some((product) => product.nivel === 'compativel') && (
+                  <AffiliateCompativelCaveat className="mt-4" />
+                )}
               </section>
             );
           })}

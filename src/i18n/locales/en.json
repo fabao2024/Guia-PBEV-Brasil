@@ -783,7 +783,10 @@
     "catV2l": "V2L — power from your car",
     "catKit": "Trunk kit",
     "catTapetes": "Custom-fit floor mats",
-    "eyebrow": "Guia PBEV curation"
+    "eyebrow": "Guia PBEV curation",
+    "nivelRecomendado": "Recommended by Guia",
+    "nivelCompativel": "Compatible with your model",
+    "nivelCompativelCaveat": "\"Compatible\" = confirmed fit for this model and a fair price, but no sales history at Guia yet. \"Recommended\" = price, sales and seller reputation already proven."
   },
   "comparePage": {
     "eyebrow": "Side-by-side comparison",
