@@ -43,6 +43,15 @@ const FIGURE_BY_CATEGORY: Record<
   'kit-porta-malas': 'compressor',
   // Tapetes têm foto real do anúncio; a figura é só fallback.
   tapetes: 'compressor',
+  dashcam: 'compressor',
+  'protecao-eletrica': 'wallbox',
+  conectividade: 'adaptador',
+  organizacao: 'extensor',
+  'protecao-recarga': 'adaptador',
+  'protecao-tela': 'compressor',
+  'energia-no-carro': 'adaptador',
+  limpeza: 'compressor',
+  'suporte-celular': 'adaptador',
 };
 
 /** Figura a desenhar para o produto: por id, com fallback pela categoria. */

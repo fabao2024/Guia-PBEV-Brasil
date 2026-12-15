@@ -325,10 +325,10 @@ describe('CAR_DB data integrity', () => {
 });
 
 describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
-  const categories = ['carregador-portatil', 'wallbox-fixo', 'cabo', 'v2l', 'kit-porta-malas', 'tapetes'];
+  const categories = ['carregador-portatil', 'wallbox-fixo', 'cabo', 'v2l', 'kit-porta-malas', 'tapetes', 'dashcam', 'protecao-eletrica', 'conectividade', 'organizacao', 'protecao-recarga', 'protecao-tela', 'energia-no-carro', 'limpeza', 'suporte-celular'];
 
   it('has the approved shortlist with unique ids and valid categories', () => {
-    expect(PRODUCT_AFFILIATE_LINKS).toHaveLength(24);
+    expect(PRODUCT_AFFILIATE_LINKS).toHaveLength(44);
     const ids = PRODUCT_AFFILIATE_LINKS.map((p) => p.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const product of PRODUCT_AFFILIATE_LINKS) {
@@ -341,7 +341,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
   it('has price reference and date for every product', () => {
     // Preços conferidos ao vivo em 09/12/2026 (ML) e 10/12/2026 (TAYNIU na
     // Amazon, R$ 1.505,75). A data deve ser uma das sessões de verificação.
-    const verifiedDates = ['09/12/2026', '10/12/2026', '11/12/2026', '12/12/2026', '13/12/2026'];
+    const verifiedDates = ['09/12/2026', '10/12/2026', '11/12/2026', '12/12/2026', '13/12/2026', '15/12/2026'];
     for (const product of PRODUCT_AFFILIATE_LINKS) {
       expect(product.priceRef, `${product.id}: sem preço de referência`).toMatch(/^R\$ /);
       expect(verifiedDates, `${product.id}: sem data da referência`).toContain(product.priceRefDate);
@@ -411,7 +411,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
       expect(PRODUCT_AFFILIATE_LINKS.find((p) => p.id === id)!.url, `${id}: link Amazon`).toBe(url);
     }
     expect(PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'mfpower-portatil-35kw')).toBeUndefined();
-    expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.url !== '')).toHaveLength(24);
+    expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.url !== '')).toHaveLength(44);
   });
 
   it('uses real listing photos for every product', () => {
@@ -423,11 +423,20 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
     // de Fabio). Decisão de Fabio em 10/12/2026: foto do anúncio hospedada no
     // site também para os só-Amazon — a SiteStripe atual só gera link de
     // texto (a opção de imagem foi removida no novo desenho da barra).
+    // Pendências de foto da leva de 15/12/2026: bolsa EVSPLUGS (link
+    // meli.la/33cO9aQ respondeu 404 na leitura pública) e aspirador WAP
+    // CAR (página de compartilhamento sem og:image) usam a figura
+    // ilustrativa até a foto real ser capturada no Chrome de Fabio.
+    const semFoto = ['bolsa-cabo-tipo2-evsplugs', 'aspirador-wap-car'];
     for (const product of PRODUCT_AFFILIATE_LINKS) {
       expect(typeof product.imageUrl, `${product.id}: imageUrl deve ser string`).toBe('string');
-      expect(product.imageUrl, `${product.id}: foto real do anúncio`).toBe(`/images/affiliates/${product.id}.jpg`);
+      if (semFoto.includes(product.id)) {
+        expect(product.imageUrl, `${product.id}: pendência de foto`).toBe('');
+      } else {
+        expect(product.imageUrl, `${product.id}: foto real do anúncio`).toBe(`/images/affiliates/${product.id}.jpg`);
+      }
     }
-    expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.imageUrl !== '')).toHaveLength(24);
+    expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.imageUrl !== '')).toHaveLength(42);
   });
 
   it('includes the generic 7 kW portable (no defined brand) instead of a Feyree', () => {
@@ -451,7 +460,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
     expect(generic.imageUrl).toBe('/images/affiliates/generico-portatil-7kw.jpg');
   });
 
-  it('includes the seven remaining products of the revised shortlist (24 total)', () => {
+  it('includes the seven remaining products of the revised shortlist', () => {
     // Shortlist revisada 09/12/2026 (critério novo: melhores e mais vendidos,
     // independente de assistência no Brasil): VIGOMOT, Brave Bull, Intelbras
     // Mini EVE, WEG WEMOB Wall G2 e Tramontina, mais os 2 acessórios da §6
@@ -477,7 +486,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
       expect(product!.imageUrl).toBe(`/images/affiliates/${id}.jpg`);
       expect(product!.note.length, `${id}: sem nota`).toBeGreaterThan(0);
     }
-    expect(PRODUCT_AFFILIATE_LINKS).toHaveLength(24);
+    expect(PRODUCT_AFFILIATE_LINKS).toHaveLength(44);
     const vigomot = PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'vigomot-portatil-7kw')!;
     expect(vigomot.note).toContain('mais vendido');
     expect(vigomot.note).toContain('tomada 20 A');
@@ -523,10 +532,18 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
     // Atuais = Recomendado (regra antiga), exceto o plugue V2L do Ora 5,
     // exceção nomeada de Fabio em 11/12/2026, agora Compatível formal.
     const compativeis = PRODUCT_AFFILIATE_LINKS.filter((p) => p.nivel === 'compativel');
-    expect(compativeis.map((p) => p.id)).toEqual(['v2l-gwm-ora5']);
+    expect(compativeis.map((p) => p.id).sort()).toEqual([
+      'tapete-dolphin-gs-grid',
+      'tapete-ex2-grid',
+      'tapete-haval-h6-elri',
+      'tapete-song-plus',
+      'tapete-song-pro',
+      'v2l-gwm-ora5',
+      'v2l-mg',
+    ]);
     expect(
       PRODUCT_AFFILIATE_LINKS.filter((p) => p.nivel === 'recomendado'),
-    ).toHaveLength(23);
+    ).toHaveLength(37);
     for (const product of PRODUCT_AFFILIATE_LINKS) {
       expect(['recomendado', 'compativel'], product.id).toContain(product.nivel);
       // nivelDesde ISO = entrada no catálogo (histórico do repo).
@@ -546,6 +563,52 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
     expect(AFFILIATE_COMPATIVEL_CAVEAT).toBe(
       '"Compatível" = encaixe confirmado para este modelo e preço justo, mas ainda sem histórico de vendas no Guia. "Recomendado" = preço, vendas e reputação do vendedor já comprovados.',
     );
+  });
+
+  it('leva de 15/12/2026: 20 produtos com link, preço inteiro e nível', () => {
+    const expected: Record<string, { url: string; priceRef: string; nivel: string }> = {
+      'tapete-ex2-grid': { url: 'https://meli.la/1v3eyCq', priceRef: 'R$ 359', nivel: 'compativel' },
+      'tapete-song-plus': { url: 'https://meli.la/1jEPQiv', priceRef: 'R$ 409', nivel: 'compativel' },
+      'tapete-song-pro': { url: 'https://meli.la/2NM3FwQ', priceRef: 'R$ 439', nivel: 'compativel' },
+      'tapete-haval-h6-elri': { url: 'https://meli.la/2w3eGEZ', priceRef: 'R$ 449', nivel: 'compativel' },
+      'v2l-mg': { url: 'https://meli.la/333r7Aw', priceRef: 'R$ 289', nivel: 'compativel' },
+      'tapete-dolphin-gs-grid': { url: 'https://meli.la/2YJyvwN', priceRef: 'R$ 368', nivel: 'compativel' },
+      'dashcam-70mai-a800se': { url: 'https://meli.la/2q34H3q', priceRef: 'R$ 883', nivel: 'recomendado' },
+      'dashcam-ddpai-n1-dual': { url: 'https://meli.la/1sRwozF', priceRef: 'R$ 512', nivel: 'recomendado' },
+      'clamper-mobi-box-220v': { url: 'https://meli.la/1Tu9SBe', priceRef: 'R$ 377', nivel: 'recomendado' },
+      'clamper-mobi-box-380v': { url: 'https://meli.la/2pruWDe', priceRef: 'R$ 1.100', nivel: 'recomendado' },
+      'adaptador-carplay-d-densen': { url: 'https://meli.la/2aRXaAZ', priceRef: 'R$ 94', nivel: 'recomendado' },
+      'adaptador-carlinkit-mini-ultra': { url: 'https://meli.la/2Ayn4Sg', priceRef: 'R$ 120', nivel: 'recomendado' },
+      'bolsa-cabo-tipo2-evsplugs': { url: 'https://meli.la/33cO9aQ', priceRef: 'R$ 67', nivel: 'recomendado' },
+      'suporte-parede-tipo2-asonx': { url: 'https://meli.la/1Y2CLfi', priceRef: 'R$ 39', nivel: 'recomendado' },
+      'capa-chuva-porta-recarga': { url: 'https://meli.la/1csPYi4', priceRef: 'R$ 52', nivel: 'recomendado' },
+      'pelicula-dolphin': { url: 'https://meli.la/2wjhd1v', priceRef: 'R$ 71', nivel: 'recomendado' },
+      'pelicula-dolphin-mini': { url: 'https://meli.la/2J8aLTb', priceRef: 'R$ 69', nivel: 'recomendado' },
+      'carregador-usbc-toocki-60w': { url: 'https://meli.la/1DZ2LLy', priceRef: 'R$ 42', nivel: 'recomendado' },
+      'aspirador-wap-car': { url: 'https://meli.la/1SXGVMu', priceRef: 'R$ 95', nivel: 'recomendado' },
+      'suporte-magnetico-ugreen': { url: 'https://meli.la/1vqQe8K', priceRef: 'R$ 79', nivel: 'recomendado' },
+    };
+    expect(Object.keys(expected)).toHaveLength(20);
+    for (const [id, exp] of Object.entries(expected)) {
+      const product = PRODUCT_AFFILIATE_LINKS.find((p) => p.id === id)!;
+      expect(product, id).toBeDefined();
+      expect(product.url, id).toBe(exp.url);
+      expect(product.priceRef, id).toBe(exp.priceRef);
+      expect(product.priceRef, `${id}: preço inteiro sem centavos`).not.toContain(',');
+      expect(product.priceRefDate, id).toBe('15/12/2026');
+      expect(product.nivel, id).toBe(exp.nivel);
+      expect(product.nivelDesde, id).toBe('2026-12-15');
+      expect(product.fixedWallbox, `${id}: não é wallbox`).toBe(false);
+    }
+    // Link duplicado mais caro do Clamper 220 V nunca entra.
+    expect(PRODUCT_AFFILIATE_LINKS.some((p) => p.url === 'https://meli.la/249Ms1v')).toBe(false);
+    // Clamper é proteção, não wallbox: nota de eletricista, sem CTA indevido.
+    expect(PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'clamper-mobi-box-220v')!.note).toContain('eletricista');
+    expect(PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'clamper-mobi-box-380v')!.note).toContain('trifásica');
+    // V2L MG: aviso NBR sem afirmar padrão BR garantido.
+    const v2lMg = PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'v2l-mg')!;
+    expect(v2lMg.note).toContain('não cita a norma NBR 14136');
+    expect(v2lMg.note).not.toContain('padrão BR garantido');
   });
 
   it('has the approved affiliate disclosure text', () => {

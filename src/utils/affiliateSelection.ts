@@ -177,6 +177,22 @@ export const V2L_PRODUCT_COMPATIBILITY: Record<
   // só os 5 modelos do escopo de entrada, nível de modelo — nenhum outro
   // GAC/BAIC. O T1 entrega ~218 V/50 Hz (teste em vídeo): o aviso de
   // 50 Hz aparece só no box do T1, sem afirmar 50 Hz para os GAC.
+  // Leva de 15/12/2026 (Compatível): anúncio declara MG4/MGS5/MG4 Urban;
+  // nível de modelo, só versões com suporte V2L confirmado na lista acima.
+  // Tomada de 3 pinos nas fotos, norma NBR não citada — aviso na nota.
+  'v2l-mg': {
+    brands: [],
+    modelSlugs: [
+      'mg-motor-mg4-urban-comfort',
+      'mg-motor-mg4-urban-luxury',
+      'mg-motor-mg4-urban-luxury-54kwh',
+      'mg-motor-mg4-comfort',
+      'mg-motor-mg4-luxury',
+      'mg-motor-mg4-xpower',
+      'mg-motor-mgs5-comfort',
+      'mg-motor-mgs5-luxury',
+    ],
+  },
   'v2l-cvlite-gac-baic': {
     brands: [],
     modelSlugs: [
@@ -223,8 +239,19 @@ export function v2lProductForCar(car: Car): ProductAffiliateLink | undefined {
  * vendas baixas e não recebem item).
  */
 export const MODEL_ACCESSORY_PRODUCTS: Readonly<Record<string, readonly string[]>> = {
-  'byd-dolphin-mini-gl': ['tapete-dolphin-mini'],
-  'byd-dolphin-mini-gs': ['tapete-dolphin-mini'],
+  'byd-dolphin-mini-gl': ['tapete-dolphin-mini', 'pelicula-dolphin-mini'],
+  'byd-dolphin-mini-gs': ['tapete-dolphin-mini', 'pelicula-dolphin-mini'],
+  // Leva de 15/12/2026: sob medida só no modelo exato do anúncio.
+  // Song Plus Premium, Dolphin Plus/Special Edition e Haval H6 HEV/GT
+  // ficam fora até confirmar molde — nunca herdar do irmão de família.
+  'geely-ex2-pro': ['tapete-ex2-grid'],
+  'geely-ex2-max': ['tapete-ex2-grid'],
+  'byd-song-plus': ['tapete-song-plus'],
+  'byd-song-pro-gl': ['tapete-song-pro'],
+  'byd-song-pro-gs': ['tapete-song-pro'],
+  'gwm-haval-h6-phev19': ['tapete-haval-h6-elri'],
+  'gwm-haval-h6-phev35': ['tapete-haval-h6-elri'],
+  'byd-dolphin-gs': ['tapete-dolphin-gs-grid', 'pelicula-dolphin'],
 };
 
 /** Acessórios sob medida do modelo exato (slug), se houver. */

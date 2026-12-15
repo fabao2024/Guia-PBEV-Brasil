@@ -103,7 +103,7 @@ describe('selectProductsForCar — estratégia por propulsão + AC (revisão 09/
     ]);
   });
 
-  it('BEV 11 kW ≤ R$ 250 mil: wallbox 7 kW padrão (monofásica) + Waybox upgrade trifásica (MG4 sem item V2L)', () => {
+  it('BEV 11 kW ≤ R$ 250 mil: wallbox 7 kW padrão (monofásica) + Waybox upgrade trifásica (MG4 com V2L MG Compatível)', () => {
     expect(carMG4Urban.chargeAC).toBe(11);
     expect(carMG4Urban.price).toBeLessThanOrEqual(250_000);
     expect(supportsV2L(carMG4Urban)).toBe(true);
@@ -112,6 +112,7 @@ describe('selectProductsForCar — estratégia por propulsão + AC (revisão 09/
       'vigomot-portatil-7kw',
       'mfpower-wallbox-7kw',
       'enelx-waybox-t2',
+      'v2l-mg',
     ]);
     // Padrão monofásica primeiro; upgrade rotulado com o aviso trifásica.
     expect(products[1].note).toContain('monofásica');
@@ -125,6 +126,7 @@ describe('selectProductsForCar — estratégia por propulsão + AC (revisão 09/
     expect(selectProductsForCar(expensive).map((p) => p.id)).toEqual([
       'vigomot-portatil-7kw',
       'enelx-waybox-t2',
+      'v2l-mg',
     ]);
   });
 
@@ -135,12 +137,14 @@ describe('selectProductsForCar — estratégia por propulsão + AC (revisão 09/
     expect(h6.map((p) => p.id)).toEqual([
       'vigomot-portatil-7kw',
       'mfpower-wallbox-7kw',
+      'tapete-haval-h6-elri',
     ]);
     expect(h6[1].note).toContain('Opcional');
     expect(selectProductsForCar(carSongPlus).map((p) => p.id)).toEqual([
       'vigomot-portatil-7kw',
       'mfpower-wallbox-7kw',
       'v2l-auxom-4kw',
+      'tapete-song-plus',
     ]);
   });
 
@@ -319,6 +323,11 @@ describe('selectProductsForCar — estratégia por propulsão + AC (revisão 09/
         expect(['gwm-ora-5', 'gwm-ora-5-bev45'], slug).toContain(slug);
         expect(v2l.id, slug).toBe('v2l-gwm-ora5');
       }
+      // MG só nas 8 versões declaradas no anúncio (15/12/2026).
+      if (car.brand === 'MG Motor') {
+        expect(v2l.id, slug).toBe('v2l-mg');
+        expect(slug).toMatch(/^mg-motor-(mg4|mgs5)/);
+      }
       // GAC/BAIC só nos 5 do escopo de entrada (decisão de Fabio em
       // 12/12/2026), sempre o CVLITE.
       if (car.brand === 'GAC' || car.brand === 'BAIC') {
@@ -329,13 +338,12 @@ describe('selectProductsForCar — estratégia por propulsão + AC (revisão 09/
         expect(v2l.id, slug).toBe('v2l-cvlite-gac-baic');
       }
     }
-    // 65 modelos com suporte (60 + 5 do escopo de entrada GAC/BAIC de
-    // 12/12/2026); 30 têm produto compatível registrado (5 Geely ->
-    // EVSPLUGS, 17 BYD + DENZA D9 -> Auxom, Ora 5 BEV45/BEV58 -> plugue
-    // GWM/Ora 5, Aion UT Premium/Elite + Aion Y Elite + Arcfox T1
-    // Pro/Max -> CVLITE).
+    // 65 modelos com suporte; 38 têm produto compatível registrado
+    // (5 Geely -> EVSPLUGS, 17 BYD + DENZA D9 -> Auxom, Ora 5
+    // BEV45/BEV58 -> plugue GWM/Ora 5, 5 GAC/BAIC -> CVLITE e, desde
+    // 15/12/2026, 8 MG -> v2l-mg Compatível).
     expect(V2L_SUPPORTED_MODELS.size).toBe(65);
-    expect(withV2lItem).toBe(30);
+    expect(withV2lItem).toBe(38);
   });
 
   it('tapete sob medida só nos Dolphin Mini GL/GS — nenhum outro modelo', () => {
@@ -354,6 +362,75 @@ describe('selectProductsForCar — estratégia por propulsão + AC (revisão 09/
       expect(['byd-dolphin-mini-gl', 'byd-dolphin-mini-gs'], `${car.brand} ${car.model}`).toContain(toSlug(car.brand, car.model));
     }
     expect(withTapete).toBe(2);
+  });
+
+  it('leva 15/12/2026: sob medida só no modelo exato (tapetes e películas)', () => {
+    const byModel = (model: string) => CAR_DB.find((car) => car.model === model)!;
+    const idsFor = (model: string) => selectProductsForCar(byModel(model)).map((p) => p.id);
+    // Tapetes Compatíveis nos modelos do anúncio.
+    expect(idsFor('EX2 Pro')).toContain('tapete-ex2-grid');
+    expect(idsFor('EX2 Max')).toContain('tapete-ex2-grid');
+    expect(idsFor('Song Plus')).toContain('tapete-song-plus');
+    expect(idsFor('Song Pro GL')).toContain('tapete-song-pro');
+    expect(idsFor('Song Pro GS')).toContain('tapete-song-pro');
+    expect(idsFor('Haval H6 PHEV19')).toContain('tapete-haval-h6-elri');
+    expect(idsFor('Haval H6 PHEV35')).toContain('tapete-haval-h6-elri');
+    expect(idsFor('Dolphin GS')).toContain('tapete-dolphin-gs-grid');
+    // Irmãos de família fora: sem herdar molde.
+    expect(idsFor('Song Plus Premium')).not.toContain('tapete-song-plus');
+    expect(idsFor('Haval H6 GT')).not.toContain('tapete-haval-h6-elri');
+    expect(idsFor('Dolphin Plus')).not.toContain('tapete-dolphin-gs-grid');
+    expect(idsFor('Dolphin Special Edition')).not.toContain('tapete-dolphin-gs-grid');
+    // HEV segue sem box (trilha HEV não aprovada): tapete do H6 não
+    // aparece nas versões HEV.
+    expect(idsFor('Haval H6 HEV2')).toEqual([]);
+    expect(idsFor('Haval H6 HEV ONE')).toEqual([]);
+    // Películas só no modelo exato.
+    expect(idsFor('Dolphin GS')).toContain('pelicula-dolphin');
+    expect(idsFor('Dolphin Mini GL')).toContain('pelicula-dolphin-mini');
+    expect(idsFor('Dolphin Mini GS')).toContain('pelicula-dolphin-mini');
+    expect(idsFor('Dolphin Mini GL')).not.toContain('pelicula-dolphin');
+    expect(idsFor('Dolphin GS')).not.toContain('pelicula-dolphin-mini');
+    expect(idsFor('Dolphin Plus')).not.toContain('pelicula-dolphin');
+    // Catálogo inteiro: cada sob medida só nos slugs aprovados.
+    const approved: Record<string, string[]> = {
+      'tapete-ex2-grid': ['geely-ex2-pro', 'geely-ex2-max'],
+      'tapete-song-plus': ['byd-song-plus'],
+      'tapete-song-pro': ['byd-song-pro-gl', 'byd-song-pro-gs'],
+      'tapete-haval-h6-elri': ['gwm-haval-h6-phev19', 'gwm-haval-h6-phev35'],
+      'tapete-dolphin-gs-grid': ['byd-dolphin-gs'],
+      'pelicula-dolphin': ['byd-dolphin-gs'],
+      'pelicula-dolphin-mini': ['byd-dolphin-mini-gl', 'byd-dolphin-mini-gs'],
+    };
+    for (const [id, slugs] of Object.entries(approved)) {
+      const seen: string[] = [];
+      for (const car of CAR_DB) {
+        if (selectProductsForCar(car).some((p) => p.id === id)) {
+          seen.push(toSlug(car.brand, car.model));
+        }
+      }
+      expect(seen.sort(), id).toEqual([...slugs].sort());
+    }
+  });
+
+  it('V2L MG Compatível só nas 8 versões MG com suporte (15/12/2026)', () => {
+    const mgModels = [
+      'MG4 Urban Comfort', 'MG4 Urban Luxury', 'MG4 Urban Luxury 54kWh',
+      'MG4 Comfort', 'MG4 Luxury', 'MG4 XPower', 'MGS5 Comfort', 'MGS5 Luxury',
+    ];
+    for (const model of mgModels) {
+      const car = CAR_DB.find((c) => c.model === model)!;
+      expect(supportsV2L(car), model).toBe(true);
+      expect(v2lProductForCar(car)?.id, model).toBe('v2l-mg');
+      expect(v2lProductForCar(car)?.nivel, model).toBe('compativel');
+      expect(v2lProductForCar(car)?.note, model).toContain('NBR 14136');
+    }
+    // Cyberster/IM6 têm V2L mas não estão no anúncio: sem item.
+    for (const model of ['Cyberster', 'IM6 Signature']) {
+      const car = CAR_DB.find((c) => c.model === model);
+      if (!car) continue;
+      expect(v2lProductForCar(car), model).toBeUndefined();
+    }
   });
 
   it('every V2L allowlist slug maps to a real car in the catalog', () => {
