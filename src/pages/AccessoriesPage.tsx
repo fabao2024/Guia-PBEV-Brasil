@@ -16,6 +16,15 @@ const CATEGORY_ORDER: ProductAffiliateLink['category'][] = [
   'v2l',
   'kit-porta-malas',
   'tapetes',
+  'dashcam',
+  'protecao-eletrica',
+  'conectividade',
+  'organizacao',
+  'protecao-recarga',
+  'protecao-tela',
+  'energia-no-carro',
+  'limpeza',
+  'suporte-celular',
 ];
 
 const CATEGORY_TITLES: Record<ProductAffiliateLink['category'], string> = {
@@ -25,6 +34,15 @@ const CATEGORY_TITLES: Record<ProductAffiliateLink['category'], string> = {
   v2l: 'accessories.catV2l',
   'kit-porta-malas': 'accessories.catKit',
   tapetes: 'accessories.catTapetes',
+  dashcam: 'accessories.catDashcam',
+  'protecao-eletrica': 'accessories.catProtecaoEletrica',
+  conectividade: 'accessories.catConectividade',
+  organizacao: 'accessories.catOrganizacao',
+  'protecao-recarga': 'accessories.catProtecaoRecarga',
+  'protecao-tela': 'accessories.catProtecaoTela',
+  'energia-no-carro': 'accessories.catEnergiaNoCarro',
+  limpeza: 'accessories.catLimpeza',
+  'suporte-celular': 'accessories.catSuporteCelular',
 };
 
 const CATEGORY_DEFAULTS: Record<ProductAffiliateLink['category'], string> = {
@@ -34,6 +52,15 @@ const CATEGORY_DEFAULTS: Record<ProductAffiliateLink['category'], string> = {
   v2l: 'V2L — energia do carro',
   'kit-porta-malas': 'Kit porta-malas',
   tapetes: 'Tapetes sob medida',
+  dashcam: 'Dashcam',
+  'protecao-eletrica': 'Proteção elétrica',
+  conectividade: 'Conectividade',
+  organizacao: 'Organização da recarga',
+  'protecao-recarga': 'Proteção de recarga',
+  'protecao-tela': 'Proteção de tela',
+  'energia-no-carro': 'Energia no carro',
+  limpeza: 'Limpeza',
+  'suporte-celular': 'Suporte de celular',
 };
 
 export default function AccessoriesPage() {

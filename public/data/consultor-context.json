@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "geradoEm": "2026-12-14T21:26:51.489Z",
+  "geradoEm": "2026-12-15T11:51:35.371Z",
   "databaseUpdatedMonth": "2026-12",
-  "contentHash": "46dcc46fa650e1b247eaab5ffa3fad188d7428953c50942cd99bb73ba8bc4dd9",
+  "contentHash": "d8c58d39f6be8204e8cac6d6d53d3bdf828693d4a4b36cc60a6bad96056e060b",
   "fonte": {
     "catalogo": "PBEV/Inmetro",
     "referenciaCatalogo": "Tabela PBEV 2026_25_AGO",
@@ -4438,6 +4438,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-13",
         "nota": "Sob medida para o Dolphin Mini (GL e GS), 4 peças tipo bandeja. +100 vendidos, nota 4,9 (38 opiniões), vendedor MercadoLíder Platinum, frete grátis Full."
+      },
+      {
+        "id": "pelicula-dolphin-mini",
+        "produto": "Película Multimídia + Velocímetro + Volante — BYD Dolphin Mini",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 69",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2J8aLTb",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o Dolphin Mini GL e GS; +100 vendidos, nota 4,6."
       }
     ],
     "byd-dolphin-mini-gl": [
@@ -4488,6 +4500,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-13",
         "nota": "Sob medida para o Dolphin Mini (GL e GS), 4 peças tipo bandeja. +100 vendidos, nota 4,9 (38 opiniões), vendedor MercadoLíder Platinum, frete grátis Full."
+      },
+      {
+        "id": "pelicula-dolphin-mini",
+        "produto": "Película Multimídia + Velocímetro + Volante — BYD Dolphin Mini",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 69",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2J8aLTb",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o Dolphin Mini GL e GS; +100 vendidos, nota 4,6."
       }
     ],
     "gac-aion-ut-premium": [
@@ -4590,6 +4614,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
+      },
+      {
+        "id": "tapete-ex2-grid",
+        "produto": "Tapete Bandeja Grid 4 Peças — Geely EX2",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 359",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1v3eyCq",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o Geely EX2 Pro e Max, 4 peças tipo bandeja de borda alta. Vendedor loja oficial MercadoLíder Platinum, sem sinal negativo conhecido."
       }
     ],
     "geely-ex2-pro": [
@@ -4616,6 +4652,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
+      },
+      {
+        "id": "tapete-ex2-grid",
+        "produto": "Tapete Bandeja Grid 4 Peças — Geely EX2",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 359",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1v3eyCq",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o Geely EX2 Pro e Max, 4 peças tipo bandeja de borda alta. Vendedor loja oficial MercadoLíder Platinum, sem sinal negativo conhecido."
       }
     ],
     "neta-aya-luxury": [
@@ -4860,6 +4908,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
+      },
+      {
+        "id": "tapete-haval-h6-elri",
+        "produto": "Tapete Bandeja Elri Premium — GWM Haval H6",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 449",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2w3eGEZ",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o Haval H6 (anúncio 2023–2027); mapeado só para H6 PHEV19 e PHEV35 — HEV e GT fora até confirmar molde e box. Vendedor loja oficial, sem sinal negativo conhecido."
       }
     ],
     "gwm-haval-h6-phev35": [
@@ -4874,6 +4934,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
+      },
+      {
+        "id": "tapete-haval-h6-elri",
+        "produto": "Tapete Bandeja Elri Premium — GWM Haval H6",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 449",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2w3eGEZ",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o Haval H6 (anúncio 2023–2027); mapeado só para H6 PHEV19 e PHEV35 — HEV e GT fora até confirmar molde e box. Vendedor loja oficial, sem sinal negativo conhecido."
       }
     ],
     "gwm-haval-h6-gt": [
@@ -5008,6 +5080,30 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Cabo V2L de 5 m para uso externo, versão BYD — compatível com BYD e DENZA D9; adaptador V2L não é universal (cobertura GWM Ora/Haval não confirmada); confira a compatibilidade com o seu modelo antes de comprar."
+      },
+      {
+        "id": "tapete-dolphin-gs-grid",
+        "produto": "Tapete Bandeja Premium 3D Grid — BYD Dolphin GS",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 368",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2YJyvwN",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida só para o BYD Dolphin GS (anúncio 2023–2026) — não mapeado para Dolphin Mini, Plus ou Special Edition. Vendedor MercadoLíder Gold, sem sinal negativo conhecido."
+      },
+      {
+        "id": "pelicula-dolphin",
+        "produto": "Película Multimídia + Velocímetro — BYD Dolphin",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 71",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2wjhd1v",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida só para o BYD Dolphin GS (multimídia e velocímetro em hidrogel); não mapeada para Dolphin Mini, Plus ou Special Edition. +100 vendidos, nota 4,8."
       }
     ],
     "fiat-500e-icon": [
@@ -6084,6 +6180,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Cabo V2L de 5 m para uso externo, versão BYD — compatível com BYD e DENZA D9; adaptador V2L não é universal (cobertura GWM Ora/Haval não confirmada); confira a compatibilidade com o seu modelo antes de comprar."
+      },
+      {
+        "id": "tapete-song-pro",
+        "produto": "Tapete Bandeja Auto World 3 Peças — BYD Song Pro",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 439",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2NM3FwQ",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o BYD Song Pro GL e GS (anúncio 2024–2026), 3 peças premium. Vendedor loja oficial, sem sinal negativo conhecido."
       }
     ],
     "byd-song-pro-gs": [
@@ -6122,6 +6230,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Cabo V2L de 5 m para uso externo, versão BYD — compatível com BYD e DENZA D9; adaptador V2L não é universal (cobertura GWM Ora/Haval não confirmada); confira a compatibilidade com o seu modelo antes de comprar."
+      },
+      {
+        "id": "tapete-song-pro",
+        "produto": "Tapete Bandeja Auto World 3 Peças — BYD Song Pro",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 439",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2NM3FwQ",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o BYD Song Pro GL e GS (anúncio 2024–2026), 3 peças premium. Vendedor loja oficial, sem sinal negativo conhecido."
       }
     ],
     "byd-shark": [
@@ -6187,6 +6307,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Cabo V2L de 5 m para uso externo, versão BYD — compatível com BYD e DENZA D9; adaptador V2L não é universal (cobertura GWM Ora/Haval não confirmada); confira a compatibilidade com o seu modelo antes de comprar."
+      },
+      {
+        "id": "tapete-song-plus",
+        "produto": "Tapete Bandeja Auto World 3 Peças — BYD Song Plus",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 409",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1jEPQiv",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o BYD Song Plus (anúncio 2023–2026), 3 peças premium. Não mapeado para o Song Plus Premium. Vendedor loja oficial, sem sinal negativo conhecido."
       }
     ],
     "byd-song-plus-premium": [
@@ -8539,6 +8671,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
+      },
+      {
+        "id": "v2l-mg",
+        "produto": "Adaptador V2L Tipo 2 — MG4, MGS5 e MG4 Urban",
+        "categoria": "v2l",
+        "precoAPartirDe": "R$ 289",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/333r7Aw",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Usa a bateria do carro como tomada. Anúncio declara compatibilidade com MG4, MGS5 e MG4 Urban (Tipo 2, 110/220 V, 16 A); as fotos mostram tomada de 3 pinos, mas o anúncio não cita a norma NBR 14136 — confirme o padrão da tomada com o vendedor antes de comprar. A potência de saída é a do carro; adaptador V2L não é universal."
       }
     ],
     "mg-motor-mg4-urban-luxury": [
@@ -8577,6 +8721,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
+      },
+      {
+        "id": "v2l-mg",
+        "produto": "Adaptador V2L Tipo 2 — MG4, MGS5 e MG4 Urban",
+        "categoria": "v2l",
+        "precoAPartirDe": "R$ 289",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/333r7Aw",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Usa a bateria do carro como tomada. Anúncio declara compatibilidade com MG4, MGS5 e MG4 Urban (Tipo 2, 110/220 V, 16 A); as fotos mostram tomada de 3 pinos, mas o anúncio não cita a norma NBR 14136 — confirme o padrão da tomada com o vendedor antes de comprar. A potência de saída é a do carro; adaptador V2L não é universal."
       }
     ],
     "mg-motor-mg4-urban-luxury-54kwh": [
@@ -8615,6 +8771,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
+      },
+      {
+        "id": "v2l-mg",
+        "produto": "Adaptador V2L Tipo 2 — MG4, MGS5 e MG4 Urban",
+        "categoria": "v2l",
+        "precoAPartirDe": "R$ 289",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/333r7Aw",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Usa a bateria do carro como tomada. Anúncio declara compatibilidade com MG4, MGS5 e MG4 Urban (Tipo 2, 110/220 V, 16 A); as fotos mostram tomada de 3 pinos, mas o anúncio não cita a norma NBR 14136 — confirme o padrão da tomada com o vendedor antes de comprar. A potência de saída é a do carro; adaptador V2L não é universal."
       }
     ],
     "mg-motor-mg4-comfort": [
@@ -8653,6 +8821,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
+      },
+      {
+        "id": "v2l-mg",
+        "produto": "Adaptador V2L Tipo 2 — MG4, MGS5 e MG4 Urban",
+        "categoria": "v2l",
+        "precoAPartirDe": "R$ 289",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/333r7Aw",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Usa a bateria do carro como tomada. Anúncio declara compatibilidade com MG4, MGS5 e MG4 Urban (Tipo 2, 110/220 V, 16 A); as fotos mostram tomada de 3 pinos, mas o anúncio não cita a norma NBR 14136 — confirme o padrão da tomada com o vendedor antes de comprar. A potência de saída é a do carro; adaptador V2L não é universal."
       }
     ],
     "mg-motor-mg4-luxury": [
@@ -8691,6 +8871,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
+      },
+      {
+        "id": "v2l-mg",
+        "produto": "Adaptador V2L Tipo 2 — MG4, MGS5 e MG4 Urban",
+        "categoria": "v2l",
+        "precoAPartirDe": "R$ 289",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/333r7Aw",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Usa a bateria do carro como tomada. Anúncio declara compatibilidade com MG4, MGS5 e MG4 Urban (Tipo 2, 110/220 V, 16 A); as fotos mostram tomada de 3 pinos, mas o anúncio não cita a norma NBR 14136 — confirme o padrão da tomada com o vendedor antes de comprar. A potência de saída é a do carro; adaptador V2L não é universal."
       }
     ],
     "mg-motor-mg4-xpower": [
@@ -8729,6 +8921,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
+      },
+      {
+        "id": "v2l-mg",
+        "produto": "Adaptador V2L Tipo 2 — MG4, MGS5 e MG4 Urban",
+        "categoria": "v2l",
+        "precoAPartirDe": "R$ 289",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/333r7Aw",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Usa a bateria do carro como tomada. Anúncio declara compatibilidade com MG4, MGS5 e MG4 Urban (Tipo 2, 110/220 V, 16 A); as fotos mostram tomada de 3 pinos, mas o anúncio não cita a norma NBR 14136 — confirme o padrão da tomada com o vendedor antes de comprar. A potência de saída é a do carro; adaptador V2L não é universal."
       }
     ],
     "mg-motor-mgs5-comfort": [
@@ -8755,6 +8959,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
+      },
+      {
+        "id": "v2l-mg",
+        "produto": "Adaptador V2L Tipo 2 — MG4, MGS5 e MG4 Urban",
+        "categoria": "v2l",
+        "precoAPartirDe": "R$ 289",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/333r7Aw",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Usa a bateria do carro como tomada. Anúncio declara compatibilidade com MG4, MGS5 e MG4 Urban (Tipo 2, 110/220 V, 16 A); as fotos mostram tomada de 3 pinos, mas o anúncio não cita a norma NBR 14136 — confirme o padrão da tomada com o vendedor antes de comprar. A potência de saída é a do carro; adaptador V2L não é universal."
       }
     ],
     "mg-motor-mgs5-luxury": [
@@ -8781,6 +8997,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
+      },
+      {
+        "id": "v2l-mg",
+        "produto": "Adaptador V2L Tipo 2 — MG4, MGS5 e MG4 Urban",
+        "categoria": "v2l",
+        "precoAPartirDe": "R$ 289",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/333r7Aw",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Usa a bateria do carro como tomada. Anúncio declara compatibilidade com MG4, MGS5 e MG4 Urban (Tipo 2, 110/220 V, 16 A); as fotos mostram tomada de 3 pinos, mas o anúncio não cita a norma NBR 14136 — confirme o padrão da tomada com o vendedor antes de comprar. A potência de saída é a do carro; adaptador V2L não é universal."
       }
     ],
     "mg-motor-cyberster": [

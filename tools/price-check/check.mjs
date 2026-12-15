@@ -145,6 +145,46 @@ const SLOTS = {
       'mini-compressor-usbc': { role: 'accessories' },
     },
   },
+  'v2l-mg': {
+    label: 'V2L MG (só MG4/MGS5/MG4 Urban com suporte)',
+    members: {
+      'v2l-mg': { role: 'box-pick', note: 'Compatível desde 15/12/2026; anúncio declara MG4/MGS5/MG4 Urban, tomada NBR não citada — não é universal nem substituto das demais versões V2L.' },
+    },
+  },
+  // Sob medida por modelo (15/12/2026): cada tapete é pick só do seu
+  // modelo, sem disputa com tapete de outro carro; janela Compatível
+  // 45/90 dias listada no relatório.
+  'tapetes-sob-medida': {
+    label: 'Tapetes sob medida por modelo (EX2, Song Plus/Pro, Haval H6 PHEV, Dolphin GS)',
+    members: {
+      'tapete-ex2-grid': { role: 'box-pick' },
+      'tapete-song-plus': { role: 'box-pick' },
+      'tapete-song-pro': { role: 'box-pick' },
+      'tapete-haval-h6-elri': { role: 'box-pick' },
+      'tapete-dolphin-gs-grid': { role: 'box-pick' },
+    },
+  },
+  // Shortlist expandida (15/12/2026): genéricos só de /acessorios, sem
+  // disputa de pick do box; películas são por modelo exato.
+  'acessorios-expandidos': {
+    label: 'Acessórios expandidos (dashcam, proteção, conectividade, organização, tela, energia, limpeza, suporte)',
+    members: {
+      'dashcam-70mai-a800se': { role: 'accessories' },
+      'dashcam-ddpai-n1-dual': { role: 'accessories' },
+      'clamper-mobi-box-220v': { role: 'accessories', note: 'Proteção 220 V; não é wallbox, instalação por eletricista.' },
+      'clamper-mobi-box-380v': { role: 'accessories', note: 'Proteção 380 V trifásica; não é wallbox, instalação por eletricista.' },
+      'adaptador-carplay-d-densen': { role: 'accessories' },
+      'adaptador-carlinkit-mini-ultra': { role: 'accessories' },
+      'bolsa-cabo-tipo2-evsplugs': { role: 'accessories' },
+      'suporte-parede-tipo2-asonx': { role: 'accessories' },
+      'capa-chuva-porta-recarga': { role: 'accessories' },
+      'pelicula-dolphin': { role: 'box-pick', note: 'Só Dolphin GS.' },
+      'pelicula-dolphin-mini': { role: 'box-pick', note: 'Só Dolphin Mini GL/GS.' },
+      'carregador-usbc-toocki-60w': { role: 'accessories' },
+      'aspirador-wap-car': { role: 'accessories' },
+      'suporte-magnetico-ugreen': { role: 'accessories' },
+    },
+  },
   // Tapete sob medida é por modelo (13/12/2026): pick só do Dolphin Mini
   // GL/GS, sem disputa com tapete de outro carro.
   'tapete-dolphin-mini': {
