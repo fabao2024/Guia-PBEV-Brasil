@@ -121,6 +121,8 @@ describe('selectProductsForCar — estratégia por propulsão + AC (revisão 09/
     expect(selectProductsForCar(carKwid).map((p) => p.id)).toEqual([
       'vigomot-portatil-7kw',
       'mfpower-wallbox-7kw',
+      // Sessão E: película sob medida do Kwid E-Tech.
+      'pelicula-kwid-e-tech',
     ]);
   });
 
@@ -222,6 +224,9 @@ describe('selectProductsForCar — estratégia por propulsão + AC (revisão 09/
       'vigomot-portatil-7kw',
       'mfpower-wallbox-7kw',
       'v2l-cvlite-gac-baic',
+      // Sessão E: capa de chave e película sob medida do T1.
+      'capa-chave-arcfox-t1',
+      'pelicula-arcfox-t1',
     ]);
   });
 
@@ -415,13 +420,13 @@ describe('selectProductsForCar — estratégia por propulsão + AC (revisão 09/
     expect(idsFor('Haval H6 GT')).not.toContain('tapete-haval-h6-elri');
     expect(idsFor('Dolphin Plus')).not.toContain('tapete-dolphin-gs-grid');
     expect(idsFor('Dolphin Special Edition')).not.toContain('tapete-dolphin-gs-grid');
-    // HEV do H6: sessão A pinou capa helanca/chave/película — box sob
-    // medida sem recarga e sem tapete (molde é dos PHEV).
+    // HEV do H6: sessão A pinou capa helanca/chave/película e a sessão E
+    // somou o tapete bandeja do HEV — box sob medida sem recarga.
     expect(idsFor('Haval H6 HEV2')).toEqual([
-      'capa-haval-h6-helanca', 'capa-chave-haval-h6', 'pelicula-haval-h6',
+      'tapete-haval-h6-hev', 'capa-haval-h6-helanca', 'capa-chave-haval-h6', 'pelicula-haval-h6',
     ]);
     expect(idsFor('Haval H6 HEV ONE')).toEqual([
-      'capa-haval-h6-helanca', 'capa-chave-haval-h6', 'pelicula-haval-h6',
+      'tapete-haval-h6-hev', 'capa-haval-h6-helanca', 'capa-chave-haval-h6', 'pelicula-haval-h6',
     ]);
     // Películas só no modelo exato.
     expect(idsFor('Dolphin GS')).toContain('pelicula-dolphin');
@@ -459,7 +464,9 @@ describe('selectProductsForCar — estratégia por propulsão + AC (revisão 09/
       'tapete-corolla-cross-grid': ['toyota-corolla-cross-hybrid'],
       'tapete-yaris-cross-grid': ['toyota-yaris-cross-xre-hybrid', 'toyota-yaris-cross-xrx-hybrid'],
       'capa-dolphin-mini': ['byd-dolphin-mini-gl', 'byd-dolphin-mini-gs'],
-      'capa-dolphin': ['byd-dolphin-gs', 'byd-dolphin-plus', 'byd-dolphin-special-edition'],
+      // Dolphin Plus fora na sessão E: a capa específica do Plus ocupa
+      // o slot (teto de 1 Compatível por slot/modelo).
+      'capa-dolphin': ['byd-dolphin-gs', 'byd-dolphin-special-edition'],
       'capa-song-plus': ['byd-song-plus'],
       'capa-song-pro': ['byd-song-pro-gl', 'byd-song-pro-gs'],
       'capa-king': ['byd-king-gl', 'byd-king-gs'],
@@ -569,6 +576,8 @@ describe('selectProductsForCar — estratégia por propulsão + AC (revisão 09/
     ]);
     expect(idsFor('Omoda 5 SHS-H Luxury')).toEqual([
       'tapete-omoda-5-shs-h', 'capa-omoda-5', 'capa-chave-omoda-5',
+      // +película do kit Omoda 5/E5 na sessão E.
+      'pelicula-omoda-5-e5',
     ]);
     expect(idsFor('GS4 Premium')).toEqual(['capa-chave-gs4', 'pelicula-gs4-hybrid']);
   });
@@ -722,6 +731,67 @@ describe('selectProductsForCar — estratégia por propulsão + AC (revisão 09/
     ]);
   });
 
+
+  it('sessão E do mínimo (15/12/2026): pinagem exata cauda longa', () => {
+    const approved: Record<string, string[]> = {
+      'tapete-haval-h6-hev': ['gwm-haval-h6-hev-one', 'gwm-haval-h6-hev2'],
+      'tapete-ora03': [
+        'gwm-ora-03-gt-bev63', 'gwm-ora-03-skin-bev48', 'gwm-ora-03-skin-bev58',
+      ],
+      'tapete-omoda-e5-eletrico': [
+        'omoda-omoda-e5', 'omoda-omoda-e5-elite', 'omoda-omoda-e5-prestige',
+      ],
+      'tapete-maverick-hybrid': ['ford-maverick-hybrid-lariat'],
+      'pelicula-dolphin-plus': ['byd-dolphin-plus'],
+      'pelicula-yuan-plus': ['byd-yuan-plus'],
+      'pelicula-yuan-pro': ['byd-yuan-pro'],
+      'pelicula-omoda-5-e5': [
+        'omoda-omoda-5-shs-h-luxury', 'omoda-omoda-5-shs-h-prestige',
+        'omoda-omoda-e5', 'omoda-omoda-e5-elite', 'omoda-omoda-e5-prestige',
+      ],
+      'pelicula-ex30': ['volvo-ex30-plus'],
+      'pelicula-kwid-e-tech': ['renault-kwid-e-tech'],
+      'pelicula-maverick': ['ford-maverick-hybrid-lariat'],
+      'pelicula-kona-hybrid': ['hyundai-kona-hybrid'],
+      'pelicula-mg4': [
+        'mg-motor-mg4-comfort', 'mg-motor-mg4-luxury', 'mg-motor-mg4-xpower',
+      ],
+      'pelicula-jetour-s06': ['jetour-s06-advance', 'jetour-s06-premium'],
+      'pelicula-arcfox-t1': ['baic-arcfox-t1-max', 'baic-arcfox-t1-pro'],
+      'capa-dolphin-plus': ['byd-dolphin-plus'],
+      'capa-chave-dolphin-plus': ['byd-dolphin-plus'],
+      'capa-chave-maverick': ['ford-maverick-hybrid-lariat'],
+      'capa-chave-kona': ['hyundai-kona-hybrid'],
+      'capa-chave-jaecoo5': ['jaecoo-jaecoo-5-comfort', 'jaecoo-jaecoo-5-prestige'],
+      'capa-chave-arcfox-t1': ['baic-arcfox-t1-max', 'baic-arcfox-t1-pro'],
+    };
+    for (const [id, slugs] of Object.entries(approved)) {
+      const seen: string[] = [];
+      for (const car of CAR_DB) {
+        if (selectProductsForCar(car).some((p) => p.id === id)) {
+          seen.push(toSlug(car.brand, car.model));
+        }
+      }
+      expect(seen.sort(), id).toEqual([...slugs].sort());
+    }
+    const idsFor = (model: string) =>
+      selectProductsForCar(CAR_DB.find((car) => car.model === model)!).map((p) => p.id);
+    // Irmãos fora: H6 PHEV (tapete HEV), Omoda 5 SHS-H (tapete E5),
+    // Yuan Plus AWD, EX30 Ultra, MG4 Urban (película MG4), Jaecoo 7.
+    expect(idsFor('Haval H6 PHEV35')).not.toContain('tapete-haval-h6-hev');
+    expect(idsFor('Haval H6 HEV2')).toContain('tapete-haval-h6-hev');
+    expect(idsFor('Omoda 5 SHS-H Luxury')).not.toContain('tapete-omoda-e5-eletrico');
+    expect(idsFor('Yuan Plus AWD')).not.toContain('pelicula-yuan-plus');
+    expect(idsFor('EX30 Ultra')).not.toContain('pelicula-ex30');
+    expect(idsFor('MG4 Urban Comfort')).not.toContain('pelicula-mg4');
+    expect(idsFor('Jaecoo 7 Elite')).not.toContain('capa-chave-jaecoo5');
+    // HEV da sessão E: box só sob medida, zero recarga.
+    expect(idsFor('Maverick Hybrid Lariat')).toEqual([
+      'tapete-maverick-hybrid', 'capa-chave-maverick', 'pelicula-maverick',
+    ]);
+    expect(idsFor('Kona Hybrid')).toEqual(['capa-chave-kona', 'pelicula-kona-hybrid']);
+  });
+
   it('V2L MG Compatível só nas 8 versões MG com suporte (15/12/2026)', () => {
     const mgModels = [
       'MG4 Urban Comfort', 'MG4 Urban Luxury', 'MG4 Urban Luxury 54kWh',
@@ -832,15 +902,16 @@ describe('AffiliateProductBox', () => {
     expect(screen.getByText('Enel X Waybox T2 (7,2–22 kW)')).toBeInTheDocument();
     expect(screen.getByText('Cabo V2L Auxom 4.000 W — 5 m (BYD/DENZA D9)')).toBeInTheDocument();
     expect(screen.queryByText(/EVSPLUGS/)).not.toBeInTheDocument();
-    // VIGOMOT, cabo V2L, tapete, capa e capa de chave têm link ML; os
-    // wallbox têm link, mas sem CTA de instalação neste render o botão de
-    // compra não aparece ("Em breve").
-    expect(screen.getAllByRole('link', { name: /comprar/i })).toHaveLength(5);
+    // VIGOMOT, cabo V2L, tapete, capa, capas de chave e película têm link
+    // ML (sessão E somou capa/chave/película do Dolphin Plus); os wallbox
+    // têm link, mas sem CTA de instalação neste render o botão de compra
+    // não aparece ("Em breve").
+    expect(screen.getAllByRole('link', { name: /comprar/i })).toHaveLength(7);
     expect(screen.getAllByText('Em breve')).toHaveLength(2);
-    // Foto real do ML (imageUrl) vence a figura SVG: os 7 produtos do box
-    // têm foto real, então 7 <img> são renderizados.
-    expect(container.querySelectorAll('img')).toHaveLength(7);
-    expect(screen.getAllByRole('img')).toHaveLength(7);
+    // Foto real do ML (imageUrl) vence a figura SVG: os 9 produtos do box
+    // têm foto real, então 9 <img> são renderizados.
+    expect(container.querySelectorAll('img')).toHaveLength(9);
+    expect(screen.getAllByRole('img')).toHaveLength(9);
     expect(screen.getByRole('img', { name: 'VIGOMOT Carregador Portátil 7 kW' })).toHaveAttribute(
       'src',
       '/images/affiliates/vigomot-portatil-7kw.jpg',
@@ -870,9 +941,9 @@ describe('AffiliateProductBox', () => {
   });
 
   it('HEV sem item pinado: box não aparece', () => {
-    // Maverick Hybrid: HEV sem nenhum item sob medida pinado (o Corolla
-    // Hybrid ganhou tapete/película na sessão B de 15/12/2026).
-    const hevSemItem = CAR_DB.find((car) => car.model === 'Maverick Hybrid Lariat')!;
+    // Civic Advanced Hybrid: HEV sem nenhum item sob medida pinado (a
+    // Maverick Hybrid ganhou tapete/chave/película na sessão E).
+    const hevSemItem = CAR_DB.find((car) => car.model === 'Civic Advanced Hybrid')!;
     const { container } = render(
       <AffiliateProductBox car={hevSemItem} placement="vehicle-page" />,
     );
@@ -1012,7 +1083,7 @@ describe('dois níveis — selo, ressalva, ordenação e teto (14/12/2026)', () 
   });
 
   it('box só com Recomendados não mostra ressalva nem selo Compatível', () => {
-    render(<AffiliateProductBox car={carKwid} placement="vehicle-page" />);
+    render(<AffiliateProductBox car={carSongPlusPremium} placement="vehicle-page" />);
     expect(screen.queryByText(AFFILIATE_COMPATIVEL_CAVEAT)).not.toBeInTheDocument();
     expect(screen.queryByText('Compatível com o seu modelo')).not.toBeInTheDocument();
     expect(screen.getAllByText('Recomendado pelo Guia').length).toBeGreaterThan(0);
