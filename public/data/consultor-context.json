@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "geradoEm": "2026-12-15T17:48:50.442Z",
+  "geradoEm": "2026-12-15T19:19:37.619Z",
   "databaseUpdatedMonth": "2026-12",
-  "contentHash": "d8bd96a0e92557f19791e400fa8591e0eb1ea9d1ffcbfee3ebc5edb9c87ae16d",
+  "contentHash": "06cd71ad7b325d9b5797e2a95546347d1e1b91165b1450d5d2201e7fd3513cbb",
   "fonte": {
     "catalogo": "PBEV/Inmetro",
     "referenciaCatalogo": "Tabela PBEV 2026_25_AGO",
@@ -4898,6 +4898,18 @@
         "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
       },
       {
+        "id": "capa-ora03",
+        "produto": "Capa Automotiva Helanca/Lycra — GWM Ora 03 Skin",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 351",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2srECdM",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o GWM Ora 03 Skin (BEV48 e BEV58) — o anúncio declara o Skin, por isso o Ora 03 GT fica fora; não é a capa do Ora 5. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
+      },
+      {
         "id": "capa-chave-ora03",
         "produto": "Capa de Silicone para Chave — GWM Ora 03",
         "categoria": "capa-de-chave",
@@ -4958,6 +4970,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
+      },
+      {
+        "id": "capa-ora03",
+        "produto": "Capa Automotiva Helanca/Lycra — GWM Ora 03 Skin",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 351",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2srECdM",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o GWM Ora 03 Skin (BEV48 e BEV58) — o anúncio declara o Skin, por isso o Ora 03 GT fica fora; não é a capa do Ora 5. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
       },
       {
         "id": "capa-chave-ora03",
@@ -5514,6 +5538,18 @@
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       },
       {
+        "id": "capa-chave-spark-euv",
+        "produto": "Capa para Chave Presencial — Chevrolet Spark EUV",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 37",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/29auY2x",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave presencial em losango de 3 botões do Chevrolet Spark EUV, formato conferido na foto do anúncio. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. +100 vendidos, nota 5,0."
+      },
+      {
         "id": "pelicula-spark-euv",
         "produto": "Kit Película de Tela — Chevrolet Spark EUV",
         "categoria": "protecao-tela",
@@ -5698,6 +5734,30 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
+      },
+      {
+        "id": "capa-e208",
+        "produto": "Capa Automotiva Helanca/Lycra — Peugeot e-208",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 263",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/23gARjw",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para o Peugeot e-208 GT. Ressalva honesta: o anúncio é do Peugeot 208 2020–2023, mesma carroceria do e-208 — confira as medidas do seu carro antes de comprar. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva. +50 vendidos, nota 4,7."
+      },
+      {
+        "id": "capa-chave-e208",
+        "produto": "Capa de Silicone para Chave Presencial — Peugeot e-208",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 32",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1md3i6b",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave presencial de 3 botões do Peugeot e-208 GT, formato conferido na foto do anúncio. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. +100 vendidos, nota 4,9."
       },
       {
         "id": "pelicula-e208",
@@ -6038,6 +6098,30 @@
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
         "nota": "Sob medida para o BYD Yuan Pro (anúncio 2024–2026), tipo bandeja de borda alta. Não é o tapete do Yuan Plus. Vendedor loja oficial MercadoLíder Gold, sem sinal negativo conhecido."
+      },
+      {
+        "id": "capa-yuan-pro",
+        "produto": "Capa Protetora Helanca Sob Medida — BYD Yuan Pro",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 172",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1c8Vyan",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o BYD Yuan Pro (variação exata do anúncio) — não é a capa do Yuan Plus. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva. Vendedor loja oficial MercadoLíder Platinum, sem sinal negativo conhecido."
+      },
+      {
+        "id": "capa-chave-yuan",
+        "produto": "Capa de Silicone para Chave Presencial BYD — Yuan Plus e Yuan Pro",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 39",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/29ikvZA",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave presencial BYD de 4 botões do Yuan Plus e do Yuan Pro, formato conferido na foto do anúncio (o título cita o Yuan Plus; o Yuan Pro entra pelo mesmo formato). Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. Vendedor loja oficial MercadoLíder Platinum, sem sinal negativo conhecido."
       }
     ],
     "gac-aion-y-elite": [
@@ -6078,6 +6162,18 @@
         "nota": "Usa a bateria do carro como tomada. Compatibilidade verificada para GAC Aion UT Premium/Elite, Aion Y Elite e BAIC Arcfox T1 Pro/Max; adaptador V2L não é universal — confira a versão do seu carro antes de comprar."
       },
       {
+        "id": "capa-chave-aion-y",
+        "produto": "Capa de Silicone para Chave — GAC Aion Y",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 60",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/28irVMJ",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave alongada de 5 botões do GAC Aion Y Elite, formato conferido na foto do anúncio — diferente da chave do Aion V. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. Vendedor MercadoLíder, sem sinal negativo conhecido."
+      },
+      {
         "id": "pelicula-aion-y",
         "produto": "Kit PPF Multimídia + Painel — GAC Aion Y",
         "categoria": "protecao-tela",
@@ -6114,6 +6210,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
+      },
+      {
+        "id": "capa-chave-aion-v",
+        "produto": "Capa de Silicone para Chave — GAC Aion V",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 69",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1Bb323z",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave oval de 4 botões do GAC Aion V Elite, formato conferido na foto do anúncio — não é a chave do Aion Y, que tem formato diferente. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. +50 vendidos, nota 5,0."
       },
       {
         "id": "pelicula-aion-v",
@@ -6166,6 +6274,18 @@
         "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
       },
       {
+        "id": "capa-chave-leapmotor",
+        "produto": "Capa TPU para Chave Cartão — Leapmotor B10 e C10",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 72",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2vGKxZY",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave cartão do Leapmotor B10 e do C10 (BEV e REEV), formato conferido na foto do anúncio. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. Vendedor MercadoLíder, sem sinal negativo conhecido."
+      },
+      {
         "id": "pelicula-leapmotor-b10",
         "produto": "Película Hydrogel Multimídia 14,6\" + Painel 8,8\" — Leapmotor B10",
         "categoria": "protecao-tela",
@@ -6202,6 +6322,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
+      },
+      {
+        "id": "capa-chave-leapmotor",
+        "produto": "Capa TPU para Chave Cartão — Leapmotor B10 e C10",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 72",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2vGKxZY",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave cartão do Leapmotor B10 e do C10 (BEV e REEV), formato conferido na foto do anúncio. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. Vendedor MercadoLíder, sem sinal negativo conhecido."
       },
       {
         "id": "pelicula-leapmotor-b10",
@@ -6252,6 +6384,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
+      },
+      {
+        "id": "capa-chave-leapmotor",
+        "produto": "Capa TPU para Chave Cartão — Leapmotor B10 e C10",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 72",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2vGKxZY",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave cartão do Leapmotor B10 e do C10 (BEV e REEV), formato conferido na foto do anúncio. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. Vendedor MercadoLíder, sem sinal negativo conhecido."
       },
       {
         "id": "pelicula-leapmotor-c10",
@@ -6340,6 +6484,30 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
         "nota": "Sob medida para o Omoda E5 elétrico (E5, E5 Elite e E5 Prestige). Não mapeado para o Omoda 5 híbrido (SHS-H)."
+      },
+      {
+        "id": "capa-omoda-5",
+        "produto": "Capa Automotiva Helanca/Lycra — Omoda 5 / Omoda E5",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 174",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2ek5uT4",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para o Omoda 5 SHS-H híbrido (Luxury e Prestige) e o Omoda E5 elétrico, mesma carroceria (anúncio 4,5 x 1,8 m) — confira as medidas do seu carro antes de comprar. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
+      },
+      {
+        "id": "capa-chave-omoda-5",
+        "produto": "Capa para Chave Presencial — Omoda 5 SHS-H e Omoda E5",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 29",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1qKBbkK",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave presencial oval do Omoda 5 SHS-H (Luxury e Prestige) e do Omoda E5 elétrico, formato conferido na foto do anúncio. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. +500 vendidos, nota 4,9."
       }
     ],
     "omoda-omoda-e5-elite": [
@@ -6378,6 +6546,30 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
         "nota": "Sob medida para o Omoda E5 elétrico (E5, E5 Elite e E5 Prestige). Não mapeado para o Omoda 5 híbrido (SHS-H)."
+      },
+      {
+        "id": "capa-omoda-5",
+        "produto": "Capa Automotiva Helanca/Lycra — Omoda 5 / Omoda E5",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 174",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2ek5uT4",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para o Omoda 5 SHS-H híbrido (Luxury e Prestige) e o Omoda E5 elétrico, mesma carroceria (anúncio 4,5 x 1,8 m) — confira as medidas do seu carro antes de comprar. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
+      },
+      {
+        "id": "capa-chave-omoda-5",
+        "produto": "Capa para Chave Presencial — Omoda 5 SHS-H e Omoda E5",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 29",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1qKBbkK",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave presencial oval do Omoda 5 SHS-H (Luxury e Prestige) e do Omoda E5 elétrico, formato conferido na foto do anúncio. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. +500 vendidos, nota 4,9."
       }
     ],
     "omoda-omoda-e5-prestige": [
@@ -6428,6 +6620,30 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
         "nota": "Sob medida para o Omoda E5 elétrico (E5, E5 Elite e E5 Prestige). Não mapeado para o Omoda 5 híbrido (SHS-H)."
+      },
+      {
+        "id": "capa-omoda-5",
+        "produto": "Capa Automotiva Helanca/Lycra — Omoda 5 / Omoda E5",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 174",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2ek5uT4",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para o Omoda 5 SHS-H híbrido (Luxury e Prestige) e o Omoda E5 elétrico, mesma carroceria (anúncio 4,5 x 1,8 m) — confira as medidas do seu carro antes de comprar. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
+      },
+      {
+        "id": "capa-chave-omoda-5",
+        "produto": "Capa para Chave Presencial — Omoda 5 SHS-H e Omoda E5",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 29",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1qKBbkK",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave presencial oval do Omoda 5 SHS-H (Luxury e Prestige) e do Omoda E5 elétrico, formato conferido na foto do anúncio. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. +500 vendidos, nota 4,9."
       }
     ],
     "omoda-omoda-7-luxury": [
@@ -6470,6 +6686,30 @@
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
         "nota": "Sob medida para o Omoda 5 SHS-H híbrido (Luxury e Prestige, anúncio 2026–2027), tipo bandeja 3D de borda alta. Não mapeado para o Omoda E5 elétrico, que tem tapete próprio. Vendedor loja oficial MercadoLíder Platinum, sem sinal negativo conhecido."
+      },
+      {
+        "id": "capa-omoda-5",
+        "produto": "Capa Automotiva Helanca/Lycra — Omoda 5 / Omoda E5",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 174",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2ek5uT4",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para o Omoda 5 SHS-H híbrido (Luxury e Prestige) e o Omoda E5 elétrico, mesma carroceria (anúncio 4,5 x 1,8 m) — confira as medidas do seu carro antes de comprar. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
+      },
+      {
+        "id": "capa-chave-omoda-5",
+        "produto": "Capa para Chave Presencial — Omoda 5 SHS-H e Omoda E5",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 29",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1qKBbkK",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave presencial oval do Omoda 5 SHS-H (Luxury e Prestige) e do Omoda E5 elétrico, formato conferido na foto do anúncio. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. +500 vendidos, nota 4,9."
       }
     ],
     "omoda-omoda-5-shs-h-prestige": [
@@ -6484,6 +6724,30 @@
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
         "nota": "Sob medida para o Omoda 5 SHS-H híbrido (Luxury e Prestige, anúncio 2026–2027), tipo bandeja 3D de borda alta. Não mapeado para o Omoda E5 elétrico, que tem tapete próprio. Vendedor loja oficial MercadoLíder Platinum, sem sinal negativo conhecido."
+      },
+      {
+        "id": "capa-omoda-5",
+        "produto": "Capa Automotiva Helanca/Lycra — Omoda 5 / Omoda E5",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 174",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2ek5uT4",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para o Omoda 5 SHS-H híbrido (Luxury e Prestige) e o Omoda E5 elétrico, mesma carroceria (anúncio 4,5 x 1,8 m) — confira as medidas do seu carro antes de comprar. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
+      },
+      {
+        "id": "capa-chave-omoda-5",
+        "produto": "Capa para Chave Presencial — Omoda 5 SHS-H e Omoda E5",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 29",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1qKBbkK",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave presencial oval do Omoda 5 SHS-H (Luxury e Prestige) e do Omoda E5 elétrico, formato conferido na foto do anúncio. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. +500 vendidos, nota 4,9."
       }
     ],
     "jaecoo-jaecoo-7-elite": [
@@ -6732,6 +6996,18 @@
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
         "nota": "Para o velocímetro e a multimídia do Geely EX5 elétrico (Pro e Max) — as telas diferem das do EX5 EM-i, que tem película própria. Confira o ano-modelo e o tamanho das telas do seu carro antes de comprar. Vendedor sem sinal negativo conhecido."
+      },
+      {
+        "id": "capa-chave-ex5",
+        "produto": "Capa Metálica para Chave — Geely EX5 EM-i e EX5 Elétrico",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 35",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1dcbSFW",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave de 3 botões do Geely EX5 EM-i (Pro, Max e Ultra) e do EX5 elétrico (Pro e Max), mesmo formato conferido na foto do anúncio. Ressalva honesta: o anúncio declara o EM-i (+100 vendidos, nota 4,9); o elétrico entra pelo formato idêntico, ainda sem histórico próprio — por isso o selo é Compatível. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
       }
     ],
     "geely-ex5-pro": [
@@ -6806,6 +7082,18 @@
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
         "nota": "Para o velocímetro e a multimídia do Geely EX5 elétrico (Pro e Max) — as telas diferem das do EX5 EM-i, que tem película própria. Confira o ano-modelo e o tamanho das telas do seu carro antes de comprar. Vendedor sem sinal negativo conhecido."
+      },
+      {
+        "id": "capa-chave-ex5",
+        "produto": "Capa Metálica para Chave — Geely EX5 EM-i e EX5 Elétrico",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 35",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1dcbSFW",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave de 3 botões do Geely EX5 EM-i (Pro, Max e Ultra) e do EX5 elétrico (Pro e Max), mesmo formato conferido na foto do anúncio. Ressalva honesta: o anúncio declara o EM-i (+100 vendidos, nota 4,9); o elétrico entra pelo formato idêntico, ainda sem histórico próprio — por isso o selo é Compatível. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
       }
     ],
     "geely-ex5-em-i-pro": [
@@ -6868,6 +7156,18 @@
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
         "nota": "Para a multimídia e o painel do Geely EX5 EM-i híbrido (Pro, Max e Ultra, ano-modelo 2026–2027) — as telas diferem das do EX5 elétrico, que tem película própria. Confira o ano-modelo e o tamanho das telas do seu carro antes de comprar. Vendedor loja oficial MercadoLíder Gold, sem sinal negativo conhecido."
+      },
+      {
+        "id": "capa-chave-ex5",
+        "produto": "Capa Metálica para Chave — Geely EX5 EM-i e EX5 Elétrico",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 35",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1dcbSFW",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave de 3 botões do Geely EX5 EM-i (Pro, Max e Ultra) e do EX5 elétrico (Pro e Max), mesmo formato conferido na foto do anúncio. Ressalva honesta: o anúncio declara o EM-i (+100 vendidos, nota 4,9); o elétrico entra pelo formato idêntico, ainda sem histórico próprio — por isso o selo é Compatível. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
       }
     ],
     "geely-ex5-em-i-max": [
@@ -6930,6 +7230,18 @@
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
         "nota": "Para a multimídia e o painel do Geely EX5 EM-i híbrido (Pro, Max e Ultra, ano-modelo 2026–2027) — as telas diferem das do EX5 elétrico, que tem película própria. Confira o ano-modelo e o tamanho das telas do seu carro antes de comprar. Vendedor loja oficial MercadoLíder Gold, sem sinal negativo conhecido."
+      },
+      {
+        "id": "capa-chave-ex5",
+        "produto": "Capa Metálica para Chave — Geely EX5 EM-i e EX5 Elétrico",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 35",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1dcbSFW",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave de 3 botões do Geely EX5 EM-i (Pro, Max e Ultra) e do EX5 elétrico (Pro e Max), mesmo formato conferido na foto do anúncio. Ressalva honesta: o anúncio declara o EM-i (+100 vendidos, nota 4,9); o elétrico entra pelo formato idêntico, ainda sem histórico próprio — por isso o selo é Compatível. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
       }
     ],
     "geely-ex5-em-i-ultra": [
@@ -6992,6 +7304,18 @@
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
         "nota": "Para a multimídia e o painel do Geely EX5 EM-i híbrido (Pro, Max e Ultra, ano-modelo 2026–2027) — as telas diferem das do EX5 elétrico, que tem película própria. Confira o ano-modelo e o tamanho das telas do seu carro antes de comprar. Vendedor loja oficial MercadoLíder Gold, sem sinal negativo conhecido."
+      },
+      {
+        "id": "capa-chave-ex5",
+        "produto": "Capa Metálica para Chave — Geely EX5 EM-i e EX5 Elétrico",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 35",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1dcbSFW",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave de 3 botões do Geely EX5 EM-i (Pro, Max e Ultra) e do EX5 elétrico (Pro e Max), mesmo formato conferido na foto do anúncio. Ressalva honesta: o anúncio declara o EM-i (+100 vendidos, nota 4,9); o elétrico entra pelo formato idêntico, ainda sem histórico próprio — por isso o selo é Compatível. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
       }
     ],
     "hyundai-kona-ev": [
@@ -7080,6 +7404,30 @@
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
         "nota": "Sob medida para o BYD Yuan Plus (anúncio 2023–2027), jogo tipo bandeja emborrachado. Não mapeado para o Yuan Plus AWD nem para o Yuan Pro até confirmar o molde. Vendedor loja oficial MercadoLíder Gold, sem sinal negativo conhecido."
+      },
+      {
+        "id": "capa-yuan-plus",
+        "produto": "Capa Automotiva Helanca Sob Medida — BYD Yuan Plus",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 216",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/29Vb64s",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o BYD Yuan Plus (variação exata do anúncio) — não mapeada para o Yuan Plus AWD nem para o Yuan Pro, que tem capa própria. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
+      },
+      {
+        "id": "capa-chave-yuan",
+        "produto": "Capa de Silicone para Chave Presencial BYD — Yuan Plus e Yuan Pro",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 39",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/29ikvZA",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave presencial BYD de 4 botões do Yuan Plus e do Yuan Pro, formato conferido na foto do anúncio (o título cita o Yuan Plus; o Yuan Pro entra pelo mesmo formato). Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. Vendedor loja oficial MercadoLíder Platinum, sem sinal negativo conhecido."
       }
     ],
     "byd-yuan-plus-awd": [
@@ -7581,6 +7929,30 @@
         "nota": "Sob medida para o Toyota Corolla sedã (anúncio 2020–2026, todos os modelos incluindo o Hybrid GLi e Altis), tipo bandeja Grid de borda alta; +100 vendidos, nota 4,9. Não é o tapete do Corolla Cross."
       },
       {
+        "id": "capa-corolla-hybrid",
+        "produto": "Capa Automotiva Sob Medida Lycra/Helanca — Toyota Corolla Hybrid",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 299",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/33577aE",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o Toyota Corolla sedã Hybrid (GLi e Altis) — não é a capa do Corolla Cross. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva. +50 vendidos, nota 5,0; vendedor sem sinal negativo conhecido."
+      },
+      {
+        "id": "capa-chave-corolla-hybrid",
+        "produto": "Capa de Silicone para Chave Presencial — Toyota Corolla Hybrid",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 34",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/221KWZA",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave presencial Toyota de 3 botões do Corolla Hybrid sedã (GLi e Altis) — não é a capa do Corolla Cross. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. +1.000 vendidos, nota 4,9."
+      },
+      {
         "id": "pelicula-corolla-hybrid",
         "produto": "Película PPF Multimídia + Velocímetro — Toyota Corolla Hybrid",
         "categoria": "protecao-tela",
@@ -7605,6 +7977,30 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
         "nota": "Sob medida para o Toyota Corolla sedã (anúncio 2020–2026, todos os modelos incluindo o Hybrid GLi e Altis), tipo bandeja Grid de borda alta; +100 vendidos, nota 4,9. Não é o tapete do Corolla Cross."
+      },
+      {
+        "id": "capa-corolla-hybrid",
+        "produto": "Capa Automotiva Sob Medida Lycra/Helanca — Toyota Corolla Hybrid",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 299",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/33577aE",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o Toyota Corolla sedã Hybrid (GLi e Altis) — não é a capa do Corolla Cross. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva. +50 vendidos, nota 5,0; vendedor sem sinal negativo conhecido."
+      },
+      {
+        "id": "capa-chave-corolla-hybrid",
+        "produto": "Capa de Silicone para Chave Presencial — Toyota Corolla Hybrid",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 34",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/221KWZA",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave presencial Toyota de 3 botões do Corolla Hybrid sedã (GLi e Altis) — não é a capa do Corolla Cross. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. +1.000 vendidos, nota 4,9."
       },
       {
         "id": "pelicula-corolla-hybrid",
@@ -7899,6 +8295,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
+      },
+      {
+        "id": "capa-ex30",
+        "produto": "Capa Automotiva Lycra Sob Medida — Volvo EX30",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 340",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2Ri2PXE",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o Volvo EX30 Plus. Ressalva: o anúncio pede prazo de preparo de 22 dias. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva. Vendedor sem sinal negativo conhecido."
       }
     ],
     "volvo-ex30-ultra": [
@@ -8822,6 +9230,30 @@
         "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
       },
       {
+        "id": "capa-tiggo7",
+        "produto": "Capa Automotiva Helanca — CAOA Chery Tiggo 7",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 216",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2j3oBHC",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para o CAOA Chery Tiggo 7 Pro PHEV (variação Tiggo 7 do anúncio). Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
+      },
+      {
+        "id": "capa-chave-tiggo",
+        "produto": "Capa de Silicone para Chave Presencial — CAOA Chery Tiggo 7 e Tiggo 8 PHEV",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 32",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/31kVdTh",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave presencial do Tiggo 7 Pro PHEV e do Tiggo 8 Pro PHEV (anúncio 2021–2025, formato conferido na foto). Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. +1.000 vendidos, nota 4,9."
+      },
+      {
         "id": "pelicula-tiggo7-phev",
         "produto": "Película PPF Multimídia — CAOA Chery Tiggo 7 Pro PHEV",
         "categoria": "protecao-tela",
@@ -8858,6 +9290,30 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
+      },
+      {
+        "id": "capa-tiggo8",
+        "produto": "Capa Automotiva Helanca — CAOA Chery Tiggo 8",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 231",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2kc37Vd",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para o CAOA Chery Tiggo 8 Pro PHEV (variação Tiggo 8 do anúncio, mesma carroceria). Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
+      },
+      {
+        "id": "capa-chave-tiggo",
+        "produto": "Capa de Silicone para Chave Presencial — CAOA Chery Tiggo 7 e Tiggo 8 PHEV",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 32",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/31kVdTh",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave presencial do Tiggo 7 Pro PHEV e do Tiggo 8 Pro PHEV (anúncio 2021–2025, formato conferido na foto). Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. +1.000 vendidos, nota 4,9."
       },
       {
         "id": "pelicula-tiggo8-pro-hybrid",
@@ -8924,6 +9380,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
+      },
+      {
+        "id": "capa-chave-leapmotor",
+        "produto": "Capa TPU para Chave Cartão — Leapmotor B10 e C10",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 72",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2vGKxZY",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave cartão do Leapmotor B10 e do C10 (BEV e REEV), formato conferido na foto do anúncio. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. Vendedor MercadoLíder, sem sinal negativo conhecido."
       },
       {
         "id": "pelicula-leapmotor-c10",
@@ -9113,6 +9581,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
+      },
+      {
+        "id": "capa-chave-jetour-s06",
+        "produto": "Capa para Chave Presencial — Jetour S06",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 52",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/18QG5W7",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave presencial em formato losango do Jetour S06 (Advance e Premium), formato conferido na foto do anúncio. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. +100 vendidos, nota 4,9."
       }
     ],
     "jetour-s06-premium": [
@@ -9139,6 +9619,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
+      },
+      {
+        "id": "capa-chave-jetour-s06",
+        "produto": "Capa para Chave Presencial — Jetour S06",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 52",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/18QG5W7",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave presencial em formato losango do Jetour S06 (Advance e Premium), formato conferido na foto do anúncio. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. +100 vendidos, nota 4,9."
       }
     ],
     "jetour-t1-advance": [
@@ -9796,6 +10288,18 @@
     ],
     "gac-gs4-premium": [
       {
+        "id": "capa-chave-gs4",
+        "produto": "Capa de Silicone para Chave — GAC GS4 Hybrid",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 40",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1753TCy",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave oval de 4 botões do GAC GS4 Hybrid (Premium e Elite), formato conferido na foto do anúncio. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
+      },
+      {
         "id": "pelicula-gs4-hybrid",
         "produto": "Película Multimídia + Velocímetro — GAC GS4 Hybrid",
         "categoria": "protecao-tela",
@@ -9809,6 +10313,18 @@
       }
     ],
     "gac-gs4-elite": [
+      {
+        "id": "capa-chave-gs4",
+        "produto": "Capa de Silicone para Chave — GAC GS4 Hybrid",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 40",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1753TCy",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave oval de 4 botões do GAC GS4 Hybrid (Premium e Elite), formato conferido na foto do anúncio. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
+      },
       {
         "id": "pelicula-gs4-hybrid",
         "produto": "Película Multimídia + Velocímetro — GAC GS4 Hybrid",
@@ -10185,7 +10701,7 @@
       },
       {
         "id": "capa-chave-mg4-urban",
-        "produto": "Capa para Chave — MG MG4 Urban",
+        "produto": "Capa para Chave — MG MG4 Urban e MGS5",
         "categoria": "capa-de-chave",
         "precoAPartirDe": "R$ 39",
         "precoReferenciaData": "15/12/2026",
@@ -10193,7 +10709,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave de 3 botões do MG MG4 Urban (Comfort e Luxury), formato conferido na foto do anúncio. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+        "nota": "Para a chave de 3 botões do MG MG4 Urban (Comfort e Luxury) e do MG MGS5 (Comfort e Luxury) — o anúncio declara os dois modelos, formato conferido na foto. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
       }
     ],
     "mg-motor-mg4-urban-luxury": [
@@ -10259,7 +10775,7 @@
       },
       {
         "id": "capa-chave-mg4-urban",
-        "produto": "Capa para Chave — MG MG4 Urban",
+        "produto": "Capa para Chave — MG MG4 Urban e MGS5",
         "categoria": "capa-de-chave",
         "precoAPartirDe": "R$ 39",
         "precoReferenciaData": "15/12/2026",
@@ -10267,7 +10783,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave de 3 botões do MG MG4 Urban (Comfort e Luxury), formato conferido na foto do anúncio. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+        "nota": "Para a chave de 3 botões do MG MG4 Urban (Comfort e Luxury) e do MG MGS5 (Comfort e Luxury) — o anúncio declara os dois modelos, formato conferido na foto. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
       }
     ],
     "mg-motor-mg4-urban-luxury-54kwh": [
@@ -10333,7 +10849,7 @@
       },
       {
         "id": "capa-chave-mg4-urban",
-        "produto": "Capa para Chave — MG MG4 Urban",
+        "produto": "Capa para Chave — MG MG4 Urban e MGS5",
         "categoria": "capa-de-chave",
         "precoAPartirDe": "R$ 39",
         "precoReferenciaData": "15/12/2026",
@@ -10341,7 +10857,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave de 3 botões do MG MG4 Urban (Comfort e Luxury), formato conferido na foto do anúncio. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+        "nota": "Para a chave de 3 botões do MG MG4 Urban (Comfort e Luxury) e do MG MGS5 (Comfort e Luxury) — o anúncio declara os dois modelos, formato conferido na foto. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
       }
     ],
     "mg-motor-mg4-comfort": [
@@ -10530,6 +11046,18 @@
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
         "nota": "Usa a bateria do carro como tomada. Anúncio declara compatibilidade com MG4, MGS5 e MG4 Urban (Tipo 2, 110/220 V, 16 A); as fotos mostram tomada de 3 pinos, mas o anúncio não cita a norma NBR 14136 — confirme o padrão da tomada com o vendedor antes de comprar. A potência de saída é a do carro; adaptador V2L não é universal."
+      },
+      {
+        "id": "capa-chave-mg4-urban",
+        "produto": "Capa para Chave — MG MG4 Urban e MGS5",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 39",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2Gc6tBx",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave de 3 botões do MG MG4 Urban (Comfort e Luxury) e do MG MGS5 (Comfort e Luxury) — o anúncio declara os dois modelos, formato conferido na foto. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
       }
     ],
     "mg-motor-mgs5-luxury": [
@@ -10568,6 +11096,18 @@
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
         "nota": "Usa a bateria do carro como tomada. Anúncio declara compatibilidade com MG4, MGS5 e MG4 Urban (Tipo 2, 110/220 V, 16 A); as fotos mostram tomada de 3 pinos, mas o anúncio não cita a norma NBR 14136 — confirme o padrão da tomada com o vendedor antes de comprar. A potência de saída é a do carro; adaptador V2L não é universal."
+      },
+      {
+        "id": "capa-chave-mg4-urban",
+        "produto": "Capa para Chave — MG MG4 Urban e MGS5",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 39",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2Gc6tBx",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave de 3 botões do MG MG4 Urban (Comfort e Luxury) e do MG MGS5 (Comfort e Luxury) — o anúncio declara os dois modelos, formato conferido na foto. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
       }
     ],
     "mg-motor-cyberster": [
