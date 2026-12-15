@@ -185,6 +185,32 @@ const SLOTS = {
       'suporte-magnetico-ugreen': { role: 'accessories' },
     },
   },
+  // Leva 1 do mínimo por modelo (15/12/2026): tapetes/capas/capas de
+  // chave são picks só do modelo pinado, sem disputa entre modelos;
+  // janela Compatível 45/90 dias (nivelDesde 2026-12-15) no relatório.
+  'minimo-modelo-leva1': {
+    label: 'Mínimo por modelo leva 1 (tapetes, capas, capas de chave — só no modelo pinado)',
+    members: {
+      'tapete-dolphin': { role: 'box-pick', note: 'Dolphin GS/Plus/Special Edition; Recomendado ordena antes do Grid Compatível do GS.' },
+      'tapete-ex5-emi-grid': { role: 'box-pick', note: 'Só EX5 EM-i; EX5 elétrico fora.' },
+      'tapete-omoda-e5': { role: 'box-pick', note: 'Só Omoda E5 elétrico; Omoda 5 SHS-H fora.' },
+      'tapete-corolla-cross-grid': { role: 'box-pick', note: 'Corolla Cross Hybrid (HEV com box sob medida).' },
+      'tapete-yaris-cross-grid': { role: 'box-pick', note: 'Yaris Cross Hybrid XRE/XRX (HEV com box sob medida).' },
+      'capa-dolphin-mini': { role: 'box-pick', note: 'Garagem coberta, não impermeável.' },
+      'capa-dolphin': { role: 'box-pick', note: 'Garagem coberta, não impermeável.' },
+      'capa-song-plus': { role: 'box-pick', note: 'Garagem coberta, não impermeável; Song Plus Premium fora.' },
+      'capa-song-pro': { role: 'box-pick', note: 'Garagem coberta, não impermeável.' },
+      'capa-king': { role: 'box-pick', note: 'Helanca universal, não sob medida declarada; garagem coberta, não impermeável.' },
+      'capa-haval-h6': { role: 'box-pick', note: 'Anúncio PHEV AWD: só H6 PHEV35; garagem coberta, não impermeável.' },
+      'capa-ex2': { role: 'box-pick', note: 'Preço com cupom (R$ 465 sem); garagem coberta, não impermeável.' },
+      'capa-corolla-cross': { role: 'box-pick', note: 'Garagem coberta, não impermeável.' },
+      'capa-yaris-cross': { role: 'box-pick', note: 'Garagem coberta, não impermeável.' },
+      'capa-chave-byd': { role: 'box-pick', note: 'Chave BYD 4 botões; conferir formato.' },
+      'capa-chave-ex2': { role: 'box-pick', note: 'Chave EX2 formato Y; conferir formato.' },
+      'capa-chave-toyota': { role: 'box-pick', note: 'Chave Toyota 3 botões, anúncio Corolla Cross; conferir formato.' },
+      'capa-chave-ora03': { role: 'box-pick', note: 'Só Ora 03/GT; conferir formato.' },
+    },
+  },
   // Tapete sob medida é por modelo (13/12/2026): pick só do Dolphin Mini
   // GL/GS, sem disputa com tapete de outro carro.
   'tapete-dolphin-mini': {

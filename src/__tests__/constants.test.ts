@@ -325,10 +325,10 @@ describe('CAR_DB data integrity', () => {
 });
 
 describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
-  const categories = ['carregador-portatil', 'wallbox-fixo', 'cabo', 'v2l', 'kit-porta-malas', 'tapetes', 'dashcam', 'protecao-eletrica', 'conectividade', 'organizacao', 'protecao-recarga', 'protecao-tela', 'energia-no-carro', 'limpeza', 'suporte-celular'];
+  const categories = ['carregador-portatil', 'wallbox-fixo', 'cabo', 'v2l', 'kit-porta-malas', 'tapetes', 'dashcam', 'protecao-eletrica', 'conectividade', 'organizacao', 'protecao-recarga', 'protecao-tela', 'energia-no-carro', 'limpeza', 'suporte-celular', 'capas', 'capa-de-chave'];
 
   it('has the approved shortlist with unique ids and valid categories', () => {
-    expect(PRODUCT_AFFILIATE_LINKS).toHaveLength(44);
+    expect(PRODUCT_AFFILIATE_LINKS).toHaveLength(62);
     const ids = PRODUCT_AFFILIATE_LINKS.map((p) => p.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const product of PRODUCT_AFFILIATE_LINKS) {
@@ -411,7 +411,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
       expect(PRODUCT_AFFILIATE_LINKS.find((p) => p.id === id)!.url, `${id}: link Amazon`).toBe(url);
     }
     expect(PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'mfpower-portatil-35kw')).toBeUndefined();
-    expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.url !== '')).toHaveLength(44);
+    expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.url !== '')).toHaveLength(62);
   });
 
   it('uses real listing photos for every product', () => {
@@ -436,7 +436,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
         expect(product.imageUrl, `${product.id}: foto real do anúncio`).toBe(`/images/affiliates/${product.id}.jpg`);
       }
     }
-    expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.imageUrl !== '')).toHaveLength(42);
+    expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.imageUrl !== '')).toHaveLength(60);
   });
 
   it('includes the generic 7 kW portable (no defined brand) instead of a Feyree', () => {
@@ -486,7 +486,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
       expect(product!.imageUrl).toBe(`/images/affiliates/${id}.jpg`);
       expect(product!.note.length, `${id}: sem nota`).toBeGreaterThan(0);
     }
-    expect(PRODUCT_AFFILIATE_LINKS).toHaveLength(44);
+    expect(PRODUCT_AFFILIATE_LINKS).toHaveLength(62);
     const vigomot = PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'vigomot-portatil-7kw')!;
     expect(vigomot.note).toContain('mais vendido');
     expect(vigomot.note).toContain('tomada 20 A');
@@ -533,8 +533,19 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
     // exceção nomeada de Fabio em 11/12/2026, agora Compatível formal.
     const compativeis = PRODUCT_AFFILIATE_LINKS.filter((p) => p.nivel === 'compativel');
     expect(compativeis.map((p) => p.id).sort()).toEqual([
+      'capa-chave-ex2',
+      'capa-corolla-cross',
+      'capa-dolphin',
+      'capa-dolphin-mini',
+      'capa-ex2',
+      'capa-haval-h6',
+      'capa-king',
+      'capa-song-pro',
+      'capa-yaris-cross',
+      'tapete-corolla-cross-grid',
       'tapete-dolphin-gs-grid',
       'tapete-ex2-grid',
+      'tapete-ex5-emi-grid',
       'tapete-haval-h6-elri',
       'tapete-song-plus',
       'tapete-song-pro',
@@ -543,7 +554,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
     ]);
     expect(
       PRODUCT_AFFILIATE_LINKS.filter((p) => p.nivel === 'recomendado'),
-    ).toHaveLength(37);
+    ).toHaveLength(44);
     for (const product of PRODUCT_AFFILIATE_LINKS) {
       expect(['recomendado', 'compativel'], product.id).toContain(product.nivel);
       // nivelDesde ISO = entrada no catálogo (histórico do repo).
@@ -609,6 +620,58 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
     const v2lMg = PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'v2l-mg')!;
     expect(v2lMg.note).toContain('não cita a norma NBR 14136');
     expect(v2lMg.note).not.toContain('padrão BR garantido');
+  });
+
+  it('leva 1 do mínimo por modelo (15/12/2026): 18 produtos, preço inteiro, avisos', () => {
+    const expected: Record<string, { url: string; priceRef: string; nivel: string; category: string }> = {
+      'tapete-dolphin': { url: 'https://meli.la/2QETnM3', priceRef: 'R$ 347', nivel: 'recomendado', category: 'tapetes' },
+      'tapete-ex5-emi-grid': { url: 'https://meli.la/2tUziLt', priceRef: 'R$ 406', nivel: 'compativel', category: 'tapetes' },
+      'tapete-omoda-e5': { url: 'https://meli.la/2poJhW4', priceRef: 'R$ 399', nivel: 'recomendado', category: 'tapetes' },
+      'tapete-corolla-cross-grid': { url: 'https://meli.la/2UBXZHV', priceRef: 'R$ 367', nivel: 'compativel', category: 'tapetes' },
+      'tapete-yaris-cross-grid': { url: 'https://meli.la/1KhWm7a', priceRef: 'R$ 319', nivel: 'recomendado', category: 'tapetes' },
+      'capa-dolphin-mini': { url: 'https://meli.la/1oPh4oC', priceRef: 'R$ 289', nivel: 'compativel', category: 'capas' },
+      'capa-dolphin': { url: 'https://meli.la/2fpHqWd', priceRef: 'R$ 299', nivel: 'compativel', category: 'capas' },
+      'capa-song-plus': { url: 'https://meli.la/18c7GL9', priceRef: 'R$ 309', nivel: 'recomendado', category: 'capas' },
+      'capa-song-pro': { url: 'https://meli.la/21TuT2i', priceRef: 'R$ 295', nivel: 'compativel', category: 'capas' },
+      'capa-king': { url: 'https://meli.la/2Bmc7QH', priceRef: 'R$ 258', nivel: 'compativel', category: 'capas' },
+      'capa-haval-h6': { url: 'https://meli.la/1bxbDCm', priceRef: 'R$ 424', nivel: 'compativel', category: 'capas' },
+      'capa-ex2': { url: 'https://meli.la/1r9bukm', priceRef: 'R$ 415', nivel: 'compativel', category: 'capas' },
+      'capa-corolla-cross': { url: 'https://meli.la/1E7c3J3', priceRef: 'R$ 304', nivel: 'compativel', category: 'capas' },
+      'capa-yaris-cross': { url: 'https://meli.la/1S7Y78L', priceRef: 'R$ 465', nivel: 'compativel', category: 'capas' },
+      'capa-chave-byd': { url: 'https://meli.la/1pfa6U1', priceRef: 'R$ 44', nivel: 'recomendado', category: 'capa-de-chave' },
+      'capa-chave-ex2': { url: 'https://meli.la/1btPaTt', priceRef: 'R$ 44', nivel: 'compativel', category: 'capa-de-chave' },
+      'capa-chave-toyota': { url: 'https://meli.la/2ZVC478', priceRef: 'R$ 81', nivel: 'recomendado', category: 'capa-de-chave' },
+      'capa-chave-ora03': { url: 'https://meli.la/1cbPdH7', priceRef: 'R$ 33', nivel: 'recomendado', category: 'capa-de-chave' },
+    };
+    expect(Object.keys(expected)).toHaveLength(18);
+    for (const [id, exp] of Object.entries(expected)) {
+      const product = PRODUCT_AFFILIATE_LINKS.find((p) => p.id === id)!;
+      expect(product, id).toBeDefined();
+      expect(product.url, id).toBe(exp.url);
+      expect(product.priceRef, id).toBe(exp.priceRef);
+      expect(product.priceRef, `${id}: preço inteiro sem centavos`).not.toContain(',');
+      expect(product.priceRefDate, id).toBe('15/12/2026');
+      expect(product.nivel, id).toBe(exp.nivel);
+      expect(product.nivelDesde, id).toBe('2026-12-15');
+      expect(product.category, id).toBe(exp.category);
+      expect(product.fixedWallbox, id).toBe(false);
+      expect(product.imageUrl, `${id}: foto real do anúncio`).toBe(`/images/affiliates/${id}.jpg`);
+    }
+    const byId = (id: string) => PRODUCT_AFFILIATE_LINKS.find((p) => p.id === id)!;
+    // Capas: aviso de garagem coberta / não impermeável em todas.
+    for (const product of PRODUCT_AFFILIATE_LINKS.filter((p) => p.category === 'capas')) {
+      expect(product.note, product.id).toContain('garagem coberta');
+      expect(product.note, product.id).toContain('não é impermeável');
+    }
+    // Ressalvas honestas nomeadas.
+    expect(byId('capa-king').note).toContain('helanca universal, não sob medida declarada');
+    expect(byId('capa-ex2').note).toContain('com cupom');
+    expect(byId('capa-ex2').note).toContain('R$ 465 sem cupom');
+    expect(byId('capa-haval-h6').note).toContain('PHEV AWD');
+    // Capas de chave: aviso de formato em todas.
+    for (const product of PRODUCT_AFFILIATE_LINKS.filter((p) => p.category === 'capa-de-chave')) {
+      expect(product.note, product.id).toContain('Confira o formato da sua chave');
+    }
   });
 
   it('has the approved affiliate disclosure text', () => {

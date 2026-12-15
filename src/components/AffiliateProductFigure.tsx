@@ -43,6 +43,9 @@ const FIGURE_BY_CATEGORY: Record<
   'kit-porta-malas': 'compressor',
   // Tapetes têm foto real do anúncio; a figura é só fallback.
   tapetes: 'compressor',
+  // Capas/capas de chave têm foto real do anúncio; figura é só fallback.
+  capas: 'compressor',
+  'capa-de-chave': 'adaptador',
   dashcam: 'compressor',
   'protecao-eletrica': 'wallbox',
   conectividade: 'adaptador',

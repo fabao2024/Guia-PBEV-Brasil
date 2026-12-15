@@ -88,15 +88,16 @@ describe('CompareDetailPage (/comparar/:a-vs-:b)', () => {
 
   it('carro com V2L mas sem produto compatível não recebe V2L de outra marca', () => {
     // Omoda E5 tem suporte a V2L, mas não há produto compatível registrado:
-    // o box dele existe (portátil/wallbox) sem item V2L e sem o tapete do
-    // Dolphin Mini do outro lado.
+    // o box dele existe (portátil/wallbox + tapete próprio da leva 1) sem
+    // item V2L e sem o tapete do Dolphin Mini do outro lado.
     renderAt('/comparar/omoda-omoda-e5-vs-byd-dolphin-mini-gl');
 
     const omodaBox = screen.getByRole('region', {
       name: 'Acessórios para Omoda Omoda E5',
     });
     expect(within(omodaBox).queryByText(/v2l/i)).not.toBeInTheDocument();
-    expect(within(omodaBox).queryByText(/tapete/i)).not.toBeInTheDocument();
+    expect(within(omodaBox).getByText(/tapete bandeja premium — omoda e5/i)).toBeInTheDocument();
+    expect(within(omodaBox).queryByText(/dolphin mini \(a1\)/i)).not.toBeInTheDocument();
 
     const dolphinBox = screen.getByRole('region', {
       name: 'Acessórios para BYD Dolphin Mini GL',
@@ -104,18 +105,21 @@ describe('CompareDetailPage (/comparar/:a-vs-:b)', () => {
     expect(within(dolphinBox).getByText(/tapete bandeja premium/i)).toBeInTheDocument();
   });
 
-  it('HEV fica sem box de acessórios (sem plugue, sem recomendação)', () => {
+  it('HEV com box sob medida e zero recarga na comparação (15/12/2026)', () => {
     renderAt('/comparar/toyota-corolla-cross-hybrid-vs-byd-dolphin-mini-gl');
 
-    expect(
-      screen.queryByRole('region', { name: /acessórios para toyota/i }),
-    ).not.toBeInTheDocument();
+    const toyotaBox = screen.getByRole('region', {
+      name: /acessórios para toyota corolla cross hybrid/i,
+    });
+    expect(within(toyotaBox).getByText(/tapete bandeja grid/i)).toBeInTheDocument();
+    expect(within(toyotaBox).getByText(/capa automotiva sob medida/i)).toBeInTheDocument();
+    expect(within(toyotaBox).queryByText(/wallbox|carregador portátil|v2l/i)).not.toBeInTheDocument();
     expect(
       screen.getByRole('region', { name: 'Acessórios para BYD Dolphin Mini GL' }),
     ).toBeInTheDocument();
-    // Só um box no confronto: um selo, um "ver todos".
-    expect(screen.getAllByText(/links de afiliado/i)).toHaveLength(1);
-    expect(screen.getAllByRole('link', { name: /ver todos os acessórios/i })).toHaveLength(1);
+    // Um box por carro: selo de afiliado e "ver todos" nos dois.
+    expect(screen.getAllByText(/links de afiliado/i)).toHaveLength(2);
+    expect(screen.getAllByRole('link', { name: /ver todos os acessórios/i })).toHaveLength(2);
   });
 
   it('links de outros confrontos usam o formato -vs-', () => {

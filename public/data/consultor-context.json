@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "geradoEm": "2026-12-15T11:51:35.371Z",
+  "geradoEm": "2026-12-15T14:00:22.386Z",
   "databaseUpdatedMonth": "2026-12",
-  "contentHash": "d8c58d39f6be8204e8cac6d6d53d3bdf828693d4a4b36cc60a6bad96056e060b",
+  "contentHash": "28a72a67b760231ec183420bff23cba465a401ff5747c3338d963c7e276d4f17",
   "fonte": {
     "catalogo": "PBEV/Inmetro",
     "referenciaCatalogo": "Tabela PBEV 2026_25_AGO",
@@ -4440,6 +4440,30 @@
         "nota": "Sob medida para o Dolphin Mini (GL e GS), 4 peças tipo bandeja. +100 vendidos, nota 4,9 (38 opiniões), vendedor MercadoLíder Platinum, frete grátis Full."
       },
       {
+        "id": "capa-dolphin-mini",
+        "produto": "Capa Automotiva Sob Medida Helanca — BYD Dolphin Mini",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 289",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1oPh4oC",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o Dolphin Mini (GL e GS). Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva."
+      },
+      {
+        "id": "capa-chave-byd",
+        "produto": "Capa de Silicone para Chave Presencial BYD 4 Botões",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 44",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1pfa6U1",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave presencial BYD de 4 botões (Dolphin Mini, Dolphin, Song Plus, Song Pro e King). Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+      },
+      {
         "id": "pelicula-dolphin-mini",
         "produto": "Película Multimídia + Velocímetro + Volante — BYD Dolphin Mini",
         "categoria": "protecao-tela",
@@ -4500,6 +4524,30 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-13",
         "nota": "Sob medida para o Dolphin Mini (GL e GS), 4 peças tipo bandeja. +100 vendidos, nota 4,9 (38 opiniões), vendedor MercadoLíder Platinum, frete grátis Full."
+      },
+      {
+        "id": "capa-dolphin-mini",
+        "produto": "Capa Automotiva Sob Medida Helanca — BYD Dolphin Mini",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 289",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1oPh4oC",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o Dolphin Mini (GL e GS). Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva."
+      },
+      {
+        "id": "capa-chave-byd",
+        "produto": "Capa de Silicone para Chave Presencial BYD 4 Botões",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 44",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1pfa6U1",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave presencial BYD de 4 botões (Dolphin Mini, Dolphin, Song Plus, Song Pro e King). Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
       },
       {
         "id": "pelicula-dolphin-mini",
@@ -4626,6 +4674,30 @@
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
         "nota": "Sob medida para o Geely EX2 Pro e Max, 4 peças tipo bandeja de borda alta. Vendedor loja oficial MercadoLíder Platinum, sem sinal negativo conhecido."
+      },
+      {
+        "id": "capa-ex2",
+        "produto": "Capa Automotiva Sob Medida Helanca/Lycra — Geely EX2",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 415",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1r9bukm",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o Geely EX2 (Pro e Max). Preço com cupom do anúncio em 15/12/2026 (R$ 465 sem cupom). Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva."
+      },
+      {
+        "id": "capa-chave-ex2",
+        "produto": "Capa para Chave Presencial Geely EX2 (formato Y)",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 44",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1btPaTt",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave presencial do Geely EX2 Pro e Max, formato em Y. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
       }
     ],
     "geely-ex2-pro": [
@@ -4664,6 +4736,30 @@
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
         "nota": "Sob medida para o Geely EX2 Pro e Max, 4 peças tipo bandeja de borda alta. Vendedor loja oficial MercadoLíder Platinum, sem sinal negativo conhecido."
+      },
+      {
+        "id": "capa-ex2",
+        "produto": "Capa Automotiva Sob Medida Helanca/Lycra — Geely EX2",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 415",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1r9bukm",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o Geely EX2 (Pro e Max). Preço com cupom do anúncio em 15/12/2026 (R$ 465 sem cupom). Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva."
+      },
+      {
+        "id": "capa-chave-ex2",
+        "produto": "Capa para Chave Presencial Geely EX2 (formato Y)",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 44",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1btPaTt",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave presencial do Geely EX2 Pro e Max, formato em Y. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
       }
     ],
     "neta-aya-luxury": [
@@ -4728,6 +4824,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
+      },
+      {
+        "id": "capa-chave-ora03",
+        "produto": "Capa de Silicone para Chave — GWM Ora 03",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 33",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1cbPdH7",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave do GWM Ora 03 (Skin e GT) — não mapeada para o Ora 5. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
       }
     ],
     "gwm-ora-03-skin-bev58": [
@@ -4766,6 +4874,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
+      },
+      {
+        "id": "capa-chave-ora03",
+        "produto": "Capa de Silicone para Chave — GWM Ora 03",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 33",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1cbPdH7",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave do GWM Ora 03 (Skin e GT) — não mapeada para o Ora 5. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
       }
     ],
     "gwm-ora-03-gt-bev63": [
@@ -4804,6 +4924,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
+      },
+      {
+        "id": "capa-chave-ora03",
+        "produto": "Capa de Silicone para Chave — GWM Ora 03",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 33",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1cbPdH7",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave do GWM Ora 03 (Skin e GT) — não mapeada para o Ora 5. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
       }
     ],
     "gwm-ora-5-bev45": [
@@ -4919,7 +5051,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Sob medida para o Haval H6 (anúncio 2023–2027); mapeado só para H6 PHEV19 e PHEV35 — HEV e GT fora até confirmar molde e box. Vendedor loja oficial, sem sinal negativo conhecido."
+        "nota": "Sob medida para o Haval H6 (anúncio 2023–2027); mapeado só para H6 PHEV19 e PHEV35 — HEV e GT fora até confirmar molde. Vendedor loja oficial, sem sinal negativo conhecido."
       }
     ],
     "gwm-haval-h6-phev35": [
@@ -4945,7 +5077,19 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Sob medida para o Haval H6 (anúncio 2023–2027); mapeado só para H6 PHEV19 e PHEV35 — HEV e GT fora até confirmar molde e box. Vendedor loja oficial, sem sinal negativo conhecido."
+        "nota": "Sob medida para o Haval H6 (anúncio 2023–2027); mapeado só para H6 PHEV19 e PHEV35 — HEV e GT fora até confirmar molde. Vendedor loja oficial, sem sinal negativo conhecido."
+      },
+      {
+        "id": "capa-haval-h6",
+        "produto": "Capa Automotiva Premium — GWM Haval H6 PHEV AWD",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 424",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1bxbDCm",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Anúncio para o Haval H6 PHEV AWD — mapeada só para o H6 PHEV35; HEV, PHEV19 e GT fora até confirmar o molde. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva."
       }
     ],
     "gwm-haval-h6-gt": [
@@ -5082,6 +5226,18 @@
         "nota": "Cabo V2L de 5 m para uso externo, versão BYD — compatível com BYD e DENZA D9; adaptador V2L não é universal (cobertura GWM Ora/Haval não confirmada); confira a compatibilidade com o seu modelo antes de comprar."
       },
       {
+        "id": "tapete-dolphin",
+        "produto": "Tapete Bandeja Borda Elevada — BYD Dolphin",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 347",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2QETnM3",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o BYD Dolphin (anúncio cobre todas as versões, 2023–2027: GS, Plus e Special Edition) — não é o tapete do Dolphin Mini."
+      },
+      {
         "id": "tapete-dolphin-gs-grid",
         "produto": "Tapete Bandeja Premium 3D Grid — BYD Dolphin GS",
         "categoria": "tapetes",
@@ -5092,6 +5248,30 @@
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
         "nota": "Sob medida só para o BYD Dolphin GS (anúncio 2023–2026) — não mapeado para Dolphin Mini, Plus ou Special Edition. Vendedor MercadoLíder Gold, sem sinal negativo conhecido."
+      },
+      {
+        "id": "capa-dolphin",
+        "produto": "Capa Automotiva Sob Medida — BYD Dolphin",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 299",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2fpHqWd",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o BYD Dolphin (GS, Plus e Special Edition) — não é a capa do Dolphin Mini. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva."
+      },
+      {
+        "id": "capa-chave-byd",
+        "produto": "Capa de Silicone para Chave Presencial BYD 4 Botões",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 44",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1pfa6U1",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave presencial BYD de 4 botões (Dolphin Mini, Dolphin, Song Plus, Song Pro e King). Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
       },
       {
         "id": "pelicula-dolphin",
@@ -5334,6 +5514,42 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Cabo V2L de 5 m para uso externo, versão BYD — compatível com BYD e DENZA D9; adaptador V2L não é universal (cobertura GWM Ora/Haval não confirmada); confira a compatibilidade com o seu modelo antes de comprar."
+      },
+      {
+        "id": "tapete-dolphin",
+        "produto": "Tapete Bandeja Borda Elevada — BYD Dolphin",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 347",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2QETnM3",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o BYD Dolphin (anúncio cobre todas as versões, 2023–2027: GS, Plus e Special Edition) — não é o tapete do Dolphin Mini."
+      },
+      {
+        "id": "capa-dolphin",
+        "produto": "Capa Automotiva Sob Medida — BYD Dolphin",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 299",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2fpHqWd",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o BYD Dolphin (GS, Plus e Special Edition) — não é a capa do Dolphin Mini. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva."
+      },
+      {
+        "id": "capa-chave-byd",
+        "produto": "Capa de Silicone para Chave Presencial BYD 4 Botões",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 44",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1pfa6U1",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave presencial BYD de 4 botões (Dolphin Mini, Dolphin, Song Plus, Song Pro e King). Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
       }
     ],
     "byd-dolphin-special-edition": [
@@ -5372,6 +5588,42 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Cabo V2L de 5 m para uso externo, versão BYD — compatível com BYD e DENZA D9; adaptador V2L não é universal (cobertura GWM Ora/Haval não confirmada); confira a compatibilidade com o seu modelo antes de comprar."
+      },
+      {
+        "id": "tapete-dolphin",
+        "produto": "Tapete Bandeja Borda Elevada — BYD Dolphin",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 347",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2QETnM3",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o BYD Dolphin (anúncio cobre todas as versões, 2023–2027: GS, Plus e Special Edition) — não é o tapete do Dolphin Mini."
+      },
+      {
+        "id": "capa-dolphin",
+        "produto": "Capa Automotiva Sob Medida — BYD Dolphin",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 299",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2fpHqWd",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o BYD Dolphin (GS, Plus e Special Edition) — não é a capa do Dolphin Mini. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva."
+      },
+      {
+        "id": "capa-chave-byd",
+        "produto": "Capa de Silicone para Chave Presencial BYD 4 Botões",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 44",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1pfa6U1",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave presencial BYD de 4 botões (Dolphin Mini, Dolphin, Song Plus, Song Pro e King). Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
       }
     ],
     "gac-aion-es": [
@@ -5654,6 +5906,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
+      },
+      {
+        "id": "tapete-omoda-e5",
+        "produto": "Tapete Bandeja Premium — Omoda E5",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 399",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2poJhW4",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o Omoda E5 elétrico (E5, E5 Elite e E5 Prestige). Não mapeado para o Omoda 5 híbrido (SHS-H)."
       }
     ],
     "omoda-omoda-e5-elite": [
@@ -5680,6 +5944,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
+      },
+      {
+        "id": "tapete-omoda-e5",
+        "produto": "Tapete Bandeja Premium — Omoda E5",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 399",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2poJhW4",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o Omoda E5 elétrico (E5, E5 Elite e E5 Prestige). Não mapeado para o Omoda 5 híbrido (SHS-H)."
       }
     ],
     "omoda-omoda-e5-prestige": [
@@ -5718,6 +5994,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
+      },
+      {
+        "id": "tapete-omoda-e5",
+        "produto": "Tapete Bandeja Premium — Omoda E5",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 399",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2poJhW4",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o Omoda E5 elétrico (E5, E5 Elite e E5 Prestige). Não mapeado para o Omoda 5 híbrido (SHS-H)."
       }
     ],
     "omoda-omoda-7-luxury": [
@@ -5952,6 +6240,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Usa a bateria do carro como tomada; 1.000+ vendidos, nota 4,9. Versão Geely — incompatível com Ora, King GL, Volvo, BMW, Omoda, Jaecoo e Leapmotor; confira a versão da sua marca antes de comprar."
+      },
+      {
+        "id": "tapete-ex5-emi-grid",
+        "produto": "Tapete Bandeja Grid 4 Peças — Geely EX5 EM-i",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 406",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2tUziLt",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o Geely EX5 EM-i híbrido (Pro, Max e Ultra), 4 peças tipo bandeja. Não mapeado para o EX5 elétrico."
       }
     ],
     "geely-ex5-em-i-max": [
@@ -5990,6 +6290,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Usa a bateria do carro como tomada; 1.000+ vendidos, nota 4,9. Versão Geely — incompatível com Ora, King GL, Volvo, BMW, Omoda, Jaecoo e Leapmotor; confira a versão da sua marca antes de comprar."
+      },
+      {
+        "id": "tapete-ex5-emi-grid",
+        "produto": "Tapete Bandeja Grid 4 Peças — Geely EX5 EM-i",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 406",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2tUziLt",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o Geely EX5 EM-i híbrido (Pro, Max e Ultra), 4 peças tipo bandeja. Não mapeado para o EX5 elétrico."
       }
     ],
     "geely-ex5-em-i-ultra": [
@@ -6028,6 +6340,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Usa a bateria do carro como tomada; 1.000+ vendidos, nota 4,9. Versão Geely — incompatível com Ora, King GL, Volvo, BMW, Omoda, Jaecoo e Leapmotor; confira a versão da sua marca antes de comprar."
+      },
+      {
+        "id": "tapete-ex5-emi-grid",
+        "produto": "Tapete Bandeja Grid 4 Peças — Geely EX5 EM-i",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 406",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2tUziLt",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o Geely EX5 EM-i híbrido (Pro, Max e Ultra), 4 peças tipo bandeja. Não mapeado para o EX5 elétrico."
       }
     ],
     "hyundai-kona-ev": [
@@ -6192,6 +6516,30 @@
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
         "nota": "Sob medida para o BYD Song Pro GL e GS (anúncio 2024–2026), 3 peças premium. Vendedor loja oficial, sem sinal negativo conhecido."
+      },
+      {
+        "id": "capa-song-pro",
+        "produto": "Capa Protetora Lycra Anti-Poeira — BYD Song Pro",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 295",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/21TuT2i",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para o BYD Song Pro (GL e GS), lycra anti-poeira. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva."
+      },
+      {
+        "id": "capa-chave-byd",
+        "produto": "Capa de Silicone para Chave Presencial BYD 4 Botões",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 44",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1pfa6U1",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave presencial BYD de 4 botões (Dolphin Mini, Dolphin, Song Plus, Song Pro e King). Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
       }
     ],
     "byd-song-pro-gs": [
@@ -6242,6 +6590,30 @@
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
         "nota": "Sob medida para o BYD Song Pro GL e GS (anúncio 2024–2026), 3 peças premium. Vendedor loja oficial, sem sinal negativo conhecido."
+      },
+      {
+        "id": "capa-song-pro",
+        "produto": "Capa Protetora Lycra Anti-Poeira — BYD Song Pro",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 295",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/21TuT2i",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para o BYD Song Pro (GL e GS), lycra anti-poeira. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva."
+      },
+      {
+        "id": "capa-chave-byd",
+        "produto": "Capa de Silicone para Chave Presencial BYD 4 Botões",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 44",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1pfa6U1",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave presencial BYD de 4 botões (Dolphin Mini, Dolphin, Song Plus, Song Pro e King). Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
       }
     ],
     "byd-shark": [
@@ -6319,6 +6691,30 @@
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
         "nota": "Sob medida para o BYD Song Plus (anúncio 2023–2026), 3 peças premium. Não mapeado para o Song Plus Premium. Vendedor loja oficial, sem sinal negativo conhecido."
+      },
+      {
+        "id": "capa-song-plus",
+        "produto": "Capa Automotiva Sob Medida Helanca — BYD Song Plus",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 309",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/18c7GL9",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o BYD Song Plus. Não mapeada para o Song Plus Premium. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva."
+      },
+      {
+        "id": "capa-chave-byd",
+        "produto": "Capa de Silicone para Chave Presencial BYD 4 Botões",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 44",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1pfa6U1",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave presencial BYD de 4 botões (Dolphin Mini, Dolphin, Song Plus, Song Pro e King). Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
       }
     ],
     "byd-song-plus-premium": [
@@ -6359,6 +6755,30 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-10",
         "nota": "Portátil 8–16 A ajustável, Tipo 2, cabo de 5 m; marca importada sem assistência local clara no Brasil — suporte via vendedor."
+      },
+      {
+        "id": "capa-king",
+        "produto": "Capa de Proteção Helanca — BYD King",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 258",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2Bmc7QH",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para o BYD King (GL e GS), com ressalva honesta: é helanca universal, não sob medida declarada no anúncio — confira as medidas do carro antes de comprar. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva."
+      },
+      {
+        "id": "capa-chave-byd",
+        "produto": "Capa de Silicone para Chave Presencial BYD 4 Botões",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 44",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1pfa6U1",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave presencial BYD de 4 botões (Dolphin Mini, Dolphin, Song Plus, Song Pro e King). Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
       }
     ],
     "byd-king-gs": [
@@ -6385,6 +6805,30 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
+      },
+      {
+        "id": "capa-king",
+        "produto": "Capa de Proteção Helanca — BYD King",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 258",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2Bmc7QH",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para o BYD King (GL e GS), com ressalva honesta: é helanca universal, não sob medida declarada no anúncio — confira as medidas do carro antes de comprar. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva."
+      },
+      {
+        "id": "capa-chave-byd",
+        "produto": "Capa de Silicone para Chave Presencial BYD 4 Botões",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 44",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1pfa6U1",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave presencial BYD de 4 botões (Dolphin Mini, Dolphin, Song Plus, Song Pro e King). Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
       }
     ],
     "toyota-corolla-gli-hybrid": [],
@@ -7363,9 +7807,96 @@
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       }
     ],
-    "toyota-corolla-cross-hybrid": [],
-    "toyota-yaris-cross-xre-hybrid": [],
-    "toyota-yaris-cross-xrx-hybrid": [],
+    "toyota-corolla-cross-hybrid": [
+      {
+        "id": "tapete-corolla-cross-grid",
+        "produto": "Tapete Bandeja Grid — Toyota Corolla Cross Hybrid",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 367",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2UBXZHV",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o Toyota Corolla Cross Hybrid (anúncio do híbrido, 2026–2027), tipo bandeja."
+      },
+      {
+        "id": "capa-corolla-cross",
+        "produto": "Capa Automotiva Sob Medida — Toyota Corolla Cross",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 304",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1E7c3J3",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o Toyota Corolla Cross Hybrid. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva."
+      },
+      {
+        "id": "capa-chave-toyota",
+        "produto": "Capa de Couro para Chave Presencial Toyota 3 Botões — Corolla Cross",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 81",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2ZVC478",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave presencial Toyota de 3 botões do Corolla Cross Hybrid (anúncio do Corolla Cross; Yaris Cross fora até confirmar o formato). Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+      }
+    ],
+    "toyota-yaris-cross-xre-hybrid": [
+      {
+        "id": "tapete-yaris-cross-grid",
+        "produto": "Tapete Bandeja Grid TB13003 4 Peças — Toyota Yaris Cross Hybrid",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 319",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1KhWm7a",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o Toyota Yaris Cross Hybrid (XRE e XRX), 4 peças tipo bandeja."
+      },
+      {
+        "id": "capa-yaris-cross",
+        "produto": "Capa Automotiva Sob Medida Helanca/Lycra — Toyota Yaris Cross",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 465",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1S7Y78L",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o Toyota Yaris Cross Hybrid (XRE e XRX). Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva."
+      }
+    ],
+    "toyota-yaris-cross-xrx-hybrid": [
+      {
+        "id": "tapete-yaris-cross-grid",
+        "produto": "Tapete Bandeja Grid TB13003 4 Peças — Toyota Yaris Cross Hybrid",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 319",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1KhWm7a",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o Toyota Yaris Cross Hybrid (XRE e XRX), 4 peças tipo bandeja."
+      },
+      {
+        "id": "capa-yaris-cross",
+        "produto": "Capa Automotiva Sob Medida Helanca/Lycra — Toyota Yaris Cross",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 465",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1S7Y78L",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o Toyota Yaris Cross Hybrid (XRE e XRX). Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva."
+      }
+    ],
     "toyota-rav4-s-hybrid": [],
     "toyota-rav4-sx-hybrid": [],
     "honda-cr-v-advanced-hybrid": [],
