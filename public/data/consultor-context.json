@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "geradoEm": "2026-12-15T15:03:07.764Z",
+  "geradoEm": "2026-12-15T17:48:50.442Z",
   "databaseUpdatedMonth": "2026-12",
-  "contentHash": "5cdd7501f8e3fc07ae393fbb774ae2c1db2bdb139d410410417c42dd209d3fcb",
+  "contentHash": "d8bd96a0e92557f19791e400fa8591e0eb1ea9d1ffcbfee3ebc5edb9c87ae16d",
   "fonte": {
     "catalogo": "PBEV/Inmetro",
     "referenciaCatalogo": "Tabela PBEV 2026_25_AGO",
@@ -4908,6 +4908,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
         "nota": "Para a chave do GWM Ora 03 (Skin e GT) — não mapeada para o Ora 5. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+      },
+      {
+        "id": "pelicula-ora03-skin",
+        "produto": "Película PPF Velocímetro + Multimídia — GWM Ora 03 Skin",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 204",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1RQr1Qg",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para o velocímetro e a multimídia do GWM Ora 03 Skin (BEV48 e BEV58, anúncio 2023–2026) — não é película do Ora 5 e o anúncio não declara o Ora 03 GT, por isso o GT fica fora. Confira o ano-modelo e o tamanho das telas do seu carro antes de comprar. Vendedor sem sinal negativo conhecido."
       }
     ],
     "gwm-ora-03-skin-bev58": [
@@ -4958,6 +4970,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
         "nota": "Para a chave do GWM Ora 03 (Skin e GT) — não mapeada para o Ora 5. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+      },
+      {
+        "id": "pelicula-ora03-skin",
+        "produto": "Película PPF Velocímetro + Multimídia — GWM Ora 03 Skin",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 204",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1RQr1Qg",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para o velocímetro e a multimídia do GWM Ora 03 Skin (BEV48 e BEV58, anúncio 2023–2026) — não é película do Ora 5 e o anúncio não declara o Ora 03 GT, por isso o GT fica fora. Confira o ano-modelo e o tamanho das telas do seu carro antes de comprar. Vendedor sem sinal negativo conhecido."
       }
     ],
     "gwm-ora-03-gt-bev63": [
@@ -5488,6 +5512,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
+      },
+      {
+        "id": "pelicula-spark-euv",
+        "produto": "Kit Película de Tela — Chevrolet Spark EUV",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 85",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/22nzGo5",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Kit para as duas telas do Chevrolet Spark EUV (anúncio 2025–2026); avaliação do anúncio confirma o tamanho exato. Confira o ano-modelo do seu carro antes de comprar. Vendedor sem sinal negativo conhecido."
       }
     ],
     "byd-dolphin-gs": [
@@ -5662,6 +5698,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
+      },
+      {
+        "id": "pelicula-e208",
+        "produto": "Película Fosca Multimídia — Peugeot e-208",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 84",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1Cou6AH",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Só multimídia (sem velocímetro), para o Peugeot e-208 GT. Ressalva honesta: o anúncio é da linha 208 2022–2026 e não declara \"e-208\" no título (a imagem é do e-208) — confira o formato e o tamanho da tela da sua versão, inclusive no facelift, antes de comprar. Vendedor loja oficial MercadoLíder Gold, sem sinal negativo conhecido."
       }
     ],
     "mini-cooper-e": [
@@ -5978,6 +6026,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
+      },
+      {
+        "id": "tapete-yuan-pro",
+        "produto": "Tapete Bandeja Borda Alta — BYD Yuan Pro",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 479",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1v5Q221",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o BYD Yuan Pro (anúncio 2024–2026), tipo bandeja de borda alta. Não é o tapete do Yuan Plus. Vendedor loja oficial MercadoLíder Gold, sem sinal negativo conhecido."
       }
     ],
     "gac-aion-y-elite": [
@@ -6016,6 +6076,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-12",
         "nota": "Usa a bateria do carro como tomada. Compatibilidade verificada para GAC Aion UT Premium/Elite, Aion Y Elite e BAIC Arcfox T1 Pro/Max; adaptador V2L não é universal — confira a versão do seu carro antes de comprar."
+      },
+      {
+        "id": "pelicula-aion-y",
+        "produto": "Kit PPF Multimídia + Painel — GAC Aion Y",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 161",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2tBLqsU",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Kit PPF fosco para multimídia e painel do GAC Aion Y Elite. Confira o ano-modelo e o tamanho das telas do seu carro antes de comprar. Vendedor pequeno, sem sinal negativo conhecido."
       }
     ],
     "gac-aion-v-elite": [
@@ -6042,6 +6114,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
+      },
+      {
+        "id": "pelicula-aion-v",
+        "produto": "Kit Película Multimídia + Painel — GAC Aion V",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 94",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/16hEf93",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Kit para multimídia e painel do GAC Aion V Elite. Ressalva honesta: o título do anúncio também cita o Aion UT — aqui só recomendamos para o Aion V, sem afirmar a medida do UT. Confira o ano-modelo e o tamanho das telas do seu carro antes de comprar. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
       }
     ],
     "leapmotor-b10-bev": [
@@ -6080,6 +6164,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
+      },
+      {
+        "id": "pelicula-leapmotor-b10",
+        "produto": "Película Hydrogel Multimídia 14,6\" + Painel 8,8\" — Leapmotor B10",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 95",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/176sRjV",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Kit completo em hydrogel para a multimídia de 14,6 polegadas e o painel de 8,8 polegadas do Leapmotor B10 (BEV e REEV, anúncio 2025–2027) — confira a variação do kit completo antes de comprar. Confira também o ano-modelo do seu carro. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
       }
     ],
     "leapmotor-b10-reev": [
@@ -6106,6 +6202,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
+      },
+      {
+        "id": "pelicula-leapmotor-b10",
+        "produto": "Película Hydrogel Multimídia 14,6\" + Painel 8,8\" — Leapmotor B10",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 95",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/176sRjV",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Kit completo em hydrogel para a multimídia de 14,6 polegadas e o painel de 8,8 polegadas do Leapmotor B10 (BEV e REEV, anúncio 2025–2027) — confira a variação do kit completo antes de comprar. Confira também o ano-modelo do seu carro. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
       }
     ],
     "leapmotor-c10-bev": [
@@ -6144,6 +6252,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
+      },
+      {
+        "id": "pelicula-leapmotor-c10",
+        "produto": "Película Hydrogel Multimídia 14,6\" + Painel 10,25\" — Leapmotor C10",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 95",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2yVZoZd",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Kit completo em hydrogel para a multimídia de 14,6 polegadas e o painel de 10,25 polegadas do Leapmotor C10 (BEV e REEV, anúncio 2025–2027) — confira a variação do kit completo antes de comprar. Confira também o ano-modelo do seu carro. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
       }
     ],
     "chevrolet-captiva-ev": [
@@ -6338,8 +6458,34 @@
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
       }
     ],
-    "omoda-omoda-5-shs-h-luxury": [],
-    "omoda-omoda-5-shs-h-prestige": [],
+    "omoda-omoda-5-shs-h-luxury": [
+      {
+        "id": "tapete-omoda-5-shs-h",
+        "produto": "Tapete Bandeja 3D Borda Alta — Omoda 5 SHS-H",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 490",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1MhNds6",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o Omoda 5 SHS-H híbrido (Luxury e Prestige, anúncio 2026–2027), tipo bandeja 3D de borda alta. Não mapeado para o Omoda E5 elétrico, que tem tapete próprio. Vendedor loja oficial MercadoLíder Platinum, sem sinal negativo conhecido."
+      }
+    ],
+    "omoda-omoda-5-shs-h-prestige": [
+      {
+        "id": "tapete-omoda-5-shs-h",
+        "produto": "Tapete Bandeja 3D Borda Alta — Omoda 5 SHS-H",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 490",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1MhNds6",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o Omoda 5 SHS-H híbrido (Luxury e Prestige, anúncio 2026–2027), tipo bandeja 3D de borda alta. Não mapeado para o Omoda E5 elétrico, que tem tapete próprio. Vendedor loja oficial MercadoLíder Platinum, sem sinal negativo conhecido."
+      }
+    ],
     "jaecoo-jaecoo-7-elite": [
       {
         "id": "vigomot-portatil-7kw",
@@ -6562,6 +6708,30 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Usa a bateria do carro como tomada; 1.000+ vendidos, nota 4,9. Versão Geely — incompatível com Ora, King GL, Volvo, BMW, Omoda, Jaecoo e Leapmotor; confira a versão da sua marca antes de comprar."
+      },
+      {
+        "id": "tapete-ex5-eletrico",
+        "produto": "Tapete Bandeja 3D — Geely EX5 Elétrico",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 402",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2dGjVfp",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o Geely EX5 elétrico (Pro e Max, anúncio 2025–2027), tipo bandeja 3D; o anúncio separa a variação do elétrico da do híbrido EM-i — confira a variação antes de comprar. Não mapeado para o EX5 EM-i, que tem tapete próprio. Vendedor loja oficial MercadoLíder Gold, sem sinal negativo conhecido."
+      },
+      {
+        "id": "pelicula-ex5-eletrico",
+        "produto": "Película Velocímetro + Multimídia — Geely EX5 Elétrico",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 249",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2Uf4hsV",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para o velocímetro e a multimídia do Geely EX5 elétrico (Pro e Max) — as telas diferem das do EX5 EM-i, que tem película própria. Confira o ano-modelo e o tamanho das telas do seu carro antes de comprar. Vendedor sem sinal negativo conhecido."
       }
     ],
     "geely-ex5-pro": [
@@ -6612,6 +6782,30 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Usa a bateria do carro como tomada; 1.000+ vendidos, nota 4,9. Versão Geely — incompatível com Ora, King GL, Volvo, BMW, Omoda, Jaecoo e Leapmotor; confira a versão da sua marca antes de comprar."
+      },
+      {
+        "id": "tapete-ex5-eletrico",
+        "produto": "Tapete Bandeja 3D — Geely EX5 Elétrico",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 402",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2dGjVfp",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o Geely EX5 elétrico (Pro e Max, anúncio 2025–2027), tipo bandeja 3D; o anúncio separa a variação do elétrico da do híbrido EM-i — confira a variação antes de comprar. Não mapeado para o EX5 EM-i, que tem tapete próprio. Vendedor loja oficial MercadoLíder Gold, sem sinal negativo conhecido."
+      },
+      {
+        "id": "pelicula-ex5-eletrico",
+        "produto": "Película Velocímetro + Multimídia — Geely EX5 Elétrico",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 249",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2Uf4hsV",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para o velocímetro e a multimídia do Geely EX5 elétrico (Pro e Max) — as telas diferem das do EX5 EM-i, que tem película própria. Confira o ano-modelo e o tamanho das telas do seu carro antes de comprar. Vendedor sem sinal negativo conhecido."
       }
     ],
     "geely-ex5-em-i-pro": [
@@ -6662,6 +6856,18 @@
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
         "nota": "Sob medida para o Geely EX5 EM-i híbrido (Pro, Max e Ultra), 4 peças tipo bandeja. Não mapeado para o EX5 elétrico."
+      },
+      {
+        "id": "pelicula-ex5-emi",
+        "produto": "Película Fosca Multimídia + Painel — Geely EX5 EM-i",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 237",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1DMBix3",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a multimídia e o painel do Geely EX5 EM-i híbrido (Pro, Max e Ultra, ano-modelo 2026–2027) — as telas diferem das do EX5 elétrico, que tem película própria. Confira o ano-modelo e o tamanho das telas do seu carro antes de comprar. Vendedor loja oficial MercadoLíder Gold, sem sinal negativo conhecido."
       }
     ],
     "geely-ex5-em-i-max": [
@@ -6712,6 +6918,18 @@
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
         "nota": "Sob medida para o Geely EX5 EM-i híbrido (Pro, Max e Ultra), 4 peças tipo bandeja. Não mapeado para o EX5 elétrico."
+      },
+      {
+        "id": "pelicula-ex5-emi",
+        "produto": "Película Fosca Multimídia + Painel — Geely EX5 EM-i",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 237",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1DMBix3",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a multimídia e o painel do Geely EX5 EM-i híbrido (Pro, Max e Ultra, ano-modelo 2026–2027) — as telas diferem das do EX5 elétrico, que tem película própria. Confira o ano-modelo e o tamanho das telas do seu carro antes de comprar. Vendedor loja oficial MercadoLíder Gold, sem sinal negativo conhecido."
       }
     ],
     "geely-ex5-em-i-ultra": [
@@ -6762,6 +6980,18 @@
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
         "nota": "Sob medida para o Geely EX5 EM-i híbrido (Pro, Max e Ultra), 4 peças tipo bandeja. Não mapeado para o EX5 elétrico."
+      },
+      {
+        "id": "pelicula-ex5-emi",
+        "produto": "Película Fosca Multimídia + Painel — Geely EX5 EM-i",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 237",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1DMBix3",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a multimídia e o painel do Geely EX5 EM-i híbrido (Pro, Max e Ultra, ano-modelo 2026–2027) — as telas diferem das do EX5 elétrico, que tem película própria. Confira o ano-modelo e o tamanho das telas do seu carro antes de comprar. Vendedor loja oficial MercadoLíder Gold, sem sinal negativo conhecido."
       }
     ],
     "hyundai-kona-ev": [
@@ -6838,6 +7068,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Cabo V2L de 5 m para uso externo, versão BYD — compatível com BYD e DENZA D9; adaptador V2L não é universal (cobertura GWM Ora/Haval não confirmada); confira a compatibilidade com o seu modelo antes de comprar."
+      },
+      {
+        "id": "tapete-yuan-plus",
+        "produto": "Tapete Bandeja Emborrachado — BYD Yuan Plus",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 479",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1Cidofi",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o BYD Yuan Plus (anúncio 2023–2027), jogo tipo bandeja emborrachado. Não mapeado para o Yuan Plus AWD nem para o Yuan Pro até confirmar o molde. Vendedor loja oficial MercadoLíder Gold, sem sinal negativo conhecido."
       }
     ],
     "byd-yuan-plus-awd": [
@@ -7325,8 +7567,58 @@
         "nota": "Kit PPF para multimídia e velocímetro do BYD King DM-i (GL e GS). Confira o ano-modelo e o tamanho das telas do seu carro antes de comprar."
       }
     ],
-    "toyota-corolla-gli-hybrid": [],
-    "toyota-corolla-altis-hybrid": [],
+    "toyota-corolla-gli-hybrid": [
+      {
+        "id": "tapete-corolla-hybrid-grid",
+        "produto": "Tapete Bandeja Grid Borda Alta — Toyota Corolla Hybrid",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 327",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1WRtzkC",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o Toyota Corolla sedã (anúncio 2020–2026, todos os modelos incluindo o Hybrid GLi e Altis), tipo bandeja Grid de borda alta; +100 vendidos, nota 4,9. Não é o tapete do Corolla Cross."
+      },
+      {
+        "id": "pelicula-corolla-hybrid",
+        "produto": "Película PPF Multimídia + Velocímetro — Toyota Corolla Hybrid",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 190",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2SbCDiN",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para multimídia e velocímetro do Toyota Corolla Hybrid sedã (GLi e Altis, anúncio ano-modelo 2025/2026) — não é a película do Corolla Cross. Confira o ano-modelo e o tamanho das telas do seu carro antes de comprar. Vendedor MercadoLíder Gold, sem sinal negativo conhecido."
+      }
+    ],
+    "toyota-corolla-altis-hybrid": [
+      {
+        "id": "tapete-corolla-hybrid-grid",
+        "produto": "Tapete Bandeja Grid Borda Alta — Toyota Corolla Hybrid",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 327",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1WRtzkC",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o Toyota Corolla sedã (anúncio 2020–2026, todos os modelos incluindo o Hybrid GLi e Altis), tipo bandeja Grid de borda alta; +100 vendidos, nota 4,9. Não é o tapete do Corolla Cross."
+      },
+      {
+        "id": "pelicula-corolla-hybrid",
+        "produto": "Película PPF Multimídia + Velocímetro — Toyota Corolla Hybrid",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 190",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2SbCDiN",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para multimídia e velocímetro do Toyota Corolla Hybrid sedã (GLi e Altis, anúncio ano-modelo 2025/2026) — não é a película do Corolla Cross. Confira o ano-modelo e o tamanho das telas do seu carro antes de comprar. Vendedor MercadoLíder Gold, sem sinal negativo conhecido."
+      }
+    ],
     "honda-civic-advanced-hybrid": [],
     "bmw-330e-m-sport": [
       {
@@ -8385,6 +8677,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
         "nota": "Para a chave presencial Toyota de 3 botões do Corolla Cross Hybrid (anúncio do Corolla Cross; Yaris Cross fora até confirmar o formato). Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+      },
+      {
+        "id": "pelicula-corolla-cross-xrx",
+        "produto": "Película PPF Multimídia + Velocímetro — Toyota Corolla Cross XRX Hybrid",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 251",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1EUbFN5",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para multimídia e velocímetro do Toyota Corolla Cross XRX Hybrid (anúncio ano-modelo 2026). Ressalva honesta: o anúncio declara a versão XRX — confira a versão, o ano-modelo e o tamanho das telas do seu carro antes de comprar. Vendedor sem sinal negativo conhecido."
       }
     ],
     "toyota-yaris-cross-xre-hybrid": [
@@ -8516,6 +8820,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
+      },
+      {
+        "id": "pelicula-tiggo7-phev",
+        "produto": "Película PPF Multimídia — CAOA Chery Tiggo 7 Pro PHEV",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 121",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2kaWNBo",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a tela dupla do CAOA Chery Tiggo 7 Pro PHEV (anúncio ano-modelo 2025). Confira o ano-modelo e o tamanho da tela do seu carro antes de comprar. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
       }
     ],
     "caoa-chery-tiggo-8-pro-phev": [
@@ -8542,6 +8858,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
+      },
+      {
+        "id": "pelicula-tiggo8-pro-hybrid",
+        "produto": "Película PPF Multimídia — CAOA Chery Tiggo 8 Pro Hybrid",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 104",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1MuJQ5V",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a tela dupla do CAOA Chery Tiggo 8 Pro Hybrid/PHEV (anúncio ano-modelo 2025–2026). Confira o ano-modelo e o tamanho da tela do seu carro antes de comprar. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
       }
     ],
     "caoa-chery-tiggo-9-phev": [
@@ -8596,6 +8924,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
+      },
+      {
+        "id": "pelicula-leapmotor-c10",
+        "produto": "Película Hydrogel Multimídia 14,6\" + Painel 10,25\" — Leapmotor C10",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 95",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2yVZoZd",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Kit completo em hydrogel para a multimídia de 14,6 polegadas e o painel de 10,25 polegadas do Leapmotor C10 (BEV e REEV, anúncio 2025–2027) — confira a variação do kit completo antes de comprar. Confira também o ano-modelo do seu carro. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
       }
     ],
     "volvo-xc60-t8-plus": [
@@ -9454,8 +9794,34 @@
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
       }
     ],
-    "gac-gs4-premium": [],
-    "gac-gs4-elite": [],
+    "gac-gs4-premium": [
+      {
+        "id": "pelicula-gs4-hybrid",
+        "produto": "Película Multimídia + Velocímetro — GAC GS4 Hybrid",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 134",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/11WDXHV",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para multimídia e velocímetro do GAC GS4 Hybrid (Premium e Elite, anúncio ano-modelo 2026); nota 5,0 nas opiniões do anúncio. Confira o ano-modelo e o tamanho das telas do seu carro antes de comprar. Vendedor MercadoLíder Gold, sem sinal negativo conhecido."
+      }
+    ],
+    "gac-gs4-elite": [
+      {
+        "id": "pelicula-gs4-hybrid",
+        "produto": "Película Multimídia + Velocímetro — GAC GS4 Hybrid",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 134",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/11WDXHV",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para multimídia e velocímetro do GAC GS4 Hybrid (Premium e Elite, anúncio ano-modelo 2026); nota 5,0 nas opiniões do anúncio. Confira o ano-modelo e o tamanho das telas do seu carro antes de comprar. Vendedor MercadoLíder Gold, sem sinal negativo conhecido."
+      }
+    ],
     "gac-gs9-ultra": [
       {
         "id": "vigomot-portatil-7kw",
