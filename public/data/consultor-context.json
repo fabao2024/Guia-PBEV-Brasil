@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "geradoEm": "2026-12-15T20:48:46.588Z",
+  "geradoEm": "2026-12-15T21:58:54.213Z",
   "databaseUpdatedMonth": "2026-12",
-  "contentHash": "b0d4a8ea357c7e0949ced5bcf65318eb492b3961e3e12b5ccf440aa178510a5a",
+  "contentHash": "44a3bdd2717c137875543a4bd7273100268314cec40c0018a751bde08d806255",
   "fonte": {
     "catalogo": "PBEV/Inmetro",
     "referenciaCatalogo": "Tabela PBEV 2026_25_AGO",
@@ -4699,6 +4699,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
+      },
+      {
+        "id": "pelicula-kwid-e-tech",
+        "produto": "Película Fosca Multimídia — Renault Kwid E-Tech",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 83",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/28a3Bkm",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Película fosca para a multimídia do Renault Kwid E-Tech elétrico (anúncio declara o E-Tech 2024) — não é a película do Kwid a combustão. Confira o ano-modelo e o tamanho da tela antes de comprar. Vendedor sem sinal negativo conhecido."
       }
     ],
     "caoa-chery-icar-eq": [
@@ -5261,6 +5273,18 @@
         "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
       },
       {
+        "id": "tapete-ora03",
+        "produto": "Kit Tapete Bandeja Interno + Porta-Malas — GWM Ora 03",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 378",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2Mq8Dgi",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Kit com tapetes internos tipo bandeja e do porta-malas para o GWM Ora 03 (anúncio 2023–2026, sem distinguir Skin e GT — confira a versão do seu carro antes de comprar). Não é o tapete do Ora 5. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
+      },
+      {
         "id": "capa-ora03",
         "produto": "Capa Automotiva Helanca/Lycra — GWM Ora 03 Skin",
         "categoria": "capas",
@@ -5335,6 +5359,18 @@
         "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
       },
       {
+        "id": "tapete-ora03",
+        "produto": "Kit Tapete Bandeja Interno + Porta-Malas — GWM Ora 03",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 378",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2Mq8Dgi",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Kit com tapetes internos tipo bandeja e do porta-malas para o GWM Ora 03 (anúncio 2023–2026, sem distinguir Skin e GT — confira a versão do seu carro antes de comprar). Não é o tapete do Ora 5. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
+      },
+      {
         "id": "capa-ora03",
         "produto": "Capa Automotiva Helanca/Lycra — GWM Ora 03 Skin",
         "categoria": "capas",
@@ -5407,6 +5443,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
+      },
+      {
+        "id": "tapete-ora03",
+        "produto": "Kit Tapete Bandeja Interno + Porta-Malas — GWM Ora 03",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 378",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2Mq8Dgi",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Kit com tapetes internos tipo bandeja e do porta-malas para o GWM Ora 03 (anúncio 2023–2026, sem distinguir Skin e GT — confira a versão do seu carro antes de comprar). Não é o tapete do Ora 5. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
       },
       {
         "id": "capa-chave-ora03",
@@ -5571,6 +5619,18 @@
     ],
     "gwm-haval-h6-hev-one": [
       {
+        "id": "tapete-haval-h6-hev",
+        "produto": "Tapete Bandeja Borracha 3D — GWM Haval H6 HEV",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 527",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/28ScQ7m",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o GWM Haval H6 — o título do anúncio não declara HEV nem ano (o H6 vendido no Brasil é HEV/PHEV); mapeado só para o H6 HEV (ONE e HEV2), pois o PHEV19/PHEV35 já tem o tapete Elri próprio. Confira o ano do seu H6 antes de comprar. +100 vendidos, nota 4,9, vendedor MercadoLíder Platinum."
+      },
+      {
         "id": "capa-haval-h6-helanca",
         "produto": "Capa Automotiva Helanca — GWM Haval H6",
         "categoria": "capas",
@@ -5608,6 +5668,18 @@
       }
     ],
     "gwm-haval-h6-hev2": [
+      {
+        "id": "tapete-haval-h6-hev",
+        "produto": "Tapete Bandeja Borracha 3D — GWM Haval H6 HEV",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 527",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/28ScQ7m",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o GWM Haval H6 — o título do anúncio não declara HEV nem ano (o H6 vendido no Brasil é HEV/PHEV); mapeado só para o H6 HEV (ONE e HEV2), pois o PHEV19/PHEV35 já tem o tapete Elri próprio. Confira o ano do seu H6 antes de comprar. +100 vendidos, nota 4,9, vendedor MercadoLíder Platinum."
+      },
       {
         "id": "capa-haval-h6-helanca",
         "produto": "Capa Automotiva Helanca — GWM Haval H6",
@@ -6301,16 +6373,16 @@
         "nota": "Sob medida para o BYD Dolphin (anúncio cobre todas as versões, 2023–2027: GS, Plus e Special Edition) — não é o tapete do Dolphin Mini."
       },
       {
-        "id": "capa-dolphin",
-        "produto": "Capa Automotiva Sob Medida — BYD Dolphin",
+        "id": "capa-dolphin-plus",
+        "produto": "Capa Automotiva Couro Antigato — BYD Dolphin Plus",
         "categoria": "capas",
-        "precoAPartirDe": "R$ 299",
+        "precoAPartirDe": "R$ 269",
         "precoReferenciaData": "15/12/2026",
-        "link": "https://meli.la/2fpHqWd",
+        "link": "https://meli.la/1rxGfva",
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Sob medida para o BYD Dolphin (GS, Plus e Special Edition) — não é a capa do Dolphin Mini. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva."
+        "nota": "Capa em couro com forro para o BYD Dolphin Plus (o anúncio usa a sigla GS para o Plus, 2023–2027) — não é a capa do Dolphin GS nem do Dolphin Mini. Para garagem coberta: protege de poeira e arranhões, não é impermeável — não use ao tempo/chuva. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
       },
       {
         "id": "capa-chave-byd",
@@ -6323,6 +6395,30 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
         "nota": "Para a chave presencial BYD de 4 botões (Dolphin Mini, Dolphin, Song Plus, Song Pro e King). Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+      },
+      {
+        "id": "capa-chave-dolphin-plus",
+        "produto": "Capa de Silicone para Chave Presencial BYD — Dolphin Plus",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 30",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2P5d9RE",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave presencial BYD de 4 botões do Dolphin Plus — ressalva: o título do anúncio cita Dolphin Mini, Song Plus e King; o Dolphin Plus entra pelo formato idêntico da chave, ainda sem histórico próprio. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
+      },
+      {
+        "id": "pelicula-dolphin-plus",
+        "produto": "Película de Vidro Multimídia — BYD Dolphin Plus",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 78",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2ZHsnPg",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Película de vidro para a multimídia do BYD Dolphin Plus (anúncio 2022–2025) — confira o ano-modelo e o tamanho da tela do seu carro antes de comprar. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
       }
     ],
     "byd-dolphin-special-edition": [
@@ -6485,6 +6581,18 @@
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
         "nota": "Para a chave presencial BYD de 4 botões do Yuan Plus e do Yuan Pro, formato conferido na foto do anúncio (o título cita o Yuan Plus; o Yuan Pro entra pelo mesmo formato). Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. Vendedor loja oficial MercadoLíder Platinum, sem sinal negativo conhecido."
+      },
+      {
+        "id": "pelicula-yuan-pro",
+        "produto": "Película Multimídia — BYD Yuan Pro",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 66",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2Sm5wUY",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Película para a multimídia do BYD Yuan Pro (anúncio 2024–2025); ressalva: o campo número de peça do anúncio também cita Song Plus/Seal — confira o tamanho da tela do seu Yuan Pro antes de comprar. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
       }
     ],
     "gac-aion-y-elite": [
@@ -6849,6 +6957,18 @@
         "nota": "Sob medida para o Omoda E5 elétrico (E5, E5 Elite e E5 Prestige). Não mapeado para o Omoda 5 híbrido (SHS-H)."
       },
       {
+        "id": "tapete-omoda-e5-eletrico",
+        "produto": "Tapete Bandeja 3D Borda Elevada — Omoda E5 Elétrico",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 439",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/32YpFD1",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o Omoda E5 100% elétrico (E5, E5 Elite e E5 Prestige) — não mapeado para o Omoda 5 híbrido (SHS-H), que tem tapete próprio. Vendedor loja oficial MercadoLíder Gold, sem sinal negativo conhecido."
+      },
+      {
         "id": "capa-omoda-5",
         "produto": "Capa Automotiva Helanca/Lycra — Omoda 5 / Omoda E5",
         "categoria": "capas",
@@ -6871,6 +6991,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
         "nota": "Para a chave presencial oval do Omoda 5 SHS-H (Luxury e Prestige) e do Omoda E5 elétrico, formato conferido na foto do anúncio. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. +500 vendidos, nota 4,9."
+      },
+      {
+        "id": "pelicula-omoda-5-e5",
+        "produto": "Kit PPF Tela + Painel — Omoda 5 SHS-H e Omoda E5",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 119",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1CrxrRM",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Kit PPF para tela e painel do Omoda E5 elétrico (anúncio 2024–2026) cuja descrição também inclui o Omoda 5 SHS-H híbrido — confira o ano-modelo e o tamanho das telas do seu carro antes de comprar. Vendedor sem sinal negativo conhecido."
       }
     ],
     "omoda-omoda-e5-elite": [
@@ -6911,6 +7043,18 @@
         "nota": "Sob medida para o Omoda E5 elétrico (E5, E5 Elite e E5 Prestige). Não mapeado para o Omoda 5 híbrido (SHS-H)."
       },
       {
+        "id": "tapete-omoda-e5-eletrico",
+        "produto": "Tapete Bandeja 3D Borda Elevada — Omoda E5 Elétrico",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 439",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/32YpFD1",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o Omoda E5 100% elétrico (E5, E5 Elite e E5 Prestige) — não mapeado para o Omoda 5 híbrido (SHS-H), que tem tapete próprio. Vendedor loja oficial MercadoLíder Gold, sem sinal negativo conhecido."
+      },
+      {
         "id": "capa-omoda-5",
         "produto": "Capa Automotiva Helanca/Lycra — Omoda 5 / Omoda E5",
         "categoria": "capas",
@@ -6933,6 +7077,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
         "nota": "Para a chave presencial oval do Omoda 5 SHS-H (Luxury e Prestige) e do Omoda E5 elétrico, formato conferido na foto do anúncio. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. +500 vendidos, nota 4,9."
+      },
+      {
+        "id": "pelicula-omoda-5-e5",
+        "produto": "Kit PPF Tela + Painel — Omoda 5 SHS-H e Omoda E5",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 119",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1CrxrRM",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Kit PPF para tela e painel do Omoda E5 elétrico (anúncio 2024–2026) cuja descrição também inclui o Omoda 5 SHS-H híbrido — confira o ano-modelo e o tamanho das telas do seu carro antes de comprar. Vendedor sem sinal negativo conhecido."
       }
     ],
     "omoda-omoda-e5-prestige": [
@@ -6985,6 +7141,18 @@
         "nota": "Sob medida para o Omoda E5 elétrico (E5, E5 Elite e E5 Prestige). Não mapeado para o Omoda 5 híbrido (SHS-H)."
       },
       {
+        "id": "tapete-omoda-e5-eletrico",
+        "produto": "Tapete Bandeja 3D Borda Elevada — Omoda E5 Elétrico",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 439",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/32YpFD1",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o Omoda E5 100% elétrico (E5, E5 Elite e E5 Prestige) — não mapeado para o Omoda 5 híbrido (SHS-H), que tem tapete próprio. Vendedor loja oficial MercadoLíder Gold, sem sinal negativo conhecido."
+      },
+      {
         "id": "capa-omoda-5",
         "produto": "Capa Automotiva Helanca/Lycra — Omoda 5 / Omoda E5",
         "categoria": "capas",
@@ -7007,6 +7175,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
         "nota": "Para a chave presencial oval do Omoda 5 SHS-H (Luxury e Prestige) e do Omoda E5 elétrico, formato conferido na foto do anúncio. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. +500 vendidos, nota 4,9."
+      },
+      {
+        "id": "pelicula-omoda-5-e5",
+        "produto": "Kit PPF Tela + Painel — Omoda 5 SHS-H e Omoda E5",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 119",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1CrxrRM",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Kit PPF para tela e painel do Omoda E5 elétrico (anúncio 2024–2026) cuja descrição também inclui o Omoda 5 SHS-H híbrido — confira o ano-modelo e o tamanho das telas do seu carro antes de comprar. Vendedor sem sinal negativo conhecido."
       }
     ],
     "omoda-omoda-7-luxury": [
@@ -7073,6 +7253,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
         "nota": "Para a chave presencial oval do Omoda 5 SHS-H (Luxury e Prestige) e do Omoda E5 elétrico, formato conferido na foto do anúncio. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. +500 vendidos, nota 4,9."
+      },
+      {
+        "id": "pelicula-omoda-5-e5",
+        "produto": "Kit PPF Tela + Painel — Omoda 5 SHS-H e Omoda E5",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 119",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1CrxrRM",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Kit PPF para tela e painel do Omoda E5 elétrico (anúncio 2024–2026) cuja descrição também inclui o Omoda 5 SHS-H híbrido — confira o ano-modelo e o tamanho das telas do seu carro antes de comprar. Vendedor sem sinal negativo conhecido."
       }
     ],
     "omoda-omoda-5-shs-h-prestige": [
@@ -7111,6 +7303,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
         "nota": "Para a chave presencial oval do Omoda 5 SHS-H (Luxury e Prestige) e do Omoda E5 elétrico, formato conferido na foto do anúncio. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. +500 vendidos, nota 4,9."
+      },
+      {
+        "id": "pelicula-omoda-5-e5",
+        "produto": "Kit PPF Tela + Painel — Omoda 5 SHS-H e Omoda E5",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 119",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1CrxrRM",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Kit PPF para tela e painel do Omoda E5 elétrico (anúncio 2024–2026) cuja descrição também inclui o Omoda 5 SHS-H híbrido — confira o ano-modelo e o tamanho das telas do seu carro antes de comprar. Vendedor sem sinal negativo conhecido."
       }
     ],
     "jaecoo-jaecoo-7-elite": [
@@ -7791,6 +7995,18 @@
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
         "nota": "Para a chave presencial BYD de 4 botões do Yuan Plus e do Yuan Pro, formato conferido na foto do anúncio (o título cita o Yuan Plus; o Yuan Pro entra pelo mesmo formato). Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. Vendedor loja oficial MercadoLíder Platinum, sem sinal negativo conhecido."
+      },
+      {
+        "id": "pelicula-yuan-plus",
+        "produto": "Película Multimídia — BYD Yuan Plus",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 65",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1udiZVL",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Película para a multimídia do BYD Yuan Plus (anúncio 2023–2025) — não mapeada para o Yuan Plus AWD nem para o Yuan Pro, que tem película própria. Confira o ano-modelo e o tamanho da tela antes de comprar. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
       }
     ],
     "byd-yuan-plus-awd": [
@@ -8029,7 +8245,44 @@
         "nota": "Cabo V2L de 5 m para uso externo, versão BYD — compatível com BYD e DENZA D9; adaptador V2L não é universal (cobertura GWM Ora/Haval não confirmada); confira a compatibilidade com o seu modelo antes de comprar."
       }
     ],
-    "ford-maverick-hybrid-lariat": [],
+    "ford-maverick-hybrid-lariat": [
+      {
+        "id": "tapete-maverick-hybrid",
+        "produto": "Tapete Bandeja Borda Alta — Ford Maverick Hybrid",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 429",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/13zfkqb",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para a Ford Maverick Hybrid (anúncio 2022–2027) — não é o tapete da Maverick antiga nem da versão a combustão. Vendedor loja oficial MercadoLíder Gold, sem sinal negativo conhecido."
+      },
+      {
+        "id": "capa-chave-maverick",
+        "produto": "Capa de Silicone para Chave Presencial — Ford Maverick Hybrid",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 77",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1SVbgWU",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave presencial da Ford Maverick Hybrid (anúncio cita Lariat, Black e Tremor). Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. Vendedor sem sinal negativo conhecido."
+      },
+      {
+        "id": "pelicula-maverick",
+        "produto": "Película Nanogel Multimídia 13,2\" — Ford Maverick Hybrid",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 65",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2EvJ4Qw",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Película de nanogel para a central multimídia de 13,2 polegadas da Ford Maverick (anúncio 2025–2027) — confira o ano-modelo e o tamanho da tela da sua Maverick Hybrid antes de comprar. Vendedor sem sinal negativo conhecido."
+      }
+    ],
     "byd-song-plus": [
       {
         "id": "vigomot-portatil-7kw",
@@ -8670,6 +8923,18 @@
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
         "nota": "Sob medida para o Volvo EX30 Plus. Ressalva: o anúncio pede prazo de preparo de 22 dias. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva. Vendedor sem sinal negativo conhecido."
+      },
+      {
+        "id": "pelicula-ex30",
+        "produto": "Película Multimídia — Volvo EX30",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 65",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2TmXDBz",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Película para a multimídia do Volvo EX30 (anúncio 2024–2026), mapeada só para o EX30 Plus — confira o ano-modelo e o tamanho da tela antes de comprar. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
       }
     ],
     "volvo-ex30-ultra": [
@@ -9566,7 +9831,32 @@
     "toyota-rav4-sx-hybrid": [],
     "honda-cr-v-advanced-hybrid": [],
     "honda-accord-advanced-hybrid": [],
-    "hyundai-kona-hybrid": [],
+    "hyundai-kona-hybrid": [
+      {
+        "id": "capa-chave-kona",
+        "produto": "Capa para Chave — Hyundai Kona Hybrid",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 78",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1uiJAkP",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave do Hyundai Kona Hybrid (anúncio 2023–2024) — não mapeada para o Kona EV. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. Vendedor sem sinal negativo conhecido."
+      },
+      {
+        "id": "pelicula-kona-hybrid",
+        "produto": "Kit Película de Tela — Hyundai Kona Hybrid",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 78",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1fW8Mtr",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Kit de película para as telas do Hyundai Kona Hybrid HEV (anúncio 2023–2025) — não mapeado para o Kona EV. Confira o ano-modelo e o tamanho das telas antes de comprar. Vendedor sem sinal negativo conhecido."
+      }
+    ],
     "caoa-chery-tiggo-7-pro-phev": [
       {
         "id": "vigomot-portatil-7kw",
@@ -9956,6 +10246,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
         "nota": "Para a chave presencial em formato losango do Jetour S06 (Advance e Premium), formato conferido na foto do anúncio. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. +100 vendidos, nota 4,9."
+      },
+      {
+        "id": "pelicula-jetour-s06",
+        "produto": "Película Multimídia + Velocímetro — Jetour S06",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 67",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1sjzg3m",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Película para multimídia e velocímetro do Jetour S06 (anúncio sem ano no título) — confira o ano-modelo e o tamanho das telas do seu carro antes de comprar. Vendedor sem sinal negativo conhecido."
       }
     ],
     "jetour-s06-premium": [
@@ -9994,6 +10296,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
         "nota": "Para a chave presencial em formato losango do Jetour S06 (Advance e Premium), formato conferido na foto do anúncio. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. +100 vendidos, nota 4,9."
+      },
+      {
+        "id": "pelicula-jetour-s06",
+        "produto": "Película Multimídia + Velocímetro — Jetour S06",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 67",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1sjzg3m",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Película para multimídia e velocímetro do Jetour S06 (anúncio sem ano no título) — confira o ano-modelo e o tamanho das telas do seu carro antes de comprar. Vendedor sem sinal negativo conhecido."
       }
     ],
     "jetour-t1-advance": [
@@ -11271,6 +11585,18 @@
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
         "nota": "Usa a bateria do carro como tomada. Anúncio declara compatibilidade com MG4, MGS5 e MG4 Urban (Tipo 2, 110/220 V, 16 A); as fotos mostram tomada de 3 pinos, mas o anúncio não cita a norma NBR 14136 — confirme o padrão da tomada com o vendedor antes de comprar. A potência de saída é a do carro; adaptador V2L não é universal."
+      },
+      {
+        "id": "pelicula-mg4",
+        "produto": "Película Nanogel Multimídia 12,8\" — MG MG4",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 70",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1Pw69rq",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Película de nanogel para a central multimídia de 12,8 polegadas do MG MG4 (Comfort, Luxury e XPower) — não é a película do MG4 Urban. Confira o tamanho da tela do seu carro antes de comprar. Vendedor sem sinal negativo conhecido."
       }
     ],
     "mg-motor-mg4-luxury": [
@@ -11321,6 +11647,18 @@
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
         "nota": "Usa a bateria do carro como tomada. Anúncio declara compatibilidade com MG4, MGS5 e MG4 Urban (Tipo 2, 110/220 V, 16 A); as fotos mostram tomada de 3 pinos, mas o anúncio não cita a norma NBR 14136 — confirme o padrão da tomada com o vendedor antes de comprar. A potência de saída é a do carro; adaptador V2L não é universal."
+      },
+      {
+        "id": "pelicula-mg4",
+        "produto": "Película Nanogel Multimídia 12,8\" — MG MG4",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 70",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1Pw69rq",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Película de nanogel para a central multimídia de 12,8 polegadas do MG MG4 (Comfort, Luxury e XPower) — não é a película do MG4 Urban. Confira o tamanho da tela do seu carro antes de comprar. Vendedor sem sinal negativo conhecido."
       }
     ],
     "mg-motor-mg4-xpower": [
@@ -11371,6 +11709,18 @@
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
         "nota": "Usa a bateria do carro como tomada. Anúncio declara compatibilidade com MG4, MGS5 e MG4 Urban (Tipo 2, 110/220 V, 16 A); as fotos mostram tomada de 3 pinos, mas o anúncio não cita a norma NBR 14136 — confirme o padrão da tomada com o vendedor antes de comprar. A potência de saída é a do carro; adaptador V2L não é universal."
+      },
+      {
+        "id": "pelicula-mg4",
+        "produto": "Película Nanogel Multimídia 12,8\" — MG MG4",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 70",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1Pw69rq",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Película de nanogel para a central multimídia de 12,8 polegadas do MG MG4 (Comfort, Luxury e XPower) — não é a película do MG4 Urban. Confira o tamanho da tela do seu carro antes de comprar. Vendedor sem sinal negativo conhecido."
       }
     ],
     "mg-motor-mgs5-comfort": [
@@ -11875,8 +12225,34 @@
         "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
       }
     ],
-    "jaecoo-jaecoo-5-comfort": [],
-    "jaecoo-jaecoo-5-prestige": [],
+    "jaecoo-jaecoo-5-comfort": [
+      {
+        "id": "capa-chave-jaecoo5",
+        "produto": "Capa de Silicone para Chave — Jaecoo 5",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 78",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1KW9UdZ",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave do Jaecoo 5 (Comfort e Prestige) — não é a capa de chave do Jaecoo 7. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
+      }
+    ],
+    "jaecoo-jaecoo-5-prestige": [
+      {
+        "id": "capa-chave-jaecoo5",
+        "produto": "Capa de Silicone para Chave — Jaecoo 5",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 78",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1KW9UdZ",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave do Jaecoo 5 (Comfort e Prestige) — não é a capa de chave do Jaecoo 7. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
+      }
+    ],
     "dfm-box-urban": [
       {
         "id": "vigomot-portatil-7kw",
@@ -11965,6 +12341,30 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-12",
         "nota": "Usa a bateria do carro como tomada. Atenção: no Arcfox T1 a saída V2L medida é de ~218 V/50 Hz — aparelhos com motor feitos para 60 Hz podem não funcionar direito; confira antes de comprar."
+      },
+      {
+        "id": "capa-chave-arcfox-t1",
+        "produto": "Capa de Silicone para Chave — BAIC Arcfox T1",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 78",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1pFM3op",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave do BAIC Arcfox T1 Pro e Max. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
+      },
+      {
+        "id": "pelicula-arcfox-t1",
+        "produto": "Película Hydrogel Multimídia 15,6\" — BAIC Arcfox T1",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 71",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/28vt6Ei",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Película de hydrogel para a central multimídia de 15,6 polegadas do BAIC Arcfox T1 Pro e Max (anúncio 2026–2027) — confira o ano-modelo e o tamanho da tela antes de comprar. Vendedor sem sinal negativo conhecido."
       }
     ],
     "baic-arcfox-t1-max": [
@@ -12003,6 +12403,30 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-12",
         "nota": "Usa a bateria do carro como tomada. Atenção: no Arcfox T1 a saída V2L medida é de ~218 V/50 Hz — aparelhos com motor feitos para 60 Hz podem não funcionar direito; confira antes de comprar."
+      },
+      {
+        "id": "capa-chave-arcfox-t1",
+        "produto": "Capa de Silicone para Chave — BAIC Arcfox T1",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 78",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1pFM3op",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave do BAIC Arcfox T1 Pro e Max. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
+      },
+      {
+        "id": "pelicula-arcfox-t1",
+        "produto": "Película Hydrogel Multimídia 15,6\" — BAIC Arcfox T1",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 71",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/28vt6Ei",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Película de hydrogel para a central multimídia de 15,6 polegadas do BAIC Arcfox T1 Pro e Max (anúncio 2026–2027) — confira o ano-modelo e o tamanho da tela antes de comprar. Vendedor sem sinal negativo conhecido."
       }
     ],
     "baic-arcfox-t5": [

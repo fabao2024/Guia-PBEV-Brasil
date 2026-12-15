@@ -247,7 +247,7 @@ export const MODEL_ACCESSORY_PRODUCTS: Readonly<Record<string, readonly string[]
   // Tapete Dolphin (anúncio cobre todas as versões) é Recomendado e
   // ordena antes do Grid Compatível do GS no mesmo slot de tapetes.
   'byd-dolphin-gs': ['tapete-dolphin', 'tapete-dolphin-gs-grid', 'capa-dolphin', 'capa-chave-byd', 'pelicula-dolphin'],
-  'byd-dolphin-plus': ['tapete-dolphin', 'capa-dolphin', 'capa-chave-byd'],
+  'byd-dolphin-plus': ['tapete-dolphin', 'capa-dolphin-plus', 'capa-dolphin', 'capa-chave-byd', 'capa-chave-dolphin-plus', 'pelicula-dolphin-plus'],
   'byd-dolphin-special-edition': ['tapete-dolphin', 'capa-dolphin', 'capa-chave-byd'],
   'geely-ex2-pro': ['tapete-ex2-grid', 'capa-ex2', 'capa-chave-ex2', 'pelicula-ex2'],
   'geely-ex2-max': ['tapete-ex2-grid', 'capa-ex2', 'capa-chave-ex2', 'pelicula-ex2'],
@@ -255,9 +255,9 @@ export const MODEL_ACCESSORY_PRODUCTS: Readonly<Record<string, readonly string[]
   'geely-ex5-em-i-max': ['tapete-ex5-emi-grid', 'pelicula-ex5-emi', 'capa-chave-ex5'],
   'geely-ex5-em-i-ultra': ['tapete-ex5-emi-grid', 'pelicula-ex5-emi', 'capa-chave-ex5'],
   // Omoda E5 só elétrico; Omoda 5 SHS-H (HEV) fora.
-  'omoda-omoda-e5': ['tapete-omoda-e5', 'capa-omoda-5', 'capa-chave-omoda-5'],
-  'omoda-omoda-e5-elite': ['tapete-omoda-e5', 'capa-omoda-5', 'capa-chave-omoda-5'],
-  'omoda-omoda-e5-prestige': ['tapete-omoda-e5', 'capa-omoda-5', 'capa-chave-omoda-5'],
+  'omoda-omoda-e5': ['tapete-omoda-e5', 'tapete-omoda-e5-eletrico', 'capa-omoda-5', 'capa-chave-omoda-5', 'pelicula-omoda-5-e5'],
+  'omoda-omoda-e5-elite': ['tapete-omoda-e5', 'tapete-omoda-e5-eletrico', 'capa-omoda-5', 'capa-chave-omoda-5', 'pelicula-omoda-5-e5'],
+  'omoda-omoda-e5-prestige': ['tapete-omoda-e5', 'tapete-omoda-e5-eletrico', 'capa-omoda-5', 'capa-chave-omoda-5', 'pelicula-omoda-5-e5'],
   // Song Plus Premium fora (molde/formato não confirmado), como no tapete.
   'byd-song-plus': ['tapete-song-plus', 'capa-song-plus', 'capa-chave-byd', 'pelicula-song-plus'],
   'byd-song-pro-gl': ['tapete-song-pro', 'capa-song-pro', 'capa-chave-byd', 'pelicula-song-pro'],
@@ -268,14 +268,14 @@ export const MODEL_ACCESSORY_PRODUCTS: Readonly<Record<string, readonly string[]
   // variação "Haval 6" cobre HEV/PHEV19/PHEV35 (Recomendado ordena
   // antes da Compatível no PHEV35), chave H6 e película 2026 (GT fora
   // da película até confirmar a tela). Tapete Elri segue PHEV19/PHEV35.
-  'gwm-haval-h6-hev-one': ['capa-haval-h6-helanca', 'capa-chave-haval-h6', 'pelicula-haval-h6'],
-  'gwm-haval-h6-hev2': ['capa-haval-h6-helanca', 'capa-chave-haval-h6', 'pelicula-haval-h6'],
+  'gwm-haval-h6-hev-one': ['tapete-haval-h6-hev', 'capa-haval-h6-helanca', 'capa-chave-haval-h6', 'pelicula-haval-h6'],
+  'gwm-haval-h6-hev2': ['tapete-haval-h6-hev', 'capa-haval-h6-helanca', 'capa-chave-haval-h6', 'pelicula-haval-h6'],
   'gwm-haval-h6-phev19': ['tapete-haval-h6-elri', 'capa-haval-h6-helanca', 'capa-chave-haval-h6', 'pelicula-haval-h6'],
   'gwm-haval-h6-phev35': ['tapete-haval-h6-elri', 'capa-haval-h6-helanca', 'capa-haval-h6', 'capa-chave-haval-h6', 'pelicula-haval-h6'],
   'gwm-haval-h6-gt': ['capa-chave-haval-h6'],
-  'gwm-ora-03-skin-bev48': ['capa-ora03', 'capa-chave-ora03', 'pelicula-ora03-skin'],
-  'gwm-ora-03-skin-bev58': ['capa-ora03', 'capa-chave-ora03', 'pelicula-ora03-skin'],
-  'gwm-ora-03-gt-bev63': ['capa-chave-ora03'],
+  'gwm-ora-03-skin-bev48': ['tapete-ora03', 'capa-ora03', 'capa-chave-ora03', 'pelicula-ora03-skin'],
+  'gwm-ora-03-skin-bev58': ['tapete-ora03', 'capa-ora03', 'capa-chave-ora03', 'pelicula-ora03-skin'],
+  'gwm-ora-03-gt-bev63': ['tapete-ora03', 'capa-chave-ora03'],
   // HEV com box sob medida (regra aprovada por Fabio em 15/12/2026):
   // tapete/capa/capa de chave, zero item de recarga.
   'toyota-corolla-cross-hybrid': ['tapete-corolla-cross-grid', 'capa-corolla-cross', 'capa-chave-toyota', 'pelicula-corolla-cross-xrx'],
@@ -306,10 +306,10 @@ export const MODEL_ACCESSORY_PRODUCTS: Readonly<Record<string, readonly string[]
   // película Skin; Corolla Cross com ressalva de versão XRX na nota.
   'geely-ex5-pro': ['tapete-ex5-eletrico', 'pelicula-ex5-eletrico', 'capa-chave-ex5'],
   'geely-ex5-max': ['tapete-ex5-eletrico', 'pelicula-ex5-eletrico', 'capa-chave-ex5'],
-  'byd-yuan-plus': ['tapete-yuan-plus', 'capa-yuan-plus', 'capa-chave-yuan'],
-  'byd-yuan-pro': ['tapete-yuan-pro', 'capa-yuan-pro', 'capa-chave-yuan'],
-  'omoda-omoda-5-shs-h-luxury': ['tapete-omoda-5-shs-h', 'capa-omoda-5', 'capa-chave-omoda-5'],
-  'omoda-omoda-5-shs-h-prestige': ['tapete-omoda-5-shs-h', 'capa-omoda-5', 'capa-chave-omoda-5'],
+  'byd-yuan-plus': ['tapete-yuan-plus', 'capa-yuan-plus', 'capa-chave-yuan', 'pelicula-yuan-plus'],
+  'byd-yuan-pro': ['tapete-yuan-pro', 'capa-yuan-pro', 'capa-chave-yuan', 'pelicula-yuan-pro'],
+  'omoda-omoda-5-shs-h-luxury': ['tapete-omoda-5-shs-h', 'capa-omoda-5', 'capa-chave-omoda-5', 'pelicula-omoda-5-e5'],
+  'omoda-omoda-5-shs-h-prestige': ['tapete-omoda-5-shs-h', 'capa-omoda-5', 'capa-chave-omoda-5', 'pelicula-omoda-5-e5'],
   'toyota-corolla-gli-hybrid': ['tapete-corolla-hybrid-grid', 'capa-corolla-hybrid', 'capa-chave-corolla-hybrid', 'pelicula-corolla-hybrid'],
   'toyota-corolla-altis-hybrid': ['tapete-corolla-hybrid-grid', 'capa-corolla-hybrid', 'capa-chave-corolla-hybrid', 'pelicula-corolla-hybrid'],
   'caoa-chery-tiggo-7-pro-phev': ['capa-tiggo7', 'capa-chave-tiggo', 'pelicula-tiggo7-phev'],
@@ -329,11 +329,24 @@ export const MODEL_ACCESSORY_PRODUCTS: Readonly<Record<string, readonly string[]
   // Ora 03 GT fora da capa Skin; EX30 Ultra fora do escopo ≤R$ 250 mil;
   // capa de chave EX5 é um produto só (EM-i + elétrico, mesmo formato,
   // selo Compatível); MGS5 usa o mesmo anúncio do MG4 Urban.
-  'volvo-ex30-plus': ['capa-ex30'],
-  'jetour-s06-advance': ['capa-chave-jetour-s06'],
-  'jetour-s06-premium': ['capa-chave-jetour-s06'],
+  'volvo-ex30-plus': ['capa-ex30', 'pelicula-ex30'],
+  'jetour-s06-advance': ['capa-chave-jetour-s06', 'pelicula-jetour-s06'],
+  'jetour-s06-premium': ['capa-chave-jetour-s06', 'pelicula-jetour-s06'],
   'mg-motor-mgs5-comfort': ['capa-chave-mg4-urban'],
   'mg-motor-mgs5-luxury': ['capa-chave-mg4-urban'],
+  // Sessão E do mínimo por modelo (15/12/2026): cauda longa pinada no
+  // modelo exato. Tapete H6 só HEV; MG4 comum ≠ Urban; Kona Hybrid ≠
+  // Kona EV; Jaecoo 5 ≠ Jaecoo 7; EX30 Ultra fora do escopo ≤R$ 250 mil.
+  'ford-maverick-hybrid-lariat': ['tapete-maverick-hybrid', 'capa-chave-maverick', 'pelicula-maverick'],
+  'hyundai-kona-hybrid': ['capa-chave-kona', 'pelicula-kona-hybrid'],
+  'renault-kwid-e-tech': ['pelicula-kwid-e-tech'],
+  'mg-motor-mg4-comfort': ['pelicula-mg4'],
+  'mg-motor-mg4-luxury': ['pelicula-mg4'],
+  'mg-motor-mg4-xpower': ['pelicula-mg4'],
+  'baic-arcfox-t1-pro': ['capa-chave-arcfox-t1', 'pelicula-arcfox-t1'],
+  'baic-arcfox-t1-max': ['capa-chave-arcfox-t1', 'pelicula-arcfox-t1'],
+  'jaecoo-jaecoo-5-comfort': ['capa-chave-jaecoo5'],
+  'jaecoo-jaecoo-5-prestige': ['capa-chave-jaecoo5'],
 };
 
 /** Acessórios sob medida do modelo exato (slug), se houver. */

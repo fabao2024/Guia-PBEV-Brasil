@@ -328,7 +328,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
   const categories = ['carregador-portatil', 'wallbox-fixo', 'cabo', 'v2l', 'kit-porta-malas', 'tapetes', 'dashcam', 'protecao-eletrica', 'conectividade', 'organizacao', 'protecao-recarga', 'protecao-tela', 'energia-no-carro', 'limpeza', 'suporte-celular', 'capas', 'capa-de-chave'];
 
   it('has the approved shortlist with unique ids and valid categories', () => {
-    expect(PRODUCT_AFFILIATE_LINKS).toHaveLength(128);
+    expect(PRODUCT_AFFILIATE_LINKS).toHaveLength(149);
     const ids = PRODUCT_AFFILIATE_LINKS.map((p) => p.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const product of PRODUCT_AFFILIATE_LINKS) {
@@ -411,7 +411,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
       expect(PRODUCT_AFFILIATE_LINKS.find((p) => p.id === id)!.url, `${id}: link Amazon`).toBe(url);
     }
     expect(PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'mfpower-portatil-35kw')).toBeUndefined();
-    expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.url !== '')).toHaveLength(128);
+    expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.url !== '')).toHaveLength(149);
   });
 
   it('uses real listing photos for every product', () => {
@@ -438,7 +438,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
         expect(product.imageUrl, `${product.id}: foto real do anúncio`).toBe(`/images/affiliates/${product.id}.jpg`);
       }
     }
-    expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.imageUrl !== '')).toHaveLength(124);
+    expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.imageUrl !== '')).toHaveLength(145);
   });
 
   it('includes the generic 7 kW portable (no defined brand) instead of a Feyree', () => {
@@ -488,7 +488,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
       expect(product!.imageUrl).toBe(`/images/affiliates/${id}.jpg`);
       expect(product!.note.length, `${id}: sem nota`).toBeGreaterThan(0);
     }
-    expect(PRODUCT_AFFILIATE_LINKS).toHaveLength(128);
+    expect(PRODUCT_AFFILIATE_LINKS).toHaveLength(149);
     const vigomot = PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'vigomot-portatil-7kw')!;
     expect(vigomot.note).toContain('mais vendido');
     expect(vigomot.note).toContain('tomada 20 A');
@@ -538,17 +538,23 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
       'capa-aion-ut',
       'capa-atto2',
       'capa-chave-aion-y',
+      'capa-chave-arcfox-t1',
       'capa-chave-atto2',
+      'capa-chave-dolphin-plus',
       'capa-chave-ex2',
       'capa-chave-ex5',
       'capa-chave-gs4',
+      'capa-chave-jaecoo5',
+      'capa-chave-kona',
       'capa-chave-leapmotor',
+      'capa-chave-maverick',
       'capa-chave-mg4-urban',
       'capa-chave-yuan',
       'capa-corolla-cross',
       'capa-corolla-hybrid',
       'capa-dolphin',
       'capa-dolphin-mini',
+      'capa-dolphin-plus',
       'capa-ex2',
       'capa-ex30',
       'capa-haval-h6',
@@ -566,25 +572,36 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
       'capa-yuan-pro',
       'pelicula-aion-v',
       'pelicula-aion-y',
+      'pelicula-arcfox-t1',
       'pelicula-atto2-25-26',
       'pelicula-corolla-cross-xrx',
       'pelicula-corolla-hybrid',
+      'pelicula-dolphin-plus',
       'pelicula-e208',
       'pelicula-ex2',
+      'pelicula-ex30',
       'pelicula-ex5-eletrico',
       'pelicula-ex5-emi',
       'pelicula-gs4-hybrid',
       'pelicula-jaecoo7-elite',
       'pelicula-jaecoo7-luxury-prestige',
+      'pelicula-jetour-s06',
       'pelicula-king',
+      'pelicula-kona-hybrid',
+      'pelicula-kwid-e-tech',
       'pelicula-leapmotor-b10',
       'pelicula-leapmotor-c10',
+      'pelicula-maverick',
+      'pelicula-mg4',
+      'pelicula-omoda-5-e5',
       'pelicula-ora03-skin',
       'pelicula-ora5',
       'pelicula-spark-euv',
       'pelicula-tiggo7-phev',
       'pelicula-tiggo8-pro-hybrid',
       'pelicula-yaris-cross',
+      'pelicula-yuan-plus',
+      'pelicula-yuan-pro',
       'tapete-corolla-cross-grid',
       'tapete-dolphin-gs-grid',
       'tapete-ex2-grid',
@@ -592,7 +609,10 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
       'tapete-ex5-emi-grid',
       'tapete-haval-h6-elri',
       'tapete-king',
+      'tapete-maverick-hybrid',
       'tapete-omoda-5-shs-h',
+      'tapete-omoda-e5-eletrico',
+      'tapete-ora03',
       'tapete-song-plus',
       'tapete-song-pro',
       'tapete-tiggo8-pro-max',
@@ -603,7 +623,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
     ]);
     expect(
       PRODUCT_AFFILIATE_LINKS.filter((p) => p.nivel === 'recomendado'),
-    ).toHaveLength(63);
+    ).toHaveLength(64);
     for (const product of PRODUCT_AFFILIATE_LINKS) {
       expect(['recomendado', 'compativel'], product.id).toContain(product.nivel);
       // nivelDesde ISO = entrada no catálogo (histórico do repo).
@@ -879,6 +899,62 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
     expect(byId('capa-chave-yuan').note).toContain('o Yuan Pro entra pelo mesmo formato');
     expect(byId('capa-chave-ex5').note).toContain('o selo é Compatível');
     expect(byId('capa-chave-mg4-urban').note).toContain('MG MGS5');
+  });
+
+
+  it('sessão E do mínimo por modelo (15/12/2026): 21 produtos, preço inteiro, avisos', () => {
+    const expected: Record<string, { url: string; priceRef: string; nivel: string; category: string }> = {
+      'tapete-haval-h6-hev': { url: 'https://meli.la/28ScQ7m', priceRef: 'R$ 527', nivel: 'recomendado', category: 'tapetes' },
+      'tapete-ora03': { url: 'https://meli.la/2Mq8Dgi', priceRef: 'R$ 378', nivel: 'compativel', category: 'tapetes' },
+      'tapete-omoda-e5-eletrico': { url: 'https://meli.la/32YpFD1', priceRef: 'R$ 439', nivel: 'compativel', category: 'tapetes' },
+      'tapete-maverick-hybrid': { url: 'https://meli.la/13zfkqb', priceRef: 'R$ 429', nivel: 'compativel', category: 'tapetes' },
+      'pelicula-dolphin-plus': { url: 'https://meli.la/2ZHsnPg', priceRef: 'R$ 78', nivel: 'compativel', category: 'protecao-tela' },
+      'pelicula-yuan-plus': { url: 'https://meli.la/1udiZVL', priceRef: 'R$ 65', nivel: 'compativel', category: 'protecao-tela' },
+      'pelicula-yuan-pro': { url: 'https://meli.la/2Sm5wUY', priceRef: 'R$ 66', nivel: 'compativel', category: 'protecao-tela' },
+      'pelicula-omoda-5-e5': { url: 'https://meli.la/1CrxrRM', priceRef: 'R$ 119', nivel: 'compativel', category: 'protecao-tela' },
+      'pelicula-ex30': { url: 'https://meli.la/2TmXDBz', priceRef: 'R$ 65', nivel: 'compativel', category: 'protecao-tela' },
+      'pelicula-kwid-e-tech': { url: 'https://meli.la/28a3Bkm', priceRef: 'R$ 83', nivel: 'compativel', category: 'protecao-tela' },
+      'pelicula-maverick': { url: 'https://meli.la/2EvJ4Qw', priceRef: 'R$ 65', nivel: 'compativel', category: 'protecao-tela' },
+      'pelicula-kona-hybrid': { url: 'https://meli.la/1fW8Mtr', priceRef: 'R$ 78', nivel: 'compativel', category: 'protecao-tela' },
+      'pelicula-mg4': { url: 'https://meli.la/1Pw69rq', priceRef: 'R$ 70', nivel: 'compativel', category: 'protecao-tela' },
+      'pelicula-jetour-s06': { url: 'https://meli.la/1sjzg3m', priceRef: 'R$ 67', nivel: 'compativel', category: 'protecao-tela' },
+      'pelicula-arcfox-t1': { url: 'https://meli.la/28vt6Ei', priceRef: 'R$ 71', nivel: 'compativel', category: 'protecao-tela' },
+      'capa-dolphin-plus': { url: 'https://meli.la/1rxGfva', priceRef: 'R$ 269', nivel: 'compativel', category: 'capas' },
+      'capa-chave-dolphin-plus': { url: 'https://meli.la/2P5d9RE', priceRef: 'R$ 30', nivel: 'compativel', category: 'capa-de-chave' },
+      'capa-chave-maverick': { url: 'https://meli.la/1SVbgWU', priceRef: 'R$ 77', nivel: 'compativel', category: 'capa-de-chave' },
+      'capa-chave-kona': { url: 'https://meli.la/1uiJAkP', priceRef: 'R$ 78', nivel: 'compativel', category: 'capa-de-chave' },
+      'capa-chave-jaecoo5': { url: 'https://meli.la/1KW9UdZ', priceRef: 'R$ 78', nivel: 'compativel', category: 'capa-de-chave' },
+      'capa-chave-arcfox-t1': { url: 'https://meli.la/1pFM3op', priceRef: 'R$ 78', nivel: 'compativel', category: 'capa-de-chave' },
+    };
+    expect(Object.keys(expected)).toHaveLength(21);
+    for (const [id, exp] of Object.entries(expected)) {
+      const product = PRODUCT_AFFILIATE_LINKS.find((p) => p.id === id)!;
+      expect(product, id).toBeDefined();
+      expect(product.url, id).toBe(exp.url);
+      expect(product.priceRef, id).toBe(exp.priceRef);
+      expect(product.priceRef, `${id}: preço inteiro sem centavos`).not.toContain(',');
+      expect(product.priceRefDate, id).toBe('15/12/2026');
+      expect(product.nivel, id).toBe(exp.nivel);
+      expect(product.nivelDesde, id).toBe('2026-12-15');
+      expect(product.category, id).toBe(exp.category);
+      expect(product.fixedWallbox, id).toBe(false);
+      expect(product.imageUrl, id).toBe(`/images/affiliates/${id}.jpg`);
+      if (exp.category === 'capas') {
+        expect(product.note, id).toContain('garagem coberta');
+        expect(product.note, id).toContain('não é impermeável');
+      }
+      if (exp.category === 'capa-de-chave') {
+        expect(product.note, id).toContain('Confira o formato da sua chave');
+      }
+    }
+    const byId = (id: string) => PRODUCT_AFFILIATE_LINKS.find((p) => p.id === id)!;
+    // Ressalvas honestas nomeadas da sessão E.
+    expect(byId('tapete-haval-h6-hev').note).toContain('não declara HEV nem ano');
+    expect(byId('tapete-ora03').note).toContain('sem distinguir Skin e GT');
+    expect(byId('pelicula-yuan-pro').note).toContain('também cita Song Plus/Seal');
+    expect(byId('pelicula-maverick').note).toContain('13,2 polegadas');
+    expect(byId('capa-dolphin-plus').note).toContain('usa a sigla GS para o Plus');
+    expect(byId('capa-chave-dolphin-plus').note).toContain('o título do anúncio cita Dolphin Mini');
   });
 
   it('has the approved affiliate disclosure text', () => {

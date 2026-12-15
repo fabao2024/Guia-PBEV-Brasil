@@ -301,6 +301,35 @@ const SLOTS = {
       'capa-chave-omoda-5': { role: 'box-pick', note: 'Sessão C: só no modelo/versão pinado.' },
     },
   },
+  // Sessão E do mínimo por modelo (15/12/2026): cauda longa, picks só
+  // do modelo pinado; janela Compatível 45/90 dias (nivelDesde
+  // 2026-12-15) no relatório.
+  'minimo-modelo-sessao-e': {
+    label: 'Mínimo por modelo sessão E (só no modelo pinado)',
+    members: {
+      'tapete-haval-h6-hev': { role: 'box-pick', note: 'Sessão E: só no modelo/versão pinado.' },
+      'tapete-ora03': { role: 'box-pick', note: 'Sessão E: só no modelo/versão pinado.' },
+      'tapete-omoda-e5-eletrico': { role: 'box-pick', note: 'Sessão E: só no modelo/versão pinado.' },
+      'tapete-maverick-hybrid': { role: 'box-pick', note: 'Sessão E: só no modelo/versão pinado.' },
+      'pelicula-dolphin-plus': { role: 'box-pick', note: 'Sessão E: só no modelo/versão pinado.' },
+      'pelicula-yuan-plus': { role: 'box-pick', note: 'Sessão E: só no modelo/versão pinado.' },
+      'pelicula-yuan-pro': { role: 'box-pick', note: 'Sessão E: só no modelo/versão pinado.' },
+      'pelicula-omoda-5-e5': { role: 'box-pick', note: 'Sessão E: só no modelo/versão pinado.' },
+      'pelicula-ex30': { role: 'box-pick', note: 'Sessão E: só no modelo/versão pinado.' },
+      'pelicula-kwid-e-tech': { role: 'box-pick', note: 'Sessão E: só no modelo/versão pinado.' },
+      'pelicula-maverick': { role: 'box-pick', note: 'Sessão E: só no modelo/versão pinado.' },
+      'pelicula-kona-hybrid': { role: 'box-pick', note: 'Sessão E: só no modelo/versão pinado.' },
+      'pelicula-mg4': { role: 'box-pick', note: 'Sessão E: só no modelo/versão pinado.' },
+      'pelicula-jetour-s06': { role: 'box-pick', note: 'Sessão E: só no modelo/versão pinado.' },
+      'pelicula-arcfox-t1': { role: 'box-pick', note: 'Sessão E: só no modelo/versão pinado.' },
+      'capa-dolphin-plus': { role: 'box-pick', note: 'Sessão E: só no modelo/versão pinado.' },
+      'capa-chave-dolphin-plus': { role: 'box-pick', note: 'Sessão E: só no modelo/versão pinado.' },
+      'capa-chave-maverick': { role: 'box-pick', note: 'Sessão E: só no modelo/versão pinado.' },
+      'capa-chave-kona': { role: 'box-pick', note: 'Sessão E: só no modelo/versão pinado.' },
+      'capa-chave-jaecoo5': { role: 'box-pick', note: 'Sessão E: só no modelo/versão pinado.' },
+      'capa-chave-arcfox-t1': { role: 'box-pick', note: 'Sessão E: só no modelo/versão pinado.' },
+    },
+  },
   // Tapete sob medida é por modelo (13/12/2026): pick só do Dolphin Mini
   // GL/GS, sem disputa com tapete de outro carro.
   'tapete-dolphin-mini': {
