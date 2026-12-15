@@ -381,8 +381,9 @@ export default function CompareDetailPage() {
               Acessórios compatíveis por carro (ideia aprovada por Fabio em
               13/12/2026): cada lado mostra só o que serve para o seu
               modelo exato — mesma seleção da ficha (propulsão+AC, V2L por
-              compatibilidade exata, acessório sob medida). Carro sem item
-              (ex.: HEV, sem plugue) fica sem box; nunca o item do outro
+              compatibilidade exata, acessório sob medida; HEV só sob
+              medida, sem recarga). Carro sem item fica sem box; nunca o
+              item do outro
               carro nem genérico. O selo de afiliado vai em cada box.
             */}
             {(() => {

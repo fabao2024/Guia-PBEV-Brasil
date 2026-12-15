@@ -74,9 +74,25 @@ const carTiggo8PHEV = CAR_DB.find((car) => car.model === 'Tiggo 8 Pro PHEV')!;
 const carJaecoo7Elite = CAR_DB.find((car) => car.model === 'Jaecoo 7 Elite')!;
 
 describe('selectProductsForCar — estratégia por propulsão + AC (revisão 09/12/2026)', () => {
-  it('returns nothing for HEV (sem plugue, sem box)', () => {
+  it('HEV: box sob medida sem nenhum item de recarga (regra de 15/12/2026)', () => {
     expect(powertrainOf(carCorollaCrossHEV)).toBe('HEV');
-    expect(selectProductsForCar(carCorollaCrossHEV)).toEqual([]);
+    expect(selectProductsForCar(carCorollaCrossHEV).map((p) => p.id)).toEqual([
+      'tapete-corolla-cross-grid',
+      'capa-corolla-cross',
+      'capa-chave-toyota',
+    ]);
+    // Catálogo inteiro: nenhum HEV recebe portátil/wallbox/V2L/cabo de
+    // recarga — só sob medida pinado (tapete/capa/capa de chave/estepe).
+    for (const car of CAR_DB) {
+      if (powertrainOf(car) !== 'HEV') continue;
+      for (const product of selectProductsForCar(car)) {
+        expect(
+          ['tapetes', 'capas', 'capa-de-chave', 'protecao-tela'],
+          `${car.brand} ${car.model}: ${product.id} (${product.category})`,
+        ).toContain(product.category);
+        expect(product.fixedWallbox, `${car.model}: ${product.id}`).toBe(false);
+      }
+    }
   });
 
   it('picks the 3.5 kW portable and no wallbox for a 3.3 kW PHEV', () => {
@@ -86,6 +102,8 @@ describe('selectProductsForCar — estratégia por propulsão + AC (revisão 09/
     // substitui a Feyree 3,5 kW) e é o primeiro da lista de prioridade.
     expect(selectProductsForCar(carKingGL).map((p) => p.id)).toEqual([
       'vedo-portatil-35kw',
+      'capa-king',
+      'capa-chave-byd',
     ]);
   });
 
@@ -145,6 +163,8 @@ describe('selectProductsForCar — estratégia por propulsão + AC (revisão 09/
       'mfpower-wallbox-7kw',
       'v2l-auxom-4kw',
       'tapete-song-plus',
+      'capa-song-plus',
+      'capa-chave-byd',
     ]);
   });
 
@@ -381,8 +401,8 @@ describe('selectProductsForCar — estratégia por propulsão + AC (revisão 09/
     expect(idsFor('Haval H6 GT')).not.toContain('tapete-haval-h6-elri');
     expect(idsFor('Dolphin Plus')).not.toContain('tapete-dolphin-gs-grid');
     expect(idsFor('Dolphin Special Edition')).not.toContain('tapete-dolphin-gs-grid');
-    // HEV segue sem box (trilha HEV não aprovada): tapete do H6 não
-    // aparece nas versões HEV.
+    // HEV do H6 sem item pinado (capa é do PHEV AWD, tapete é dos PHEV):
+    // box vazio, sem herdar molde do irmão plug-in.
     expect(idsFor('Haval H6 HEV2')).toEqual([]);
     expect(idsFor('Haval H6 HEV ONE')).toEqual([]);
     // Películas só no modelo exato.
@@ -411,6 +431,68 @@ describe('selectProductsForCar — estratégia por propulsão + AC (revisão 09/
       }
       expect(seen.sort(), id).toEqual([...slugs].sort());
     }
+  });
+
+  it('leva 1 do mínimo (15/12/2026): pinagem exata tapete/capa/capa de chave', () => {
+    const approved: Record<string, string[]> = {
+      'tapete-dolphin': ['byd-dolphin-gs', 'byd-dolphin-plus', 'byd-dolphin-special-edition'],
+      'tapete-ex5-emi-grid': ['geely-ex5-em-i-pro', 'geely-ex5-em-i-max', 'geely-ex5-em-i-ultra'],
+      'tapete-omoda-e5': ['omoda-omoda-e5', 'omoda-omoda-e5-elite', 'omoda-omoda-e5-prestige'],
+      'tapete-corolla-cross-grid': ['toyota-corolla-cross-hybrid'],
+      'tapete-yaris-cross-grid': ['toyota-yaris-cross-xre-hybrid', 'toyota-yaris-cross-xrx-hybrid'],
+      'capa-dolphin-mini': ['byd-dolphin-mini-gl', 'byd-dolphin-mini-gs'],
+      'capa-dolphin': ['byd-dolphin-gs', 'byd-dolphin-plus', 'byd-dolphin-special-edition'],
+      'capa-song-plus': ['byd-song-plus'],
+      'capa-song-pro': ['byd-song-pro-gl', 'byd-song-pro-gs'],
+      'capa-king': ['byd-king-gl', 'byd-king-gs'],
+      'capa-haval-h6': ['gwm-haval-h6-phev35'],
+      'capa-ex2': ['geely-ex2-pro', 'geely-ex2-max'],
+      'capa-corolla-cross': ['toyota-corolla-cross-hybrid'],
+      'capa-yaris-cross': ['toyota-yaris-cross-xre-hybrid', 'toyota-yaris-cross-xrx-hybrid'],
+      'capa-chave-byd': [
+        'byd-dolphin-mini-gl', 'byd-dolphin-mini-gs', 'byd-dolphin-gs',
+        'byd-dolphin-plus', 'byd-dolphin-special-edition', 'byd-song-plus',
+        'byd-song-pro-gl', 'byd-song-pro-gs', 'byd-king-gl', 'byd-king-gs',
+      ],
+      'capa-chave-ex2': ['geely-ex2-pro', 'geely-ex2-max'],
+      'capa-chave-toyota': ['toyota-corolla-cross-hybrid'],
+      'capa-chave-ora03': ['gwm-ora-03-skin-bev48', 'gwm-ora-03-skin-bev58', 'gwm-ora-03-gt-bev63'],
+    };
+    for (const [id, slugs] of Object.entries(approved)) {
+      const seen: string[] = [];
+      for (const car of CAR_DB) {
+        if (selectProductsForCar(car).some((p) => p.id === id)) {
+          seen.push(toSlug(car.brand, car.model));
+        }
+      }
+      expect(seen.sort(), id).toEqual([...slugs].sort());
+    }
+    const idsFor = (model: string) =>
+      selectProductsForCar(CAR_DB.find((car) => car.model === model)!).map((p) => p.id);
+    // Dolphin GS: Recomendado ordena antes do Compatível no slot tapetes,
+    // sem duplicar o slot (um de cada nível, nesta ordem).
+    const gsTapetes = selectProductsForCar(
+      CAR_DB.find((car) => car.model === 'Dolphin GS')!,
+    ).filter((p) => p.category === 'tapetes');
+    expect(gsTapetes.map((p) => p.id)).toEqual(['tapete-dolphin', 'tapete-dolphin-gs-grid']);
+    expect(gsTapetes.map((p) => p.nivel)).toEqual(['recomendado', 'compativel']);
+    // Fora por compatibilidade exata: Yuan/Atto 2 (chave BYD), Ora 5
+    // (chave Ora 03), Yaris Cross (chave Toyota), H6 HEV/PHEV19/GT (capa),
+    // Omoda 5 SHS-H (tapete E5), EX5 elétrico (tapete EM-i).
+    expect(idsFor('Yuan Plus')).not.toContain('capa-chave-byd');
+    expect(idsFor('Atto 2 GS')).not.toContain('capa-chave-byd');
+    expect(idsFor('Ora 5 BEV45')).not.toContain('capa-chave-ora03');
+    expect(idsFor('Yaris Cross XRE Hybrid')).not.toContain('capa-chave-toyota');
+    expect(idsFor('Haval H6 HEV2')).not.toContain('capa-haval-h6');
+    expect(idsFor('Haval H6 PHEV19')).not.toContain('capa-haval-h6');
+    expect(idsFor('Haval H6 GT')).not.toContain('capa-haval-h6');
+    expect(idsFor('Omoda 5 SHS-H Luxury')).not.toContain('tapete-omoda-e5');
+    expect(idsFor('EX5 Pro')).not.toContain('tapete-ex5-emi-grid');
+    // Slots distintos coexistem: EX2 tem tapete + capa + capa de chave,
+    // todos Compatível, um por slot.
+    const ex2 = selectProductsForCar(CAR_DB.find((car) => car.model === 'EX2 Pro')!);
+    expect(ex2.filter((p) => p.nivel === 'compativel').map((p) => p.category).sort())
+      .toEqual(['capa-de-chave', 'capas', 'tapetes']);
   });
 
   it('V2L MG Compatível só nas 8 versões MG com suporte (15/12/2026)', () => {
@@ -468,10 +550,14 @@ describe('selectProductsForCar — shortlist revisada (critério novo)', () => {
     // sem link Amazon) — o VEDO 3,5 kW é o único portátil de entrada.
     expect(selectProductsForCar(carKingGL).map((p) => p.id)).toEqual([
       'vedo-portatil-35kw',
+      'capa-king',
+      'capa-chave-byd',
     ]);
     PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'vedo-portatil-35kw')!.url = '';
     expect(selectProductsForCar(carKingGL).map((p) => p.id)).toEqual([
       'vedo-portatil-35kw',
+      'capa-king',
+      'capa-chave-byd',
     ]);
   });
 
@@ -515,14 +601,15 @@ describe('AffiliateProductBox', () => {
     expect(screen.getByText('Enel X Waybox T2 (7,2–22 kW)')).toBeInTheDocument();
     expect(screen.getByText('Cabo V2L Auxom 4.000 W — 5 m (BYD/DENZA D9)')).toBeInTheDocument();
     expect(screen.queryByText(/EVSPLUGS/)).not.toBeInTheDocument();
-    // VIGOMOT e o cabo V2L já têm link ML; os wallbox têm link, mas sem CTA
-    // de instalação neste render o botão de compra não aparece ("Em breve").
-    expect(screen.getAllByRole('link', { name: /comprar/i })).toHaveLength(2);
+    // VIGOMOT, cabo V2L, tapete, capa e capa de chave têm link ML; os
+    // wallbox têm link, mas sem CTA de instalação neste render o botão de
+    // compra não aparece ("Em breve").
+    expect(screen.getAllByRole('link', { name: /comprar/i })).toHaveLength(5);
     expect(screen.getAllByText('Em breve')).toHaveLength(2);
-    // Foto real do ML (imageUrl) vence a figura SVG: os 4 produtos do box
-    // têm foto real, então 4 <img> são renderizados.
-    expect(container.querySelectorAll('img')).toHaveLength(4);
-    expect(screen.getAllByRole('img')).toHaveLength(4);
+    // Foto real do ML (imageUrl) vence a figura SVG: os 7 produtos do box
+    // têm foto real, então 7 <img> são renderizados.
+    expect(container.querySelectorAll('img')).toHaveLength(7);
+    expect(screen.getAllByRole('img')).toHaveLength(7);
     expect(screen.getByRole('img', { name: 'VIGOMOT Carregador Portátil 7 kW' })).toHaveAttribute(
       'src',
       '/images/affiliates/vigomot-portatil-7kw.jpg',
@@ -542,11 +629,20 @@ describe('AffiliateProductBox', () => {
     expect(screen.getByText(AFFILIATE_DISCLOSURE)).toBeInTheDocument();
   });
 
-  it('renders nothing for HEV (sem plugue, sem box)', () => {
-    const { container } = render(
-      <AffiliateProductBox car={carCorollaCrossHEV} placement="vehicle-page" />,
-    );
+  it('HEV: título sob medida, nunca de recarga, com selo e ressalva', () => {
+    render(<AffiliateProductBox car={carCorollaCrossHEV} placement="vehicle-page" />);
+    expect(screen.getByText('Acessórios sob medida para o seu modelo')).toBeInTheDocument();
     expect(screen.queryByText('Para carregar em casa')).not.toBeInTheDocument();
+    expect(screen.queryByText(/wallbox|portátil/i)).not.toBeInTheDocument();
+    expect(screen.getByText(AFFILIATE_DISCLOSURE)).toBeInTheDocument();
+    expect(screen.getAllByText(AFFILIATE_COMPATIVEL_CAVEAT)).toHaveLength(1);
+  });
+
+  it('HEV sem item pinado: box não aparece', () => {
+    const hevSemItem = CAR_DB.find((car) => car.model === 'Haval H6 HEV2')!;
+    const { container } = render(
+      <AffiliateProductBox car={hevSemItem} placement="vehicle-page" />,
+    );
     expect(container).toBeEmptyDOMElement();
   });
 
@@ -681,7 +777,7 @@ describe('dois níveis — selo, ressalva, ordenação e teto (14/12/2026)', () 
   });
 
   it('box só com Recomendados não mostra ressalva nem selo Compatível', () => {
-    render(<AffiliateProductBox car={carDolphinPlus} placement="vehicle-page" />);
+    render(<AffiliateProductBox car={carKwid} placement="vehicle-page" />);
     expect(screen.queryByText(AFFILIATE_COMPATIVEL_CAVEAT)).not.toBeInTheDocument();
     expect(screen.queryByText('Compatível com o seu modelo')).not.toBeInTheDocument();
     expect(screen.getAllByText('Recomendado pelo Guia').length).toBeGreaterThan(0);

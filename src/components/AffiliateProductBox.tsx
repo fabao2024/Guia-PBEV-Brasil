@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { PlugZap, ArrowUpRight, ArrowRight, Wrench } from 'lucide-react';
+import { PlugZap, CarFront, ArrowUpRight, ArrowRight, Wrench } from 'lucide-react';
 import AffiliateProductFigure from './AffiliateProductFigure';
 import type { Car } from '../types';
+import { powertrainOf } from '../types';
 import {
   AFFILIATE_COMPATIVEL_CAVEAT,
   AFFILIATE_DISCLOSURE,
@@ -238,7 +239,9 @@ interface AffiliateProductBoxProps {
   /**
    * Título do box. Na comparação, cada carro tem o seu box rotulado com o
    * modelo ("Acessórios para <modelo>") para nunca misturar recomendação
-   * de um carro com o outro; na ficha, o padrão é "Para carregar em casa".
+   * de um carro com o outro; na ficha, o padrão é "Para carregar em casa"
+   * (plug-in) ou "Acessórios sob medida para o seu modelo" (HEV, sem
+   * recarga — o título nunca sugere carregamento para HEV).
    */
   title?: string;
 }
@@ -251,10 +254,15 @@ export default function AffiliateProductBox({
 }: AffiliateProductBoxProps) {
   const { t } = useTranslation();
   const products = selectProductsForCar(car);
-  // HEV não tem plugue: o box não aparece na ficha do veículo.
   if (products.length === 0) return null;
   const vehicle = `${car.brand} ${car.model}`;
-  const boxTitle = title ?? t('details.chargingBoxTitle', 'Para carregar em casa');
+  const isHev = powertrainOf(car) === 'HEV';
+  const boxTitle =
+    title ??
+    (isHev
+      ? t('details.customAccessoriesBoxTitle', 'Acessórios sob medida para o seu modelo')
+      : t('details.chargingBoxTitle', 'Para carregar em casa'));
+  const BoxIcon = isHev ? CarFront : PlugZap;
 
   return (
     <section
@@ -262,7 +270,7 @@ export default function AffiliateProductBox({
       className="flex w-full flex-col gap-3 rounded-pbev-lg border border-pbev-cyan/25 bg-pbev-cyan/[0.04] p-4"
     >
       <h2 className="label-eyebrow m-0 flex items-center gap-2">
-        <PlugZap className="h-4 w-4" aria-hidden="true" />
+        <BoxIcon className="h-4 w-4" aria-hidden="true" />
         {boxTitle}
       </h2>
       {products.map((product) => (

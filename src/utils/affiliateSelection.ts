@@ -239,19 +239,45 @@ export function v2lProductForCar(car: Car): ProductAffiliateLink | undefined {
  * vendas baixas e não recebem item).
  */
 export const MODEL_ACCESSORY_PRODUCTS: Readonly<Record<string, readonly string[]>> = {
-  'byd-dolphin-mini-gl': ['tapete-dolphin-mini', 'pelicula-dolphin-mini'],
-  'byd-dolphin-mini-gs': ['tapete-dolphin-mini', 'pelicula-dolphin-mini'],
-  // Leva de 15/12/2026: sob medida só no modelo exato do anúncio.
-  // Song Plus Premium, Dolphin Plus/Special Edition e Haval H6 HEV/GT
-  // ficam fora até confirmar molde — nunca herdar do irmão de família.
-  'geely-ex2-pro': ['tapete-ex2-grid'],
-  'geely-ex2-max': ['tapete-ex2-grid'],
-  'byd-song-plus': ['tapete-song-plus'],
-  'byd-song-pro-gl': ['tapete-song-pro'],
-  'byd-song-pro-gs': ['tapete-song-pro'],
+  // Leva 1 do mínimo por modelo (15/12/2026): tapete, capa e capa de
+  // chave são slots distintos (categoria), pinados só no modelo exato do
+  // anúncio — irmão de família fora até confirmar molde/formato.
+  'byd-dolphin-mini-gl': ['tapete-dolphin-mini', 'capa-dolphin-mini', 'capa-chave-byd', 'pelicula-dolphin-mini'],
+  'byd-dolphin-mini-gs': ['tapete-dolphin-mini', 'capa-dolphin-mini', 'capa-chave-byd', 'pelicula-dolphin-mini'],
+  // Tapete Dolphin (anúncio cobre todas as versões) é Recomendado e
+  // ordena antes do Grid Compatível do GS no mesmo slot de tapetes.
+  'byd-dolphin-gs': ['tapete-dolphin', 'tapete-dolphin-gs-grid', 'capa-dolphin', 'capa-chave-byd', 'pelicula-dolphin'],
+  'byd-dolphin-plus': ['tapete-dolphin', 'capa-dolphin', 'capa-chave-byd'],
+  'byd-dolphin-special-edition': ['tapete-dolphin', 'capa-dolphin', 'capa-chave-byd'],
+  'geely-ex2-pro': ['tapete-ex2-grid', 'capa-ex2', 'capa-chave-ex2'],
+  'geely-ex2-max': ['tapete-ex2-grid', 'capa-ex2', 'capa-chave-ex2'],
+  'geely-ex5-em-i-pro': ['tapete-ex5-emi-grid'],
+  'geely-ex5-em-i-max': ['tapete-ex5-emi-grid'],
+  'geely-ex5-em-i-ultra': ['tapete-ex5-emi-grid'],
+  // Omoda E5 só elétrico; Omoda 5 SHS-H (HEV) fora.
+  'omoda-omoda-e5': ['tapete-omoda-e5'],
+  'omoda-omoda-e5-elite': ['tapete-omoda-e5'],
+  'omoda-omoda-e5-prestige': ['tapete-omoda-e5'],
+  // Song Plus Premium fora (molde/formato não confirmado), como no tapete.
+  'byd-song-plus': ['tapete-song-plus', 'capa-song-plus', 'capa-chave-byd'],
+  'byd-song-pro-gl': ['tapete-song-pro', 'capa-song-pro', 'capa-chave-byd'],
+  'byd-song-pro-gs': ['tapete-song-pro', 'capa-song-pro', 'capa-chave-byd'],
+  'byd-king-gl': ['capa-king', 'capa-chave-byd'],
+  'byd-king-gs': ['capa-king', 'capa-chave-byd'],
+  // Capa H6: anúncio PHEV AWD — só PHEV35; HEV/PHEV19/GT fora até
+  // confirmar molde. Tapete Elri segue PHEV19/PHEV35.
   'gwm-haval-h6-phev19': ['tapete-haval-h6-elri'],
-  'gwm-haval-h6-phev35': ['tapete-haval-h6-elri'],
-  'byd-dolphin-gs': ['tapete-dolphin-gs-grid', 'pelicula-dolphin'],
+  'gwm-haval-h6-phev35': ['tapete-haval-h6-elri', 'capa-haval-h6'],
+  'gwm-ora-03-skin-bev48': ['capa-chave-ora03'],
+  'gwm-ora-03-skin-bev58': ['capa-chave-ora03'],
+  'gwm-ora-03-gt-bev63': ['capa-chave-ora03'],
+  // HEV com box sob medida (regra aprovada por Fabio em 15/12/2026):
+  // tapete/capa/capa de chave, zero item de recarga.
+  'toyota-corolla-cross-hybrid': ['tapete-corolla-cross-grid', 'capa-corolla-cross', 'capa-chave-toyota'],
+  // Capa de chave Toyota: anúncio é do Corolla Cross — Yaris Cross fora
+  // até confirmar o formato da chave.
+  'toyota-yaris-cross-xre-hybrid': ['tapete-yaris-cross-grid', 'capa-yaris-cross'],
+  'toyota-yaris-cross-xrx-hybrid': ['tapete-yaris-cross-grid', 'capa-yaris-cross'],
 };
 
 /** Acessórios sob medida do modelo exato (slug), se houver. */
@@ -336,7 +362,9 @@ export const ACCESSORY_ACCURACY_PRICE_CAP_BRL = 250_000;
  * Produtos para a ficha do veículo, conforme a ficha técnica do carro
  * (propulsão + carregador AC onboard) — estratégia revisada por Fabio em
  * 09/12/2026 e fase 1 de acurácia em 14/12/2026 (só ≤ R$ 250 mil, ver
- * ACCESSORY_ACCURACY_PRICE_CAP_BRL). HEV não tem plugue: sem box. O
+ * ACCESSORY_ACCURACY_PRICE_CAP_BRL). HEV não tem plugue: box só com
+ * acessórios sob medida (tapete/capa/capa de chave/estepe quando houver),
+ * zero item de recarga (regra aprovada por Fabio em 15/12/2026). O
  * wallbox acompanha o AC do carro (7,4 / 11 / 22 kW); V2L só para modelos
  * com suporte confirmado E produto compatível com a marca/modelo (ver
  * V2L_PRODUCT_COMPATIBILITY). AC ausente no dado: PHEV/REEV assume
@@ -349,7 +377,10 @@ export function selectProductsForCar(car: Car): ProductAffiliateLink[] {
   const byId = (id: string) =>
     PRODUCT_AFFILIATE_LINKS.find((product) => product.id === id);
   const powertrain = powertrainOf(car);
-  if (powertrain === 'HEV') return [];
+  if (powertrain === 'HEV') {
+    // HEV: sem tomada, portátil/wallbox/V2L são N/A — só sob medida.
+    return applyAffiliateNivelRules(modelAccessoriesForCar(car));
+  }
   const ac = car.chargeAC;
 
   // Portátil 7 kW: o mais vendido (VIGOMOT, só no ML) quando já tiver link;
