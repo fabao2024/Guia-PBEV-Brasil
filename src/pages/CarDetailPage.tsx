@@ -21,6 +21,7 @@ import { hasDimensions, dimensionProperties } from '../utils/dimensions';
 import { carMetaDescription, combinedRangeOf, powertrainLabel, powertrainOf, primaryCarMetric } from '../utils/powertrain';
 import DimensionsSpec from '../components/DimensionsSpec';
 import AffiliateProductBox from '../components/AffiliateProductBox';
+import SpareTireSpec from '../components/SpareTireSpec';
 import DataEvidence from '../components/DataEvidence';
 import MotorPowerDetails from '../components/MotorPowerDetails';
 import { powerLabelKey, powerProperties } from '../utils/power';
@@ -459,6 +460,8 @@ export default function CarDetailPage({
                 {t('details.chargeTimeNote', 'AC 0→100% · DC 10→80% (estimativa)')}
               </p>
             )}
+            {/* Estepe de fábrica (só versões ≤ R$ 250 mil com fonte) */}
+            <SpareTireSpec car={car} />
           </section>
 
           <MotorPowerDetails car={car} />
