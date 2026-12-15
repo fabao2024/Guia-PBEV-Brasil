@@ -249,8 +249,8 @@ export const MODEL_ACCESSORY_PRODUCTS: Readonly<Record<string, readonly string[]
   'byd-dolphin-gs': ['tapete-dolphin', 'tapete-dolphin-gs-grid', 'capa-dolphin', 'capa-chave-byd', 'pelicula-dolphin'],
   'byd-dolphin-plus': ['tapete-dolphin', 'capa-dolphin', 'capa-chave-byd'],
   'byd-dolphin-special-edition': ['tapete-dolphin', 'capa-dolphin', 'capa-chave-byd'],
-  'geely-ex2-pro': ['tapete-ex2-grid', 'capa-ex2', 'capa-chave-ex2'],
-  'geely-ex2-max': ['tapete-ex2-grid', 'capa-ex2', 'capa-chave-ex2'],
+  'geely-ex2-pro': ['tapete-ex2-grid', 'capa-ex2', 'capa-chave-ex2', 'pelicula-ex2'],
+  'geely-ex2-max': ['tapete-ex2-grid', 'capa-ex2', 'capa-chave-ex2', 'pelicula-ex2'],
   'geely-ex5-em-i-pro': ['tapete-ex5-emi-grid'],
   'geely-ex5-em-i-max': ['tapete-ex5-emi-grid'],
   'geely-ex5-em-i-ultra': ['tapete-ex5-emi-grid'],
@@ -259,15 +259,20 @@ export const MODEL_ACCESSORY_PRODUCTS: Readonly<Record<string, readonly string[]
   'omoda-omoda-e5-elite': ['tapete-omoda-e5'],
   'omoda-omoda-e5-prestige': ['tapete-omoda-e5'],
   // Song Plus Premium fora (molde/formato não confirmado), como no tapete.
-  'byd-song-plus': ['tapete-song-plus', 'capa-song-plus', 'capa-chave-byd'],
-  'byd-song-pro-gl': ['tapete-song-pro', 'capa-song-pro', 'capa-chave-byd'],
-  'byd-song-pro-gs': ['tapete-song-pro', 'capa-song-pro', 'capa-chave-byd'],
-  'byd-king-gl': ['capa-king', 'capa-chave-byd'],
-  'byd-king-gs': ['capa-king', 'capa-chave-byd'],
-  // Capa H6: anúncio PHEV AWD — só PHEV35; HEV/PHEV19/GT fora até
-  // confirmar molde. Tapete Elri segue PHEV19/PHEV35.
-  'gwm-haval-h6-phev19': ['tapete-haval-h6-elri'],
-  'gwm-haval-h6-phev35': ['tapete-haval-h6-elri', 'capa-haval-h6'],
+  'byd-song-plus': ['tapete-song-plus', 'capa-song-plus', 'capa-chave-byd', 'pelicula-song-plus'],
+  'byd-song-pro-gl': ['tapete-song-pro', 'capa-song-pro', 'capa-chave-byd', 'pelicula-song-pro'],
+  'byd-song-pro-gs': ['tapete-song-pro', 'capa-song-pro', 'capa-chave-byd', 'pelicula-song-pro'],
+  'byd-king-gl': ['tapete-king', 'capa-king', 'capa-chave-byd', 'pelicula-king'],
+  'byd-king-gs': ['tapete-king', 'capa-king', 'capa-chave-byd', 'pelicula-king'],
+  // Capa H6 PHEV AWD (leva 1) só PHEV35; sessão A: capa helanca
+  // variação "Haval 6" cobre HEV/PHEV19/PHEV35 (Recomendado ordena
+  // antes da Compatível no PHEV35), chave H6 e película 2026 (GT fora
+  // da película até confirmar a tela). Tapete Elri segue PHEV19/PHEV35.
+  'gwm-haval-h6-hev-one': ['capa-haval-h6-helanca', 'capa-chave-haval-h6', 'pelicula-haval-h6'],
+  'gwm-haval-h6-hev2': ['capa-haval-h6-helanca', 'capa-chave-haval-h6', 'pelicula-haval-h6'],
+  'gwm-haval-h6-phev19': ['tapete-haval-h6-elri', 'capa-haval-h6-helanca', 'capa-chave-haval-h6', 'pelicula-haval-h6'],
+  'gwm-haval-h6-phev35': ['tapete-haval-h6-elri', 'capa-haval-h6-helanca', 'capa-haval-h6', 'capa-chave-haval-h6', 'pelicula-haval-h6'],
+  'gwm-haval-h6-gt': ['capa-chave-haval-h6'],
   'gwm-ora-03-skin-bev48': ['capa-chave-ora03'],
   'gwm-ora-03-skin-bev58': ['capa-chave-ora03'],
   'gwm-ora-03-gt-bev63': ['capa-chave-ora03'],
@@ -276,8 +281,23 @@ export const MODEL_ACCESSORY_PRODUCTS: Readonly<Record<string, readonly string[]
   'toyota-corolla-cross-hybrid': ['tapete-corolla-cross-grid', 'capa-corolla-cross', 'capa-chave-toyota'],
   // Capa de chave Toyota: anúncio é do Corolla Cross — Yaris Cross fora
   // até confirmar o formato da chave.
-  'toyota-yaris-cross-xre-hybrid': ['tapete-yaris-cross-grid', 'capa-yaris-cross'],
-  'toyota-yaris-cross-xrx-hybrid': ['tapete-yaris-cross-grid', 'capa-yaris-cross'],
+  'toyota-yaris-cross-xre-hybrid': ['tapete-yaris-cross-grid', 'capa-yaris-cross', 'capa-chave-yaris-cross', 'pelicula-yaris-cross'],
+  'toyota-yaris-cross-xrx-hybrid': ['tapete-yaris-cross-grid', 'capa-yaris-cross', 'capa-chave-yaris-cross', 'pelicula-yaris-cross'],
+  // Sessão A + Ora 5 (15/12/2026): película/capa/capa de chave pinados
+  // no modelo/ano/versão exatos; película Jaecoo 7 separada por versão
+  // (Elite ≠ Luxury/Prestige), Atto 2 com duas películas por ano/tela
+  // (Recomendado GS 26-27 ordena antes; máx. 1 Compatível no slot).
+  'gwm-ora-5-bev45': ['capa-ora5', 'capa-chave-ora5', 'pelicula-ora5'],
+  'gwm-ora-5': ['capa-ora5', 'capa-chave-ora5', 'pelicula-ora5'],
+  'byd-atto-2-gs': ['capa-atto2', 'capa-chave-atto2', 'pelicula-atto2-gs-26-27', 'pelicula-atto2-25-26'],
+  'jaecoo-jaecoo-7-elite': ['capa-jaecoo7', 'capa-chave-jaecoo7', 'pelicula-jaecoo7-elite'],
+  'jaecoo-jaecoo-7-luxury': ['capa-jaecoo7', 'capa-chave-jaecoo7', 'pelicula-jaecoo7-luxury-prestige'],
+  'jaecoo-jaecoo-7-prestige': ['capa-jaecoo7', 'capa-chave-jaecoo7', 'pelicula-jaecoo7-luxury-prestige'],
+  'mg-motor-mg4-urban-comfort': ['capa-mg4-urban', 'capa-chave-mg4-urban'],
+  'mg-motor-mg4-urban-luxury': ['capa-mg4-urban', 'capa-chave-mg4-urban'],
+  'mg-motor-mg4-urban-luxury-54kwh': ['capa-mg4-urban', 'capa-chave-mg4-urban'],
+  'gac-aion-ut-premium': ['capa-aion-ut', 'capa-chave-aion-ut'],
+  'gac-aion-ut-elite': ['capa-aion-ut', 'capa-chave-aion-ut'],
 };
 
 /** Acessórios sob medida do modelo exato (slug), se houver. */

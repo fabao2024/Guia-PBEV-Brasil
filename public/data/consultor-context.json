@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "geradoEm": "2026-12-15T14:00:22.386Z",
+  "geradoEm": "2026-12-15T15:03:07.764Z",
   "databaseUpdatedMonth": "2026-12",
-  "contentHash": "28a72a67b760231ec183420bff23cba465a401ff5747c3338d963c7e276d4f17",
+  "contentHash": "5cdd7501f8e3fc07ae393fbb774ae2c1db2bdb139d410410417c42dd209d3fcb",
   "fonte": {
     "catalogo": "PBEV/Inmetro",
     "referenciaCatalogo": "Tabela PBEV 2026_25_AGO",
@@ -4598,6 +4598,30 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-12",
         "nota": "Usa a bateria do carro como tomada. Compatibilidade verificada para GAC Aion UT Premium/Elite, Aion Y Elite e BAIC Arcfox T1 Pro/Max; adaptador V2L não é universal — confira a versão do seu carro antes de comprar."
+      },
+      {
+        "id": "capa-aion-ut",
+        "produto": "Capa Automotiva Sob Medida Helanca/Lycra — GAC Aion UT",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 465",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1Qitzoz",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o GAC Aion UT (Premium e Elite). Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva."
+      },
+      {
+        "id": "capa-chave-aion-ut",
+        "produto": "Capa para Chave Presencial — GAC Aion UT",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 45",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/196QjAA",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave presencial oval de 4 botões do GAC Aion UT (Premium e Elite), formato conferido na foto do anúncio; +100 vendidos, nota 5,0. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
       }
     ],
     "gac-aion-ut-elite": [
@@ -4636,6 +4660,30 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-12",
         "nota": "Usa a bateria do carro como tomada. Compatibilidade verificada para GAC Aion UT Premium/Elite, Aion Y Elite e BAIC Arcfox T1 Pro/Max; adaptador V2L não é universal — confira a versão do seu carro antes de comprar."
+      },
+      {
+        "id": "capa-aion-ut",
+        "produto": "Capa Automotiva Sob Medida Helanca/Lycra — GAC Aion UT",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 465",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1Qitzoz",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o GAC Aion UT (Premium e Elite). Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva."
+      },
+      {
+        "id": "capa-chave-aion-ut",
+        "produto": "Capa para Chave Presencial — GAC Aion UT",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 45",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/196QjAA",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave presencial oval de 4 botões do GAC Aion UT (Premium e Elite), formato conferido na foto do anúncio; +100 vendidos, nota 5,0. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
       }
     ],
     "geely-ex2-max": [
@@ -4698,6 +4746,18 @@
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
         "nota": "Para a chave presencial do Geely EX2 Pro e Max, formato em Y. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+      },
+      {
+        "id": "pelicula-ex2",
+        "produto": "Película Multimídia + Velocímetro — Geely EX2",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 71",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1ZgHdS7",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para multimídia e velocímetro do Geely EX2 (Pro e Max, ano-modelo 2026); +100 vendidos. Confira o ano-modelo do seu carro antes de comprar."
       }
     ],
     "geely-ex2-pro": [
@@ -4760,6 +4820,18 @@
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
         "nota": "Para a chave presencial do Geely EX2 Pro e Max, formato em Y. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+      },
+      {
+        "id": "pelicula-ex2",
+        "produto": "Película Multimídia + Velocímetro — Geely EX2",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 71",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1ZgHdS7",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para multimídia e velocímetro do Geely EX2 (Pro e Max, ano-modelo 2026); +100 vendidos. Confira o ano-modelo do seu carro antes de comprar."
       }
     ],
     "neta-aya-luxury": [
@@ -4974,6 +5046,42 @@
         "nivel": "compativel",
         "nivelDesde": "2026-12-11",
         "nota": "Usa a bateria do carro como tomada. Anúncio declara compatibilidade GWM; adaptador V2L não é universal — confira a versão do seu carro antes de comprar."
+      },
+      {
+        "id": "capa-ora5",
+        "produto": "Capa Automotiva Sob Medida Helanca/Lycra — GWM Ora 5",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 465",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2soqEXF",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida só para o GWM Ora 5 (BEV45 e BEV58) — anúncio declara \"serve somente no modelo GWM Ora 5\"; não é a capa do Ora 03. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva. Foto do anúncio é ilustrativa de outro modelo, por isso o card usa figura ilustrativa."
+      },
+      {
+        "id": "capa-chave-ora5",
+        "produto": "Capa para Chave — GWM Ora 5 (3 botões)",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 44",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1CV1ah7",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave oval de 3 botões do GWM Ora 5 (BEV45 e BEV58), formato conferido na foto do anúncio; +50 vendidos, nota 5,0. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+      },
+      {
+        "id": "pelicula-ora5",
+        "produto": "Película PPF Multimídia + Velocímetro — GWM Ora 5",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 121",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/315kVww",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Kit PPF com corte computadorizado para a central multimídia e o velocímetro do GWM Ora 5 (BEV45 e BEV58, ano-modelo 2026/2027) — não é película do Ora 03. Confira o ano-modelo do seu carro antes de comprar."
       }
     ],
     "gwm-ora-5": [
@@ -5012,10 +5120,120 @@
         "nivel": "compativel",
         "nivelDesde": "2026-12-11",
         "nota": "Usa a bateria do carro como tomada. Anúncio declara compatibilidade GWM; adaptador V2L não é universal — confira a versão do seu carro antes de comprar."
+      },
+      {
+        "id": "capa-ora5",
+        "produto": "Capa Automotiva Sob Medida Helanca/Lycra — GWM Ora 5",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 465",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2soqEXF",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida só para o GWM Ora 5 (BEV45 e BEV58) — anúncio declara \"serve somente no modelo GWM Ora 5\"; não é a capa do Ora 03. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva. Foto do anúncio é ilustrativa de outro modelo, por isso o card usa figura ilustrativa."
+      },
+      {
+        "id": "capa-chave-ora5",
+        "produto": "Capa para Chave — GWM Ora 5 (3 botões)",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 44",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1CV1ah7",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave oval de 3 botões do GWM Ora 5 (BEV45 e BEV58), formato conferido na foto do anúncio; +50 vendidos, nota 5,0. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+      },
+      {
+        "id": "pelicula-ora5",
+        "produto": "Película PPF Multimídia + Velocímetro — GWM Ora 5",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 121",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/315kVww",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Kit PPF com corte computadorizado para a central multimídia e o velocímetro do GWM Ora 5 (BEV45 e BEV58, ano-modelo 2026/2027) — não é película do Ora 03. Confira o ano-modelo do seu carro antes de comprar."
       }
     ],
-    "gwm-haval-h6-hev-one": [],
-    "gwm-haval-h6-hev2": [],
+    "gwm-haval-h6-hev-one": [
+      {
+        "id": "capa-haval-h6-helanca",
+        "produto": "Capa Automotiva Helanca — GWM Haval H6",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 246",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1t4kpUJ",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para o GWM Haval H6 de carroceria normal (variação \"Gwm Haval 6\" do anúncio: HEV, PHEV19 e PHEV35; GT é variação separada e fica fora); +100 vendidos, nota 4,8. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva."
+      },
+      {
+        "id": "capa-chave-haval-h6",
+        "produto": "Capa Protetora para Chave — GWM Haval H6",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 87",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2vJusnw",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave do GWM Haval H6 (HEV, PHEV19, PHEV35 e GT), formato conferido na foto do anúncio; +100 vendidos, nota 4,9. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+      },
+      {
+        "id": "pelicula-haval-h6",
+        "produto": "Película Multimídia + Velocímetro — GWM Haval H6 2026",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 133",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/217JSVj",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para multimídia e velocímetro do GWM Haval H6 ano-modelo 2026 (HEV, PHEV19 e PHEV35; GT fora até confirmar a tela); +50 vendidos, nota 5,0. Confira o ano-modelo do seu carro antes de comprar."
+      }
+    ],
+    "gwm-haval-h6-hev2": [
+      {
+        "id": "capa-haval-h6-helanca",
+        "produto": "Capa Automotiva Helanca — GWM Haval H6",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 246",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1t4kpUJ",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para o GWM Haval H6 de carroceria normal (variação \"Gwm Haval 6\" do anúncio: HEV, PHEV19 e PHEV35; GT é variação separada e fica fora); +100 vendidos, nota 4,8. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva."
+      },
+      {
+        "id": "capa-chave-haval-h6",
+        "produto": "Capa Protetora para Chave — GWM Haval H6",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 87",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2vJusnw",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave do GWM Haval H6 (HEV, PHEV19, PHEV35 e GT), formato conferido na foto do anúncio; +100 vendidos, nota 4,9. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+      },
+      {
+        "id": "pelicula-haval-h6",
+        "produto": "Película Multimídia + Velocímetro — GWM Haval H6 2026",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 133",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/217JSVj",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para multimídia e velocímetro do GWM Haval H6 ano-modelo 2026 (HEV, PHEV19 e PHEV35; GT fora até confirmar a tela); +50 vendidos, nota 5,0. Confira o ano-modelo do seu carro antes de comprar."
+      }
+    ],
     "gwm-haval-h6-phev19": [
       {
         "id": "vigomot-portatil-7kw",
@@ -5052,6 +5270,42 @@
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
         "nota": "Sob medida para o Haval H6 (anúncio 2023–2027); mapeado só para H6 PHEV19 e PHEV35 — HEV e GT fora até confirmar molde. Vendedor loja oficial, sem sinal negativo conhecido."
+      },
+      {
+        "id": "capa-haval-h6-helanca",
+        "produto": "Capa Automotiva Helanca — GWM Haval H6",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 246",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1t4kpUJ",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para o GWM Haval H6 de carroceria normal (variação \"Gwm Haval 6\" do anúncio: HEV, PHEV19 e PHEV35; GT é variação separada e fica fora); +100 vendidos, nota 4,8. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva."
+      },
+      {
+        "id": "capa-chave-haval-h6",
+        "produto": "Capa Protetora para Chave — GWM Haval H6",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 87",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2vJusnw",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave do GWM Haval H6 (HEV, PHEV19, PHEV35 e GT), formato conferido na foto do anúncio; +100 vendidos, nota 4,9. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+      },
+      {
+        "id": "pelicula-haval-h6",
+        "produto": "Película Multimídia + Velocímetro — GWM Haval H6 2026",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 133",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/217JSVj",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para multimídia e velocímetro do GWM Haval H6 ano-modelo 2026 (HEV, PHEV19 e PHEV35; GT fora até confirmar a tela); +50 vendidos, nota 5,0. Confira o ano-modelo do seu carro antes de comprar."
       }
     ],
     "gwm-haval-h6-phev35": [
@@ -5080,6 +5334,18 @@
         "nota": "Sob medida para o Haval H6 (anúncio 2023–2027); mapeado só para H6 PHEV19 e PHEV35 — HEV e GT fora até confirmar molde. Vendedor loja oficial, sem sinal negativo conhecido."
       },
       {
+        "id": "capa-haval-h6-helanca",
+        "produto": "Capa Automotiva Helanca — GWM Haval H6",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 246",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1t4kpUJ",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para o GWM Haval H6 de carroceria normal (variação \"Gwm Haval 6\" do anúncio: HEV, PHEV19 e PHEV35; GT é variação separada e fica fora); +100 vendidos, nota 4,8. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva."
+      },
+      {
         "id": "capa-haval-h6",
         "produto": "Capa Automotiva Premium — GWM Haval H6 PHEV AWD",
         "categoria": "capas",
@@ -5090,6 +5356,30 @@
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
         "nota": "Anúncio para o Haval H6 PHEV AWD — mapeada só para o H6 PHEV35; HEV, PHEV19 e GT fora até confirmar o molde. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva."
+      },
+      {
+        "id": "capa-chave-haval-h6",
+        "produto": "Capa Protetora para Chave — GWM Haval H6",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 87",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2vJusnw",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave do GWM Haval H6 (HEV, PHEV19, PHEV35 e GT), formato conferido na foto do anúncio; +100 vendidos, nota 4,9. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+      },
+      {
+        "id": "pelicula-haval-h6",
+        "produto": "Película Multimídia + Velocímetro — GWM Haval H6 2026",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 133",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/217JSVj",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para multimídia e velocímetro do GWM Haval H6 ano-modelo 2026 (HEV, PHEV19 e PHEV35; GT fora até confirmar a tela); +50 vendidos, nota 5,0. Confira o ano-modelo do seu carro antes de comprar."
       }
     ],
     "gwm-haval-h6-gt": [
@@ -5104,6 +5394,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
+      },
+      {
+        "id": "capa-chave-haval-h6",
+        "produto": "Capa Protetora para Chave — GWM Haval H6",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 87",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2vJusnw",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave do GWM Haval H6 (HEV, PHEV19, PHEV35 e GT), formato conferido na foto do anúncio; +100 vendidos, nota 4,9. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
       }
     ],
     "gwm-haval-h7-phev": [
@@ -6062,6 +6364,42 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
+      },
+      {
+        "id": "capa-jaecoo7",
+        "produto": "Capa Automotiva Lycra — Jaecoo 7",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 239",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1j9eueV",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para o Jaecoo 7 (Elite, Luxury e Prestige), tecido lycra anti-riscos/poeira. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva."
+      },
+      {
+        "id": "capa-chave-jaecoo7",
+        "produto": "Capa para Chave Presencial — Jaecoo 7",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 55",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/33axjVD",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave presencial de 4 botões do Jaecoo 7 (Elite, Luxury e Prestige), formato conferido na foto do anúncio; +1.000 vendidos, nota 4,9. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+      },
+      {
+        "id": "pelicula-jaecoo7-elite",
+        "produto": "Película Multimídia + Velocímetro — Jaecoo 7 Elite 2027",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 111",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1Sfrk6u",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para o Jaecoo 7 Elite ano-modelo 2027 — não é a película do Luxury/Prestige. Ressalva honesta: há relato de sobra lateral em outra versão; confira o ano-modelo e o tamanho da tela antes de comprar."
       }
     ],
     "jaecoo-jaecoo-7-luxury": [
@@ -6088,6 +6426,42 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
+      },
+      {
+        "id": "capa-jaecoo7",
+        "produto": "Capa Automotiva Lycra — Jaecoo 7",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 239",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1j9eueV",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para o Jaecoo 7 (Elite, Luxury e Prestige), tecido lycra anti-riscos/poeira. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva."
+      },
+      {
+        "id": "capa-chave-jaecoo7",
+        "produto": "Capa para Chave Presencial — Jaecoo 7",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 55",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/33axjVD",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave presencial de 4 botões do Jaecoo 7 (Elite, Luxury e Prestige), formato conferido na foto do anúncio; +1.000 vendidos, nota 4,9. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+      },
+      {
+        "id": "pelicula-jaecoo7-luxury-prestige",
+        "produto": "Película PPF Multimídia + Velocímetro — Jaecoo 7 Luxury/Prestige (tela 14,8\")",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 127",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1FxsmPr",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para o Jaecoo 7 Luxury e Prestige com tela de 14,8 polegadas — não serve no Elite (tamanho diferente, confirmado em avaliação do anúncio). Ressalva honesta: o anúncio é marcado como devolvido com frequência; confira o ano-modelo e o tamanho da tela antes de comprar."
       }
     ],
     "jaecoo-jaecoo-7-prestige": [
@@ -6102,6 +6476,42 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-10",
         "nota": "Portátil 8–16 A ajustável, Tipo 2, cabo de 5 m; marca importada sem assistência local clara no Brasil — suporte via vendedor."
+      },
+      {
+        "id": "capa-jaecoo7",
+        "produto": "Capa Automotiva Lycra — Jaecoo 7",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 239",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1j9eueV",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para o Jaecoo 7 (Elite, Luxury e Prestige), tecido lycra anti-riscos/poeira. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva."
+      },
+      {
+        "id": "capa-chave-jaecoo7",
+        "produto": "Capa para Chave Presencial — Jaecoo 7",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 55",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/33axjVD",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave presencial de 4 botões do Jaecoo 7 (Elite, Luxury e Prestige), formato conferido na foto do anúncio; +1.000 vendidos, nota 4,9. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+      },
+      {
+        "id": "pelicula-jaecoo7-luxury-prestige",
+        "produto": "Película PPF Multimídia + Velocímetro — Jaecoo 7 Luxury/Prestige (tela 14,8\")",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 127",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1FxsmPr",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para o Jaecoo 7 Luxury e Prestige com tela de 14,8 polegadas — não serve no Elite (tamanho diferente, confirmado em avaliação do anúncio). Ressalva honesta: o anúncio é marcado como devolvido com frequência; confira o ano-modelo e o tamanho da tela antes de comprar."
       }
     ],
     "geely-ex5-max": [
@@ -6540,6 +6950,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
         "nota": "Para a chave presencial BYD de 4 botões (Dolphin Mini, Dolphin, Song Plus, Song Pro e King). Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+      },
+      {
+        "id": "pelicula-song-pro",
+        "produto": "Película PPF Multimídia — BYD Song Pro Flex 2027 (tela 12,8\")",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 80",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2uijEAH",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Só multimídia (sem velocímetro), para o BYD Song Pro Flex ano-modelo 2027 com tela de 12,8 polegadas (GL e GS); +50 vendidos, nota 4,9. Confira o ano-modelo e o tamanho da tela do seu carro antes de comprar."
       }
     ],
     "byd-song-pro-gs": [
@@ -6614,6 +7036,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
         "nota": "Para a chave presencial BYD de 4 botões (Dolphin Mini, Dolphin, Song Plus, Song Pro e King). Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+      },
+      {
+        "id": "pelicula-song-pro",
+        "produto": "Película PPF Multimídia — BYD Song Pro Flex 2027 (tela 12,8\")",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 80",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2uijEAH",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Só multimídia (sem velocímetro), para o BYD Song Pro Flex ano-modelo 2027 com tela de 12,8 polegadas (GL e GS); +50 vendidos, nota 4,9. Confira o ano-modelo e o tamanho da tela do seu carro antes de comprar."
       }
     ],
     "byd-shark": [
@@ -6715,6 +7149,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
         "nota": "Para a chave presencial BYD de 4 botões (Dolphin Mini, Dolphin, Song Plus, Song Pro e King). Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+      },
+      {
+        "id": "pelicula-song-plus",
+        "produto": "Película Multimídia + Velocímetro — BYD Song Plus 2026 (tela 15,6\")",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 109",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1ntq9z3",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para o BYD Song Plus ano-modelo 2026 com tela de 15,6 polegadas; +100 vendidos, nota 5,0. Não mapeada para o Song Plus Premium. Confira o ano-modelo e o tamanho da tela do seu carro antes de comprar."
       }
     ],
     "byd-song-plus-premium": [
@@ -6757,6 +7203,18 @@
         "nota": "Portátil 8–16 A ajustável, Tipo 2, cabo de 5 m; marca importada sem assistência local clara no Brasil — suporte via vendedor."
       },
       {
+        "id": "tapete-king",
+        "produto": "Tapete Bandeja 3D TPE — BYD King",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 590",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/13q6kXY",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o BYD King (GL e GS), tipo bandeja 3D em TPE. Vendedor sem sinal negativo conhecido; ainda sem histórico de vendas no Guia."
+      },
+      {
         "id": "capa-king",
         "produto": "Capa de Proteção Helanca — BYD King",
         "categoria": "capas",
@@ -6779,6 +7237,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
         "nota": "Para a chave presencial BYD de 4 botões (Dolphin Mini, Dolphin, Song Plus, Song Pro e King). Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+      },
+      {
+        "id": "pelicula-king",
+        "produto": "Película PPF Multimídia + Velocímetro — BYD King",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 56",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1SUwPQQ",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Kit PPF para multimídia e velocímetro do BYD King DM-i (GL e GS). Confira o ano-modelo e o tamanho das telas do seu carro antes de comprar."
       }
     ],
     "byd-king-gs": [
@@ -6807,6 +7277,18 @@
         "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
       },
       {
+        "id": "tapete-king",
+        "produto": "Tapete Bandeja 3D TPE — BYD King",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 590",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/13q6kXY",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida para o BYD King (GL e GS), tipo bandeja 3D em TPE. Vendedor sem sinal negativo conhecido; ainda sem histórico de vendas no Guia."
+      },
+      {
         "id": "capa-king",
         "produto": "Capa de Proteção Helanca — BYD King",
         "categoria": "capas",
@@ -6829,6 +7311,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
         "nota": "Para a chave presencial BYD de 4 botões (Dolphin Mini, Dolphin, Song Plus, Song Pro e King). Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+      },
+      {
+        "id": "pelicula-king",
+        "produto": "Película PPF Multimídia + Velocímetro — BYD King",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 56",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1SUwPQQ",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Kit PPF para multimídia e velocímetro do BYD King DM-i (GL e GS). Confira o ano-modelo e o tamanho das telas do seu carro antes de comprar."
       }
     ],
     "toyota-corolla-gli-hybrid": [],
@@ -6897,6 +7391,54 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Cabo V2L de 5 m para uso externo, versão BYD — compatível com BYD e DENZA D9; adaptador V2L não é universal (cobertura GWM Ora/Haval não confirmada); confira a compatibilidade com o seu modelo antes de comprar."
+      },
+      {
+        "id": "capa-atto2",
+        "produto": "Capa Automotiva Helanca — BYD Atto 2",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 145",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2HaWodK",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para o BYD Atto 2 GS (variação Atto 2 2024–2026 do anúncio), malha helanca. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva."
+      },
+      {
+        "id": "capa-chave-atto2",
+        "produto": "Capa de Silicone para Chave BYD 4 Botões — Atto 2",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 39",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1cQt81R",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave presencial oval de 4 botões do BYD Atto 2 GS, formato conferido na foto do anúncio (o título do anúncio lista outros BYD do mesmo formato, sem citar o Atto 2). Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+      },
+      {
+        "id": "pelicula-atto2-gs-26-27",
+        "produto": "Película PPF Multimídia + Velocímetro — BYD Atto 2 GS 2026/2027 (tela 12,8\")",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 119",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1acYC44",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Kit PPF para o BYD Atto 2 GS ano-modelo 2026/2027 com tela de 12,8 polegadas; +50 vendidos, nota 5,0. Confira o ano-modelo e o tamanho da tela do seu carro antes de comprar."
+      },
+      {
+        "id": "pelicula-atto2-25-26",
+        "produto": "Película PPF Multimídia + Velocímetro — BYD Atto 2 2025/2026",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 141",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2g1yF7k",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Kit PPF para multimídia e velocímetro do BYD Atto 2 ano-modelo 2025/2026. Confira o ano-modelo e o tamanho da tela do seu carro antes de comprar — a versão GS 2026/2027 de tela 12,8 polegadas tem película própria."
       }
     ],
     "byd-atto-8": [
@@ -7869,6 +8411,30 @@
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
         "nota": "Sob medida para o Toyota Yaris Cross Hybrid (XRE e XRX). Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva."
+      },
+      {
+        "id": "capa-chave-yaris-cross",
+        "produto": "Capa de Silicone para Chave Presencial — Toyota Yaris Cross (3 botões)",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 34",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/27pRjaV",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave presencial Toyota de 3 botões do Yaris Cross Hybrid (XRE e XRX), formato conferido na foto do anúncio; +100 vendidos, nota 4,9. Existe chave Toyota de 2 botões em outras versões. Confira o formato da sua chave (desenho e número de botões) antes de comprar; capa de chave não é universal."
+      },
+      {
+        "id": "pelicula-yaris-cross",
+        "produto": "Película PPF Multimídia — Toyota Yaris Cross Hybrid",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 103",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1rvBrhX",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a multimídia do Toyota Yaris Cross Hybrid (XRE e XRX), tela grande flutuante da foto do anúncio. Ressalva honesta: o anúncio não especifica versão/medida — confira o tamanho da tela da sua versão antes de comprar."
       }
     ],
     "toyota-yaris-cross-xrx-hybrid": [
@@ -7895,6 +8461,30 @@
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
         "nota": "Sob medida para o Toyota Yaris Cross Hybrid (XRE e XRX). Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva."
+      },
+      {
+        "id": "capa-chave-yaris-cross",
+        "produto": "Capa de Silicone para Chave Presencial — Toyota Yaris Cross (3 botões)",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 34",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/27pRjaV",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave presencial Toyota de 3 botões do Yaris Cross Hybrid (XRE e XRX), formato conferido na foto do anúncio; +100 vendidos, nota 4,9. Existe chave Toyota de 2 botões em outras versões. Confira o formato da sua chave (desenho e número de botões) antes de comprar; capa de chave não é universal."
+      },
+      {
+        "id": "pelicula-yaris-cross",
+        "produto": "Película PPF Multimídia — Toyota Yaris Cross Hybrid",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 103",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1rvBrhX",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a multimídia do Toyota Yaris Cross Hybrid (XRE e XRX), tela grande flutuante da foto do anúncio. Ressalva honesta: o anúncio não especifica versão/medida — confira o tamanho da tela da sua versão antes de comprar."
       }
     ],
     "toyota-rav4-s-hybrid": [],
@@ -9214,6 +9804,30 @@
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
         "nota": "Usa a bateria do carro como tomada. Anúncio declara compatibilidade com MG4, MGS5 e MG4 Urban (Tipo 2, 110/220 V, 16 A); as fotos mostram tomada de 3 pinos, mas o anúncio não cita a norma NBR 14136 — confirme o padrão da tomada com o vendedor antes de comprar. A potência de saída é a do carro; adaptador V2L não é universal."
+      },
+      {
+        "id": "capa-mg4-urban",
+        "produto": "Capa Automotiva Sob Medida Helanca/Lycra — MG MG4 Urban",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 465",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/288xHDy",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida só para o MG MG4 Urban (Comfort e Luxury) — não é a capa do MG4 comum. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva."
+      },
+      {
+        "id": "capa-chave-mg4-urban",
+        "produto": "Capa para Chave — MG MG4 Urban",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 39",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2Gc6tBx",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave de 3 botões do MG MG4 Urban (Comfort e Luxury), formato conferido na foto do anúncio. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
       }
     ],
     "mg-motor-mg4-urban-luxury": [
@@ -9264,6 +9878,30 @@
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
         "nota": "Usa a bateria do carro como tomada. Anúncio declara compatibilidade com MG4, MGS5 e MG4 Urban (Tipo 2, 110/220 V, 16 A); as fotos mostram tomada de 3 pinos, mas o anúncio não cita a norma NBR 14136 — confirme o padrão da tomada com o vendedor antes de comprar. A potência de saída é a do carro; adaptador V2L não é universal."
+      },
+      {
+        "id": "capa-mg4-urban",
+        "produto": "Capa Automotiva Sob Medida Helanca/Lycra — MG MG4 Urban",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 465",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/288xHDy",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida só para o MG MG4 Urban (Comfort e Luxury) — não é a capa do MG4 comum. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva."
+      },
+      {
+        "id": "capa-chave-mg4-urban",
+        "produto": "Capa para Chave — MG MG4 Urban",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 39",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2Gc6tBx",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave de 3 botões do MG MG4 Urban (Comfort e Luxury), formato conferido na foto do anúncio. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
       }
     ],
     "mg-motor-mg4-urban-luxury-54kwh": [
@@ -9314,6 +9952,30 @@
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
         "nota": "Usa a bateria do carro como tomada. Anúncio declara compatibilidade com MG4, MGS5 e MG4 Urban (Tipo 2, 110/220 V, 16 A); as fotos mostram tomada de 3 pinos, mas o anúncio não cita a norma NBR 14136 — confirme o padrão da tomada com o vendedor antes de comprar. A potência de saída é a do carro; adaptador V2L não é universal."
+      },
+      {
+        "id": "capa-mg4-urban",
+        "produto": "Capa Automotiva Sob Medida Helanca/Lycra — MG MG4 Urban",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 465",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/288xHDy",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Sob medida só para o MG MG4 Urban (Comfort e Luxury) — não é a capa do MG4 comum. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva."
+      },
+      {
+        "id": "capa-chave-mg4-urban",
+        "produto": "Capa para Chave — MG MG4 Urban",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 39",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/2Gc6tBx",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave de 3 botões do MG MG4 Urban (Comfort e Luxury), formato conferido na foto do anúncio. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
       }
     ],
     "mg-motor-mg4-comfort": [

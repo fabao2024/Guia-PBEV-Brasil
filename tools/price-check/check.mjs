@@ -211,6 +211,39 @@ const SLOTS = {
       'capa-chave-ora03': { role: 'box-pick', note: 'Só Ora 03/GT; conferir formato.' },
     },
   },
+  // Sessão A + Ora 5 do mínimo por modelo (15/12/2026): película/capa/
+  // capa de chave são picks só do modelo pinado; janela Compatível
+  // 45/90 dias (nivelDesde 2026-12-15) no relatório.
+  'minimo-modelo-sessao-a': {
+    label: 'Mínimo por modelo sessão A + Ora 5 (só no modelo pinado)',
+    members: {
+      'capa-ora5': { role: 'box-pick', note: 'Sessão A + Ora 5: só no modelo/ano/versão pinado.' },
+      'capa-chave-ora5': { role: 'box-pick', note: 'Sessão A + Ora 5: só no modelo/ano/versão pinado.' },
+      'pelicula-ora5': { role: 'box-pick', note: 'Sessão A + Ora 5: só no modelo/ano/versão pinado.' },
+      'tapete-king': { role: 'box-pick', note: 'Sessão A + Ora 5: só no modelo/ano/versão pinado.' },
+      'pelicula-king': { role: 'box-pick', note: 'Sessão A + Ora 5: só no modelo/ano/versão pinado.' },
+      'capa-chave-atto2': { role: 'box-pick', note: 'Sessão A + Ora 5: só no modelo/ano/versão pinado.' },
+      'pelicula-atto2-25-26': { role: 'box-pick', note: 'Sessão A + Ora 5: só no modelo/ano/versão pinado.' },
+      'pelicula-atto2-gs-26-27': { role: 'box-pick', note: 'Sessão A + Ora 5: só no modelo/ano/versão pinado.' },
+      'capa-atto2': { role: 'box-pick', note: 'Sessão A + Ora 5: só no modelo/ano/versão pinado.' },
+      'pelicula-ex2': { role: 'box-pick', note: 'Sessão A + Ora 5: só no modelo/ano/versão pinado.' },
+      'pelicula-song-plus': { role: 'box-pick', note: 'Sessão A + Ora 5: só no modelo/ano/versão pinado.' },
+      'pelicula-song-pro': { role: 'box-pick', note: 'Sessão A + Ora 5: só no modelo/ano/versão pinado.' },
+      'capa-chave-haval-h6': { role: 'box-pick', note: 'Sessão A + Ora 5: só no modelo/ano/versão pinado.' },
+      'pelicula-haval-h6': { role: 'box-pick', note: 'Sessão A + Ora 5: só no modelo/ano/versão pinado.' },
+      'capa-haval-h6-helanca': { role: 'box-pick', note: 'Sessão A + Ora 5: só no modelo/ano/versão pinado.' },
+      'capa-chave-jaecoo7': { role: 'box-pick', note: 'Sessão A + Ora 5: só no modelo/ano/versão pinado.' },
+      'pelicula-jaecoo7-luxury-prestige': { role: 'box-pick', note: 'Sessão A + Ora 5: só no modelo/ano/versão pinado.' },
+      'pelicula-jaecoo7-elite': { role: 'box-pick', note: 'Sessão A + Ora 5: só no modelo/ano/versão pinado.' },
+      'capa-jaecoo7': { role: 'box-pick', note: 'Sessão A + Ora 5: só no modelo/ano/versão pinado.' },
+      'capa-chave-mg4-urban': { role: 'box-pick', note: 'Sessão A + Ora 5: só no modelo/ano/versão pinado.' },
+      'capa-mg4-urban': { role: 'box-pick', note: 'Sessão A + Ora 5: só no modelo/ano/versão pinado.' },
+      'capa-chave-aion-ut': { role: 'box-pick', note: 'Sessão A + Ora 5: só no modelo/ano/versão pinado.' },
+      'capa-aion-ut': { role: 'box-pick', note: 'Sessão A + Ora 5: só no modelo/ano/versão pinado.' },
+      'pelicula-yaris-cross': { role: 'box-pick', note: 'Sessão A + Ora 5: só no modelo/ano/versão pinado.' },
+      'capa-chave-yaris-cross': { role: 'box-pick', note: 'Sessão A + Ora 5: só no modelo/ano/versão pinado.' },
+    },
+  },
   // Tapete sob medida é por modelo (13/12/2026): pick só do Dolphin Mini
   // GL/GS, sem disputa com tapete de outro carro.
   'tapete-dolphin-mini': {
