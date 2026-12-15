@@ -703,6 +703,15 @@
     "noPreviousYear": "Sem ano-modelo anterior na tabela: retenção ainda não observável — o TCO usa a premissa padrão do Guia (9,5%/ano).",
     "source": "Fonte: {{source}} · código FIPE {{code}}. Valor de referência de mercado, não preço de venda."
   },
+  "spare": {
+    "label": "Estepe",
+    "source": "Fonte",
+    "kitHeadline": "Sem estepe de fábrica: kit de reparo (selante + compressor).",
+    "kitDetail": "Em caso de furo, o reparo é temporário e não serve para dano na lateral do pneu.",
+    "integralHeadline": "Estepe integral de fábrica{{medida}}.",
+    "temporaryHeadline": "Estepe temporário de fábrica{{medida}}.",
+    "temporaryDetail": "Uso emergencial: respeite o limite de velocidade indicado no pneu/manual."
+  },
   "methodology": {
     "title": "Metodologia de Cálculo",
     "subtitle": "Fontes de dados, premissas e fórmulas usadas no catálogo, no simulador de economia, no TCO e no planejador de rota.",

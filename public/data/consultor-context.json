@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "geradoEm": "2026-12-15T19:19:37.619Z",
+  "geradoEm": "2026-12-15T20:48:46.588Z",
   "databaseUpdatedMonth": "2026-12",
-  "contentHash": "06cd71ad7b325d9b5797e2a95546347d1e1b91165b1450d5d2201e7fd3513cbb",
+  "contentHash": "b0d4a8ea357c7e0949ced5bcf65318eb492b3961e3e12b5ccf440aa178510a5a",
   "fonte": {
     "catalogo": "PBEV/Inmetro",
     "referenciaCatalogo": "Tabela PBEV 2026_25_AGO",
@@ -33,7 +33,13 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~4h15",
       "tempoRecargaDcEstimado": "~60min",
-      "tracao": "FWD"
+      "tracao": "FWD",
+      "estepe": {
+        "tipo": "Estepe integral",
+        "medida": "175/70 R14",
+        "fonte": "Autoentusiastas; Quatro Rodas (versão atual)",
+        "nota": "Mesma medida dos pneus de rodagem."
+      }
     },
     {
       "slug": "caoa-chery-icar-eq",
@@ -54,7 +60,11 @@
       "tempoRecargaAcEstimado": "~5h15",
       "tempoRecargaDcEstimado": "~40min",
       "tracao": "RWD",
-      "foraDeLinha": true
+      "foraDeLinha": true,
+      "estepe": {
+        "tipo": "Sem estepe — kit de reparo",
+        "fonte": "site oficial CAOA Chery"
+      }
     },
     {
       "slug": "jac-e-js1",
@@ -74,7 +84,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~5h30",
       "tempoRecargaDcEstimado": "~50min",
-      "tracao": "FWD"
+      "tracao": "FWD",
+      "estepe": {
+        "tipo": "Sem estepe — kit de reparo",
+        "fonte": "Mobiauto (avaliação)"
+      }
     },
     {
       "slug": "byd-dolphin-mini-gs",
@@ -111,6 +125,10 @@
         },
         "retencao1Ano": 0.9014347012143603,
         "desvalorizacaoAnualObservada": 0.09856529878563969
+      },
+      "estepe": {
+        "tipo": "Sem estepe — kit de reparo",
+        "fonte": "ficha técnica oficial BYD Brasil (rev. 09/07/2026)"
       }
     },
     {
@@ -148,6 +166,10 @@
         },
         "retencao1Ano": 0.9012199853429322,
         "desvalorizacaoAnualObservada": 0.09878001465706776
+      },
+      "estepe": {
+        "tipo": "Sem estepe — kit de reparo",
+        "fonte": "ficha técnica oficial BYD Brasil (rev. 09/07/2026)"
       }
     },
     {
@@ -168,7 +190,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~7h30",
       "tempoRecargaDcEstimado": "~45min",
-      "tracao": "FWD"
+      "tracao": "FWD",
+      "estepe": {
+        "tipo": "Estepe temporário",
+        "fonte": "Autoentusiastas (lançamento no Brasil)"
+      }
     },
     {
       "slug": "gac-aion-ut-elite",
@@ -188,7 +214,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~10h15",
       "tempoRecargaDcEstimado": "~45min",
-      "tracao": "FWD"
+      "tracao": "FWD",
+      "estepe": {
+        "tipo": "Estepe temporário",
+        "fonte": "Autoentusiastas (lançamento no Brasil)"
+      }
     },
     {
       "slug": "geely-ex2-max",
@@ -219,6 +249,10 @@
           "valorBrl": 128838
         },
         "valorZeroKmBrl": 138777
+      },
+      "estepe": {
+        "tipo": "Sem estepe — kit de reparo",
+        "fonte": "Webmotors (primeiras impressões)"
       }
     },
     {
@@ -250,6 +284,10 @@
           "valorBrl": 115403
         },
         "valorZeroKmBrl": 125323
+      },
+      "estepe": {
+        "tipo": "Sem estepe — kit de reparo",
+        "fonte": "Webmotors (primeiras impressões)"
       }
     },
     {
@@ -291,7 +329,12 @@
       "tempoRecargaAcEstimado": "~5h",
       "tempoRecargaDcEstimado": "~50min",
       "tracao": "FWD",
-      "foraDeLinha": true
+      "foraDeLinha": true,
+      "estepe": {
+        "tipo": "Estepe temporário",
+        "fonte": "Webmotors (linha 2025)",
+        "nota": "Estepe de série a partir da linha 2025; o ano 2024 vinha só com kit de reparo."
+      }
     },
     {
       "slug": "gwm-ora-03-skin-bev58",
@@ -311,7 +354,12 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~6h",
       "tempoRecargaDcEstimado": "~60min",
-      "tracao": "FWD"
+      "tracao": "FWD",
+      "estepe": {
+        "tipo": "Estepe temporário",
+        "fonte": "Webmotors (linha 2025)",
+        "nota": "Estepe de série a partir da linha 2025; o ano 2024 vinha só com kit de reparo."
+      }
     },
     {
       "slug": "gwm-ora-03-gt-bev63",
@@ -332,7 +380,13 @@
       "tempoRecargaAcEstimado": "~6h30",
       "tempoRecargaDcEstimado": "~60min",
       "tracao": "FWD",
-      "foraDeLinha": true
+      "foraDeLinha": true,
+      "estepe": {
+        "tipo": "Estepe temporário",
+        "medida": "T125/80 R17",
+        "fonte": "ficha técnica oficial GWM (2025/2026)",
+        "nota": "Estepe de série a partir da linha 2025; o ano 2024 vinha só com kit de reparo."
+      }
     },
     {
       "slug": "gwm-ora-5-bev45",
@@ -347,7 +401,11 @@
       "autonomiaEletricaKm": 293,
       "potenciaCv": 177,
       "bateriaKwh": 45.3,
-      "tracao": "FWD"
+      "tracao": "FWD",
+      "estepe": {
+        "tipo": "Estepe temporário",
+        "fonte": "Revista FullPower"
+      }
     },
     {
       "slug": "gwm-ora-5",
@@ -367,7 +425,12 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~10h",
       "tempoRecargaDcEstimado": "~45min",
-      "tracao": "FWD"
+      "tracao": "FWD",
+      "estepe": {
+        "tipo": "Estepe temporário",
+        "medida": "135/90 R17",
+        "fonte": "ficha técnica oficial GWM"
+      }
     },
     {
       "slug": "gwm-haval-h6-hev-one",
@@ -382,7 +445,12 @@
       "bateriaKwh": 1.53,
       "consumoCombustivelKmL": 15.8,
       "consumoEtanolKmL": 10.2,
-      "combustivel": "flex"
+      "combustivel": "flex",
+      "estepe": {
+        "tipo": "Sem estepe — kit de reparo",
+        "fonte": "Mobiauto",
+        "nota": "Nenhum Haval H6 traz estepe de fábrica; a rede GWM vende temporário à parte."
+      }
     },
     {
       "slug": "gwm-haval-h6-hev2",
@@ -414,6 +482,11 @@
         },
         "retencao1Ano": 0.8557466666666667,
         "desvalorizacaoAnualObservada": 0.14425333333333334
+      },
+      "estepe": {
+        "tipo": "Sem estepe — kit de reparo",
+        "fonte": "Mobiauto",
+        "nota": "Nenhum Haval H6 traz estepe de fábrica; a rede GWM vende temporário à parte."
       }
     },
     {
@@ -454,6 +527,11 @@
         },
         "retencao1Ano": 0.8593391913673323,
         "desvalorizacaoAnualObservada": 0.14066080863266772
+      },
+      "estepe": {
+        "tipo": "Sem estepe — kit de reparo",
+        "fonte": "Mobiauto",
+        "nota": "Nenhum Haval H6 traz estepe de fábrica; a rede GWM vende temporário à parte."
       }
     },
     {
@@ -629,7 +707,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~7h15",
       "tempoRecargaDcEstimado": "~55min",
-      "tracao": "FWD"
+      "tracao": "FWD",
+      "estepe": {
+        "tipo": "Sem estepe — kit de reparo",
+        "fonte": "Autoentusiastas"
+      }
     },
     {
       "slug": "byd-dolphin-gs",
@@ -666,6 +748,10 @@
         },
         "retencao1Ano": 0.8534416191392227,
         "desvalorizacaoAnualObservada": 0.14655838086077733
+      },
+      "estepe": {
+        "tipo": "Estepe temporário",
+        "fonte": "ficha técnica oficial BYD Brasil (fev/2026)"
       }
     },
     {
@@ -686,7 +772,12 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~4h15",
       "tempoRecargaDcEstimado": "~30min",
-      "tracao": "FWD"
+      "tracao": "FWD",
+      "estepe": {
+        "tipo": "Sem estepe — kit de reparo",
+        "fonte": "Autoentusiastas (lista de equipamentos)",
+        "nota": "Pneus run-flat."
+      }
     },
     {
       "slug": "peugeot-e-208-gt",
@@ -707,7 +798,12 @@
       "tempoRecargaAcEstimado": "~5h15",
       "tempoRecargaDcEstimado": "~30min",
       "tracao": "FWD",
-      "foraDeLinha": true
+      "foraDeLinha": true,
+      "estepe": {
+        "tipo": "Sem estepe — kit de reparo",
+        "fonte": "Autoentusiastas",
+        "nota": "Pneus run-flat."
+      }
     },
     {
       "slug": "mini-cooper-e",
@@ -807,7 +903,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~6h15",
       "tempoRecargaDcEstimado": "~50min",
-      "tracao": "FWD"
+      "tracao": "FWD",
+      "estepe": {
+        "tipo": "Sem estepe — kit de reparo",
+        "fonte": "ficha técnica oficial BYD Brasil (rev. 09/07/2026)"
+      }
     },
     {
       "slug": "byd-dolphin-special-edition",
@@ -827,7 +927,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~7h45",
       "tempoRecargaDcEstimado": "~35min",
-      "tracao": "FWD"
+      "tracao": "FWD",
+      "estepe": {
+        "tipo": "Estepe temporário",
+        "fonte": "ficha técnica oficial BYD Brasil (2026)"
+      }
     },
     {
       "slug": "gac-aion-es",
@@ -867,7 +971,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~7h45",
       "tempoRecargaDcEstimado": "~45min",
-      "tracao": "FWD"
+      "tracao": "FWD",
+      "estepe": {
+        "tipo": "Estepe temporário",
+        "fonte": "ficha técnica oficial BYD Brasil (rev. 09/07/2026)"
+      }
     },
     {
       "slug": "gac-aion-y-elite",
@@ -887,7 +995,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~11h",
       "tempoRecargaDcEstimado": "~55min",
-      "tracao": "FWD"
+      "tracao": "FWD",
+      "estepe": {
+        "tipo": "Sem estepe — kit de reparo",
+        "fonte": "Autoentusiastas (teste no Brasil)"
+      }
     },
     {
       "slug": "gac-aion-v-elite",
@@ -907,7 +1019,13 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~13h",
       "tempoRecargaDcEstimado": "~25min",
-      "tracao": "FWD"
+      "tracao": "FWD",
+      "estepe": {
+        "tipo": "Estepe temporário",
+        "medida": "T125/80 R17",
+        "fonte": "Autoentusiastas; medida no manual brasileiro",
+        "nota": "Limite de 80 km/h."
+      }
     },
     {
       "slug": "leapmotor-b10-bev",
@@ -927,7 +1045,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~5h45",
       "tempoRecargaDcEstimado": "~45min",
-      "tracao": "RWD"
+      "tracao": "RWD",
+      "estepe": {
+        "tipo": "Sem estepe — kit de reparo",
+        "fonte": "configurador oficial Leapmotor Brasil; Notícias Automotivas (REEV)"
+      }
     },
     {
       "slug": "leapmotor-b10-reev",
@@ -950,7 +1072,11 @@
       "tempoRecargaDcEstimado": "~25min",
       "tracao": "RWD",
       "consumoCombustivelKmL": 13.5,
-      "combustivel": "gasolina"
+      "combustivel": "gasolina",
+      "estepe": {
+        "tipo": "Sem estepe — kit de reparo",
+        "fonte": "configurador oficial Leapmotor Brasil; Notícias Automotivas (REEV)"
+      }
     },
     {
       "slug": "leapmotor-c10-bev",
@@ -970,7 +1096,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~7h15",
       "tempoRecargaDcEstimado": "~55min",
-      "tracao": "RWD"
+      "tracao": "RWD",
+      "estepe": {
+        "tipo": "Sem estepe — kit de reparo",
+        "fonte": "Mobiauto (lançamento no Brasil)"
+      }
     },
     {
       "slug": "chevrolet-captiva-ev",
@@ -990,7 +1120,12 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~9h45",
       "tempoRecargaDcEstimado": "~50min",
-      "tracao": "FWD"
+      "tracao": "FWD",
+      "estepe": {
+        "tipo": "Estepe temporário",
+        "medida": "135/80 R17",
+        "fonte": "Autoentusiastas; pressroom GM"
+      }
     },
     {
       "slug": "omoda-omoda-e5",
@@ -1010,7 +1145,12 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~6h15",
       "tempoRecargaDcEstimado": "~50min",
-      "tracao": "FWD"
+      "tracao": "FWD",
+      "estepe": {
+        "tipo": "Estepe temporário",
+        "medida": "125/80 R17",
+        "fonte": "ficha técnica oficial Omoda & Jaecoo (via Autoentusiastas)"
+      }
     },
     {
       "slug": "omoda-omoda-e5-elite",
@@ -1030,7 +1170,12 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~8h45",
       "tempoRecargaDcEstimado": "~30min",
-      "tracao": "FWD"
+      "tracao": "FWD",
+      "estepe": {
+        "tipo": "Estepe temporário",
+        "medida": "125/80 R17",
+        "fonte": "ficha técnica oficial Omoda & Jaecoo (via Autoentusiastas)"
+      }
     },
     {
       "slug": "omoda-omoda-e5-prestige",
@@ -1050,7 +1195,12 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~6h15",
       "tempoRecargaDcEstimado": "~30min",
-      "tracao": "FWD"
+      "tracao": "FWD",
+      "estepe": {
+        "tipo": "Estepe temporário",
+        "medida": "125/80 R17",
+        "fonte": "ficha técnica oficial Omoda & Jaecoo (via Autoentusiastas)"
+      }
     },
     {
       "slug": "omoda-omoda-7-luxury",
@@ -1111,7 +1261,11 @@
       "bateriaKwh": 1.83,
       "tracao": "FWD",
       "consumoCombustivelKmL": 15.1,
-      "combustivel": "gasolina"
+      "combustivel": "gasolina",
+      "estepe": {
+        "tipo": "Sem estepe — kit de reparo",
+        "fonte": "Motor Show (avaliação)"
+      }
     },
     {
       "slug": "omoda-omoda-5-shs-h-prestige",
@@ -1126,7 +1280,11 @@
       "bateriaKwh": 1.83,
       "tracao": "FWD",
       "consumoCombustivelKmL": 15.1,
-      "combustivel": "gasolina"
+      "combustivel": "gasolina",
+      "estepe": {
+        "tipo": "Sem estepe — kit de reparo",
+        "fonte": "Motor Show (avaliação)"
+      }
     },
     {
       "slug": "jaecoo-jaecoo-7-elite",
@@ -1160,6 +1318,10 @@
           "valorBrl": 175540
         },
         "valorZeroKmBrl": 190517
+      },
+      "estepe": {
+        "tipo": "Sem estepe — kit de reparo",
+        "fonte": "Motor Show (avaliação)"
       }
     },
     {
@@ -1200,6 +1362,10 @@
         },
         "retencao1Ano": 0.8045699895140357,
         "desvalorizacaoAnualObservada": 0.1954300104859643
+      },
+      "estepe": {
+        "tipo": "Sem estepe — kit de reparo",
+        "fonte": "Motor Show (avaliação)"
       }
     },
     {
@@ -1241,7 +1407,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~6h15",
       "tempoRecargaDcEstimado": "~40min",
-      "tracao": "FWD"
+      "tracao": "FWD",
+      "estepe": {
+        "tipo": "Sem estepe — kit de reparo",
+        "fonte": "ficha técnica oficial Geely Brasil"
+      }
     },
     {
       "slug": "geely-ex5-pro",
@@ -1261,7 +1431,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~6h15",
       "tempoRecargaDcEstimado": "~40min",
-      "tracao": "FWD"
+      "tracao": "FWD",
+      "estepe": {
+        "tipo": "Sem estepe — kit de reparo",
+        "fonte": "ficha técnica oficial Geely Brasil"
+      }
     },
     {
       "slug": "geely-ex5-em-i-pro",
@@ -1283,7 +1457,11 @@
       "tempoRecargaAcEstimado": "~3h15",
       "tempoRecargaDcEstimado": "~40min",
       "consumoCombustivelKmL": 14.6,
-      "combustivel": "gasolina"
+      "combustivel": "gasolina",
+      "estepe": {
+        "tipo": "Estepe temporário",
+        "fonte": "Motor Show (teste rápido)"
+      }
     },
     {
       "slug": "geely-ex5-em-i-max",
@@ -1305,7 +1483,11 @@
       "tempoRecargaAcEstimado": "~3h15",
       "tempoRecargaDcEstimado": "~40min",
       "consumoCombustivelKmL": 14.6,
-      "combustivel": "gasolina"
+      "combustivel": "gasolina",
+      "estepe": {
+        "tipo": "Estepe temporário",
+        "fonte": "Motor Show (teste rápido)"
+      }
     },
     {
       "slug": "geely-ex5-em-i-ultra",
@@ -1327,7 +1509,11 @@
       "tempoRecargaAcEstimado": "~5h15",
       "tempoRecargaDcEstimado": "~30min",
       "consumoCombustivelKmL": 14.8,
-      "combustivel": "gasolina"
+      "combustivel": "gasolina",
+      "estepe": {
+        "tipo": "Estepe temporário",
+        "fonte": "Motor Show (teste rápido)"
+      }
     },
     {
       "slug": "hyundai-kona-ev",
@@ -1348,7 +1534,11 @@
       "tempoRecargaAcEstimado": "~4h",
       "tempoRecargaDcEstimado": "~25min",
       "tracao": "FWD",
-      "foraDeLinha": true
+      "foraDeLinha": true,
+      "estepe": {
+        "tipo": "Estepe temporário",
+        "fonte": "ficha técnica CAOA/Hyundai Kona EV"
+      }
     },
     {
       "slug": "byd-yuan-plus",
@@ -1409,7 +1599,11 @@
       "tracao": "FWD",
       "consumoCombustivelKmL": 16,
       "consumoEtanolKmL": 12.1,
-      "combustivel": "flex"
+      "combustivel": "flex",
+      "estepe": {
+        "tipo": "Sem estepe — kit de reparo",
+        "fonte": "página oficial BYD Song Pro DM-i Flex"
+      }
     },
     {
       "slug": "byd-song-pro-gs",
@@ -1430,7 +1624,11 @@
       "tracao": "FWD",
       "consumoCombustivelKmL": 15.9,
       "consumoEtanolKmL": 11.7,
-      "combustivel": "flex"
+      "combustivel": "flex",
+      "estepe": {
+        "tipo": "Sem estepe — kit de reparo",
+        "fonte": "página oficial BYD Song Pro DM-i Flex"
+      }
     },
     {
       "slug": "byd-shark",
@@ -1467,7 +1665,13 @@
       "potenciaCv": 194,
       "tracao": "AWD",
       "consumoCombustivelKmL": 15.4,
-      "combustivel": "gasolina"
+      "combustivel": "gasolina",
+      "estepe": {
+        "tipo": "Estepe temporário",
+        "medida": "T155/70 D17",
+        "fonte": "ficha técnica oficial Ford Brasil",
+        "nota": "A Hybrid 2023/2024 tinha estepe integral; a atual é temporário."
+      }
     },
     {
       "slug": "byd-song-plus",
@@ -1507,6 +1711,10 @@
         },
         "retencao1Ano": 0.8381066939315571,
         "desvalorizacaoAnualObservada": 0.16189330606844288
+      },
+      "estepe": {
+        "tipo": "Sem estepe — kit de reparo",
+        "fonte": "ficha técnica oficial BYD Brasil (2026)"
       }
     },
     {
@@ -1567,6 +1775,10 @@
         },
         "retencao1Ano": 0.8967737878120873,
         "desvalorizacaoAnualObservada": 0.10322621218791272
+      },
+      "estepe": {
+        "tipo": "Sem estepe — kit de reparo",
+        "fonte": "ficha técnica oficial BYD Brasil (rev. 09/07/2026)"
       }
     },
     {
@@ -1604,6 +1816,10 @@
         },
         "retencao1Ano": 0.8448886337673557,
         "desvalorizacaoAnualObservada": 0.15511136623264432
+      },
+      "estepe": {
+        "tipo": "Sem estepe — kit de reparo",
+        "fonte": "ficha técnica oficial BYD Brasil (rev. 09/07/2026)"
       }
     },
     {
@@ -1619,7 +1835,13 @@
       "tracao": "FWD",
       "consumoCombustivelKmL": 17.5,
       "consumoEtanolKmL": 12.5,
-      "combustivel": "flex"
+      "combustivel": "flex",
+      "estepe": {
+        "tipo": "Estepe integral",
+        "medida": "205/55 R16",
+        "fonte": "ficha técnica Toyota (via rede Saga Toyota)",
+        "nota": "Mesma medida dos pneus de rodagem, em roda de aço."
+      }
     },
     {
       "slug": "toyota-corolla-altis-hybrid",
@@ -1634,7 +1856,13 @@
       "tracao": "FWD",
       "consumoCombustivelKmL": 17.5,
       "consumoEtanolKmL": 12.5,
-      "combustivel": "flex"
+      "combustivel": "flex",
+      "estepe": {
+        "tipo": "Estepe temporário",
+        "medida": "205/55 R16",
+        "fonte": "ficha técnica Toyota (via rede Saga Toyota)",
+        "nota": "Uso temporário, limite de 80 km/h (rodagem 215/50 R17)."
+      }
     },
     {
       "slug": "honda-civic-advanced-hybrid",
@@ -1715,6 +1943,10 @@
           "valorBrl": 153201
         },
         "valorZeroKmBrl": 170833
+      },
+      "estepe": {
+        "tipo": "Sem estepe — kit de reparo",
+        "fonte": "ficha técnica oficial BYD Brasil (Atto 2 DM-i Flex)"
       }
     },
     {
@@ -1841,7 +2073,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~5h15",
       "tempoRecargaDcEstimado": "~20min",
-      "tracao": "RWD"
+      "tracao": "RWD",
+      "estepe": {
+        "tipo": "Sem estepe — kit de reparo",
+        "fonte": "Autoentusiastas"
+      }
     },
     {
       "slug": "volvo-ex30-ultra",
@@ -2413,7 +2649,13 @@
       "tracao": "FWD",
       "consumoCombustivelKmL": 16.6,
       "consumoEtanolKmL": 11.6,
-      "combustivel": "flex"
+      "combustivel": "flex",
+      "estepe": {
+        "tipo": "Estepe temporário",
+        "medida": "155/70 R17",
+        "fonte": "ficha técnica Toyota (via rede Saga Toyota)",
+        "nota": "Limite de 80 km/h."
+      }
     },
     {
       "slug": "toyota-yaris-cross-xre-hybrid",
@@ -2444,6 +2686,12 @@
         },
         "retencao1Ano": 0.9034633215162258,
         "desvalorizacaoAnualObservada": 0.09653667848377423
+      },
+      "estepe": {
+        "tipo": "Estepe temporário",
+        "medida": "T155/80 R17",
+        "fonte": "ficha técnica oficial Toyota Brasil (MY26)",
+        "nota": "Limite de 80 km/h."
       }
     },
     {
@@ -2458,7 +2706,13 @@
       "potenciaCv": 111,
       "consumoCombustivelKmL": 17.9,
       "consumoEtanolKmL": 13.2,
-      "combustivel": "flex"
+      "combustivel": "flex",
+      "estepe": {
+        "tipo": "Estepe temporário",
+        "medida": "T155/80 R17",
+        "fonte": "ficha técnica oficial Toyota Brasil (MY26)",
+        "nota": "Limite de 80 km/h."
+      }
     },
     {
       "slug": "toyota-rav4-s-hybrid",
@@ -2551,7 +2805,11 @@
       "tempoRecargaAcEstimado": "~3h",
       "tracao": "FWD",
       "consumoCombustivelKmL": 15.4,
-      "combustivel": "gasolina"
+      "combustivel": "gasolina",
+      "estepe": {
+        "tipo": "Sem estepe — kit de reparo",
+        "fonte": "Autoentusiastas (ficha técnica)"
+      }
     },
     {
       "slug": "caoa-chery-tiggo-8-pro-phev",
@@ -2574,7 +2832,11 @@
       "tempoRecargaDcEstimado": "~25min",
       "tracao": "FWD",
       "consumoCombustivelKmL": 14.4,
-      "combustivel": "gasolina"
+      "combustivel": "gasolina",
+      "estepe": {
+        "tipo": "Sem estepe — kit de reparo",
+        "fonte": "Autoentusiastas (ficha técnica 2025)"
+      }
     },
     {
       "slug": "caoa-chery-tiggo-9-phev",
@@ -2641,7 +2903,11 @@
       "tempoRecargaDcEstimado": "~30min",
       "tracao": "RWD",
       "consumoCombustivelKmL": 12,
-      "combustivel": "gasolina"
+      "combustivel": "gasolina",
+      "estepe": {
+        "tipo": "Sem estepe — kit de reparo",
+        "fonte": "Mobiauto (lançamento no Brasil)"
+      }
     },
     {
       "slug": "volvo-xc60-t8-plus",
@@ -2861,7 +3127,11 @@
       "tempoRecargaDcEstimado": "~30min",
       "tracao": "FWD",
       "consumoCombustivelKmL": 14,
-      "combustivel": "gasolina"
+      "combustivel": "gasolina",
+      "estepe": {
+        "tipo": "Sem estepe — kit de reparo",
+        "fonte": "Automaistv (avaliação)"
+      }
     },
     {
       "slug": "jetour-s06-premium",
@@ -2883,7 +3153,11 @@
       "tempoRecargaDcEstimado": "~30min",
       "tracao": "FWD",
       "consumoCombustivelKmL": 14,
-      "combustivel": "gasolina"
+      "combustivel": "gasolina",
+      "estepe": {
+        "tipo": "Sem estepe — kit de reparo",
+        "fonte": "Automaistv (avaliação)"
+      }
     },
     {
       "slug": "jetour-t1-advance",
@@ -2905,7 +3179,11 @@
       "tempoRecargaDcEstimado": "~45min",
       "tracao": "FWD",
       "consumoCombustivelKmL": 13.6,
-      "combustivel": "gasolina"
+      "combustivel": "gasolina",
+      "estepe": {
+        "tipo": "Sem estepe — kit de reparo",
+        "fonte": "Autoentusiastas"
+      }
     },
     {
       "slug": "jetour-t1-premium",
@@ -3390,7 +3668,12 @@
       "bateriaKwh": 1.32,
       "tracao": "FWD",
       "consumoCombustivelKmL": 18.3,
-      "combustivel": "gasolina"
+      "combustivel": "gasolina",
+      "estepe": {
+        "tipo": "Estepe temporário",
+        "medida": "T125/80 D16",
+        "fonte": "Autoentusiastas (ficha Kia Brasil)"
+      }
     },
     {
       "slug": "kia-niro-sx-prestige",
@@ -3405,7 +3688,12 @@
       "bateriaKwh": 1.32,
       "tracao": "FWD",
       "consumoCombustivelKmL": 18.3,
-      "combustivel": "gasolina"
+      "combustivel": "gasolina",
+      "estepe": {
+        "tipo": "Estepe temporário",
+        "medida": "T125/80 D16",
+        "fonte": "Autoentusiastas (ficha Kia Brasil)"
+      }
     },
     {
       "slug": "kia-carnival-ex",
@@ -3455,7 +3743,11 @@
       "bateriaKwh": 2.1,
       "tracao": "FWD",
       "consumoCombustivelKmL": 14.1,
-      "combustivel": "gasolina"
+      "combustivel": "gasolina",
+      "estepe": {
+        "tipo": "Estepe temporário",
+        "fonte": "Autos Segredos (lançamento) e Notícias Automotivas (avaliação)"
+      }
     },
     {
       "slug": "gac-gs4-elite",
@@ -3470,7 +3762,11 @@
       "bateriaKwh": 2.1,
       "tracao": "FWD",
       "consumoCombustivelKmL": 14.1,
-      "combustivel": "gasolina"
+      "combustivel": "gasolina",
+      "estepe": {
+        "tipo": "Estepe temporário",
+        "fonte": "Autos Segredos (lançamento) e Notícias Automotivas (avaliação)"
+      }
     },
     {
       "slug": "gac-gs9-ultra",
@@ -3736,7 +4032,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~4h30",
       "tempoRecargaDcEstimado": "~35min",
-      "tracao": "FWD"
+      "tracao": "FWD",
+      "estepe": {
+        "tipo": "Sem estepe — kit de reparo",
+        "fonte": "ficha técnica oficial MG Motor Brasil"
+      }
     },
     {
       "slug": "mg-motor-mg4-urban-luxury",
@@ -3756,7 +4056,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~4h30",
       "tempoRecargaDcEstimado": "~35min",
-      "tracao": "FWD"
+      "tracao": "FWD",
+      "estepe": {
+        "tipo": "Sem estepe — kit de reparo",
+        "fonte": "ficha técnica oficial MG Motor Brasil"
+      }
     },
     {
       "slug": "mg-motor-mg4-urban-luxury-54kwh",
@@ -3776,7 +4080,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~5h30",
       "tempoRecargaDcEstimado": "~40min",
-      "tracao": "FWD"
+      "tracao": "FWD",
+      "estepe": {
+        "tipo": "Sem estepe — kit de reparo",
+        "fonte": "ficha técnica oficial MG Motor Brasil"
+      }
     },
     {
       "slug": "mg-motor-mg4-comfort",
@@ -3796,7 +4104,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~6h30",
       "tempoRecargaDcEstimado": "~30min",
-      "tracao": "RWD"
+      "tracao": "RWD",
+      "estepe": {
+        "tipo": "Sem estepe — kit de reparo",
+        "fonte": "ficha técnica oficial MG Motor Brasil (25/26)"
+      }
     },
     {
       "slug": "mg-motor-mg4-luxury",
@@ -3816,7 +4128,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~6h30",
       "tempoRecargaDcEstimado": "~30min",
-      "tracao": "RWD"
+      "tracao": "RWD",
+      "estepe": {
+        "tipo": "Sem estepe — kit de reparo",
+        "fonte": "ficha técnica oficial MG Motor Brasil (25/26)"
+      }
     },
     {
       "slug": "mg-motor-mg4-xpower",
@@ -3836,7 +4152,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~6h30",
       "tempoRecargaDcEstimado": "~30min",
-      "tracao": "AWD"
+      "tracao": "AWD",
+      "estepe": {
+        "tipo": "Sem estepe — kit de reparo",
+        "fonte": "ficha técnica oficial MG Motor Brasil (25/26)"
+      }
     },
     {
       "slug": "mg-motor-mgs5-comfort",
@@ -3856,7 +4176,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~10h30",
       "tempoRecargaDcEstimado": "~30min",
-      "tracao": "RWD"
+      "tracao": "RWD",
+      "estepe": {
+        "tipo": "Sem estepe — kit de reparo",
+        "fonte": "ficha técnica oficial MG Motor Brasil"
+      }
     },
     {
       "slug": "mg-motor-mgs5-luxury",
@@ -3876,7 +4200,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~10h30",
       "tempoRecargaDcEstimado": "~30min",
-      "tracao": "RWD"
+      "tracao": "RWD",
+      "estepe": {
+        "tipo": "Sem estepe — kit de reparo",
+        "fonte": "ficha técnica oficial MG Motor Brasil"
+      }
     },
     {
       "slug": "mg-motor-cyberster",
@@ -4163,7 +4491,12 @@
       "tracao": "FWD",
       "consumoCombustivelKmL": 33.5,
       "consumoEtanolKmL": 25.8,
-      "combustivel": "flex"
+      "combustivel": "flex",
+      "estepe": {
+        "tipo": "Sem estepe — kit de reparo",
+        "fonte": "Notícias Automotivas",
+        "nota": "Só a versão PHEV; as flex do CS55 têm estepe temporário."
+      }
     },
     {
       "slug": "jaecoo-jaecoo-5-comfort",
@@ -4180,7 +4513,11 @@
       "suportaRecargaDc": false,
       "tracao": "FWD",
       "consumoCombustivelKmL": 18.5,
-      "combustivel": "gasolina"
+      "combustivel": "gasolina",
+      "estepe": {
+        "tipo": "Sem estepe — kit de reparo",
+        "fonte": "Webmotors (lançamento)"
+      }
     },
     {
       "slug": "jaecoo-jaecoo-5-prestige",
@@ -4197,7 +4534,11 @@
       "suportaRecargaDc": false,
       "tracao": "FWD",
       "consumoCombustivelKmL": 18.5,
-      "combustivel": "gasolina"
+      "combustivel": "gasolina",
+      "estepe": {
+        "tipo": "Sem estepe — kit de reparo",
+        "fonte": "Webmotors (lançamento)"
+      }
     },
     {
       "slug": "dfm-box-urban",
@@ -4217,7 +4558,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~7h30",
       "tempoRecargaDcEstimado": "~30min",
-      "tracao": "FWD"
+      "tracao": "FWD",
+      "estepe": {
+        "tipo": "Sem estepe — kit de reparo",
+        "fonte": "ficha técnica oficial DFM (via concessionária DFM Leauto)"
+      }
     },
     {
       "slug": "dfm-vigo-urban-plus",
@@ -4237,7 +4582,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~9h",
       "tempoRecargaDcEstimado": "~20min",
-      "tracao": "FWD"
+      "tracao": "FWD",
+      "estepe": {
+        "tipo": "Sem estepe — kit de reparo",
+        "fonte": "ficha técnica oficial DFM (via concessionária DFM Leauto)"
+      }
     },
     {
       "slug": "baic-arcfox-t1-pro",
@@ -4254,7 +4603,12 @@
       "bateriaKwh": 42.3,
       "recargaAcKw": 6.6,
       "tempoRecargaAcEstimado": "~7h15",
-      "tracao": "FWD"
+      "tracao": "FWD",
+      "estepe": {
+        "tipo": "Estepe temporário",
+        "medida": "T125/80 R17",
+        "fonte": "Autoentusiastas (ficha BAIC Brasil)"
+      }
     },
     {
       "slug": "baic-arcfox-t1-max",
@@ -4271,7 +4625,12 @@
       "bateriaKwh": 42.3,
       "recargaAcKw": 6.6,
       "tempoRecargaAcEstimado": "~7h15",
-      "tracao": "FWD"
+      "tracao": "FWD",
+      "estepe": {
+        "tipo": "Estepe temporário",
+        "medida": "T125/80 R17",
+        "fonte": "Autoentusiastas (ficha BAIC Brasil)"
+      }
     },
     {
       "slug": "baic-arcfox-t5",
@@ -4289,7 +4648,11 @@
       "recargaDcKw": 210,
       "suportaRecargaDc": true,
       "tempoRecargaDcEstimado": "~20min",
-      "tracao": "FWD"
+      "tracao": "FWD",
+      "estepe": {
+        "tipo": "Sem estepe — kit de reparo",
+        "fonte": "Quatro Rodas (teste)"
+      }
     }
   ],
   "preLancamentos": [

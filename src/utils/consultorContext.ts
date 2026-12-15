@@ -59,6 +59,7 @@ import {
 } from './fipe';
 import { ETHANOL_FACTOR, USABLE_BATTERY_FACTOR } from './hybridCost';
 import { toSlug } from './slug';
+import { getSpareTireEntry, SPARE_TIRE_LABEL } from './spareTire';
 import { COMB_DEPR_ANNUAL, EV_DEPR_ANNUAL, TCO_BY_CATEGORY } from './tco';
 
 export interface ConsultorFipeSummary {
@@ -115,6 +116,12 @@ export interface ConsultorCarSummary {
   foraDeLinha?: boolean;
   /** Só nas versões com correspondência FIPE exata; ausente = sem dado. */
   fipe?: ConsultorFipeSummary;
+  /**
+   * Estepe de fábrica (só versões ≤ R$ 250 mil com fonte qualificada,
+   * src/constants/spareTire.ts); ausente = sem dado confirmado, nunca
+   * afirmar estepe/kit. Sem produto/link de kit de estepe.
+   */
+  estepe?: { tipo: string; medida?: string; fonte: string; nota?: string };
 }
 
 export interface ConsultorAnnouncedSummary extends ConsultorCarSummary {
@@ -295,6 +302,15 @@ function summarizeCar(car: Car): ConsultorCarSummary {
   if (car.discontinued) summary.foraDeLinha = true;
   const fipe = summarizeFipe(car);
   if (fipe) summary.fipe = fipe;
+  const estepe = getSpareTireEntry(car);
+  if (estepe) {
+    summary.estepe = {
+      tipo: SPARE_TIRE_LABEL[estepe.tipo],
+      ...(estepe.medida ? { medida: estepe.medida } : {}),
+      fonte: estepe.fonte,
+      ...(estepe.nota ? { nota: estepe.nota } : {}),
+    };
+  }
   return summary;
 }
 
@@ -304,6 +320,7 @@ function summarizeAnnounced(car: AnnouncedCar): ConsultorAnnouncedSummary {
   const base = summarizeCar(car as unknown as Car);
   // Pré-lançamento nunca carrega FIPE (fora do CAR_DB, sem correspondência).
   delete base.fipe;
+  delete base.estepe;
   if (car.price == null) delete base.precoReferenciaBrl;
   if (car.range == null) {
     delete base.autonomiaPbevKm;

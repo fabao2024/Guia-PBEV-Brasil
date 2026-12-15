@@ -703,6 +703,15 @@
     "noPreviousYear": "No previous model year in the table: retention not yet observable — TCO uses the Guia default assumption (9.5%/year).",
     "source": "Source: {{source}} · FIPE code {{code}}. Market reference value, not a sale price."
   },
+  "spare": {
+    "label": "Spare tire",
+    "source": "Source",
+    "kitHeadline": "No factory spare tire: repair kit (sealant + compressor).",
+    "kitDetail": "If punctured, the repair is temporary and does not fix sidewall damage.",
+    "integralHeadline": "Full-size factory spare tire{{medida}}.",
+    "temporaryHeadline": "Temporary factory spare tire{{medida}}.",
+    "temporaryDetail": "Emergency use only: respect the speed limit on the tire/manual."
+  },
   "methodology": {
     "title": "Calculation Methodology",
     "subtitle": "Data sources, assumptions and formulas behind the catalog, savings simulator, TCO and route planner.",
