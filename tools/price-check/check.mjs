@@ -272,6 +272,35 @@ const SLOTS = {
       'pelicula-corolla-cross-xrx': { role: 'box-pick', note: 'Sessão B: só no modelo/ano/versão pinado.' },
     },
   },
+  // Sessão C do mínimo por modelo (15/12/2026): capa/capa de chave
+  // são picks só do modelo pinado; janela Compatível 45/90 dias
+  // (nivelDesde 2026-12-15) no relatório.
+  'minimo-modelo-sessao-c': {
+    label: 'Mínimo por modelo sessão C (só no modelo pinado)',
+    members: {
+      'capa-yuan-plus': { role: 'box-pick', note: 'Sessão C: só no modelo/versão pinado.' },
+      'capa-yuan-pro': { role: 'box-pick', note: 'Sessão C: só no modelo/versão pinado.' },
+      'capa-ora03': { role: 'box-pick', note: 'Sessão C: só no modelo/versão pinado.' },
+      'capa-corolla-hybrid': { role: 'box-pick', note: 'Sessão C: só no modelo/versão pinado.' },
+      'capa-tiggo7': { role: 'box-pick', note: 'Sessão C: só no modelo/versão pinado.' },
+      'capa-tiggo8': { role: 'box-pick', note: 'Sessão C: só no modelo/versão pinado.' },
+      'capa-ex30': { role: 'box-pick', note: 'Sessão C: só no modelo/versão pinado.' },
+      'capa-e208': { role: 'box-pick', note: 'Sessão C: só no modelo/versão pinado.' },
+      'capa-omoda-5': { role: 'box-pick', note: 'Sessão C: só no modelo/versão pinado.' },
+      'capa-chave-yuan': { role: 'box-pick', note: 'Sessão C: só no modelo/versão pinado.' },
+      'capa-chave-corolla-hybrid': { role: 'box-pick', note: 'Sessão C: só no modelo/versão pinado.' },
+      'capa-chave-tiggo': { role: 'box-pick', note: 'Sessão C: só no modelo/versão pinado.' },
+      'capa-chave-e208': { role: 'box-pick', note: 'Sessão C: só no modelo/versão pinado.' },
+      'capa-chave-aion-v': { role: 'box-pick', note: 'Sessão C: só no modelo/versão pinado.' },
+      'capa-chave-aion-y': { role: 'box-pick', note: 'Sessão C: só no modelo/versão pinado.' },
+      'capa-chave-gs4': { role: 'box-pick', note: 'Sessão C: só no modelo/versão pinado.' },
+      'capa-chave-leapmotor': { role: 'box-pick', note: 'Sessão C: só no modelo/versão pinado.' },
+      'capa-chave-jetour-s06': { role: 'box-pick', note: 'Sessão C: só no modelo/versão pinado.' },
+      'capa-chave-spark-euv': { role: 'box-pick', note: 'Sessão C: só no modelo/versão pinado.' },
+      'capa-chave-ex5': { role: 'box-pick', note: 'Sessão C: só no modelo/versão pinado.' },
+      'capa-chave-omoda-5': { role: 'box-pick', note: 'Sessão C: só no modelo/versão pinado.' },
+    },
+  },
   // Tapete sob medida é por modelo (13/12/2026): pick só do Dolphin Mini
   // GL/GS, sem disputa com tapete de outro carro.
   'tapete-dolphin-mini': {

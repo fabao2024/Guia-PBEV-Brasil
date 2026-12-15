@@ -328,7 +328,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
   const categories = ['carregador-portatil', 'wallbox-fixo', 'cabo', 'v2l', 'kit-porta-malas', 'tapetes', 'dashcam', 'protecao-eletrica', 'conectividade', 'organizacao', 'protecao-recarga', 'protecao-tela', 'energia-no-carro', 'limpeza', 'suporte-celular', 'capas', 'capa-de-chave'];
 
   it('has the approved shortlist with unique ids and valid categories', () => {
-    expect(PRODUCT_AFFILIATE_LINKS).toHaveLength(107);
+    expect(PRODUCT_AFFILIATE_LINKS).toHaveLength(128);
     const ids = PRODUCT_AFFILIATE_LINKS.map((p) => p.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const product of PRODUCT_AFFILIATE_LINKS) {
@@ -411,7 +411,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
       expect(PRODUCT_AFFILIATE_LINKS.find((p) => p.id === id)!.url, `${id}: link Amazon`).toBe(url);
     }
     expect(PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'mfpower-portatil-35kw')).toBeUndefined();
-    expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.url !== '')).toHaveLength(107);
+    expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.url !== '')).toHaveLength(128);
   });
 
   it('uses real listing photos for every product', () => {
@@ -438,7 +438,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
         expect(product.imageUrl, `${product.id}: foto real do anúncio`).toBe(`/images/affiliates/${product.id}.jpg`);
       }
     }
-    expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.imageUrl !== '')).toHaveLength(103);
+    expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.imageUrl !== '')).toHaveLength(124);
   });
 
   it('includes the generic 7 kW portable (no defined brand) instead of a Feyree', () => {
@@ -488,7 +488,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
       expect(product!.imageUrl).toBe(`/images/affiliates/${id}.jpg`);
       expect(product!.note.length, `${id}: sem nota`).toBeGreaterThan(0);
     }
-    expect(PRODUCT_AFFILIATE_LINKS).toHaveLength(107);
+    expect(PRODUCT_AFFILIATE_LINKS).toHaveLength(128);
     const vigomot = PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'vigomot-portatil-7kw')!;
     expect(vigomot.note).toContain('mais vendido');
     expect(vigomot.note).toContain('tomada 20 A');
@@ -537,20 +537,33 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
     expect(compativeis.map((p) => p.id).sort()).toEqual([
       'capa-aion-ut',
       'capa-atto2',
+      'capa-chave-aion-y',
       'capa-chave-atto2',
       'capa-chave-ex2',
+      'capa-chave-ex5',
+      'capa-chave-gs4',
+      'capa-chave-leapmotor',
       'capa-chave-mg4-urban',
+      'capa-chave-yuan',
       'capa-corolla-cross',
+      'capa-corolla-hybrid',
       'capa-dolphin',
       'capa-dolphin-mini',
       'capa-ex2',
+      'capa-ex30',
       'capa-haval-h6',
       'capa-jaecoo7',
       'capa-king',
       'capa-mg4-urban',
+      'capa-omoda-5',
+      'capa-ora03',
       'capa-ora5',
       'capa-song-pro',
+      'capa-tiggo7',
+      'capa-tiggo8',
       'capa-yaris-cross',
+      'capa-yuan-plus',
+      'capa-yuan-pro',
       'pelicula-aion-v',
       'pelicula-aion-y',
       'pelicula-atto2-25-26',
@@ -590,7 +603,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
     ]);
     expect(
       PRODUCT_AFFILIATE_LINKS.filter((p) => p.nivel === 'recomendado'),
-    ).toHaveLength(55);
+    ).toHaveLength(63);
     for (const product of PRODUCT_AFFILIATE_LINKS) {
       expect(['recomendado', 'compativel'], product.id).toContain(product.nivel);
       // nivelDesde ISO = entrada no catálogo (histórico do repo).
@@ -813,6 +826,59 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
     expect(byId('pelicula-e208').note).toContain('não declara "e-208" no título');
     expect(byId('pelicula-corolla-cross-xrx').note).toContain('declara a versão XRX');
     expect(byId('tapete-ex5-eletrico').note).toContain('Não mapeado para o EX5 EM-i');
+  });
+
+  it('sessão C do mínimo por modelo (15/12/2026): 21 produtos, preço inteiro, avisos', () => {
+    const expected: Record<string, { url: string; priceRef: string; nivel: string; category: string }> = {
+      'capa-yuan-plus': { url: 'https://meli.la/29Vb64s', priceRef: 'R$ 216', nivel: 'compativel', category: 'capas' },
+      'capa-yuan-pro': { url: 'https://meli.la/1c8Vyan', priceRef: 'R$ 172', nivel: 'compativel', category: 'capas' },
+      'capa-ora03': { url: 'https://meli.la/2srECdM', priceRef: 'R$ 351', nivel: 'compativel', category: 'capas' },
+      'capa-corolla-hybrid': { url: 'https://meli.la/33577aE', priceRef: 'R$ 299', nivel: 'compativel', category: 'capas' },
+      'capa-tiggo7': { url: 'https://meli.la/2j3oBHC', priceRef: 'R$ 216', nivel: 'compativel', category: 'capas' },
+      'capa-tiggo8': { url: 'https://meli.la/2kc37Vd', priceRef: 'R$ 231', nivel: 'compativel', category: 'capas' },
+      'capa-ex30': { url: 'https://meli.la/2Ri2PXE', priceRef: 'R$ 340', nivel: 'compativel', category: 'capas' },
+      'capa-e208': { url: 'https://meli.la/23gARjw', priceRef: 'R$ 263', nivel: 'recomendado', category: 'capas' },
+      'capa-omoda-5': { url: 'https://meli.la/2ek5uT4', priceRef: 'R$ 174', nivel: 'compativel', category: 'capas' },
+      'capa-chave-yuan': { url: 'https://meli.la/29ikvZA', priceRef: 'R$ 39', nivel: 'compativel', category: 'capa-de-chave' },
+      'capa-chave-corolla-hybrid': { url: 'https://meli.la/221KWZA', priceRef: 'R$ 34', nivel: 'recomendado', category: 'capa-de-chave' },
+      'capa-chave-tiggo': { url: 'https://meli.la/31kVdTh', priceRef: 'R$ 32', nivel: 'recomendado', category: 'capa-de-chave' },
+      'capa-chave-e208': { url: 'https://meli.la/1md3i6b', priceRef: 'R$ 32', nivel: 'recomendado', category: 'capa-de-chave' },
+      'capa-chave-aion-v': { url: 'https://meli.la/1Bb323z', priceRef: 'R$ 69', nivel: 'recomendado', category: 'capa-de-chave' },
+      'capa-chave-aion-y': { url: 'https://meli.la/28irVMJ', priceRef: 'R$ 60', nivel: 'compativel', category: 'capa-de-chave' },
+      'capa-chave-gs4': { url: 'https://meli.la/1753TCy', priceRef: 'R$ 40', nivel: 'compativel', category: 'capa-de-chave' },
+      'capa-chave-leapmotor': { url: 'https://meli.la/2vGKxZY', priceRef: 'R$ 72', nivel: 'compativel', category: 'capa-de-chave' },
+      'capa-chave-jetour-s06': { url: 'https://meli.la/18QG5W7', priceRef: 'R$ 52', nivel: 'recomendado', category: 'capa-de-chave' },
+      'capa-chave-spark-euv': { url: 'https://meli.la/29auY2x', priceRef: 'R$ 37', nivel: 'recomendado', category: 'capa-de-chave' },
+      'capa-chave-ex5': { url: 'https://meli.la/1dcbSFW', priceRef: 'R$ 35', nivel: 'compativel', category: 'capa-de-chave' },
+      'capa-chave-omoda-5': { url: 'https://meli.la/1qKBbkK', priceRef: 'R$ 29', nivel: 'recomendado', category: 'capa-de-chave' },
+    };
+    expect(Object.keys(expected)).toHaveLength(21);
+    for (const [id, exp] of Object.entries(expected)) {
+      const product = PRODUCT_AFFILIATE_LINKS.find((p) => p.id === id)!;
+      expect(product, id).toBeDefined();
+      expect(product.url, id).toBe(exp.url);
+      expect(product.priceRef, id).toBe(exp.priceRef);
+      expect(product.priceRef, `${id}: preço inteiro sem centavos`).not.toContain(',');
+      expect(product.priceRefDate, id).toBe('15/12/2026');
+      expect(product.nivel, id).toBe(exp.nivel);
+      expect(product.nivelDesde, id).toBe('2026-12-15');
+      expect(product.category, id).toBe(exp.category);
+      expect(product.fixedWallbox, id).toBe(false);
+      if (exp.category === 'capas') {
+        expect(product.note, id).toContain('não é impermeável');
+      }
+      if (exp.category === 'capa-de-chave') {
+        expect(product.note, id).toContain('Confira o formato da sua chave');
+      }
+    }
+    const byId = (id: string) => PRODUCT_AFFILIATE_LINKS.find((p) => p.id === id)!;
+    // Ressalvas honestas nomeadas da sessão C.
+    expect(byId('capa-ora03').note).toContain('o Ora 03 GT fica fora');
+    expect(byId('capa-ex30').note).toContain('preparo de 22 dias');
+    expect(byId('capa-e208').note).toContain('mesma carroceria do e-208');
+    expect(byId('capa-chave-yuan').note).toContain('o Yuan Pro entra pelo mesmo formato');
+    expect(byId('capa-chave-ex5').note).toContain('o selo é Compatível');
+    expect(byId('capa-chave-mg4-urban').note).toContain('MG MGS5');
   });
 
   it('has the approved affiliate disclosure text', () => {

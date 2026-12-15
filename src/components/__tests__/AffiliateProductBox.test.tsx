@@ -562,11 +562,15 @@ describe('selectProductsForCar — estratégia por propulsão + AC (revisão 09/
     expect(idsFor('Tiggo 8 Pro PHEV')).not.toContain('tapete-tiggo8-pro-max');
     expect(idsFor('Tiggo 8 Pro PHEV')).toContain('pelicula-tiggo8-pro-hybrid');
     // HEV da sessão B: box só sob medida, zero recarga.
+    // (listas exatas atualizadas na sessão C, que somou capa/chave)
     expect(idsFor('Corolla Altis Hybrid')).toEqual([
-      'tapete-corolla-hybrid-grid', 'pelicula-corolla-hybrid',
+      'tapete-corolla-hybrid-grid', 'capa-corolla-hybrid',
+      'capa-chave-corolla-hybrid', 'pelicula-corolla-hybrid',
     ]);
-    expect(idsFor('Omoda 5 SHS-H Luxury')).toEqual(['tapete-omoda-5-shs-h']);
-    expect(idsFor('GS4 Premium')).toEqual(['pelicula-gs4-hybrid']);
+    expect(idsFor('Omoda 5 SHS-H Luxury')).toEqual([
+      'tapete-omoda-5-shs-h', 'capa-omoda-5', 'capa-chave-omoda-5',
+    ]);
+    expect(idsFor('GS4 Premium')).toEqual(['capa-chave-gs4', 'pelicula-gs4-hybrid']);
   });
 
   it('sessão A + Ora 5 (15/12/2026): pinagem exata por modelo/ano/versão', () => {
@@ -606,6 +610,8 @@ describe('selectProductsForCar — estratégia por propulsão + AC (revisão 09/
       'capa-chave-mg4-urban': [
         'mg-motor-mg4-urban-comfort', 'mg-motor-mg4-urban-luxury',
         'mg-motor-mg4-urban-luxury-54kwh',
+        // +MGS5 na sessão C (mesmo anúncio, pinagem ampliada)
+        'mg-motor-mgs5-comfort', 'mg-motor-mgs5-luxury',
       ],
       'capa-mg4-urban': [
         'mg-motor-mg4-urban-comfort', 'mg-motor-mg4-urban-luxury',
@@ -645,6 +651,75 @@ describe('selectProductsForCar — estratégia por propulsão + AC (revisão 09/
     expect(idsFor('MG4 Comfort')).not.toContain('capa-mg4-urban');
     expect(idsFor('MG4 Comfort')).not.toContain('capa-chave-mg4-urban');
     expect(idsFor('Song Plus Premium')).not.toContain('pelicula-song-plus');
+  });
+
+
+  it('sessão C do mínimo (15/12/2026): pinagem exata capa/capa de chave', () => {
+    const approved: Record<string, string[]> = {
+      'capa-yuan-plus': ['byd-yuan-plus'],
+      'capa-yuan-pro': ['byd-yuan-pro'],
+      'capa-ora03': ['gwm-ora-03-skin-bev48', 'gwm-ora-03-skin-bev58'],
+      'capa-corolla-hybrid': ['toyota-corolla-altis-hybrid', 'toyota-corolla-gli-hybrid'],
+      'capa-tiggo7': ['caoa-chery-tiggo-7-pro-phev'],
+      'capa-tiggo8': ['caoa-chery-tiggo-8-pro-phev'],
+      'capa-ex30': ['volvo-ex30-plus'],
+      'capa-e208': ['peugeot-e-208-gt'],
+      'capa-omoda-5': [
+        'omoda-omoda-5-shs-h-luxury', 'omoda-omoda-5-shs-h-prestige',
+        'omoda-omoda-e5', 'omoda-omoda-e5-elite', 'omoda-omoda-e5-prestige',
+      ],
+      'capa-chave-yuan': ['byd-yuan-plus', 'byd-yuan-pro'],
+      'capa-chave-corolla-hybrid': ['toyota-corolla-altis-hybrid', 'toyota-corolla-gli-hybrid'],
+      'capa-chave-tiggo': ['caoa-chery-tiggo-7-pro-phev', 'caoa-chery-tiggo-8-pro-phev'],
+      'capa-chave-e208': ['peugeot-e-208-gt'],
+      'capa-chave-aion-v': ['gac-aion-v-elite'],
+      'capa-chave-aion-y': ['gac-aion-y-elite'],
+      'capa-chave-gs4': ['gac-gs4-elite', 'gac-gs4-premium'],
+      'capa-chave-leapmotor': [
+        'leapmotor-b10-bev', 'leapmotor-b10-reev',
+        'leapmotor-c10-bev', 'leapmotor-c10-reev',
+      ],
+      'capa-chave-jetour-s06': ['jetour-s06-advance', 'jetour-s06-premium'],
+      'capa-chave-spark-euv': ['chevrolet-spark-euv'],
+      // Um produto só: EM-i (declarado) + elétrico (mesmo formato).
+      'capa-chave-ex5': [
+        'geely-ex5-em-i-max', 'geely-ex5-em-i-pro', 'geely-ex5-em-i-ultra',
+        'geely-ex5-max', 'geely-ex5-pro',
+      ],
+      'capa-chave-omoda-5': [
+        'omoda-omoda-5-shs-h-luxury', 'omoda-omoda-5-shs-h-prestige',
+        'omoda-omoda-e5', 'omoda-omoda-e5-elite', 'omoda-omoda-e5-prestige',
+      ],
+      // Mesmo anúncio MG4 Urban/MGS5: pinagem ampliada, sem duplicar.
+      'capa-chave-mg4-urban': [
+        'mg-motor-mg4-urban-comfort', 'mg-motor-mg4-urban-luxury',
+        'mg-motor-mg4-urban-luxury-54kwh',
+        'mg-motor-mgs5-comfort', 'mg-motor-mgs5-luxury',
+      ],
+    };
+    for (const [id, slugs] of Object.entries(approved)) {
+      const seen: string[] = [];
+      for (const car of CAR_DB) {
+        if (selectProductsForCar(car).some((p) => p.id === id)) {
+          seen.push(toSlug(car.brand, car.model));
+        }
+      }
+      expect(seen.sort(), id).toEqual([...slugs].sort());
+    }
+    const idsFor = (model: string) =>
+      selectProductsForCar(CAR_DB.find((car) => car.model === model)!).map((p) => p.id);
+    // Irmãos fora: Yuan Plus AWD, Ora 03 GT (capa Skin), EX30 Ultra,
+    // Aion UT (chave Aion V), MG4 comum (chave Urban/MGS5).
+    expect(idsFor('Yuan Plus AWD')).not.toContain('capa-yuan-plus');
+    expect(idsFor('Yuan Plus AWD')).not.toContain('capa-chave-yuan');
+    expect(idsFor('Ora 03 GT BEV63')).not.toContain('capa-ora03');
+    expect(idsFor('EX30 Ultra')).not.toContain('capa-ex30');
+    expect(idsFor('Aion UT Premium')).not.toContain('capa-chave-aion-v');
+    // HEV da sessão C: box só sob medida, zero recarga.
+    expect(idsFor('Corolla GLi Hybrid')).toEqual([
+      'tapete-corolla-hybrid-grid', 'capa-corolla-hybrid',
+      'capa-chave-corolla-hybrid', 'pelicula-corolla-hybrid',
+    ]);
   });
 
   it('V2L MG Compatível só nas 8 versões MG com suporte (15/12/2026)', () => {
