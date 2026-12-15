@@ -328,7 +328,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
   const categories = ['carregador-portatil', 'wallbox-fixo', 'cabo', 'v2l', 'kit-porta-malas', 'tapetes', 'dashcam', 'protecao-eletrica', 'conectividade', 'organizacao', 'protecao-recarga', 'protecao-tela', 'energia-no-carro', 'limpeza', 'suporte-celular', 'capas', 'capa-de-chave'];
 
   it('has the approved shortlist with unique ids and valid categories', () => {
-    expect(PRODUCT_AFFILIATE_LINKS).toHaveLength(62);
+    expect(PRODUCT_AFFILIATE_LINKS).toHaveLength(87);
     const ids = PRODUCT_AFFILIATE_LINKS.map((p) => p.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const product of PRODUCT_AFFILIATE_LINKS) {
@@ -411,7 +411,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
       expect(PRODUCT_AFFILIATE_LINKS.find((p) => p.id === id)!.url, `${id}: link Amazon`).toBe(url);
     }
     expect(PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'mfpower-portatil-35kw')).toBeUndefined();
-    expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.url !== '')).toHaveLength(62);
+    expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.url !== '')).toHaveLength(87);
   });
 
   it('uses real listing photos for every product', () => {
@@ -427,7 +427,9 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
     // meli.la/33cO9aQ respondeu 404 na leitura pública) e aspirador WAP
     // CAR (página de compartilhamento sem og:image) usam a figura
     // ilustrativa até a foto real ser capturada no Chrome de Fabio.
-    const semFoto = ['bolsa-cabo-tipo2-evsplugs', 'aspirador-wap-car'];
+    // Sessão A: capa-ora5 (foto do anúncio mostra Ora 03 — não usar) e
+    // pelicula-atto2-25-26 (link respondeu 404 na leitura pública).
+    const semFoto = ['bolsa-cabo-tipo2-evsplugs', 'aspirador-wap-car', 'capa-ora5', 'pelicula-atto2-25-26'];
     for (const product of PRODUCT_AFFILIATE_LINKS) {
       expect(typeof product.imageUrl, `${product.id}: imageUrl deve ser string`).toBe('string');
       if (semFoto.includes(product.id)) {
@@ -436,7 +438,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
         expect(product.imageUrl, `${product.id}: foto real do anúncio`).toBe(`/images/affiliates/${product.id}.jpg`);
       }
     }
-    expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.imageUrl !== '')).toHaveLength(60);
+    expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.imageUrl !== '')).toHaveLength(83);
   });
 
   it('includes the generic 7 kW portable (no defined brand) instead of a Feyree', () => {
@@ -486,7 +488,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
       expect(product!.imageUrl).toBe(`/images/affiliates/${id}.jpg`);
       expect(product!.note.length, `${id}: sem nota`).toBeGreaterThan(0);
     }
-    expect(PRODUCT_AFFILIATE_LINKS).toHaveLength(62);
+    expect(PRODUCT_AFFILIATE_LINKS).toHaveLength(87);
     const vigomot = PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'vigomot-portatil-7kw')!;
     expect(vigomot.note).toContain('mais vendido');
     expect(vigomot.note).toContain('tomada 20 A');
@@ -533,20 +535,35 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
     // exceção nomeada de Fabio em 11/12/2026, agora Compatível formal.
     const compativeis = PRODUCT_AFFILIATE_LINKS.filter((p) => p.nivel === 'compativel');
     expect(compativeis.map((p) => p.id).sort()).toEqual([
+      'capa-aion-ut',
+      'capa-atto2',
+      'capa-chave-atto2',
       'capa-chave-ex2',
+      'capa-chave-mg4-urban',
       'capa-corolla-cross',
       'capa-dolphin',
       'capa-dolphin-mini',
       'capa-ex2',
       'capa-haval-h6',
+      'capa-jaecoo7',
       'capa-king',
+      'capa-mg4-urban',
+      'capa-ora5',
       'capa-song-pro',
       'capa-yaris-cross',
+      'pelicula-atto2-25-26',
+      'pelicula-ex2',
+      'pelicula-jaecoo7-elite',
+      'pelicula-jaecoo7-luxury-prestige',
+      'pelicula-king',
+      'pelicula-ora5',
+      'pelicula-yaris-cross',
       'tapete-corolla-cross-grid',
       'tapete-dolphin-gs-grid',
       'tapete-ex2-grid',
       'tapete-ex5-emi-grid',
       'tapete-haval-h6-elri',
+      'tapete-king',
       'tapete-song-plus',
       'tapete-song-pro',
       'v2l-gwm-ora5',
@@ -554,7 +571,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
     ]);
     expect(
       PRODUCT_AFFILIATE_LINKS.filter((p) => p.nivel === 'recomendado'),
-    ).toHaveLength(44);
+    ).toHaveLength(54);
     for (const product of PRODUCT_AFFILIATE_LINKS) {
       expect(['recomendado', 'compativel'], product.id).toContain(product.nivel);
       // nivelDesde ISO = entrada no catálogo (histórico do repo).
@@ -672,6 +689,65 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
     for (const product of PRODUCT_AFFILIATE_LINKS.filter((p) => p.category === 'capa-de-chave')) {
       expect(product.note, product.id).toContain('Confira o formato da sua chave');
     }
+  });
+
+
+  it('sessão A + Ora 5 (15/12/2026): 25 produtos, preço inteiro, avisos', () => {
+    const expected: Record<string, { url: string; priceRef: string; nivel: string; category: string }> = {
+      'capa-ora5': { url: 'https://meli.la/2soqEXF', priceRef: 'R$ 465', nivel: 'compativel', category: 'capas' },
+      'capa-chave-ora5': { url: 'https://meli.la/1CV1ah7', priceRef: 'R$ 44', nivel: 'recomendado', category: 'capa-de-chave' },
+      'pelicula-ora5': { url: 'https://meli.la/315kVww', priceRef: 'R$ 121', nivel: 'compativel', category: 'protecao-tela' },
+      'tapete-king': { url: 'https://meli.la/13q6kXY', priceRef: 'R$ 590', nivel: 'compativel', category: 'tapetes' },
+      'pelicula-king': { url: 'https://meli.la/1SUwPQQ', priceRef: 'R$ 56', nivel: 'compativel', category: 'protecao-tela' },
+      'capa-chave-atto2': { url: 'https://meli.la/1cQt81R', priceRef: 'R$ 39', nivel: 'compativel', category: 'capa-de-chave' },
+      'pelicula-atto2-25-26': { url: 'https://meli.la/2g1yF7k', priceRef: 'R$ 141', nivel: 'compativel', category: 'protecao-tela' },
+      'pelicula-atto2-gs-26-27': { url: 'https://meli.la/1acYC44', priceRef: 'R$ 119', nivel: 'recomendado', category: 'protecao-tela' },
+      'capa-atto2': { url: 'https://meli.la/2HaWodK', priceRef: 'R$ 145', nivel: 'compativel', category: 'capas' },
+      'pelicula-ex2': { url: 'https://meli.la/1ZgHdS7', priceRef: 'R$ 71', nivel: 'compativel', category: 'protecao-tela' },
+      'pelicula-song-plus': { url: 'https://meli.la/1ntq9z3', priceRef: 'R$ 109', nivel: 'recomendado', category: 'protecao-tela' },
+      'pelicula-song-pro': { url: 'https://meli.la/2uijEAH', priceRef: 'R$ 80', nivel: 'recomendado', category: 'protecao-tela' },
+      'capa-chave-haval-h6': { url: 'https://meli.la/2vJusnw', priceRef: 'R$ 87', nivel: 'recomendado', category: 'capa-de-chave' },
+      'pelicula-haval-h6': { url: 'https://meli.la/217JSVj', priceRef: 'R$ 133', nivel: 'recomendado', category: 'protecao-tela' },
+      'capa-haval-h6-helanca': { url: 'https://meli.la/1t4kpUJ', priceRef: 'R$ 246', nivel: 'recomendado', category: 'capas' },
+      'capa-chave-jaecoo7': { url: 'https://meli.la/33axjVD', priceRef: 'R$ 55', nivel: 'recomendado', category: 'capa-de-chave' },
+      'pelicula-jaecoo7-luxury-prestige': { url: 'https://meli.la/1FxsmPr', priceRef: 'R$ 127', nivel: 'compativel', category: 'protecao-tela' },
+      'pelicula-jaecoo7-elite': { url: 'https://meli.la/1Sfrk6u', priceRef: 'R$ 111', nivel: 'compativel', category: 'protecao-tela' },
+      'capa-jaecoo7': { url: 'https://meli.la/1j9eueV', priceRef: 'R$ 239', nivel: 'compativel', category: 'capas' },
+      'capa-chave-mg4-urban': { url: 'https://meli.la/2Gc6tBx', priceRef: 'R$ 39', nivel: 'compativel', category: 'capa-de-chave' },
+      'capa-mg4-urban': { url: 'https://meli.la/288xHDy', priceRef: 'R$ 465', nivel: 'compativel', category: 'capas' },
+      'capa-chave-aion-ut': { url: 'https://meli.la/196QjAA', priceRef: 'R$ 45', nivel: 'recomendado', category: 'capa-de-chave' },
+      'capa-aion-ut': { url: 'https://meli.la/1Qitzoz', priceRef: 'R$ 465', nivel: 'compativel', category: 'capas' },
+      'pelicula-yaris-cross': { url: 'https://meli.la/1rvBrhX', priceRef: 'R$ 103', nivel: 'compativel', category: 'protecao-tela' },
+      'capa-chave-yaris-cross': { url: 'https://meli.la/27pRjaV', priceRef: 'R$ 34', nivel: 'recomendado', category: 'capa-de-chave' },
+    };
+    expect(Object.keys(expected)).toHaveLength(25);
+    for (const [id, exp] of Object.entries(expected)) {
+      const product = PRODUCT_AFFILIATE_LINKS.find((p) => p.id === id)!;
+      expect(product, id).toBeDefined();
+      expect(product.url, id).toBe(exp.url);
+      expect(product.priceRef, id).toBe(exp.priceRef);
+      expect(product.priceRef, `${id}: preço inteiro sem centavos`).not.toContain(',');
+      expect(product.priceRefDate, id).toBe('15/12/2026');
+      expect(product.nivel, id).toBe(exp.nivel);
+      expect(product.nivelDesde, id).toBe('2026-12-15');
+      expect(product.category, id).toBe(exp.category);
+      expect(product.fixedWallbox, id).toBe(false);
+    }
+    const byId = (id: string) => PRODUCT_AFFILIATE_LINKS.find((p) => p.id === id)!;
+    // Avisos obrigatórios por categoria/ressalva.
+    for (const product of PRODUCT_AFFILIATE_LINKS.filter((p) => p.category === 'capas')) {
+      expect(product.note, product.id).toContain('garagem coberta');
+      expect(product.note, product.id).toContain('não é impermeável');
+    }
+    for (const product of PRODUCT_AFFILIATE_LINKS.filter((p) => p.category === 'capa-de-chave')) {
+      expect(product.note, product.id).toContain('Confira o formato da sua chave');
+    }
+    expect(byId('pelicula-jaecoo7-luxury-prestige').note).toContain('não serve no Elite');
+    expect(byId('pelicula-jaecoo7-luxury-prestige').note).toContain('devolvido com frequência');
+    expect(byId('pelicula-yaris-cross').note).toContain('não especifica versão/medida');
+    expect(byId('capa-ora5').note).toContain('serve somente no modelo GWM Ora 5');
+    expect(byId('capa-ora5').imageUrl).toBe('');
+    expect(byId('pelicula-atto2-25-26').imageUrl).toBe('');
   });
 
   it('has the approved affiliate disclosure text', () => {

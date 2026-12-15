@@ -102,8 +102,10 @@ describe('selectProductsForCar — estratégia por propulsão + AC (revisão 09/
     // substitui a Feyree 3,5 kW) e é o primeiro da lista de prioridade.
     expect(selectProductsForCar(carKingGL).map((p) => p.id)).toEqual([
       'vedo-portatil-35kw',
+      'tapete-king',
       'capa-king',
       'capa-chave-byd',
+      'pelicula-king',
     ]);
   });
 
@@ -131,6 +133,8 @@ describe('selectProductsForCar — estratégia por propulsão + AC (revisão 09/
       'mfpower-wallbox-7kw',
       'enelx-waybox-t2',
       'v2l-mg',
+      'capa-mg4-urban',
+      'capa-chave-mg4-urban',
     ]);
     // Padrão monofásica primeiro; upgrade rotulado com o aviso trifásica.
     expect(products[1].note).toContain('monofásica');
@@ -145,6 +149,8 @@ describe('selectProductsForCar — estratégia por propulsão + AC (revisão 09/
       'vigomot-portatil-7kw',
       'enelx-waybox-t2',
       'v2l-mg',
+      'capa-mg4-urban',
+      'capa-chave-mg4-urban',
     ]);
   });
 
@@ -156,6 +162,9 @@ describe('selectProductsForCar — estratégia por propulsão + AC (revisão 09/
       'vigomot-portatil-7kw',
       'mfpower-wallbox-7kw',
       'tapete-haval-h6-elri',
+      'capa-haval-h6-helanca',
+      'capa-chave-haval-h6',
+      'pelicula-haval-h6',
     ]);
     expect(h6[1].note).toContain('Opcional');
     expect(selectProductsForCar(carSongPlus).map((p) => p.id)).toEqual([
@@ -165,6 +174,7 @@ describe('selectProductsForCar — estratégia por propulsão + AC (revisão 09/
       'tapete-song-plus',
       'capa-song-plus',
       'capa-chave-byd',
+      'pelicula-song-plus',
     ]);
   });
 
@@ -194,6 +204,9 @@ describe('selectProductsForCar — estratégia por propulsão + AC (revisão 09/
     expect(selectProductsForCar(carJaecoo7Elite).map((p) => p.id)).toEqual([
       'vigomot-portatil-7kw',
       'mfpower-wallbox-7kw',
+      'capa-jaecoo7',
+      'capa-chave-jaecoo7',
+      'pelicula-jaecoo7-elite',
     ]);
     expect(byModel('Tiggo 7 Pro PHEV').chargeAC).toBe(7);
   });
@@ -401,10 +414,14 @@ describe('selectProductsForCar — estratégia por propulsão + AC (revisão 09/
     expect(idsFor('Haval H6 GT')).not.toContain('tapete-haval-h6-elri');
     expect(idsFor('Dolphin Plus')).not.toContain('tapete-dolphin-gs-grid');
     expect(idsFor('Dolphin Special Edition')).not.toContain('tapete-dolphin-gs-grid');
-    // HEV do H6 sem item pinado (capa é do PHEV AWD, tapete é dos PHEV):
-    // box vazio, sem herdar molde do irmão plug-in.
-    expect(idsFor('Haval H6 HEV2')).toEqual([]);
-    expect(idsFor('Haval H6 HEV ONE')).toEqual([]);
+    // HEV do H6: sessão A pinou capa helanca/chave/película — box sob
+    // medida sem recarga e sem tapete (molde é dos PHEV).
+    expect(idsFor('Haval H6 HEV2')).toEqual([
+      'capa-haval-h6-helanca', 'capa-chave-haval-h6', 'pelicula-haval-h6',
+    ]);
+    expect(idsFor('Haval H6 HEV ONE')).toEqual([
+      'capa-haval-h6-helanca', 'capa-chave-haval-h6', 'pelicula-haval-h6',
+    ]);
     // Películas só no modelo exato.
     expect(idsFor('Dolphin GS')).toContain('pelicula-dolphin');
     expect(idsFor('Dolphin Mini GL')).toContain('pelicula-dolphin-mini');
@@ -485,14 +502,94 @@ describe('selectProductsForCar — estratégia por propulsão + AC (revisão 09/
     expect(idsFor('Yaris Cross XRE Hybrid')).not.toContain('capa-chave-toyota');
     expect(idsFor('Haval H6 HEV2')).not.toContain('capa-haval-h6');
     expect(idsFor('Haval H6 PHEV19')).not.toContain('capa-haval-h6');
+    expect(idsFor('Haval H6 PHEV19')).toContain('capa-haval-h6-helanca');
     expect(idsFor('Haval H6 GT')).not.toContain('capa-haval-h6');
     expect(idsFor('Omoda 5 SHS-H Luxury')).not.toContain('tapete-omoda-e5');
     expect(idsFor('EX5 Pro')).not.toContain('tapete-ex5-emi-grid');
-    // Slots distintos coexistem: EX2 tem tapete + capa + capa de chave,
-    // todos Compatível, um por slot.
+    // Slots distintos coexistem: EX2 tem tapete + capa + capa de chave +
+    // película, todos Compatível, um por slot.
     const ex2 = selectProductsForCar(CAR_DB.find((car) => car.model === 'EX2 Pro')!);
     expect(ex2.filter((p) => p.nivel === 'compativel').map((p) => p.category).sort())
-      .toEqual(['capa-de-chave', 'capas', 'tapetes']);
+      .toEqual(['capa-de-chave', 'capas', 'protecao-tela', 'tapetes']);
+  });
+
+
+  it('sessão A + Ora 5 (15/12/2026): pinagem exata por modelo/ano/versão', () => {
+    const approved: Record<string, string[]> = {
+      'capa-ora5': ['gwm-ora-5', 'gwm-ora-5-bev45'],
+      'capa-chave-ora5': ['gwm-ora-5', 'gwm-ora-5-bev45'],
+      'pelicula-ora5': ['gwm-ora-5', 'gwm-ora-5-bev45'],
+      'tapete-king': ['byd-king-gl', 'byd-king-gs'],
+      'pelicula-king': ['byd-king-gl', 'byd-king-gs'],
+      'capa-chave-atto2': ['byd-atto-2-gs'],
+      'pelicula-atto2-25-26': ['byd-atto-2-gs'],
+      'pelicula-atto2-gs-26-27': ['byd-atto-2-gs'],
+      'capa-atto2': ['byd-atto-2-gs'],
+      'pelicula-ex2': ['geely-ex2-max', 'geely-ex2-pro'],
+      'pelicula-song-plus': ['byd-song-plus'],
+      'pelicula-song-pro': ['byd-song-pro-gl', 'byd-song-pro-gs'],
+      'capa-chave-haval-h6': [
+        'gwm-haval-h6-gt', 'gwm-haval-h6-hev-one', 'gwm-haval-h6-hev2',
+        'gwm-haval-h6-phev19', 'gwm-haval-h6-phev35',
+      ],
+      'pelicula-haval-h6': [
+        'gwm-haval-h6-hev-one', 'gwm-haval-h6-hev2',
+        'gwm-haval-h6-phev19', 'gwm-haval-h6-phev35',
+      ],
+      'capa-haval-h6-helanca': [
+        'gwm-haval-h6-hev-one', 'gwm-haval-h6-hev2',
+        'gwm-haval-h6-phev19', 'gwm-haval-h6-phev35',
+      ],
+      'capa-chave-jaecoo7': [
+        'jaecoo-jaecoo-7-elite', 'jaecoo-jaecoo-7-luxury', 'jaecoo-jaecoo-7-prestige',
+      ],
+      'pelicula-jaecoo7-luxury-prestige': ['jaecoo-jaecoo-7-luxury', 'jaecoo-jaecoo-7-prestige'],
+      'pelicula-jaecoo7-elite': ['jaecoo-jaecoo-7-elite'],
+      'capa-jaecoo7': [
+        'jaecoo-jaecoo-7-elite', 'jaecoo-jaecoo-7-luxury', 'jaecoo-jaecoo-7-prestige',
+      ],
+      'capa-chave-mg4-urban': [
+        'mg-motor-mg4-urban-comfort', 'mg-motor-mg4-urban-luxury',
+        'mg-motor-mg4-urban-luxury-54kwh',
+      ],
+      'capa-mg4-urban': [
+        'mg-motor-mg4-urban-comfort', 'mg-motor-mg4-urban-luxury',
+        'mg-motor-mg4-urban-luxury-54kwh',
+      ],
+      'capa-chave-aion-ut': ['gac-aion-ut-elite', 'gac-aion-ut-premium'],
+      'capa-aion-ut': ['gac-aion-ut-elite', 'gac-aion-ut-premium'],
+      'pelicula-yaris-cross': ['toyota-yaris-cross-xre-hybrid', 'toyota-yaris-cross-xrx-hybrid'],
+      'capa-chave-yaris-cross': ['toyota-yaris-cross-xre-hybrid', 'toyota-yaris-cross-xrx-hybrid'],
+    };
+    for (const [id, slugs] of Object.entries(approved)) {
+      const seen: string[] = [];
+      for (const car of CAR_DB) {
+        if (selectProductsForCar(car).some((p) => p.id === id)) {
+          seen.push(toSlug(car.brand, car.model));
+        }
+      }
+      expect(seen.sort(), id).toEqual([...slugs].sort());
+    }
+    const idsFor = (model: string) =>
+      selectProductsForCar(CAR_DB.find((car) => car.model === model)!).map((p) => p.id);
+    // Ora 5 não herda chave do Ora 03 e vice-versa.
+    expect(idsFor('Ora 5 BEV45')).not.toContain('capa-chave-ora03');
+    expect(idsFor('Ora 03 Skin BEV48')).not.toContain('capa-chave-ora5');
+    // Jaecoo 7: película da versão errada fora.
+    expect(idsFor('Jaecoo 7 Elite')).not.toContain('pelicula-jaecoo7-luxury-prestige');
+    expect(idsFor('Jaecoo 7 Luxury')).not.toContain('pelicula-jaecoo7-elite');
+    // Atto 2: duas películas por ano/tela coexistem (Recomendado antes).
+    const atto2 = selectProductsForCar(CAR_DB.find((car) => car.model === 'Atto 2 GS')!)
+      .filter((p) => p.category === 'protecao-tela');
+    expect(atto2.map((p) => p.id)).toEqual(['pelicula-atto2-gs-26-27', 'pelicula-atto2-25-26']);
+    // H6 PHEV35: capa Recomendado ordena antes da Compatível PHEV AWD.
+    const h6capas = selectProductsForCar(CAR_DB.find((car) => car.model === 'Haval H6 PHEV35')!)
+      .filter((p) => p.category === 'capas');
+    expect(h6capas.map((p) => p.id)).toEqual(['capa-haval-h6-helanca', 'capa-haval-h6']);
+    // MG4 comum não herda capa/chave do Urban; Song Plus Premium fora.
+    expect(idsFor('MG4 Comfort')).not.toContain('capa-mg4-urban');
+    expect(idsFor('MG4 Comfort')).not.toContain('capa-chave-mg4-urban');
+    expect(idsFor('Song Plus Premium')).not.toContain('pelicula-song-plus');
   });
 
   it('V2L MG Compatível só nas 8 versões MG com suporte (15/12/2026)', () => {
@@ -550,14 +647,18 @@ describe('selectProductsForCar — shortlist revisada (critério novo)', () => {
     // sem link Amazon) — o VEDO 3,5 kW é o único portátil de entrada.
     expect(selectProductsForCar(carKingGL).map((p) => p.id)).toEqual([
       'vedo-portatil-35kw',
+      'tapete-king',
       'capa-king',
       'capa-chave-byd',
+      'pelicula-king',
     ]);
     PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'vedo-portatil-35kw')!.url = '';
     expect(selectProductsForCar(carKingGL).map((p) => p.id)).toEqual([
       'vedo-portatil-35kw',
+      'tapete-king',
       'capa-king',
       'capa-chave-byd',
+      'pelicula-king',
     ]);
   });
 
@@ -639,7 +740,7 @@ describe('AffiliateProductBox', () => {
   });
 
   it('HEV sem item pinado: box não aparece', () => {
-    const hevSemItem = CAR_DB.find((car) => car.model === 'Haval H6 HEV2')!;
+    const hevSemItem = CAR_DB.find((car) => car.model === 'Corolla Hybrid') ?? CAR_DB.find((car) => car.model.includes('Corolla') && car.model.includes('Hybrid') && !car.model.includes('Cross'))!;
     const { container } = render(
       <AffiliateProductBox car={hevSemItem} placement="vehicle-page" />,
     );
@@ -767,7 +868,9 @@ describe('dois níveis — selo, ressalva, ordenação e teto (14/12/2026)', () 
     expect(products.find((p) => p.id === 'v2l-gwm-ora5')!.nivel).toBe('compativel');
 
     render(<AffiliateProductBox car={carOra5BEV45} placement="vehicle-page" />);
-    expect(screen.getByText('Compatível com o seu modelo')).toBeInTheDocument();
+    expect(screen.getAllByText('Compatível com o seu modelo').length).toBe(
+      products.filter((p) => p.nivel === 'compativel').length,
+    );
     expect(screen.getAllByText('Recomendado pelo Guia').length).toBe(
       products.filter((p) => p.nivel === 'recomendado').length,
     );
