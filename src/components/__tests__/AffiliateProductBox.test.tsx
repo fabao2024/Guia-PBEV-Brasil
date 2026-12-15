@@ -80,6 +80,7 @@ describe('selectProductsForCar — estratégia por propulsão + AC (revisão 09/
       'tapete-corolla-cross-grid',
       'capa-corolla-cross',
       'capa-chave-toyota',
+      'pelicula-corolla-cross-xrx',
     ]);
     // Catálogo inteiro: nenhum HEV recebe portátil/wallbox/V2L/cabo de
     // recarga — só sob medida pinado (tapete/capa/capa de chave/estepe).
@@ -514,6 +515,60 @@ describe('selectProductsForCar — estratégia por propulsão + AC (revisão 09/
   });
 
 
+  it('sessão B do mínimo (15/12/2026): pinagem exata tapete/película', () => {
+    const approved: Record<string, string[]> = {
+      'tapete-ex5-eletrico': ['geely-ex5-max', 'geely-ex5-pro'],
+      'tapete-yuan-plus': ['byd-yuan-plus'],
+      'tapete-yuan-pro': ['byd-yuan-pro'],
+      'tapete-omoda-5-shs-h': ['omoda-omoda-5-shs-h-luxury', 'omoda-omoda-5-shs-h-prestige'],
+      'tapete-corolla-hybrid-grid': ['toyota-corolla-altis-hybrid', 'toyota-corolla-gli-hybrid'],
+      // Anúncio não declara PHEV e o catálogo só tem o Tiggo 8 Pro PHEV:
+      // sem pinagem em nenhuma ficha (só /acessorios, com ressalva).
+      'tapete-tiggo8-pro-max': [],
+      'pelicula-ex5-eletrico': ['geely-ex5-max', 'geely-ex5-pro'],
+      'pelicula-ex5-emi': ['geely-ex5-em-i-max', 'geely-ex5-em-i-pro', 'geely-ex5-em-i-ultra'],
+      'pelicula-tiggo7-phev': ['caoa-chery-tiggo-7-pro-phev'],
+      'pelicula-tiggo8-pro-hybrid': ['caoa-chery-tiggo-8-pro-phev'],
+      'pelicula-aion-v': ['gac-aion-v-elite'],
+      'pelicula-aion-y': ['gac-aion-y-elite'],
+      'pelicula-gs4-hybrid': ['gac-gs4-elite', 'gac-gs4-premium'],
+      'pelicula-leapmotor-b10': ['leapmotor-b10-bev', 'leapmotor-b10-reev'],
+      'pelicula-leapmotor-c10': ['leapmotor-c10-bev', 'leapmotor-c10-reev'],
+      'pelicula-spark-euv': ['chevrolet-spark-euv'],
+      'pelicula-ora03-skin': ['gwm-ora-03-skin-bev48', 'gwm-ora-03-skin-bev58'],
+      'pelicula-e208': ['peugeot-e-208-gt'],
+      'pelicula-corolla-hybrid': ['toyota-corolla-altis-hybrid', 'toyota-corolla-gli-hybrid'],
+      'pelicula-corolla-cross-xrx': ['toyota-corolla-cross-hybrid'],
+    };
+    for (const [id, slugs] of Object.entries(approved)) {
+      const seen: string[] = [];
+      for (const car of CAR_DB) {
+        if (selectProductsForCar(car).some((p) => p.id === id)) {
+          seen.push(toSlug(car.brand, car.model));
+        }
+      }
+      expect(seen.sort(), id).toEqual([...slugs].sort());
+    }
+    const idsFor = (model: string) =>
+      selectProductsForCar(CAR_DB.find((car) => car.model === model)!).map((p) => p.id);
+    // Irmãos fora: EX5 elétrico ≠ EM-i, Yuan Plus AWD, Ora 03 GT (Skin),
+    // Aion UT (película Aion V), Tiggo 8 PHEV (tapete Pro/Max).
+    expect(idsFor('EX5 Pro')).not.toContain('pelicula-ex5-emi');
+    expect(idsFor('EX5 EM-i Pro')).not.toContain('tapete-ex5-eletrico');
+    expect(idsFor('EX5 EM-i Pro')).not.toContain('pelicula-ex5-eletrico');
+    expect(idsFor('Yuan Plus AWD')).not.toContain('tapete-yuan-plus');
+    expect(idsFor('Ora 03 GT BEV63')).not.toContain('pelicula-ora03-skin');
+    expect(idsFor('Aion UT Premium')).not.toContain('pelicula-aion-v');
+    expect(idsFor('Tiggo 8 Pro PHEV')).not.toContain('tapete-tiggo8-pro-max');
+    expect(idsFor('Tiggo 8 Pro PHEV')).toContain('pelicula-tiggo8-pro-hybrid');
+    // HEV da sessão B: box só sob medida, zero recarga.
+    expect(idsFor('Corolla Altis Hybrid')).toEqual([
+      'tapete-corolla-hybrid-grid', 'pelicula-corolla-hybrid',
+    ]);
+    expect(idsFor('Omoda 5 SHS-H Luxury')).toEqual(['tapete-omoda-5-shs-h']);
+    expect(idsFor('GS4 Premium')).toEqual(['pelicula-gs4-hybrid']);
+  });
+
   it('sessão A + Ora 5 (15/12/2026): pinagem exata por modelo/ano/versão', () => {
     const approved: Record<string, string[]> = {
       'capa-ora5': ['gwm-ora-5', 'gwm-ora-5-bev45'],
@@ -740,7 +795,9 @@ describe('AffiliateProductBox', () => {
   });
 
   it('HEV sem item pinado: box não aparece', () => {
-    const hevSemItem = CAR_DB.find((car) => car.model === 'Corolla Hybrid') ?? CAR_DB.find((car) => car.model.includes('Corolla') && car.model.includes('Hybrid') && !car.model.includes('Cross'))!;
+    // Maverick Hybrid: HEV sem nenhum item sob medida pinado (o Corolla
+    // Hybrid ganhou tapete/película na sessão B de 15/12/2026).
+    const hevSemItem = CAR_DB.find((car) => car.model === 'Maverick Hybrid Lariat')!;
     const { container } = render(
       <AffiliateProductBox car={hevSemItem} placement="vehicle-page" />,
     );

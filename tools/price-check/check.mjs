@@ -244,6 +244,34 @@ const SLOTS = {
       'capa-chave-yaris-cross': { role: 'box-pick', note: 'Sessão A + Ora 5: só no modelo/ano/versão pinado.' },
     },
   },
+  // Sessão B do mínimo por modelo (15/12/2026): tapete/película são
+  // picks só do modelo pinado; janela Compatível 45/90 dias
+  // (nivelDesde 2026-12-15) no relatório.
+  'minimo-modelo-sessao-b': {
+    label: 'Mínimo por modelo sessão B (só no modelo pinado)',
+    members: {
+      'tapete-ex5-eletrico': { role: 'box-pick', note: 'Sessão B: só no modelo/ano/versão pinado.' },
+      'tapete-yuan-plus': { role: 'box-pick', note: 'Sessão B: só no modelo/ano/versão pinado.' },
+      'tapete-yuan-pro': { role: 'box-pick', note: 'Sessão B: só no modelo/ano/versão pinado.' },
+      'tapete-omoda-5-shs-h': { role: 'box-pick', note: 'Sessão B: só no modelo/ano/versão pinado.' },
+      'tapete-corolla-hybrid-grid': { role: 'box-pick', note: 'Sessão B: só no modelo/ano/versão pinado.' },
+      'tapete-tiggo8-pro-max': { role: 'box-pick', note: 'Sessão B: só no modelo/ano/versão pinado.' },
+      'pelicula-ex5-eletrico': { role: 'box-pick', note: 'Sessão B: só no modelo/ano/versão pinado.' },
+      'pelicula-ex5-emi': { role: 'box-pick', note: 'Sessão B: só no modelo/ano/versão pinado.' },
+      'pelicula-tiggo7-phev': { role: 'box-pick', note: 'Sessão B: só no modelo/ano/versão pinado.' },
+      'pelicula-tiggo8-pro-hybrid': { role: 'box-pick', note: 'Sessão B: só no modelo/ano/versão pinado.' },
+      'pelicula-aion-v': { role: 'box-pick', note: 'Sessão B: só no modelo/ano/versão pinado.' },
+      'pelicula-aion-y': { role: 'box-pick', note: 'Sessão B: só no modelo/ano/versão pinado.' },
+      'pelicula-gs4-hybrid': { role: 'box-pick', note: 'Sessão B: só no modelo/ano/versão pinado.' },
+      'pelicula-leapmotor-b10': { role: 'box-pick', note: 'Sessão B: só no modelo/ano/versão pinado.' },
+      'pelicula-leapmotor-c10': { role: 'box-pick', note: 'Sessão B: só no modelo/ano/versão pinado.' },
+      'pelicula-spark-euv': { role: 'box-pick', note: 'Sessão B: só no modelo/ano/versão pinado.' },
+      'pelicula-ora03-skin': { role: 'box-pick', note: 'Sessão B: só no modelo/ano/versão pinado.' },
+      'pelicula-e208': { role: 'box-pick', note: 'Sessão B: só no modelo/ano/versão pinado.' },
+      'pelicula-corolla-hybrid': { role: 'box-pick', note: 'Sessão B: só no modelo/ano/versão pinado.' },
+      'pelicula-corolla-cross-xrx': { role: 'box-pick', note: 'Sessão B: só no modelo/ano/versão pinado.' },
+    },
+  },
   // Tapete sob medida é por modelo (13/12/2026): pick só do Dolphin Mini
   // GL/GS, sem disputa com tapete de outro carro.
   'tapete-dolphin-mini': {

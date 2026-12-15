@@ -251,9 +251,9 @@ export const MODEL_ACCESSORY_PRODUCTS: Readonly<Record<string, readonly string[]
   'byd-dolphin-special-edition': ['tapete-dolphin', 'capa-dolphin', 'capa-chave-byd'],
   'geely-ex2-pro': ['tapete-ex2-grid', 'capa-ex2', 'capa-chave-ex2', 'pelicula-ex2'],
   'geely-ex2-max': ['tapete-ex2-grid', 'capa-ex2', 'capa-chave-ex2', 'pelicula-ex2'],
-  'geely-ex5-em-i-pro': ['tapete-ex5-emi-grid'],
-  'geely-ex5-em-i-max': ['tapete-ex5-emi-grid'],
-  'geely-ex5-em-i-ultra': ['tapete-ex5-emi-grid'],
+  'geely-ex5-em-i-pro': ['tapete-ex5-emi-grid', 'pelicula-ex5-emi'],
+  'geely-ex5-em-i-max': ['tapete-ex5-emi-grid', 'pelicula-ex5-emi'],
+  'geely-ex5-em-i-ultra': ['tapete-ex5-emi-grid', 'pelicula-ex5-emi'],
   // Omoda E5 só elétrico; Omoda 5 SHS-H (HEV) fora.
   'omoda-omoda-e5': ['tapete-omoda-e5'],
   'omoda-omoda-e5-elite': ['tapete-omoda-e5'],
@@ -273,12 +273,12 @@ export const MODEL_ACCESSORY_PRODUCTS: Readonly<Record<string, readonly string[]
   'gwm-haval-h6-phev19': ['tapete-haval-h6-elri', 'capa-haval-h6-helanca', 'capa-chave-haval-h6', 'pelicula-haval-h6'],
   'gwm-haval-h6-phev35': ['tapete-haval-h6-elri', 'capa-haval-h6-helanca', 'capa-haval-h6', 'capa-chave-haval-h6', 'pelicula-haval-h6'],
   'gwm-haval-h6-gt': ['capa-chave-haval-h6'],
-  'gwm-ora-03-skin-bev48': ['capa-chave-ora03'],
-  'gwm-ora-03-skin-bev58': ['capa-chave-ora03'],
+  'gwm-ora-03-skin-bev48': ['capa-chave-ora03', 'pelicula-ora03-skin'],
+  'gwm-ora-03-skin-bev58': ['capa-chave-ora03', 'pelicula-ora03-skin'],
   'gwm-ora-03-gt-bev63': ['capa-chave-ora03'],
   // HEV com box sob medida (regra aprovada por Fabio em 15/12/2026):
   // tapete/capa/capa de chave, zero item de recarga.
-  'toyota-corolla-cross-hybrid': ['tapete-corolla-cross-grid', 'capa-corolla-cross', 'capa-chave-toyota'],
+  'toyota-corolla-cross-hybrid': ['tapete-corolla-cross-grid', 'capa-corolla-cross', 'capa-chave-toyota', 'pelicula-corolla-cross-xrx'],
   // Capa de chave Toyota: anúncio é do Corolla Cross — Yaris Cross fora
   // até confirmar o formato da chave.
   'toyota-yaris-cross-xre-hybrid': ['tapete-yaris-cross-grid', 'capa-yaris-cross', 'capa-chave-yaris-cross', 'pelicula-yaris-cross'],
@@ -298,6 +298,32 @@ export const MODEL_ACCESSORY_PRODUCTS: Readonly<Record<string, readonly string[]
   'mg-motor-mg4-urban-luxury-54kwh': ['capa-mg4-urban', 'capa-chave-mg4-urban'],
   'gac-aion-ut-premium': ['capa-aion-ut', 'capa-chave-aion-ut'],
   'gac-aion-ut-elite': ['capa-aion-ut', 'capa-chave-aion-ut'],
+  // Sessão B do mínimo por modelo (15/12/2026): tapetes e películas
+  // pinados no modelo/ano/versão exatos. EX5 elétrico ≠ EM-i (molde e
+  // telas separados); Yuan Plus AWD fora do tapete; tapete Tiggo 8
+  // Pro/Max sem pinagem (anúncio não declara PHEV e o catálogo só tem o
+  // Pro PHEV); película Aion V sem pinar o UT; Ora 03 GT fora da
+  // película Skin; Corolla Cross com ressalva de versão XRX na nota.
+  'geely-ex5-pro': ['tapete-ex5-eletrico', 'pelicula-ex5-eletrico'],
+  'geely-ex5-max': ['tapete-ex5-eletrico', 'pelicula-ex5-eletrico'],
+  'byd-yuan-plus': ['tapete-yuan-plus'],
+  'byd-yuan-pro': ['tapete-yuan-pro'],
+  'omoda-omoda-5-shs-h-luxury': ['tapete-omoda-5-shs-h'],
+  'omoda-omoda-5-shs-h-prestige': ['tapete-omoda-5-shs-h'],
+  'toyota-corolla-gli-hybrid': ['tapete-corolla-hybrid-grid', 'pelicula-corolla-hybrid'],
+  'toyota-corolla-altis-hybrid': ['tapete-corolla-hybrid-grid', 'pelicula-corolla-hybrid'],
+  'caoa-chery-tiggo-7-pro-phev': ['pelicula-tiggo7-phev'],
+  'caoa-chery-tiggo-8-pro-phev': ['pelicula-tiggo8-pro-hybrid'],
+  'gac-aion-v-elite': ['pelicula-aion-v'],
+  'gac-aion-y-elite': ['pelicula-aion-y'],
+  'gac-gs4-premium': ['pelicula-gs4-hybrid'],
+  'gac-gs4-elite': ['pelicula-gs4-hybrid'],
+  'leapmotor-b10-bev': ['pelicula-leapmotor-b10'],
+  'leapmotor-b10-reev': ['pelicula-leapmotor-b10'],
+  'leapmotor-c10-bev': ['pelicula-leapmotor-c10'],
+  'leapmotor-c10-reev': ['pelicula-leapmotor-c10'],
+  'chevrolet-spark-euv': ['pelicula-spark-euv'],
+  'peugeot-e-208-gt': ['pelicula-e208'],
 };
 
 /** Acessórios sob medida do modelo exato (slug), se houver. */

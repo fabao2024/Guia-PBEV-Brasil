@@ -328,7 +328,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
   const categories = ['carregador-portatil', 'wallbox-fixo', 'cabo', 'v2l', 'kit-porta-malas', 'tapetes', 'dashcam', 'protecao-eletrica', 'conectividade', 'organizacao', 'protecao-recarga', 'protecao-tela', 'energia-no-carro', 'limpeza', 'suporte-celular', 'capas', 'capa-de-chave'];
 
   it('has the approved shortlist with unique ids and valid categories', () => {
-    expect(PRODUCT_AFFILIATE_LINKS).toHaveLength(87);
+    expect(PRODUCT_AFFILIATE_LINKS).toHaveLength(107);
     const ids = PRODUCT_AFFILIATE_LINKS.map((p) => p.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const product of PRODUCT_AFFILIATE_LINKS) {
@@ -411,7 +411,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
       expect(PRODUCT_AFFILIATE_LINKS.find((p) => p.id === id)!.url, `${id}: link Amazon`).toBe(url);
     }
     expect(PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'mfpower-portatil-35kw')).toBeUndefined();
-    expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.url !== '')).toHaveLength(87);
+    expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.url !== '')).toHaveLength(107);
   });
 
   it('uses real listing photos for every product', () => {
@@ -438,7 +438,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
         expect(product.imageUrl, `${product.id}: foto real do anúncio`).toBe(`/images/affiliates/${product.id}.jpg`);
       }
     }
-    expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.imageUrl !== '')).toHaveLength(83);
+    expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.imageUrl !== '')).toHaveLength(103);
   });
 
   it('includes the generic 7 kW portable (no defined brand) instead of a Feyree', () => {
@@ -488,7 +488,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
       expect(product!.imageUrl).toBe(`/images/affiliates/${id}.jpg`);
       expect(product!.note.length, `${id}: sem nota`).toBeGreaterThan(0);
     }
-    expect(PRODUCT_AFFILIATE_LINKS).toHaveLength(87);
+    expect(PRODUCT_AFFILIATE_LINKS).toHaveLength(107);
     const vigomot = PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'vigomot-portatil-7kw')!;
     expect(vigomot.note).toContain('mais vendido');
     expect(vigomot.note).toContain('tomada 20 A');
@@ -551,27 +551,46 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
       'capa-ora5',
       'capa-song-pro',
       'capa-yaris-cross',
+      'pelicula-aion-v',
+      'pelicula-aion-y',
       'pelicula-atto2-25-26',
+      'pelicula-corolla-cross-xrx',
+      'pelicula-corolla-hybrid',
+      'pelicula-e208',
       'pelicula-ex2',
+      'pelicula-ex5-eletrico',
+      'pelicula-ex5-emi',
+      'pelicula-gs4-hybrid',
       'pelicula-jaecoo7-elite',
       'pelicula-jaecoo7-luxury-prestige',
       'pelicula-king',
+      'pelicula-leapmotor-b10',
+      'pelicula-leapmotor-c10',
+      'pelicula-ora03-skin',
       'pelicula-ora5',
+      'pelicula-spark-euv',
+      'pelicula-tiggo7-phev',
+      'pelicula-tiggo8-pro-hybrid',
       'pelicula-yaris-cross',
       'tapete-corolla-cross-grid',
       'tapete-dolphin-gs-grid',
       'tapete-ex2-grid',
+      'tapete-ex5-eletrico',
       'tapete-ex5-emi-grid',
       'tapete-haval-h6-elri',
       'tapete-king',
+      'tapete-omoda-5-shs-h',
       'tapete-song-plus',
       'tapete-song-pro',
+      'tapete-tiggo8-pro-max',
+      'tapete-yuan-plus',
+      'tapete-yuan-pro',
       'v2l-gwm-ora5',
       'v2l-mg',
     ]);
     expect(
       PRODUCT_AFFILIATE_LINKS.filter((p) => p.nivel === 'recomendado'),
-    ).toHaveLength(54);
+    ).toHaveLength(55);
     for (const product of PRODUCT_AFFILIATE_LINKS) {
       expect(['recomendado', 'compativel'], product.id).toContain(product.nivel);
       // nivelDesde ISO = entrada no catálogo (histórico do repo).
@@ -748,6 +767,52 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
     expect(byId('capa-ora5').note).toContain('serve somente no modelo GWM Ora 5');
     expect(byId('capa-ora5').imageUrl).toBe('');
     expect(byId('pelicula-atto2-25-26').imageUrl).toBe('');
+  });
+
+  it('sessão B do mínimo por modelo (15/12/2026): 20 produtos, preço inteiro, avisos', () => {
+    const expected: Record<string, { url: string; priceRef: string; nivel: string; category: string }> = {
+      'tapete-ex5-eletrico': { url: 'https://meli.la/2dGjVfp', priceRef: 'R$ 402', nivel: 'compativel', category: 'tapetes' },
+      'tapete-yuan-plus': { url: 'https://meli.la/1Cidofi', priceRef: 'R$ 479', nivel: 'compativel', category: 'tapetes' },
+      'tapete-yuan-pro': { url: 'https://meli.la/1v5Q221', priceRef: 'R$ 479', nivel: 'compativel', category: 'tapetes' },
+      'tapete-omoda-5-shs-h': { url: 'https://meli.la/1MhNds6', priceRef: 'R$ 490', nivel: 'compativel', category: 'tapetes' },
+      'tapete-corolla-hybrid-grid': { url: 'https://meli.la/1WRtzkC', priceRef: 'R$ 327', nivel: 'recomendado', category: 'tapetes' },
+      'tapete-tiggo8-pro-max': { url: 'https://meli.la/2TbJxR3', priceRef: 'R$ 364', nivel: 'compativel', category: 'tapetes' },
+      'pelicula-ex5-eletrico': { url: 'https://meli.la/2Uf4hsV', priceRef: 'R$ 249', nivel: 'compativel', category: 'protecao-tela' },
+      'pelicula-ex5-emi': { url: 'https://meli.la/1DMBix3', priceRef: 'R$ 237', nivel: 'compativel', category: 'protecao-tela' },
+      'pelicula-tiggo7-phev': { url: 'https://meli.la/2kaWNBo', priceRef: 'R$ 121', nivel: 'compativel', category: 'protecao-tela' },
+      'pelicula-tiggo8-pro-hybrid': { url: 'https://meli.la/1MuJQ5V', priceRef: 'R$ 104', nivel: 'compativel', category: 'protecao-tela' },
+      'pelicula-aion-v': { url: 'https://meli.la/16hEf93', priceRef: 'R$ 94', nivel: 'compativel', category: 'protecao-tela' },
+      'pelicula-aion-y': { url: 'https://meli.la/2tBLqsU', priceRef: 'R$ 161', nivel: 'compativel', category: 'protecao-tela' },
+      'pelicula-gs4-hybrid': { url: 'https://meli.la/11WDXHV', priceRef: 'R$ 134', nivel: 'compativel', category: 'protecao-tela' },
+      'pelicula-leapmotor-b10': { url: 'https://meli.la/176sRjV', priceRef: 'R$ 95', nivel: 'compativel', category: 'protecao-tela' },
+      'pelicula-leapmotor-c10': { url: 'https://meli.la/2yVZoZd', priceRef: 'R$ 95', nivel: 'compativel', category: 'protecao-tela' },
+      'pelicula-spark-euv': { url: 'https://meli.la/22nzGo5', priceRef: 'R$ 85', nivel: 'compativel', category: 'protecao-tela' },
+      'pelicula-ora03-skin': { url: 'https://meli.la/1RQr1Qg', priceRef: 'R$ 204', nivel: 'compativel', category: 'protecao-tela' },
+      'pelicula-e208': { url: 'https://meli.la/1Cou6AH', priceRef: 'R$ 84', nivel: 'compativel', category: 'protecao-tela' },
+      'pelicula-corolla-hybrid': { url: 'https://meli.la/2SbCDiN', priceRef: 'R$ 190', nivel: 'compativel', category: 'protecao-tela' },
+      'pelicula-corolla-cross-xrx': { url: 'https://meli.la/1EUbFN5', priceRef: 'R$ 251', nivel: 'compativel', category: 'protecao-tela' },
+    };
+    expect(Object.keys(expected)).toHaveLength(20);
+    for (const [id, exp] of Object.entries(expected)) {
+      const product = PRODUCT_AFFILIATE_LINKS.find((p) => p.id === id)!;
+      expect(product, id).toBeDefined();
+      expect(product.url, id).toBe(exp.url);
+      expect(product.priceRef, id).toBe(exp.priceRef);
+      expect(product.priceRef, `${id}: preço inteiro sem centavos`).not.toContain(',');
+      expect(product.priceRefDate, id).toBe('15/12/2026');
+      expect(product.nivel, id).toBe(exp.nivel);
+      expect(product.nivelDesde, id).toBe('2026-12-15');
+      expect(product.category, id).toBe(exp.category);
+      expect(product.fixedWallbox, id).toBe(false);
+    }
+    const byId = (id: string) => PRODUCT_AFFILIATE_LINKS.find((p) => p.id === id)!;
+    // Ressalvas honestas nomeadas da sessão B.
+    expect(byId('tapete-tiggo8-pro-max').note).toContain('não declara o Tiggo 8 Pro PHEV');
+    expect(byId('pelicula-aion-v').note).toContain('também cita o Aion UT');
+    expect(byId('pelicula-ora03-skin').note).toContain('não declara o Ora 03 GT');
+    expect(byId('pelicula-e208').note).toContain('não declara "e-208" no título');
+    expect(byId('pelicula-corolla-cross-xrx').note).toContain('declara a versão XRX');
+    expect(byId('tapete-ex5-eletrico').note).toContain('Não mapeado para o EX5 EM-i');
   });
 
   it('has the approved affiliate disclosure text', () => {
