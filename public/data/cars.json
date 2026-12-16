@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T13:07:35.150Z",
+  "generated_at": "2026-12-16T19:56:09.152Z",
   "total": 207,
   "announced_total": 1,
   "base_image_url": "https://guiapbev.cloud/car-images",
@@ -53,7 +53,7 @@
         "Montagem nacional (São José dos Pinhais - PR)"
       ],
       "is_new": false,
-      "discontinued": false,
+      "discontinued": true,
       "slug": "renault-kwid-e-tech",
       "detail_url": "https://guiapbev.cloud/carro/renault-kwid-e-tech"
     },
@@ -549,7 +549,7 @@
         "Design retrô com acabamento premium"
       ],
       "is_new": false,
-      "discontinued": false,
+      "discontinued": true,
       "slug": "gwm-ora-03-skin-bev58",
       "detail_url": "https://guiapbev.cloud/carro/gwm-ora-03-skin-bev58"
     },
@@ -1933,7 +1933,7 @@
         "Design esportivo coupe-SUV com faróis divididos"
       ],
       "is_new": false,
-      "discontinued": false,
+      "discontinued": true,
       "slug": "omoda-omoda-e5",
       "detail_url": "https://guiapbev.cloud/carro/omoda-omoda-e5"
     },
@@ -2645,7 +2645,7 @@
         "Atualização OTA"
       ],
       "is_new": false,
-      "discontinued": false,
+      "discontinued": true,
       "slug": "byd-yuan-plus",
       "detail_url": "https://guiapbev.cloud/carro/byd-yuan-plus"
     },
@@ -3284,7 +3284,7 @@
         "Porta-malas de 454 L"
       ],
       "is_new": false,
-      "discontinued": false,
+      "discontinued": true,
       "slug": "lexus-es-300h",
       "detail_url": "https://guiapbev.cloud/carro/lexus-es-300h"
     },
@@ -3884,7 +3884,7 @@
         "Atualização OTA"
       ],
       "is_new": false,
-      "discontinued": false,
+      "discontinued": true,
       "slug": "chevrolet-equinox-ev",
       "detail_url": "https://guiapbev.cloud/carro/chevrolet-equinox-ev"
     },
@@ -4381,7 +4381,7 @@
         "Bancos aquecidos + Hey Mercedes"
       ],
       "is_new": false,
-      "discontinued": false,
+      "discontinued": true,
       "slug": "mercedes-benz-eqb-250",
       "detail_url": "https://guiapbev.cloud/carro/mercedes-benz-eqb-250"
     },
@@ -4517,7 +4517,7 @@
         "Teto solar + porta-malas elétrico"
       ],
       "is_new": false,
-      "discontinued": false,
+      "discontinued": true,
       "slug": "jac-e-js4",
       "detail_url": "https://guiapbev.cloud/carro/jac-e-js4"
     },
@@ -4562,7 +4562,7 @@
         "0–100 km/h em 5,9s"
       ],
       "is_new": false,
-      "discontinued": false,
+      "discontinued": true,
       "slug": "jac-e-j7",
       "detail_url": "https://guiapbev.cloud/carro/jac-e-j7"
     },
@@ -4652,7 +4652,7 @@
         "Atualização OTA"
       ],
       "is_new": false,
-      "discontinued": false,
+      "discontinued": true,
       "slug": "zeekr-x-premium",
       "detail_url": "https://guiapbev.cloud/carro/zeekr-x-premium"
     },
@@ -4695,7 +4695,7 @@
         "Teto panorâmico 1,21 m² + som Yamaha + atualização OTA"
       ],
       "is_new": false,
-      "discontinued": false,
+      "discontinued": true,
       "slug": "zeekr-x-flagship",
       "detail_url": "https://guiapbev.cloud/carro/zeekr-x-flagship"
     },
@@ -6392,7 +6392,7 @@
         "Teto panorâmico elétrico + som premium Yamaha + atualização OTA"
       ],
       "is_new": false,
-      "discontinued": false,
+      "discontinued": true,
       "slug": "zeekr-001-premium",
       "detail_url": "https://guiapbev.cloud/carro/zeekr-001-premium"
     },
@@ -6435,7 +6435,7 @@
         "Bancos com ventilação e massagem + tela traseira 5,7\" + 3 zonas"
       ],
       "is_new": false,
-      "discontinued": false,
+      "discontinued": true,
       "slug": "zeekr-001-flagship",
       "detail_url": "https://guiapbev.cloud/carro/zeekr-001-flagship"
     },
@@ -6975,7 +6975,7 @@
         "Som Bowers & Wilkins Diamond (31 alto-falantes) + teto panorâmico cristal"
       ],
       "is_new": false,
-      "discontinued": false,
+      "discontinued": true,
       "slug": "bmw-ix-xdrive40",
       "detail_url": "https://guiapbev.cloud/carro/bmw-ix-xdrive40"
     },
@@ -7020,7 +7020,7 @@
         "Suspensão adaptativa M + teto panorâmico + atualização OTA"
       ],
       "is_new": false,
-      "discontinued": false,
+      "discontinued": true,
       "slug": "bmw-i5-m60",
       "detail_url": "https://guiapbev.cloud/carro/bmw-i5-m60"
     },
@@ -7728,7 +7728,7 @@
         "Teto solar panorâmico + bancos aquecidos + atualização OTA"
       ],
       "is_new": false,
-      "discontinued": false,
+      "discontinued": true,
       "slug": "volkswagen-id-buzz",
       "detail_url": "https://guiapbev.cloud/carro/volkswagen-id-buzz"
     },
@@ -7818,7 +7818,7 @@
         "Conectividade de frota PSA Fleet"
       ],
       "is_new": false,
-      "discontinued": false,
+      "discontinued": true,
       "slug": "peugeot-e-expert",
       "detail_url": "https://guiapbev.cloud/carro/peugeot-e-expert"
     },
@@ -7908,7 +7908,7 @@
         "Plataforma compartilhada Stellantis (e-Expert / e-Jumpy / e-Scudo)"
       ],
       "is_new": false,
-      "discontinued": false,
+      "discontinued": true,
       "slug": "citroen-e-jumpy",
       "detail_url": "https://guiapbev.cloud/carro/citroen-e-jumpy"
     },
