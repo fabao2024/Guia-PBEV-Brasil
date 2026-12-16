@@ -776,7 +776,7 @@ export default function App() {
                 className="rounded-xl border border-pbev-border bg-pbev-panel px-3 py-2.5 text-sm font-semibold text-white focus:border-pbev-cyan/60 focus:outline-none"
               >
                 <option value="catalog">Ordem do catálogo</option>
-                <option value="best-sellers">🏆 Mais vendidos</option>
+                <option value="best-sellers">🏆 Mais vendidos (família/modelo)</option>
                 <option value="price-asc">Menor preço</option>
                 <option value="range-desc">Maior autonomia</option>
                 <option value="efficiency-asc">Menor consumo PBE</option>

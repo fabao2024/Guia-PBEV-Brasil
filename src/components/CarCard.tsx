@@ -52,7 +52,8 @@ const CarCard: React.FC<CarCardProps> = ({
 
   const carSlug = useMemo(() => toSlug(car.brand, car.model), [car.brand, car.model]);
   // Selo de mais vendido: só com o filtro ativo, posição+emplacamentos
-  // do recorte ativo (geral ou por propulsão).
+  // do recorte ativo (geral ou por propulsão). O número é da
+  // família/modelo (todas as versões), rotulado como tal no selo.
   const bestSeller = bestSellersScope ? bestSellerEntry(carSlug, bestSellersScope) : null;
   const bestSellerLocale = i18n?.language?.startsWith('en') ? 'en-US' : 'pt-BR';
   const bestSellerReference = bestSellerLocale === 'en-US'
@@ -86,8 +87,12 @@ const CarCard: React.FC<CarCardProps> = ({
           distorcer nem cortar o carro. */}
       {bestSeller && (
         <div className="px-2.5 pt-2.5 sm:px-3 sm:pt-3">
-          <span className="inline-flex items-center gap-1 rounded-full border border-pbev-yellow/50 bg-pbev-yellow/15 px-2.5 py-1 text-xs font-bold text-pbev-yellow">
+          <span
+            title={t('card.bestSellerBadgeTitle', { model: bestSeller.model })}
+            className="inline-flex items-center gap-1 rounded-full border border-pbev-yellow/50 bg-pbev-yellow/15 px-2.5 py-1 text-xs font-bold leading-snug text-pbev-yellow"
+          >
             {t('card.bestSellerBadge', {
+              model: bestSeller.model,
               position: bestSeller.position,
               registrations: bestSeller.registrations.toLocaleString(bestSellerLocale),
               reference: bestSellerReference,

@@ -113,7 +113,7 @@
     "fastChargeOnlyTooltip": "Only vehicles with DC fast charging support (CCS, CHAdeMO or similar)",
     "apply": "Apply filters",
     "bestSellers": "Best sellers",
-    "bestSellersTooltip": "Best sellers Nov 2026: top 10 overall and by powertrain, in ranking order",
+    "bestSellersTooltip": "Best sellers Nov 2026: top 10 overall and by powertrain, by family/model (all trims combined), in ranking order",
     "bestSellersGeneral": "Overall"
   },
   "card": {
@@ -151,7 +151,8 @@
     "shareCopied": "Copied!",
     "toastAdded": "❤️ Added to favorites",
     "toastRemoved": "Removed from favorites",
-    "bestSellerBadge": "🏆 #{{position}} · {{registrations}} in {{reference}}"
+    "bestSellerBadge": "🏆 {{model}} family: #{{position}} · {{registrations}} in {{reference}} (all trims)",
+    "bestSellerBadgeTitle": "Registrations for the {{model}} family/model, all trims combined — not this trim's number"
   },
   "details": {
     "electricPower": "Electric traction motor",
@@ -720,11 +721,12 @@
   },
   "market": {
     "title": "Market",
+    "familyLabel": "{{model}} family (all trims):",
     "generalPosition": "🏆 #{{position}} in the overall best-sellers ranking",
     "powertrainPosition": "🏆 #{{position}} among best sellers: {{powertrain}}",
-    "registrations": "{{registrations}} registrations in {{reference}}",
-    "accumulated": "{{accumulated}} accumulated in {{reference}}",
-    "source": "Source: ABVE (registrations by model, never aggregated by family)."
+    "registrations": "{{registrations}} family registrations in {{reference}}",
+    "accumulated": "{{accumulated}} family accumulated in {{reference}}",
+    "source": "Source: ABVE. Family/model registrations, all trims combined — not this trim's number."
   },
   "spare": {
     "label": "Spare tire",
