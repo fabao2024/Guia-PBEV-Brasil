@@ -113,7 +113,8 @@
     "fastChargeOnlyTooltip": "Only vehicles with DC fast charging support (CCS, CHAdeMO or similar)",
     "apply": "Apply filters",
     "bestSellers": "Best sellers",
-    "bestSellersTooltip": "Top 10 ABVE registrations (Nov 2026), in ranking order"
+    "bestSellersTooltip": "Best sellers Nov 2026: top 10 overall and by powertrain, in ranking order",
+    "bestSellersGeneral": "Overall"
   },
   "card": {
     "manufacturerLink": "View on manufacturer site: {{brand}} {{model}}",

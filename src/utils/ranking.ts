@@ -1,6 +1,8 @@
 import type { Car } from '../types';
+import { bestSellerRegistrations } from '../constants/bestSellers';
+import { toSlug } from './slug';
 
-export type RankMode = 'catalog' | 'price-asc' | 'range-desc' | 'efficiency-asc' | 'power-desc';
+export type RankMode = 'catalog' | 'best-sellers' | 'price-asc' | 'range-desc' | 'efficiency-asc' | 'power-desc';
 
 function compareNumbers(a: number | undefined, b: number | undefined, direction: 'asc' | 'desc'): number {
   if (a == null && b == null) return 0;
@@ -18,7 +20,15 @@ export function sortCars(cars: Car[], mode: RankMode): Car[] {
   if (mode === 'catalog') return [...cars];
 
   return [...cars].sort((a, b) => {
-    const primary = mode === 'price-asc'
+    // Mais vendidos: emplacamentos do modelo (nov/2026); fora dos
+    // rankings vai ao final (compareNumbers trata null por último).
+    const primary = mode === 'best-sellers'
+      ? compareNumbers(
+          bestSellerRegistrations(toSlug(a.brand, a.model)) ?? undefined,
+          bestSellerRegistrations(toSlug(b.brand, b.model)) ?? undefined,
+          'desc',
+        )
+      : mode === 'price-asc'
       ? compareNumbers(a.price, b.price, 'asc')
       : mode === 'range-desc'
         ? compareNumbers(a.range, b.range, 'desc')

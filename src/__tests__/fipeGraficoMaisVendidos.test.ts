@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { FIPE_VALUES } from '../constants/fipeValues';
-import { BEST_SELLERS, bestSellerPosition } from '../constants/bestSellers';
+import { BEST_SELLERS, BEST_SELLERS_BY_POWERTRAIN, bestSellerPosition, bestSellerRegistrations, bestSellersForScope } from '../constants/bestSellers';
 import { CAR_DB } from '../constants';
 import { toSlug } from '../utils/slug';
 
@@ -40,5 +40,38 @@ describe('ranking de mais vendidos ABVE nov/2026', () => {
     expect(bestSellerPosition('byd-dolphin-mini-gs')).toBe(1);
     expect(bestSellerPosition('gwm-ora-5')).toBe(9);
     expect(bestSellerPosition('byd-seal')).toBeNull();
+  });
+});
+
+describe('mais vendidos por propulsão nov/2026', () => {
+  it('BEV/PHEV/HEV top 10 decrescentes; REEV só C10 com volume publicado', () => {
+    for (const pt of ['BEV', 'PHEV', 'HEV'] as const) {
+      const ranking = BEST_SELLERS_BY_POWERTRAIN[pt];
+      expect(ranking).toHaveLength(10);
+      const regs = ranking.map(b => b.registrations);
+      expect(regs).toEqual([...regs].sort((a, b) => b - a));
+    }
+    expect(BEST_SELLERS_BY_POWERTRAIN.REEV).toHaveLength(1);
+    expect(BEST_SELLERS_BY_POWERTRAIN.REEV[0].registrations).toBe(1078);
+    expect(bestSellersForScope('geral')).toBe(BEST_SELLERS);
+  });
+
+  it('todos os slugs por propulsão existem no catálogo', () => {
+    const catalogSlugs = new Set(CAR_DB.map(car => toSlug(car.brand, car.model)));
+    for (const ranking of Object.values(BEST_SELLERS_BY_POWERTRAIN)) {
+      for (const entry of ranking) {
+        for (const slug of entry.slugs) expect(catalogSlugs.has(slug), slug).toBe(true);
+      }
+    }
+  });
+
+  it('H6 desdobrado por propulsão soma o geral; posição por recorte', () => {
+    expect(bestSellerRegistrations('gwm-haval-h6-hev2')).toBe(3763);
+    expect(bestSellerRegistrations('gwm-haval-h6-phev35')).toBe(2136);
+    expect(3763 + 2136).toBe(5899);
+    expect(bestSellerPosition('gwm-haval-h6-hev2', 'HEV')).toBe(1);
+    expect(bestSellerPosition('gwm-haval-h6-hev2', 'PHEV')).toBeNull();
+    expect(bestSellerPosition('byd-song-pro-gs', 'PHEV')).toBe(6);
+    expect(bestSellerRegistrations('byd-seal')).toBeNull();
   });
 });

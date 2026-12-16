@@ -222,7 +222,7 @@ export default function App() {
       if (filters.categories.length > 0 && !filters.categories.includes(car.cat)) return false;
       if (filters.showNew && !isCarNew(car)) return false;
       if (filters.fastChargeOnly && !car.chargeDC) return false;
-      if (filters.bestSellersOnly && bestSellerPosition(toSlug(car.brand, car.model)) === null) return false;
+      if (filters.bestSellersScope && bestSellerPosition(toSlug(car.brand, car.model), filters.bestSellersScope) === null) return false;
       return true;
     });
   }, [filters, showFavoritesOnly, favorites, searchResults]);
@@ -235,12 +235,13 @@ export default function App() {
 
   const rankedCars = useMemo(() => {
     const sorted = sortCars(filteredCars, rankMode);
-    if (!filters.bestSellersOnly) return sorted;
-    // Mais vendidos: ordem do ranking ABVE (posição, depois preço).
+    if (!filters.bestSellersScope) return sorted;
+    // Mais vendidos: ordem do ranking do recorte (posição, depois preço).
+    const scope = filters.bestSellersScope;
     return [...sorted].sort((a, b) =>
-      (bestSellerPosition(toSlug(a.brand, a.model)) ?? 99) - (bestSellerPosition(toSlug(b.brand, b.model)) ?? 99)
+      (bestSellerPosition(toSlug(a.brand, a.model), scope) ?? 99) - (bestSellerPosition(toSlug(b.brand, b.model), scope) ?? 99)
       || a.price - b.price);
-  }, [filteredCars, rankMode, filters.bestSellersOnly]);
+  }, [filteredCars, rankMode, filters.bestSellersScope]);
   // Pré-lançamentos na mesma semântica facetada: base sem propulsão, depois
   // aplica a seleção (equivale a selectAnnouncedCars com os filtros cheios).
   const announcedFacetBase = useMemo(
@@ -334,7 +335,7 @@ export default function App() {
     filters.minRange > DEFAULT_MIN_RANGE ||
     filters.showNew ||
     filters.fastChargeOnly ||
-    filters.bestSellersOnly ||
+    filters.bestSellersScope ||
     filters.powertrains.length !== ALL_POWERTRAINS.length ||
     isSearching;
 
@@ -775,6 +776,7 @@ export default function App() {
                 className="rounded-xl border border-pbev-border bg-pbev-panel px-3 py-2.5 text-sm font-semibold text-white focus:border-pbev-cyan/60 focus:outline-none"
               >
                 <option value="catalog">Ordem do catálogo</option>
+                <option value="best-sellers">🏆 Mais vendidos</option>
                 <option value="price-asc">Menor preço</option>
                 <option value="range-desc">Maior autonomia</option>
                 <option value="efficiency-asc">Menor consumo PBE</option>
@@ -809,8 +811,8 @@ export default function App() {
                 {filters.fastChargeOnly && (
                   <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#00b4ff]/10 border border-[#00b4ff]/30 text-[#00b4ff] whitespace-nowrap">⚡ {t('filterMobile.fastChargeOnly')}</span>
                 )}
-                {filters.bestSellersOnly && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#00b4ff]/10 border border-[#00b4ff]/30 text-[#00b4ff] whitespace-nowrap">🏆 {t('filterMobile.bestSellers')}</span>
+                {filters.bestSellersScope && (
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#00b4ff]/10 border border-[#00b4ff]/30 text-[#00b4ff] whitespace-nowrap">🏆 {t('filterMobile.bestSellers')}{filters.bestSellersScope !== 'geral' ? ` · ${filters.bestSellersScope}` : ''}</span>
                 )}
                 {isSearching && (
                   <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/8 border border-white/15 text-white/70 whitespace-nowrap">"{query}"</span>
