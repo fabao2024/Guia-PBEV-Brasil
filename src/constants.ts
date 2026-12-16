@@ -383,6 +383,7 @@ export const CAR_DB: Car[] = [
   // 1. COMPACTOS & HATCHES
   {
     model: "Kwid E-Tech", brand: "Renault", price: 99990, range: 185, cat: "Urbano",
+    discontinued: true,
     img: "/car-images/renault-kwid-e-tech-2026-diagonal-dianteira.avif",
     power: 65, torque: 11.5, traction: 'FWD', battery: 26.8,
     features: [
@@ -583,6 +584,7 @@ export const CAR_DB: Car[] = [
   },
   {
     model: "Ora 03 Skin BEV58", brand: "GWM", price: 169000, range: 315, cat: "Compacto",
+    discontinued: true,
     img: "/car-images/gwm-ora-skin-bev58.jpg",
     power: 171, torque: 25.5, traction: 'FWD', battery: 58,
     features: [
@@ -1180,6 +1182,7 @@ export const CAR_DB: Car[] = [
   },
   {
     model: "Omoda E5", brand: "Omoda", price: 209990, range: 345, cat: "SUV",
+    discontinued: true,
     img: "/car-images/omoda-5.jpg",
     power: 204, torque: 34.7, traction: 'FWD', battery: 61.1,
     features: [
@@ -1519,6 +1522,7 @@ export const CAR_DB: Car[] = [
   },
   {
     model: "Yuan Plus", brand: "BYD", price: 229800, range: 294, cat: "SUV",
+    discontinued: true,
     img: "/car-images/yuan-plus.jpg",
     power: 204, torque: 31.6, traction: 'FWD', battery: 60.5,
     features: [
@@ -1845,6 +1849,7 @@ export const CAR_DB: Car[] = [
   },
   {
     model: "ES 300h", brand: "Lexus", price: 360990, range: 0, cat: "Sedan",
+    discontinued: true,
     powertrain: 'HEV', fuelType2: 'gasolina',
     img: "/car-images/lexus-es-300h.jpg",
     power: 211,
@@ -2125,6 +2130,7 @@ export const CAR_DB: Car[] = [
   },
   {
     model: "Equinox EV", brand: "Chevrolet", price: 349990, range: 443, cat: "SUV",
+    discontinued: true,
     img: "/car-images/equinox-ev.jpg",
     power: 292, torque: 46, traction: 'AWD', battery: 85,
     features: [
@@ -2326,6 +2332,7 @@ export const CAR_DB: Car[] = [
   },
   {
     model: "EQB 250+", brand: "Mercedes-Benz", price: 399900, range: 376, cat: "Luxo",
+    discontinued: true,
     img: "/car-images/eqb-250.jpg",
     power: 190, torque: 38.5, traction: 'FWD', battery: 70.5,
     features: [
@@ -2379,6 +2386,7 @@ export const CAR_DB: Car[] = [
   },
   {
     model: "E-JS4", brand: "JAC", price: 254900, range: 307, cat: "SUV",
+    discontinued: true,
     img: "/car-images/e-js4.png",
     power: 200, torque: 34.7, traction: 'FWD', battery: 55,
     features: [
@@ -2397,6 +2405,7 @@ export const CAR_DB: Car[] = [
   },
   {
     model: "E-J7", brand: "JAC", price: 259900, range: 263, cat: "Sedan",
+    discontinued: true,
     img: "/car-images/jac-ej7.jpg",
     power: 193, torque: 34.7, traction: 'FWD', battery: 50,
     features: [
@@ -2432,6 +2441,7 @@ export const CAR_DB: Car[] = [
   },
   {
     model: "X Premium", brand: "Zeekr", price: 298000, range: 332, cat: "SUV",
+    discontinued: true,
     img: "/car-images/zeekr-x.webp",
     power: 272, torque: 35, traction: 'RWD', battery: 66,
     features: [
@@ -2451,6 +2461,7 @@ weightKg: 1855, trunkLiters: 362,
   },
   {
     model: "X Flagship", brand: "Zeekr", price: 338000, range: 304, cat: "SUV",
+    discontinued: true,
     url: "https://www.zeekrlife.com/pt-br/models/x",
     img: "/car-images/zeekr-x-flagship.jpg",
     power: 428, torque: 55, traction: 'AWD', battery: 66,
@@ -3243,6 +3254,7 @@ weightKg: 2340, trunkLiters: 616,
   },
   {
     model: "001 Premium", brand: "Zeekr", price: 428000, range: 426, cat: "Luxo",
+    discontinued: true,
     img: "/car-images/zeekr-001.webp",
     power: 544, torque: 70, traction: 'AWD', battery: 100,
     features: [
@@ -3261,6 +3273,7 @@ weightKg: 2340, trunkLiters: 616,
   },
   {
     model: "001 Flagship", brand: "Zeekr", price: 542000, range: 426, cat: "Luxo",
+    discontinued: true,
     url: "https://www.zeekrlife.com/pt-br/models/001",
     img: "/car-images/zeekr-001.webp",
     power: 544, torque: 70, traction: 'AWD', battery: 100,
@@ -3476,6 +3489,7 @@ weightKg: 2340, trunkLiters: 616,
   },
   {
     model: "iX xDrive40", brand: "BMW", price: 699950, range: 327, cat: "Luxo",
+    discontinued: true,
     img: "/car-images/ix.jpg",
     power: 326, torque: 64.2, traction: 'AWD', battery: 71,
     features: [
@@ -3494,6 +3508,7 @@ weightKg: 2340, trunkLiters: 616,
   },
   {
     model: "i5 M60", brand: "BMW", price: 794950, range: 393, cat: "Luxo",
+    discontinued: true,
     img: "/car-images/bmw-i5-m60.webp",
     power: 601, torque: 83.6, traction: 'AWD', battery: 84,
     features: [
@@ -3794,6 +3809,7 @@ weightKg: 2340, trunkLiters: 616,
   },
   {
     model: "ID.Buzz", brand: "Volkswagen", price: 340000, range: 337, cat: "Comercial",
+    discontinued: true,
     img: "/car-images/idbuzz.jpg",
     power: 204, torque: 31.6, traction: 'RWD', battery: 77,
     features: [
@@ -3828,6 +3844,7 @@ weightKg: 2340, trunkLiters: 616,
   },
   {
     model: "e-Expert", brand: "Peugeot", price: 329990, range: 258, cat: "Comercial",
+    discontinued: true,
     img: "/car-images/e-expert.jpg",
     url: "https://carros.peugeot.com.br/gama/categoria/furgoes.html",
     power: 136, torque: 26.5, traction: 'FWD', battery: 75,
@@ -3864,6 +3881,7 @@ weightKg: 2340, trunkLiters: 616,
   },
   {
     model: "e-Jumpy", brand: "Citroen", price: 329990, range: 258, cat: "Comercial",
+    discontinued: true,
     img: "/car-images/e-jumpy.jpg",
     power: 136, torque: 26.5, traction: 'FWD', battery: 75,
     features: [

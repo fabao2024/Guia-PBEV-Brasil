@@ -303,6 +303,14 @@ describe('CAR_DB indicative prices per official manufacturer sites', () => {
     // byd.com/br model menu (checked 2026-08-25): eT3 absent from the official lineup;
     // FIPE lists only the 2022 model year.
     expect(byModel('eT3').discontinued).toBe(true);
+    // Revisão fora de linha 16/12/2026 (confirmados, fontes no relatório):
+    for (const m of ['Ora 03 Skin BEV58','Omoda E5','E-JS4','E-J7','Yuan Plus','EQB 250+','001 Premium','001 Flagship','X Premium','X Flagship','iX xDrive40','i5 M60','Equinox EV','ID.Buzz','e-Expert','e-Jumpy','ES 300h']) {
+      expect(byModel(m).discontinued, m).toBe(true);
+    }
+    // Prováveis sem anúncio formal seguem em linha:
+    for (const m of ['500e Icon','E-JS1','Aya Luxury']) {
+      expect(byModel(m).discontinued ?? false, m).toBe(false);
+    }
   });
 
   it('Audi Q6 line should match the official 2026 launch release', () => {
@@ -459,7 +467,8 @@ describe('CAR_DB indicative prices per official manufacturer sites', () => {
     const kwid = byModel('Kwid E-Tech');
     expect(kwid.price).toBe(99990);
     expect(kwid.range).toBe(185);
-    expect(kwid.discontinued ?? false).toBe(false);
+    // Renault confirmed discontinuation (May/2026); marked 16/12/2026.
+    expect(kwid.discontinued).toBe(true);
   });
 
   it('Peugeot e-2008 should carry the facelift powertrain of the sold version', () => {

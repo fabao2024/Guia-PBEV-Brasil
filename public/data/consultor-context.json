@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "geradoEm": "2026-12-16T17:14:46.407Z",
+  "geradoEm": "2026-12-16T19:56:09.158Z",
   "databaseUpdatedMonth": "2026-12",
-  "contentHash": "ee2db4dee73594fdb6c27eaa53e8b8f27e20f3bb1b260ed237717c52acbd3f6b",
+  "contentHash": "3f9313eb50a4007abe15d1a4cacacd7202bfd447512ce6df54696b26dd206517",
   "fonte": {
     "catalogo": "PBEV/Inmetro",
     "referenciaCatalogo": "Tabela PBEV 2026_9_DEZ",
@@ -34,6 +34,7 @@
       "tempoRecargaAcEstimado": "~4h15",
       "tempoRecargaDcEstimado": "~60min",
       "tracao": "FWD",
+      "foraDeLinha": true,
       "estepe": {
         "tipo": "Estepe integral",
         "medida": "175/70 R14",
@@ -411,6 +412,7 @@
       "tempoRecargaAcEstimado": "~6h",
       "tempoRecargaDcEstimado": "~60min",
       "tracao": "FWD",
+      "foraDeLinha": true,
       "estepe": {
         "tipo": "Estepe temporário",
         "fonte": "Webmotors (linha 2025)",
@@ -1258,6 +1260,7 @@
       "tempoRecargaAcEstimado": "~6h15",
       "tempoRecargaDcEstimado": "~50min",
       "tracao": "FWD",
+      "foraDeLinha": true,
       "estepe": {
         "tipo": "Estepe temporário",
         "medida": "125/80 R17",
@@ -1698,7 +1701,8 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~9h45",
       "tempoRecargaDcEstimado": "~45min",
-      "tracao": "FWD"
+      "tracao": "FWD",
+      "foraDeLinha": true
     },
     {
       "slug": "byd-yuan-plus-awd",
@@ -2093,7 +2097,8 @@
       "precoReferenciaBrl": 360990,
       "potenciaCv": 211,
       "consumoCombustivelKmL": 15.8,
-      "combustivel": "gasolina"
+      "combustivel": "gasolina",
+      "foraDeLinha": true
     },
     {
       "slug": "byd-atto-2-gl",
@@ -2395,7 +2400,8 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~8h30",
       "tempoRecargaDcEstimado": "~35min",
-      "tracao": "AWD"
+      "tracao": "AWD",
+      "foraDeLinha": true
     },
     {
       "slug": "volkswagen-id-4",
@@ -2615,7 +2621,8 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~7h15",
       "tempoRecargaDcEstimado": "~45min",
-      "tracao": "FWD"
+      "tracao": "FWD",
+      "foraDeLinha": true
     },
     {
       "slug": "mercedes-benz-eqe-350",
@@ -2675,7 +2682,8 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~9h",
       "tempoRecargaDcEstimado": "~45min",
-      "tracao": "FWD"
+      "tracao": "FWD",
+      "foraDeLinha": true
     },
     {
       "slug": "jac-e-j7",
@@ -2695,7 +2703,8 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~8h30",
       "tempoRecargaDcEstimado": "~80min",
-      "tracao": "FWD"
+      "tracao": "FWD",
+      "foraDeLinha": true
     },
     {
       "slug": "nissan-ariya",
@@ -2736,7 +2745,8 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~6h45",
       "tempoRecargaDcEstimado": "~30min",
-      "tracao": "RWD"
+      "tracao": "RWD",
+      "foraDeLinha": true
     },
     {
       "slug": "zeekr-x-flagship",
@@ -2756,7 +2766,8 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~3h30",
       "tempoRecargaDcEstimado": "~30min",
-      "tracao": "AWD"
+      "tracao": "AWD",
+      "foraDeLinha": true
     },
     {
       "slug": "zeekr-7x-flagship",
@@ -3562,7 +3573,8 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~10h15",
       "tempoRecargaDcEstimado": "~30min",
-      "tracao": "AWD"
+      "tracao": "AWD",
+      "foraDeLinha": true
     },
     {
       "slug": "zeekr-001-flagship",
@@ -3582,7 +3594,8 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~10h15",
       "tempoRecargaDcEstimado": "~30min",
-      "tracao": "AWD"
+      "tracao": "AWD",
+      "foraDeLinha": true
     },
     {
       "slug": "bmw-i4-edrive35",
@@ -3824,7 +3837,8 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~7h15",
       "tempoRecargaDcEstimado": "~25min",
-      "tracao": "AWD"
+      "tracao": "AWD",
+      "foraDeLinha": true
     },
     {
       "slug": "bmw-i5-m60",
@@ -3844,7 +3858,8 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~8h45",
       "tempoRecargaDcEstimado": "~25min",
-      "tracao": "AWD"
+      "tracao": "AWD",
+      "foraDeLinha": true
     },
     {
       "slug": "porsche-taycan-4s",
@@ -4161,7 +4176,8 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~8h",
       "tempoRecargaDcEstimado": "~35min",
-      "tracao": "RWD"
+      "tracao": "RWD",
+      "foraDeLinha": true
     },
     {
       "slug": "byd-et3",
@@ -4202,7 +4218,8 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~7h45",
       "tempoRecargaDcEstimado": "~50min",
-      "tracao": "FWD"
+      "tracao": "FWD",
+      "foraDeLinha": true
     },
     {
       "slug": "fiat-e-scudo",
@@ -4243,7 +4260,8 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~7h45",
       "tempoRecargaDcEstimado": "~50min",
-      "tracao": "FWD"
+      "tracao": "FWD",
+      "foraDeLinha": true
     },
     {
       "slug": "mg-motor-mg4-urban-comfort",
