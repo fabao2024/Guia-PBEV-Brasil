@@ -17,6 +17,7 @@ export function selectAnnouncedCars(
     if (filters.powertrains.length && !filters.powertrains.includes(car.powertrain ?? 'BEV')) return false;
     if (filters.minRange > DEFAULT_MIN_RANGE && (car.range === null || car.range < filters.minRange)) return false;
     if (filters.fastChargeOnly && !car.supportsDcCharging) return false;
+    if (filters.bestSellersOnly) return false; // ranking é de modelos em linha
     if (filters.showNew) {
       const cutoff = new Date();
       cutoff.setMonth(cutoff.getMonth() - 3);

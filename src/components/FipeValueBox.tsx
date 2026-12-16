@@ -7,6 +7,7 @@ import {
   fipeVsCatalogPct,
   getFipeEntry,
 } from '../utils/fipe';
+import FipeHistoryChart from './FipeHistoryChart';
 
 /**
  * Bloco FIPE da ficha: só renderiza quando a versão tem correspondência
@@ -73,6 +74,7 @@ export default function FipeValueBox({ car }: { car: Car }) {
             </div>
           ))}
         </dl>
+        <FipeHistoryChart history={entry.history} />
         {retention === null && (
           <p className="mt-2 text-xs leading-relaxed text-pbev-muted">
             {t('fipe.noPreviousYear')}

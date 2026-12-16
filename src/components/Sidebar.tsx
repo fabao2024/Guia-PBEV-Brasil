@@ -57,6 +57,7 @@ export default function Sidebar({ filters, setFilters, allBrands, isOpen, onClos
       brands: [],
       showNew: false,
       fastChargeOnly: false,
+      bestSellersOnly: false,
       powertrains: [...ALL_POWERTRAINS],
     });
   };
@@ -179,6 +180,21 @@ export default function Sidebar({ filters, setFilters, allBrands, isOpen, onClos
           }
         >
           ⚡ {t('sidebar.fastChargeOnly')}
+        </button>
+      </div>
+
+      {/* Best Sellers Toggle — ranking ABVE, cards na ordem do ranking */}
+      <div className="mb-10 -mt-6">
+        <button
+          onClick={() => setFilters(prev => ({ ...prev, bestSellersOnly: !prev.bestSellersOnly }))}
+          title={t('sidebar.bestSellersTooltip')}
+          className="w-full min-h-11 py-3 px-4 rounded-xl font-bold text-xs uppercase tracking-widest transition-all border"
+          style={filters.bestSellersOnly
+            ? { background: 'rgba(0,180,255,0.12)', borderColor: 'rgba(0,180,255,0.4)', color: '#00b4ff' }
+            : { background: 'rgba(255,255,255,0.04)', borderColor: 'rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.5)' }
+          }
+        >
+          🏆 {t('sidebar.bestSellers')}
         </button>
       </div>
 

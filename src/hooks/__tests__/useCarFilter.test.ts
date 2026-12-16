@@ -77,6 +77,7 @@ describe('useCarFilter', () => {
         brands: ['BrandX'],
         showNew: false,
         fastChargeOnly: false,
+  bestSellersOnly: false,
         powertrains: ['PHEV'],
       });
     });

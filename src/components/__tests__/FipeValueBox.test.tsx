@@ -13,7 +13,7 @@ describe('FipeValueBox', () => {
     render(<FipeValueBox car={miniGs} />);
     expect(screen.getByRole('heading', { name: /Tabela FIPE.*dez\/2026/ })).toBeInTheDocument();
     expect(screen.getByText(/ano-modelo 2027/)).toBeInTheDocument();
-    expect(screen.getByText('R$ 113.374')).toBeInTheDocument();
+    expect(screen.getAllByText('R$ 113.374')[0]).toBeInTheDocument();
     expect(screen.getByText(/vs\. preço de catálogo do Guia/)).toBeInTheDocument();
     expect(screen.getByText('R$ 120.722')).toBeInTheDocument(); // zero km
     expect(screen.getByText(/ano-modelo 2026/)).toBeInTheDocument();
@@ -26,7 +26,7 @@ describe('FipeValueBox', () => {
 
   it('shows FIPE without retention when there is no previous model year', () => {
     render(<FipeValueBox car={atto2} />);
-    expect(screen.getByText('R$ 153.201')).toBeInTheDocument();
+    expect(screen.getAllByText('R$ 153.201')[0]).toBeInTheDocument();
     expect(screen.getByText('R$ 170.833')).toBeInTheDocument();
     expect(screen.getByText(/Sem ano-modelo anterior/)).toBeInTheDocument();
     expect(screen.queryByText(/Retenção de 1 ano/)).not.toBeInTheDocument();
