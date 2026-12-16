@@ -57,7 +57,7 @@ export default function Sidebar({ filters, setFilters, allBrands, isOpen, onClos
       brands: [],
       showNew: false,
       fastChargeOnly: false,
-      bestSellersOnly: false,
+      bestSellersScope: null,
       powertrains: [...ALL_POWERTRAINS],
     });
   };
@@ -183,19 +183,41 @@ export default function Sidebar({ filters, setFilters, allBrands, isOpen, onClos
         </button>
       </div>
 
-      {/* Best Sellers Toggle — ranking ABVE, cards na ordem do ranking */}
+      {/* Best Sellers — ranking geral ou por propulsão, cards na ordem */}
       <div className="mb-10 -mt-6">
-        <button
-          onClick={() => setFilters(prev => ({ ...prev, bestSellersOnly: !prev.bestSellersOnly }))}
-          title={t('sidebar.bestSellersTooltip')}
-          className="w-full min-h-11 py-3 px-4 rounded-xl font-bold text-xs uppercase tracking-widest transition-all border"
-          style={filters.bestSellersOnly
+        <div
+          className="w-full py-3 px-4 rounded-xl font-bold text-xs uppercase tracking-widest border text-center"
+          style={filters.bestSellersScope
             ? { background: 'rgba(0,180,255,0.12)', borderColor: 'rgba(0,180,255,0.4)', color: '#00b4ff' }
             : { background: 'rgba(255,255,255,0.04)', borderColor: 'rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.5)' }
           }
+          title={t('sidebar.bestSellersTooltip')}
         >
           🏆 {t('sidebar.bestSellers')}
-        </button>
+        </div>
+        <div className="grid grid-cols-5 gap-1.5 mt-1.5" role="group" aria-label={t('sidebar.bestSellers')}>
+          {(['geral', 'BEV', 'PHEV', 'HEV', 'REEV'] as const).map(scope => {
+            const active = filters.bestSellersScope === scope;
+            return (
+              <button
+                key={scope}
+                onClick={() => setFilters(prev => ({
+                  ...prev,
+                  bestSellersScope: prev.bestSellersScope === scope ? null : scope,
+                }))}
+                aria-pressed={active}
+                title={t('sidebar.bestSellersTooltip')}
+                className="min-h-11 py-2 px-1 rounded-lg font-bold text-[11px] uppercase tracking-wide transition-all border"
+                style={active
+                  ? { background: 'rgba(0,180,255,0.16)', borderColor: 'rgba(0,180,255,0.55)', color: '#00b4ff' }
+                  : { background: 'rgba(255,255,255,0.04)', borderColor: 'rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.5)' }
+                }
+              >
+                {scope === 'geral' ? t('sidebar.bestSellersGeneral') : scope}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* Powertrain Filter */}

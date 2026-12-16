@@ -1,6 +1,9 @@
 
 export type PowertrainType = 'BEV' | 'PHEV' | 'HEV' | 'REEV';
 
+/** Recorte do ranking de mais vendidos: geral ou por propulsão. */
+export type BestSellerScope = 'geral' | PowertrainType;
+
 /** Todas as propulsões — seleção padrão do filtro (descoberta total, ranking segue por preço/autonomia). */
 export const ALL_POWERTRAINS: PowertrainType[] = ['BEV', 'PHEV', 'HEV', 'REEV'];
 
@@ -77,8 +80,8 @@ export interface FilterState {
   brands: string[];
   showNew: boolean;
   fastChargeOnly: boolean;
-  /** Só os cards do ranking de mais vendidos (ABVE). */
-  bestSellersOnly: boolean;
+  /** Recorte ativo do ranking de mais vendidos (ABVE), ou null. */
+  bestSellersScope: BestSellerScope | null;
   /** Powertrains visíveis. [] = todos; default ['BEV'] (BEV-first). */
   powertrains: PowertrainType[];
 }

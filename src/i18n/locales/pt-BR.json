@@ -113,7 +113,8 @@
     "fastChargeOnlyTooltip": "Apenas veículos com suporte a carga rápida DC (CCS, CHAdeMO ou similar)",
     "apply": "Aplicar filtros",
     "bestSellers": "Mais vendidos",
-    "bestSellersTooltip": "Top 10 de emplacamentos ABVE (nov/2026), na ordem do ranking"
+    "bestSellersTooltip": "Mais vendidos nov/2026: top 10 geral e por propulsão, na ordem do ranking",
+    "bestSellersGeneral": "Geral"
   },
   "card": {
     "manufacturerLink": "Ver no fabricante: {{brand}} {{model}}",

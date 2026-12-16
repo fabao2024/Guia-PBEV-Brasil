@@ -7,7 +7,7 @@ import { ALL_POWERTRAINS, DEFAULT_MIN_RANGE, type FilterState } from '../types';
 const filters: FilterState = {
   maxPrice: 1500000, minRange: DEFAULT_MIN_RANGE, categories: [], brands: [],
   showNew: false, fastChargeOnly: false,
-  bestSellersOnly: false, powertrains: [...ALL_POWERTRAINS],
+  bestSellersScope: null, powertrains: [...ALL_POWERTRAINS],
 };
 
 describe('veículos anunciados sem preço', () => {
