@@ -31,6 +31,11 @@ export interface FipeYearValue {
   value: number; // R$
 }
 
+export interface FipeHistoryPoint {
+  month: string; // 'AAAA-MM' da referência mensal
+  value: number; // R$ do ano-modelo mais recente naquela referência
+}
+
 export interface FipeEntry {
   slug: string;
   brandId: number; // código da marca na API Parallelum
@@ -42,6 +47,14 @@ export interface FipeEntry {
   current: FipeYearValue;
   previous: FipeYearValue | null;
   zeroKm: FipeYearValue;
+  /**
+   * Série mensal real do ano-modelo mais recente (referências
+   * out–dez/2026 coletadas em 16/12/2026 na mesma fonte; o histórico
+   * estendido da API gratuita só cobre as 3 referências mais recentes).
+   * A checagem mensal acrescenta o mês novo a cada atualização — sem
+   * interpolação: mês sem valor na tabela fica fora da série.
+   */
+  history: FipeHistoryPoint[];
 }
 
 /** Rótulo curto do mês de referência exibido na UI. */
@@ -61,6 +74,7 @@ export const FIPE_VALUES: Record<string, FipeEntry> = {
     current: { modelYear: 2027, anoId: '2027-4', value: 110020 },
     previous: { modelYear: 2026, anoId: '2026-4', value: 104528 },
     zeroKm: { modelYear: 32000, anoId: '32000-4', value: 115985 },
+    history: [{ month: '2026-10', value: 112634 }, { month: '2026-11', value: 112161 }, { month: '2026-12', value: 110020 }],
   },
   'byd-dolphin-mini-gs': {
     slug: 'byd-dolphin-mini-gs', brandId: 238, modelId: 12124,
@@ -69,6 +83,7 @@ export const FIPE_VALUES: Record<string, FipeEntry> = {
     current: { modelYear: 2027, anoId: '2027-4', value: 113374 },
     previous: { modelYear: 2026, anoId: '2026-4', value: 108823 },
     zeroKm: { modelYear: 32000, anoId: '32000-4', value: 120722 },
+    history: [{ month: '2026-10', value: 114281 }, { month: '2026-11', value: 115975 }, { month: '2026-12', value: 113374 }],
   },
   'gwm-haval-h6-hev2': {
     slug: 'gwm-haval-h6-hev2', brandId: 240, modelId: 11722,
@@ -77,6 +92,7 @@ export const FIPE_VALUES: Record<string, FipeEntry> = {
     current: { modelYear: 2027, anoId: '2027-6', value: 204869 },
     previous: { modelYear: 2026, anoId: '2026-6', value: 192543 },
     zeroKm: { modelYear: 32000, anoId: '32000-6', value: 225000 },
+    history: [{ month: '2026-10', value: 208208 }, { month: '2026-11', value: 206334 }, { month: '2026-12', value: 204869 }],
   },
   'gwm-haval-h6-phev19': {
     slug: 'gwm-haval-h6-phev19', brandId: 240, modelId: 11721,
@@ -85,6 +101,7 @@ export const FIPE_VALUES: Record<string, FipeEntry> = {
     current: { modelYear: 2027, anoId: '2027-6', value: 230811 },
     previous: { modelYear: 2026, anoId: '2026-6', value: 214858 },
     zeroKm: { modelYear: 32000, anoId: '32000-6', value: 250027 },
+    history: [{ month: '2026-10', value: 237652 }, { month: '2026-11', value: 236073 }, { month: '2026-12', value: 230811 }],
   },
   'gwm-haval-h6-phev35': {
     slug: 'gwm-haval-h6-phev35', brandId: 240, modelId: 11794,
@@ -93,6 +110,7 @@ export const FIPE_VALUES: Record<string, FipeEntry> = {
     current: { modelYear: 2027, anoId: '2027-6', value: 269575 },
     previous: { modelYear: 2026, anoId: '2026-6', value: 239687 },
     zeroKm: { modelYear: 32000, anoId: '32000-6', value: 290178 },
+    history: [{ month: '2026-10', value: 265787 }, { month: '2026-11', value: 271503 }, { month: '2026-12', value: 269575 }],
   },
   'byd-dolphin-gs': {
     slug: 'byd-dolphin-gs', brandId: 238, modelId: 12122,
@@ -101,6 +119,7 @@ export const FIPE_VALUES: Record<string, FipeEntry> = {
     current: { modelYear: 2027, anoId: '2027-4', value: 129837 },
     previous: { modelYear: 2026, anoId: '2026-4', value: 125997 },
     zeroKm: { modelYear: 32000, anoId: '32000-4', value: 147634 },
+    history: [{ month: '2026-10', value: 133010 }, { month: '2026-11', value: 134547 }, { month: '2026-12', value: 129837 }],
   },
   'byd-atto-2-gs': {
     slug: 'byd-atto-2-gs', brandId: 238, modelId: 12268,
@@ -109,6 +128,7 @@ export const FIPE_VALUES: Record<string, FipeEntry> = {
     current: { modelYear: 2027, anoId: '2027-6', value: 153201 },
     previous: null,
     zeroKm: { modelYear: 32000, anoId: '32000-6', value: 170833 },
+    history: [{ month: '2026-11', value: 154185 }, { month: '2026-12', value: 153201 }],
   },
   'geely-ex2-pro': {
     slug: 'geely-ex2-pro', brandId: 199, modelId: 11771,
@@ -117,6 +137,7 @@ export const FIPE_VALUES: Record<string, FipeEntry> = {
     current: { modelYear: 2026, anoId: '2026-4', value: 115403 },
     previous: null,
     zeroKm: { modelYear: 32000, anoId: '32000-4', value: 125323 },
+    history: [{ month: '2026-10', value: 115414 }, { month: '2026-11', value: 117066 }, { month: '2026-12', value: 115403 }],
   },
   'geely-ex2-max': {
     slug: 'geely-ex2-max', brandId: 199, modelId: 11770,
@@ -125,6 +146,7 @@ export const FIPE_VALUES: Record<string, FipeEntry> = {
     current: { modelYear: 2026, anoId: '2026-4', value: 128838 },
     previous: null,
     zeroKm: { modelYear: 32000, anoId: '32000-4', value: 138777 },
+    history: [{ month: '2026-10', value: 130602 }, { month: '2026-11', value: 131351 }, { month: '2026-12', value: 128838 }],
   },
   'toyota-yaris-cross-xre-hybrid': {
     slug: 'toyota-yaris-cross-xre-hybrid', brandId: 56, modelId: 11856,
@@ -133,6 +155,7 @@ export const FIPE_VALUES: Record<string, FipeEntry> = {
     current: { modelYear: 2027, anoId: '2027-6', value: 160020 },
     previous: { modelYear: 2026, anoId: '2026-6', value: 152398 },
     zeroKm: { modelYear: 32000, anoId: '32000-6', value: 168682 },
+    history: [{ month: '2026-10', value: 167064 }, { month: '2026-11', value: 165560 }, { month: '2026-12', value: 160020 }],
   },
   'byd-song-plus': {
     slug: 'byd-song-plus', brandId: 238, modelId: 11084,
@@ -141,6 +164,7 @@ export const FIPE_VALUES: Record<string, FipeEntry> = {
     current: { modelYear: 2027, anoId: '2027-6', value: 228464 },
     previous: { modelYear: 2026, anoId: '2026-6', value: 209028 },
     zeroKm: { modelYear: 32000, anoId: '32000-6', value: 249405 },
+    history: [{ month: '2026-10', value: 230871 }, { month: '2026-11', value: 231274 }, { month: '2026-12', value: 228464 }],
   },
   'jaecoo-jaecoo-7-elite': {
     slug: 'jaecoo-jaecoo-7-elite', brandId: 251, modelId: 11985,
@@ -149,6 +173,7 @@ export const FIPE_VALUES: Record<string, FipeEntry> = {
     current: { modelYear: 2027, anoId: '2027-6', value: 175540 },
     previous: null,
     zeroKm: { modelYear: 32000, anoId: '32000-6', value: 190517 },
+    history: [{ month: '2026-10', value: 181358 }, { month: '2026-11', value: 179725 }, { month: '2026-12', value: 175540 }],
   },
   'jaecoo-jaecoo-7-luxury': {
     slug: 'jaecoo-jaecoo-7-luxury', brandId: 251, modelId: 11452,
@@ -157,6 +182,7 @@ export const FIPE_VALUES: Record<string, FipeEntry> = {
     current: { modelYear: 2027, anoId: '2027-6', value: 205683 },
     previous: { modelYear: 2026, anoId: '2026-6', value: 187217 },
     zeroKm: { modelYear: 32000, anoId: '32000-6', value: 232692 },
+    history: [{ month: '2026-10', value: 205937 }, { month: '2026-11', value: 213144 }, { month: '2026-12', value: 205683 }],
   },
   'byd-king-gl': {
     slug: 'byd-king-gl', brandId: 238, modelId: 11078,
@@ -165,6 +191,7 @@ export const FIPE_VALUES: Record<string, FipeEntry> = {
     current: { modelYear: 2027, anoId: '2027-6', value: 149895 },
     previous: { modelYear: 2026, anoId: '2026-6', value: 142596 },
     zeroKm: { modelYear: 32000, anoId: '32000-6', value: 159010 },
+    history: [{ month: '2026-10', value: 154912 }, { month: '2026-11', value: 153517 }, { month: '2026-12', value: 149895 }],
   },
   'byd-king-gs': {
     slug: 'byd-king-gs', brandId: 238, modelId: 11079,
@@ -173,5 +200,6 @@ export const FIPE_VALUES: Record<string, FipeEntry> = {
     current: { modelYear: 2027, anoId: '2027-6', value: 160535 },
     previous: { modelYear: 2026, anoId: '2026-6', value: 148659 },
     zeroKm: { modelYear: 32000, anoId: '32000-6', value: 175951 },
+    history: [{ month: '2026-10', value: 160733 }, { month: '2026-11', value: 166358 }, { month: '2026-12', value: 160535 }],
   },
 };

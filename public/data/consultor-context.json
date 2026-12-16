@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "geradoEm": "2026-12-16T13:07:35.158Z",
+  "geradoEm": "2026-12-16T17:14:46.407Z",
   "databaseUpdatedMonth": "2026-12",
-  "contentHash": "23408452a418fecfd1d30d4b0014b65ea1eea45fab9be70dcc9d7c3649120202",
+  "contentHash": "ee2db4dee73594fdb6c27eaa53e8b8f27e20f3bb1b260ed237717c52acbd3f6b",
   "fonte": {
     "catalogo": "PBEV/Inmetro",
     "referenciaCatalogo": "Tabela PBEV 2026_9_DEZ",
@@ -119,6 +119,20 @@
           "valorBrl": 113374
         },
         "valorZeroKmBrl": 120722,
+        "historicoMensal": [
+          {
+            "mes": "2026-10",
+            "valorBrl": 114281
+          },
+          {
+            "mes": "2026-11",
+            "valorBrl": 115975
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 113374
+          }
+        ],
         "anoModeloAnterior": {
           "anoModelo": 2026,
           "valorBrl": 108823
@@ -160,6 +174,20 @@
           "valorBrl": 110020
         },
         "valorZeroKmBrl": 115985,
+        "historicoMensal": [
+          {
+            "mes": "2026-10",
+            "valorBrl": 112634
+          },
+          {
+            "mes": "2026-11",
+            "valorBrl": 112161
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 110020
+          }
+        ],
         "anoModeloAnterior": {
           "anoModelo": 2026,
           "valorBrl": 104528
@@ -248,7 +276,21 @@
           "anoModelo": 2026,
           "valorBrl": 128838
         },
-        "valorZeroKmBrl": 138777
+        "valorZeroKmBrl": 138777,
+        "historicoMensal": [
+          {
+            "mes": "2026-10",
+            "valorBrl": 130602
+          },
+          {
+            "mes": "2026-11",
+            "valorBrl": 131351
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 128838
+          }
+        ]
       },
       "estepe": {
         "tipo": "Sem estepe — kit de reparo",
@@ -283,7 +325,21 @@
           "anoModelo": 2026,
           "valorBrl": 115403
         },
-        "valorZeroKmBrl": 125323
+        "valorZeroKmBrl": 125323,
+        "historicoMensal": [
+          {
+            "mes": "2026-10",
+            "valorBrl": 115414
+          },
+          {
+            "mes": "2026-11",
+            "valorBrl": 117066
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 115403
+          }
+        ]
       },
       "estepe": {
         "tipo": "Sem estepe — kit de reparo",
@@ -476,6 +532,20 @@
           "valorBrl": 204869
         },
         "valorZeroKmBrl": 225000,
+        "historicoMensal": [
+          {
+            "mes": "2026-10",
+            "valorBrl": 208208
+          },
+          {
+            "mes": "2026-11",
+            "valorBrl": 206334
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 204869
+          }
+        ],
         "anoModeloAnterior": {
           "anoModelo": 2026,
           "valorBrl": 192543
@@ -521,6 +591,20 @@
           "valorBrl": 230811
         },
         "valorZeroKmBrl": 250027,
+        "historicoMensal": [
+          {
+            "mes": "2026-10",
+            "valorBrl": 237652
+          },
+          {
+            "mes": "2026-11",
+            "valorBrl": 236073
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 230811
+          }
+        ],
         "anoModeloAnterior": {
           "anoModelo": 2026,
           "valorBrl": 214858
@@ -566,6 +650,20 @@
           "valorBrl": 269575
         },
         "valorZeroKmBrl": 290178,
+        "historicoMensal": [
+          {
+            "mes": "2026-10",
+            "valorBrl": 265787
+          },
+          {
+            "mes": "2026-11",
+            "valorBrl": 271503
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 269575
+          }
+        ],
         "anoModeloAnterior": {
           "anoModelo": 2026,
           "valorBrl": 239687
@@ -742,6 +840,20 @@
           "valorBrl": 129837
         },
         "valorZeroKmBrl": 147634,
+        "historicoMensal": [
+          {
+            "mes": "2026-10",
+            "valorBrl": 133010
+          },
+          {
+            "mes": "2026-11",
+            "valorBrl": 134547
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 129837
+          }
+        ],
         "anoModeloAnterior": {
           "anoModelo": 2026,
           "valorBrl": 125997
@@ -1317,7 +1429,21 @@
           "anoModelo": 2027,
           "valorBrl": 175540
         },
-        "valorZeroKmBrl": 190517
+        "valorZeroKmBrl": 190517,
+        "historicoMensal": [
+          {
+            "mes": "2026-10",
+            "valorBrl": 181358
+          },
+          {
+            "mes": "2026-11",
+            "valorBrl": 179725
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 175540
+          }
+        ]
       },
       "estepe": {
         "tipo": "Sem estepe — kit de reparo",
@@ -1356,6 +1482,20 @@
           "valorBrl": 205683
         },
         "valorZeroKmBrl": 232692,
+        "historicoMensal": [
+          {
+            "mes": "2026-10",
+            "valorBrl": 205937
+          },
+          {
+            "mes": "2026-11",
+            "valorBrl": 213144
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 205683
+          }
+        ],
         "anoModeloAnterior": {
           "anoModelo": 2026,
           "valorBrl": 187217
@@ -1705,6 +1845,20 @@
           "valorBrl": 228464
         },
         "valorZeroKmBrl": 249405,
+        "historicoMensal": [
+          {
+            "mes": "2026-10",
+            "valorBrl": 230871
+          },
+          {
+            "mes": "2026-11",
+            "valorBrl": 231274
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 228464
+          }
+        ],
         "anoModeloAnterior": {
           "anoModelo": 2026,
           "valorBrl": 209028
@@ -1769,6 +1923,20 @@
           "valorBrl": 149895
         },
         "valorZeroKmBrl": 159010,
+        "historicoMensal": [
+          {
+            "mes": "2026-10",
+            "valorBrl": 154912
+          },
+          {
+            "mes": "2026-11",
+            "valorBrl": 153517
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 149895
+          }
+        ],
         "anoModeloAnterior": {
           "anoModelo": 2026,
           "valorBrl": 142596
@@ -1810,6 +1978,20 @@
           "valorBrl": 160535
         },
         "valorZeroKmBrl": 175951,
+        "historicoMensal": [
+          {
+            "mes": "2026-10",
+            "valorBrl": 160733
+          },
+          {
+            "mes": "2026-11",
+            "valorBrl": 166358
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 160535
+          }
+        ],
         "anoModeloAnterior": {
           "anoModelo": 2026,
           "valorBrl": 148659
@@ -1967,7 +2149,17 @@
           "anoModelo": 2027,
           "valorBrl": 153201
         },
-        "valorZeroKmBrl": 170833
+        "valorZeroKmBrl": 170833,
+        "historicoMensal": [
+          {
+            "mes": "2026-11",
+            "valorBrl": 154185
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 153201
+          }
+        ]
       },
       "estepe": {
         "tipo": "Sem estepe — kit de reparo",
@@ -2705,6 +2897,20 @@
           "valorBrl": 160020
         },
         "valorZeroKmBrl": 168682,
+        "historicoMensal": [
+          {
+            "mes": "2026-10",
+            "valorBrl": 167064
+          },
+          {
+            "mes": "2026-11",
+            "valorBrl": 165560
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 160020
+          }
+        ],
         "anoModeloAnterior": {
           "anoModelo": 2026,
           "valorBrl": 152398

@@ -111,7 +111,9 @@
     "newOnlyTooltip": "Models launched in the last 3 months",
     "fastChargeOnly": "DC Fast Charge",
     "fastChargeOnlyTooltip": "Only vehicles with DC fast charging support (CCS, CHAdeMO or similar)",
-    "apply": "Apply filters"
+    "apply": "Apply filters",
+    "bestSellers": "Best sellers",
+    "bestSellersTooltip": "Top 10 ABVE registrations (Nov 2026), in ranking order"
   },
   "card": {
     "manufacturerLink": "View on manufacturer site: {{brand}} {{model}}",
@@ -178,8 +180,8 @@
     "warrantyVehicle": "Vehicle Warranty",
     "warrantyBattery": "Battery Warranty",
     "charging": "Charging",
-    "chargeAC": "AC Charging",
-    "chargeDC": "DC Charging",
+    "chargeAC": "AC charging (home)",
+    "chargeDC": "DC charging (fast)",
     "chargeTimeNote": "AC 0→100% · DC 10→80% (estimate)",
     "years": "yrs",
     "noFastCharge": "No DC fast charge",
@@ -199,9 +201,6 @@
     "installCta": "Request wallbox installation",
     "specs": "Specifications",
     "powertrain": "Powertrain",
-    "torque": "Torque",
-    "chargeAC": "AC charging (home)",
-    "chargeDC": "DC charging (fast)",
     "since": "since",
     "compareSimilar": "Compare with similar models",
     "featuresTitle": "Equipment & Technology",
@@ -367,7 +366,8 @@
     "upToPrice": "up to R$ {{value}}k",
     "minRange": "min. {{value}} km",
     "newOnly": "New arrivals",
-    "fastChargeOnly": "DC Fast Charge"
+    "fastChargeOnly": "DC Fast Charge",
+    "bestSellers": "Best sellers"
   },
   "validation": {
     "empty": "Message cannot be empty.",
@@ -406,7 +406,7 @@
     "settingsTitle": "Advanced Settings",
     "settingsDesc": "Adjust the price you pay per kWh on your electricity bill or at charging stations for a more accurate calculation.",
     "monthlyKms": "Kilometers driven/month",
-    "gasPrice": "Gasoline Price",
+    "gasPrice": "Price/Liter",
     "kwhPrice": "Residential Energy or slow charging (AC)",
     "bestSavings": "Best\nDeal",
     "selectVehicle": "Select Vehicle",
@@ -426,7 +426,6 @@
     "savingsTab": "Monthly/Annual Savings",
     "gasoline": "Gasoline",
     "ethanol": "Ethanol",
-    "gasPrice": "Price/Liter",
     "ethanolPrice": "Price/Liter",
     "costPerKmEV": "Cost/km EV",
     "costPerKmComb": "Cost/km Comb.",
@@ -530,12 +529,22 @@
     "condition": "Condition",
     "savingsVsCombustion": "savings vs. combustion",
     "bevRate": "Scenario rate:",
-    "status": { "estimate": "Estimate — confirm with Sefaz", "conditional": "Eligibility undetermined — IPVA pending", "unavailable": "Calculation unavailable" },
+    "status": {
+      "estimate": "Estimate — confirm with Sefaz",
+      "conditional": "Eligibility undetermined — IPVA pending",
+      "unavailable": "Calculation unavailable"
+    },
     "technicalSources": "Version-specific technical sources",
     "technicalScope": "Applies to: {{scope}}",
     "estimatedExemption": "Estimated exemption — not confirmed",
     "missing": "Missing evidence",
-    "fields": { "electricMotorKw": "sourced electric power in kW", "voltageV": "sourced voltage in V", "regenerativeBraking": "sourced energy recovery capability", "fuelType2": "combustion engine fuel", "spClass": "fiscal classification" },
+    "fields": {
+      "electricMotorKw": "sourced electric power in kW",
+      "voltageV": "sourced voltage in V",
+      "regenerativeBraking": "sourced energy recovery capability",
+      "fuelType2": "combustion engine fuel",
+      "spClass": "fiscal classification"
+    },
     "reason": {
       "bev": "SP: passenger BEVs are not exempt solely because they are electric. General 4% scenario.",
       "fuel": "SP: gasoline-only or diesel hybrids do not qualify for the ethanol/flex benefit.",
@@ -701,7 +710,9 @@
     "vsCatalog": "{{pct}} vs. Guia catalog price",
     "retention": "1-year retention: {{retention}} of zero km · observed depreciation of {{rate}}/year",
     "noPreviousYear": "No previous model year in the table: retention not yet observable — TCO uses the Guia default assumption (9.5%/year).",
-    "source": "Source: {{source}} · FIPE code {{code}}. Market reference value, not a sale price."
+    "source": "Source: {{source}} · FIPE code {{code}}. Market reference value, not a sale price.",
+    "historyTitle": "Month-over-month change",
+    "historyPeriod": "over the period"
   },
   "spare": {
     "label": "Spare tire",

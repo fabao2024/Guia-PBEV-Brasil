@@ -74,6 +74,8 @@ export interface ConsultorFipeSummary {
   /** Omitido quando a tabela não tem ano-modelo anterior. */
   anoModeloAnterior?: { anoModelo: number; valorBrl: number };
   valorZeroKmBrl: number;
+  /** Série mensal real (mês/valor) do ano-modelo atual, out–dez/2026. */
+  historicoMensal?: { mes: string; valorBrl: number }[];
   /**
    * Retenção observada de 1 ano (fração 0–1): ano-modelo anterior ÷
    * zero km, mesma referência. Omitida sem ano-modelo anterior.
@@ -249,6 +251,7 @@ function summarizeFipe(car: Car): ConsultorFipeSummary | undefined {
       valorBrl: entry.current.value,
     },
     valorZeroKmBrl: entry.zeroKm.value,
+    historicoMensal: entry.history.map(p => ({ mes: p.month, valorBrl: p.value })),
   };
   if (entry.previous) {
     summary.anoModeloAnterior = {

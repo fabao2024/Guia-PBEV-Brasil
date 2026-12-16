@@ -77,6 +77,8 @@ export interface FilterState {
   brands: string[];
   showNew: boolean;
   fastChargeOnly: boolean;
+  /** Só os cards do ranking de mais vendidos (ABVE). */
+  bestSellersOnly: boolean;
   /** Powertrains visíveis. [] = todos; default ['BEV'] (BEV-first). */
   powertrains: PowertrainType[];
 }

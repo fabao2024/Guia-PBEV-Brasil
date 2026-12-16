@@ -9,6 +9,7 @@ export function useCarFilter(initialCars: Pick<Car, 'brand'>[]) {
         brands: [],
         showNew: false,
         fastChargeOnly: false,
+        bestSellersOnly: false,
         powertrains: [...ALL_POWERTRAINS],
     });
 
@@ -24,6 +25,7 @@ export function useCarFilter(initialCars: Pick<Car, 'brand'>[]) {
             brands: [],
             showNew: false,
             fastChargeOnly: false,
+            bestSellersOnly: false,
             powertrains: [...ALL_POWERTRAINS],
         });
     };

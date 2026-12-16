@@ -111,7 +111,9 @@
     "newOnlyTooltip": "Modelos lançados nos últimos 3 meses",
     "fastChargeOnly": "Recarga Rápida DC",
     "fastChargeOnlyTooltip": "Apenas veículos com suporte a carga rápida DC (CCS, CHAdeMO ou similar)",
-    "apply": "Aplicar filtros"
+    "apply": "Aplicar filtros",
+    "bestSellers": "Mais vendidos",
+    "bestSellersTooltip": "Top 10 de emplacamentos ABVE (nov/2026), na ordem do ranking"
   },
   "card": {
     "manufacturerLink": "Ver no fabricante: {{brand}} {{model}}",
@@ -178,8 +180,8 @@
     "warrantyVehicle": "Garantia Veículo",
     "warrantyBattery": "Garantia Bateria",
     "charging": "Carregamento",
-    "chargeAC": "Carga AC",
-    "chargeDC": "Carga DC",
+    "chargeAC": "Carregamento AC (casa)",
+    "chargeDC": "Carregamento DC (rápido)",
     "chargeTimeNote": "AC 0→100% · DC 10→80% (estimativa)",
     "years": "anos",
     "noFastCharge": "Sem carga rápida DC",
@@ -199,9 +201,6 @@
     "installCta": "Solicitar instalação do wallbox",
     "specs": "Especificações",
     "powertrain": "Propulsão",
-    "torque": "Torque",
-    "chargeAC": "Carregamento AC (casa)",
-    "chargeDC": "Carregamento DC (rápido)",
     "since": "desde",
     "compareSimilar": "Compare com similares",
     "featuresTitle": "Equipamentos & Tecnologia",
@@ -367,7 +366,8 @@
     "upToPrice": "até R$ {{value}}k",
     "minRange": "mín. {{value}} km",
     "newOnly": "Novidades",
-    "fastChargeOnly": "Recarga Rápida DC"
+    "fastChargeOnly": "Recarga Rápida DC",
+    "bestSellers": "Mais vendidos"
   },
   "validation": {
     "empty": "A mensagem não pode estar vazia.",
@@ -406,7 +406,7 @@
     "settingsTitle": "Configurações Avançadas",
     "settingsDesc": "Ajuste o valor que você paga pelo kWh na sua conta de luz ou em eletropostos para um cálculo mais preciso.",
     "monthlyKms": "Quilômetros percorridos/mês",
-    "gasPrice": "Preço da Gasolina",
+    "gasPrice": "Preço/Litro",
     "kwhPrice": "Preço de Energia Residencial ou carga lenta (AC)",
     "bestSavings": "Maior\nEconomia",
     "selectVehicle": "Selecionar Veículo",
@@ -426,7 +426,6 @@
     "savingsTab": "Economia Mensal/Anual",
     "gasoline": "Gasolina",
     "ethanol": "Etanol",
-    "gasPrice": "Preço/Litro",
     "ethanolPrice": "Preço/Litro",
     "costPerKmEV": "Custo/km EV",
     "costPerKmComb": "Custo/km Comb.",
@@ -530,12 +529,22 @@
     "condition": "Condição",
     "savingsVsCombustion": "economia vs. combustível",
     "bevRate": "Alíquota do cenário:",
-    "status": { "estimate": "Estimativa — confirme na Sefaz", "conditional": "Elegibilidade não determinada — IPVA pendente", "unavailable": "Cálculo indisponível" },
+    "status": {
+      "estimate": "Estimativa — confirme na Sefaz",
+      "conditional": "Elegibilidade não determinada — IPVA pendente",
+      "unavailable": "Cálculo indisponível"
+    },
     "technicalSources": "Fontes técnicas da versão",
     "technicalScope": "Aplicação: {{scope}}",
     "estimatedExemption": "Isenção estimada — não confirmada",
     "missing": "Dados pendentes",
-    "fields": { "electricMotorKw": "potência elétrica em kW com fonte", "voltageV": "tensão em V com fonte", "regenerativeBraking": "recuperação de energia com fonte", "fuelType2": "combustível do motor a combustão", "spClass": "classificação fiscal" },
+    "fields": {
+      "electricMotorKw": "potência elétrica em kW com fonte",
+      "voltageV": "tensão em V com fonte",
+      "regenerativeBraking": "recuperação de energia com fonte",
+      "fuelType2": "combustível do motor a combustão",
+      "spClass": "classificação fiscal"
+    },
     "reason": {
       "bev": "SP: automóvel elétrico não tem isenção estadual apenas por ser BEV. Cenário geral de 4%.",
       "fuel": "SP: híbrido somente a gasolina ou diesel não se enquadra no benefício etanol/flex.",
@@ -701,7 +710,9 @@
     "vsCatalog": "{{pct}} vs. preço de catálogo do Guia",
     "retention": "Retenção de 1 ano: {{retention}} do zero km · desvalorização observada de {{rate}}/ano",
     "noPreviousYear": "Sem ano-modelo anterior na tabela: retenção ainda não observável — o TCO usa a premissa padrão do Guia (9,5%/ano).",
-    "source": "Fonte: {{source}} · código FIPE {{code}}. Valor de referência de mercado, não preço de venda."
+    "source": "Fonte: {{source}} · código FIPE {{code}}. Valor de referência de mercado, não preço de venda.",
+    "historyTitle": "Variação mês a mês",
+    "historyPeriod": "no período"
   },
   "spare": {
     "label": "Estepe",

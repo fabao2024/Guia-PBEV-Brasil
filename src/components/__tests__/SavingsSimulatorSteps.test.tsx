@@ -84,6 +84,7 @@ describe('Sidebar mobile bottom sheet (Fase 3)', () => {
           brands: [],
           showNew: false,
           fastChargeOnly: false,
+  bestSellersOnly: false,
           powertrains: [...ALL_POWERTRAINS],
         }}
         setFilters={vi.fn()}
