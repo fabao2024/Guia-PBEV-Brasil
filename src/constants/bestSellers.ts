@@ -2,8 +2,11 @@ import type { BestSellerScope, PowertrainType } from '../types';
 
 /**
  * Ranking de mais vendidos — emplacamentos ABVE de novembro/2026
- * (mês mais recente publicado), separado por modelo, nunca por
- * família. `slugs` são as versões do modelo no catálogo do Guia
+ * (mês mais recente publicado), por família/modelo: a posição e os
+ * emplacamentos somam TODAS as versões do modelo (a fonte não separa
+ * por versão — ex.: EX5 EM-i Pro e Max exibem o mesmo #7/1.116 da
+ * família). A UI rotula isso explicitamente. `slugs` são as versões
+ * do modelo no catálogo do Guia
  * (toSlug marca+modelo); o filtro "Mais vendidos" da sidebar mostra
  * os cards dessas versões, na ordem do ranking.
  *
@@ -45,7 +48,8 @@ export const BEST_SELLERS: BestSeller[] = [
 ];
 
 /**
- * Rankings por propulsão, novembro/2026, por modelo (nunca família):
+ * Rankings por propulsão, novembro/2026, por família/modelo
+ * (todas as versões somadas, como no geral):
  * BEV via JATO Dynamics/Webmotors; PHEV e HEV via ABVE Data
  * (Recarregados). Haval H6 desdobrado: HEV 3.763 + PHEV 2.136 =
  * 5.899 do ranking geral. REEV: só o C10 REEV tem volume publicado

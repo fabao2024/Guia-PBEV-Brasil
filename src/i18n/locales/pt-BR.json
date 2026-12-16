@@ -113,7 +113,7 @@
     "fastChargeOnlyTooltip": "Apenas veículos com suporte a carga rápida DC (CCS, CHAdeMO ou similar)",
     "apply": "Aplicar filtros",
     "bestSellers": "Mais vendidos",
-    "bestSellersTooltip": "Mais vendidos nov/2026: top 10 geral e por propulsão, na ordem do ranking",
+    "bestSellersTooltip": "Mais vendidos nov/2026: top 10 geral e por propulsão, por família/modelo (todas as versões somadas), na ordem do ranking",
     "bestSellersGeneral": "Geral"
   },
   "card": {
@@ -151,7 +151,8 @@
     "shareCopied": "Copiado!",
     "toastAdded": "❤️ Adicionado aos favoritos",
     "toastRemoved": "Removido dos favoritos",
-    "bestSellerBadge": "🏆 #{{position}} · {{registrations}} em {{reference}}"
+    "bestSellerBadge": "🏆 Família {{model}}: #{{position}} · {{registrations}} em {{reference}} (todas as versões)",
+    "bestSellerBadgeTitle": "Emplacamentos da família/modelo {{model}}, somando todas as versões — não é o número desta versão"
   },
   "details": {
     "electricPower": "Motor elétrico de tração",
@@ -720,11 +721,12 @@
   },
   "market": {
     "title": "Mercado",
+    "familyLabel": "Família {{model}} (todas as versões):",
     "generalPosition": "🏆 #{{position}} no ranking geral de mais vendidos",
     "powertrainPosition": "🏆 #{{position}} entre os mais vendidos: {{powertrain}}",
-    "registrations": "{{registrations}} emplacamentos em {{reference}}",
-    "accumulated": "{{accumulated}} acumulados em {{reference}}",
-    "source": "Fonte: ABVE (emplacamentos por modelo, sem agregar família)."
+    "registrations": "{{registrations}} emplacamentos da família em {{reference}}",
+    "accumulated": "{{accumulated}} acumulados da família em {{reference}}",
+    "source": "Fonte: ABVE. Emplacamentos da família/modelo, somando todas as versões — não é o número desta versão."
   },
   "spare": {
     "label": "Estepe",
