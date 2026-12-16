@@ -21,7 +21,12 @@ describe('FipeValueBox', () => {
     expect(screen.getByText(/Retenção de 1 ano: 90,1% do zero km/)).toBeInTheDocument();
     expect(screen.getByText(/desvalorização observada de 9,9%\/ano/)).toBeInTheDocument();
     expect(screen.getByText(/Tabela FIPE, referência dez\/2026, via API Parallelum/)).toBeInTheDocument();
-    expect(screen.getByText(/095010-6/)).toBeInTheDocument();
+    expect(screen.getAllByText(/095010-6/).length).toBeGreaterThanOrEqual(2);
+    const official = screen.getByRole('link', { name: /Histórico completo na Tabela FIPE/ });
+    expect(official).toHaveAttribute('href', 'https://veiculos.fipe.org.br/');
+    expect(official).toHaveAttribute('target', '_blank');
+    expect(official).toHaveAttribute('rel', expect.stringContaining('noopener'));
+    expect(screen.getByText(/pesquisa por código FIPE 095010-6/)).toBeInTheDocument();
   });
 
   it('shows FIPE without retention when there is no previous model year', () => {

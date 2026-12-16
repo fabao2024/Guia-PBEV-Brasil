@@ -1,7 +1,8 @@
 import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Car } from '../types';
+import { BestSellerScope, Car } from '../types';
+import { BEST_SELLERS_REFERENCE, bestSellerEntry } from '../constants/bestSellers';
 import { BRAND_URLS, isCarNew, CAR_DB } from '../constants';
 import { getPriceDelta } from '../constants/priceHistory';
 import { toSlug } from '../utils/slug';
@@ -18,6 +19,8 @@ interface CarCardProps {
   onToggleCompare: (e: React.MouseEvent) => void;
   isFavorite: boolean;
   onToggleFavorite: (e: React.MouseEvent) => void;
+  /** Recorte ativo do filtro Mais Vendidos; selo no topo só quando ativo. */
+  bestSellersScope?: BestSellerScope | null;
 }
 
 // Tração com rótulo compreensível (sigla + explicação), via i18n.
@@ -34,8 +37,9 @@ const TRACTION_FALLBACK: Record<string, string> = {
 
 const CarCard: React.FC<CarCardProps> = ({
   car, onClick, isSelectedForCompare, onToggleCompare, isFavorite, onToggleFavorite,
+  bestSellersScope = null,
 }) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [isLoading, setIsLoading] = useState(true);
   const [hasError, setHasError] = useState(false);
 
@@ -47,6 +51,13 @@ const CarCard: React.FC<CarCardProps> = ({
   const combinedRange = combinedRangeOf(car);
 
   const carSlug = useMemo(() => toSlug(car.brand, car.model), [car.brand, car.model]);
+  // Selo de mais vendido: só com o filtro ativo, posição+emplacamentos
+  // do recorte ativo (geral ou por propulsão).
+  const bestSeller = bestSellersScope ? bestSellerEntry(carSlug, bestSellersScope) : null;
+  const bestSellerLocale = i18n?.language?.startsWith('en') ? 'en-US' : 'pt-BR';
+  const bestSellerReference = bestSellerLocale === 'en-US'
+    ? BEST_SELLERS_REFERENCE.replace('nov', 'Nov')
+    : BEST_SELLERS_REFERENCE;
   const topSimilar = useMemo(() => {
     return CAR_DB
       .filter(c => c.cat === car.cat && toSlug(c.brand, c.model) !== carSlug)
@@ -73,7 +84,18 @@ const CarCard: React.FC<CarCardProps> = ({
           As fotos do catálogo misturam estúdio branco e externas; o painel
           claro arredondado com object-contain uniformiza a grade sem
           distorcer nem cortar o carro. */}
-      <div className="p-2.5 pb-0 sm:p-3 sm:pb-0">
+      {bestSeller && (
+        <div className="px-2.5 pt-2.5 sm:px-3 sm:pt-3">
+          <span className="inline-flex items-center gap-1 rounded-full border border-pbev-yellow/50 bg-pbev-yellow/15 px-2.5 py-1 text-xs font-bold text-pbev-yellow">
+            {t('card.bestSellerBadge', {
+              position: bestSeller.position,
+              registrations: bestSeller.registrations.toLocaleString(bestSellerLocale),
+              reference: bestSellerReference,
+            })}
+          </span>
+        </div>
+      )}
+      <div className={bestSeller ? 'px-2.5 pt-2 sm:px-3' : 'p-2.5 pb-0 sm:p-3 sm:pb-0'}>
         <div className="relative aspect-[16/10] overflow-hidden rounded-pbev bg-[linear-gradient(160deg,#f2f6fa_0%,#dbe6f0_55%,#c3d3e2_100%)]">
           {isLoading && !hasError && (
             <div className="absolute inset-0 flex items-center justify-center" aria-hidden="true">

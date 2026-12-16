@@ -864,6 +864,7 @@ export default function App() {
                   onToggleCompare={(e) => { e.stopPropagation(); handleToggleCompare(car); }}
                   isFavorite={favorites.includes(car.model)}
                   onToggleFavorite={(e) => { e.stopPropagation(); handleToggleFavorite(car); }}
+                  bestSellersScope={filters.bestSellersScope}
                 />
               </div>
             ))}

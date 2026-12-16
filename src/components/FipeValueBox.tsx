@@ -83,6 +83,17 @@ export default function FipeValueBox({ car }: { car: Car }) {
         <p className="mt-2 text-xs leading-relaxed text-pbev-faint">
           {t('fipe.source', { source: FIPE_SOURCE_LABEL, code: entry.fipeCode })}
         </p>
+        <p className="mt-1 text-xs leading-relaxed text-pbev-faint">
+          <a
+            href="https://veiculos.fipe.org.br/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-pbev-cyan-soft underline decoration-pbev-border underline-offset-4 transition-colors hover:text-pbev-text"
+          >
+            {t('fipe.officialLink')}
+          </a>{' '}
+          — {t('fipe.officialLinkHint', { code: entry.fipeCode })}
+        </p>
       </div>
     </section>
   );

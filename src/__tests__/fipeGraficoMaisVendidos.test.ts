@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { FIPE_VALUES } from '../constants/fipeValues';
-import { BEST_SELLERS, BEST_SELLERS_BY_POWERTRAIN, bestSellerPosition, bestSellerRegistrations, bestSellersForScope } from '../constants/bestSellers';
+import { BEST_SELLERS, BEST_SELLERS_BY_POWERTRAIN, bestSellerEntry, bestSellerMarketInfo, bestSellerPosition, bestSellerRegistrations, bestSellersForScope } from '../constants/bestSellers';
 import { CAR_DB } from '../constants';
 import { toSlug } from '../utils/slug';
 
@@ -73,5 +73,51 @@ describe('mais vendidos por propulsão nov/2026', () => {
     expect(bestSellerPosition('gwm-haval-h6-hev2', 'PHEV')).toBeNull();
     expect(bestSellerPosition('byd-song-pro-gs', 'PHEV')).toBe(6);
     expect(bestSellerRegistrations('byd-seal')).toBeNull();
+  });
+});
+
+describe('acumulado jan–nov/2026 (ABVE) e entry por slug+recorte', () => {
+  it('acumulados conhecidos por modelo; sem agregado de família', () => {
+    expect(bestSellerEntry('byd-dolphin-mini-gs', 'geral')?.accumulated).toBe(77024);
+    expect(bestSellerEntry('byd-dolphin-gs', 'BEV')?.accumulated).toBe(45081);
+    expect(bestSellerEntry('geely-ex2-max', 'BEV')?.accumulated).toBe(33278);
+    expect(bestSellerEntry('chevrolet-spark-euv', 'BEV')?.accumulated).toBe(7152);
+    expect(bestSellerEntry('gwm-ora-5', 'geral')?.accumulated).toBe(5680);
+    expect(bestSellerEntry('gac-aion-ut-elite', 'BEV')?.accumulated).toBe(5200);
+    expect(bestSellerEntry('geely-ex5-pro', 'BEV')?.accumulated).toBe(3316);
+    expect(bestSellerEntry('gwm-haval-h6-phev35', 'PHEV')?.accumulated).toBe(25442);
+    expect(bestSellerEntry('jaecoo-jaecoo-7-luxury', 'PHEV')?.accumulated).toBe(18678);
+    expect(bestSellerEntry('gwm-haval-h6-hev2', 'HEV')?.accumulated).toBe(25133);
+    expect(bestSellerEntry('omoda-omoda-5-shs-h-luxury', 'HEV')?.accumulated).toBe(23158);
+    expect(bestSellerEntry('toyota-yaris-cross-xrx-hybrid', 'geral')?.accumulated).toBe(16404);
+    // H6 geral = soma dos desdobrados; Song Pro/Plus sem acumulado de família.
+    expect(bestSellerEntry('gwm-haval-h6-phev35', 'geral')?.accumulated).toBe(25133 + 25442);
+    expect(bestSellerEntry('byd-song-pro-gs', 'PHEV')?.accumulated).toBeUndefined();
+    expect(bestSellerEntry('byd-song-plus', 'geral')?.accumulated).toBeUndefined();
+    expect(bestSellerEntry('byd-atto-2-gs', 'geral')?.accumulated).toBeUndefined();
+    expect(bestSellerEntry('byd-king-gs', 'geral')?.accumulated).toBeUndefined();
+    expect(bestSellerEntry('byd-seal', 'geral')).toBeNull();
+  });
+
+  it('marketInfo: geral vence; senão recorte da propulsão; acumulado com fallback', () => {
+    const mini = bestSellerMarketInfo('byd-dolphin-mini-gs', 'BEV')!;
+    expect(mini.scope).toBe('geral');
+    expect(mini.entry.position).toBe(1);
+    expect(mini.accumulated).toBe(77024);
+
+    const spark = bestSellerMarketInfo('chevrolet-spark-euv', 'BEV')!;
+    expect(spark.scope).toBe('BEV');
+    expect(spark.entry.position).toBe(5);
+    expect(spark.accumulated).toBe(7152);
+
+    const jaecoo = bestSellerMarketInfo('jaecoo-jaecoo-7-luxury', 'PHEV')!;
+    expect(jaecoo.scope).toBe('geral');
+    expect(jaecoo.accumulated).toBe(18678);
+
+    const songPro = bestSellerMarketInfo('byd-song-pro-gs', 'PHEV')!;
+    expect(songPro.scope).toBe('PHEV');
+    expect(songPro.accumulated).toBeNull();
+
+    expect(bestSellerMarketInfo('byd-seal', 'BEV')).toBeNull();
   });
 });
