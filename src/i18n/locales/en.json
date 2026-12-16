@@ -150,7 +150,8 @@
     "share": "Share",
     "shareCopied": "Copied!",
     "toastAdded": "❤️ Added to favorites",
-    "toastRemoved": "Removed from favorites"
+    "toastRemoved": "Removed from favorites",
+    "bestSellerBadge": "🏆 #{{position}} · {{registrations}} in {{reference}}"
   },
   "details": {
     "electricPower": "Electric traction motor",
@@ -713,7 +714,17 @@
     "noPreviousYear": "No previous model year in the table: retention not yet observable — TCO uses the Guia default assumption (9.5%/year).",
     "source": "Source: {{source}} · FIPE code {{code}}. Market reference value, not a sale price.",
     "historyTitle": "Month-over-month change",
-    "historyPeriod": "over the period"
+    "historyPeriod": "over the period",
+    "officialLink": "Full history in the FIPE Table ↗",
+    "officialLinkHint": "on the official lookup, use the FIPE code search with code {{code}}"
+  },
+  "market": {
+    "title": "Market",
+    "generalPosition": "🏆 #{{position}} in the overall best-sellers ranking",
+    "powertrainPosition": "🏆 #{{position}} among best sellers: {{powertrain}}",
+    "registrations": "{{registrations}} registrations in {{reference}}",
+    "accumulated": "{{accumulated}} accumulated in {{reference}}",
+    "source": "Source: ABVE (registrations by model, never aggregated by family)."
   },
   "spare": {
     "label": "Spare tire",

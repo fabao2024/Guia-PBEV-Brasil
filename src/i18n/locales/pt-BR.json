@@ -150,7 +150,8 @@
     "share": "Compartilhar",
     "shareCopied": "Copiado!",
     "toastAdded": "❤️ Adicionado aos favoritos",
-    "toastRemoved": "Removido dos favoritos"
+    "toastRemoved": "Removido dos favoritos",
+    "bestSellerBadge": "🏆 #{{position}} · {{registrations}} em {{reference}}"
   },
   "details": {
     "electricPower": "Motor elétrico de tração",
@@ -713,7 +714,17 @@
     "noPreviousYear": "Sem ano-modelo anterior na tabela: retenção ainda não observável — o TCO usa a premissa padrão do Guia (9,5%/ano).",
     "source": "Fonte: {{source}} · código FIPE {{code}}. Valor de referência de mercado, não preço de venda.",
     "historyTitle": "Variação mês a mês",
-    "historyPeriod": "no período"
+    "historyPeriod": "no período",
+    "officialLink": "Histórico completo na Tabela FIPE ↗",
+    "officialLinkHint": "na consulta oficial, use a pesquisa por código FIPE {{code}}"
+  },
+  "market": {
+    "title": "Mercado",
+    "generalPosition": "🏆 #{{position}} no ranking geral de mais vendidos",
+    "powertrainPosition": "🏆 #{{position}} entre os mais vendidos: {{powertrain}}",
+    "registrations": "{{registrations}} emplacamentos em {{reference}}",
+    "accumulated": "{{accumulated}} acumulados em {{reference}}",
+    "source": "Fonte: ABVE (emplacamentos por modelo, sem agregar família)."
   },
   "spare": {
     "label": "Estepe",
