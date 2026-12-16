@@ -15,7 +15,7 @@ describe('RAV4 HEV discovery and detail routes', () => {
       onToggleCompare={vi.fn()} isFavorite={false} onToggleFavorite={vi.fn()} /></MemoryRouter>);
     expect(screen.getByText('RAV4 S Hybrid')).toBeInTheDocument();
     expect(screen.getByText('Potência combinada')).toBeInTheDocument();
-    expect(screen.getByText(/16[.,]1/)).toBeInTheDocument();
+    expect(screen.getByText(/15[.,]3/)).toBeInTheDocument();
     expect(screen.queryByText(/^0 km$/)).not.toBeInTheDocument();
   });
 
@@ -26,6 +26,6 @@ describe('RAV4 HEV discovery and detail routes', () => {
     expect(screen.getByRole('heading', { name: `RAV4 ${version.toUpperCase()} Hybrid`, level: 1 })).toBeInTheDocument();
     expect(screen.getByText(/Preço de referência em 26\/11\/2026.*Brasília/)).toBeInTheDocument();
     expect(screen.getByText(/foto compartilhada da linha HEV/)).toBeInTheDocument();
-    expect(screen.getByText(/16,1 km\/l cidade e 13,5 km\/l estrada/)).toBeInTheDocument();
+    expect(screen.getByText(/15,3 km\/l cidade e 13,2 km\/l estrada/)).toBeInTheDocument();
   });
 });

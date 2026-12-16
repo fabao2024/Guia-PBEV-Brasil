@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "geradoEm": "2026-12-15T21:58:54.213Z",
+  "geradoEm": "2026-12-16T13:07:35.158Z",
   "databaseUpdatedMonth": "2026-12",
-  "contentHash": "44a3bdd2717c137875543a4bd7273100268314cec40c0018a751bde08d806255",
+  "contentHash": "23408452a418fecfd1d30d4b0014b65ea1eea45fab9be70dcc9d7c3649120202",
   "fonte": {
     "catalogo": "PBEV/Inmetro",
-    "referenciaCatalogo": "Tabela PBEV 2026_25_AGO",
+    "referenciaCatalogo": "Tabela PBEV 2026_9_DEZ",
     "avisoPreco": "Preço de referência do catálogo (base indicada em databaseUpdatedMonth); pode variar na concessionária.",
     "avisoAutonomia": "Autonomia PBEV/Inmetro; o uso real varia com condução, clima e carga.",
     "avisoV2l": "v2l=true é suporte confirmado na lista curada do Guia; v2l=false é ausência de confirmação, não prova de ausência do recurso.",
@@ -13,7 +13,7 @@
     "avisoFipe": "fipe só aparece nas versões com correspondência exata na Tabela FIPE (mais vendidas); campo ausente = sem dado FIPE no Guia, nunca estimar nem usar a FIPE de outra versão. retencao1Ano = ano-modelo anterior ÷ zero km na mesma referência; desvalorizacaoAnualObservada = 1 − retenção, limitada a 3–20%/ano. Sem ano-modelo anterior, retenção e taxa são omitidas. Sempre citar fonte e mês de referência (fipe.fonte/fipe.mesReferencia).",
     "avisoNivelAfiliado": "nivel=recomendado: preço, vendas e reputação do vendedor comprovados. nivel=compativel: encaixe confirmado para o modelo e preço justo, mas ainda sem histórico de vendas no Guia — ao indicar um compativel, dizer isso e nunca chamá-lo de recomendado ou mais vendido. nivelDesde é a entrada no nível (janela de avaliação de 45/90 dias)."
   },
-  "totalCarros": 206,
+  "totalCarros": 207,
   "carros": [
     {
       "slug": "renault-kwid-e-tech",
@@ -1914,6 +1914,31 @@
       "combustivel": "gasolina"
     },
     {
+      "slug": "byd-atto-2-gl",
+      "marca": "BYD",
+      "modelo": "Atto 2 GL",
+      "fichaUrl": "https://guiapbev.cloud/carro/byd-atto-2-gl",
+      "propulsao": "PHEV",
+      "categoria": "SUV",
+      "v2l": false,
+      "precoReferenciaBrl": 149990,
+      "autonomiaPbevKm": 33,
+      "autonomiaEletricaKm": 33,
+      "autonomiaCombinadaKm": 1000,
+      "potenciaCv": 177,
+      "bateriaKwh": 7.85,
+      "recargaAcKw": 3.3,
+      "tempoRecargaAcEstimado": "~2h45",
+      "tracao": "FWD",
+      "consumoCombustivelKmL": 15.8,
+      "consumoEtanolKmL": 11.7,
+      "combustivel": "flex",
+      "estepe": {
+        "tipo": "Sem estepe — kit de reparo",
+        "fonte": "ficha técnica oficial BYD Brasil (Atto 2 DM-i Flex)"
+      }
+    },
+    {
       "slug": "byd-atto-2-gs",
       "marca": "BYD",
       "modelo": "Atto 2 GS",
@@ -2726,7 +2751,7 @@
       "potenciaCv": 239,
       "bateriaKwh": 1.1,
       "tracao": "AWD",
-      "consumoCombustivelKmL": 16.1,
+      "consumoCombustivelKmL": 15.3,
       "combustivel": "gasolina"
     },
     {
@@ -2741,7 +2766,7 @@
       "potenciaCv": 239,
       "bateriaKwh": 1.1,
       "tracao": "AWD",
-      "consumoCombustivelKmL": 16.1,
+      "consumoCombustivelKmL": 15.3,
       "combustivel": "gasolina"
     },
     {
@@ -2755,7 +2780,7 @@
       "precoReferenciaBrl": 353500,
       "potenciaCv": 184,
       "tracao": "AWD",
-      "consumoCombustivelKmL": 14.2,
+      "consumoCombustivelKmL": 14.1,
       "combustivel": "gasolina"
     },
     {
@@ -3015,12 +3040,12 @@
       "categoria": "SUV",
       "v2l": false,
       "precoReferenciaBrl": 614990,
-      "autonomiaPbevKm": 56,
-      "autonomiaEletricaKm": 56,
+      "autonomiaPbevKm": 54,
+      "autonomiaEletricaKm": 54,
       "autonomiaCombinadaKm": 870,
       "potenciaCv": 308,
       "tracao": "AWD",
-      "consumoCombustivelKmL": 14.8,
+      "consumoCombustivelKmL": 14.1,
       "combustivel": "gasolina"
     },
     {
@@ -3962,8 +3987,8 @@
       "categoria": "Comercial",
       "v2l": false,
       "precoReferenciaBrl": 329990,
-      "autonomiaPbevKm": 330,
-      "autonomiaEletricaKm": 330,
+      "autonomiaPbevKm": 258,
+      "autonomiaEletricaKm": 258,
       "potenciaCv": 136,
       "bateriaKwh": 75,
       "recargaAcKw": 11,
@@ -4308,8 +4333,8 @@
       "categoria": "Comercial",
       "v2l": true,
       "precoReferenciaBrl": 240000,
-      "autonomiaPbevKm": 314,
-      "autonomiaEletricaKm": 314,
+      "autonomiaPbevKm": 251,
+      "autonomiaEletricaKm": 251,
       "potenciaCv": 150,
       "bateriaKwh": 72.84,
       "recargaAcKw": 11,
@@ -4489,8 +4514,8 @@
       "tempoRecargaAcEstimado": "~3h15",
       "tempoRecargaDcEstimado": "~30min",
       "tracao": "FWD",
-      "consumoCombustivelKmL": 33.5,
-      "consumoEtanolKmL": 25.8,
+      "consumoCombustivelKmL": 15.3,
+      "consumoEtanolKmL": 11.9,
       "combustivel": "flex",
       "estepe": {
         "tipo": "Sem estepe — kit de reparo",
@@ -4512,7 +4537,7 @@
       "bateriaKwh": 1.83,
       "suportaRecargaDc": false,
       "tracao": "FWD",
-      "consumoCombustivelKmL": 18.5,
+      "consumoCombustivelKmL": 15.5,
       "combustivel": "gasolina",
       "estepe": {
         "tipo": "Sem estepe — kit de reparo",
@@ -4533,7 +4558,7 @@
       "bateriaKwh": 1.83,
       "suportaRecargaDc": false,
       "tracao": "FWD",
-      "consumoCombustivelKmL": 18.5,
+      "consumoCombustivelKmL": 15.5,
       "combustivel": "gasolina",
       "estepe": {
         "tipo": "Sem estepe — kit de reparo",
@@ -8659,6 +8684,20 @@
       }
     ],
     "lexus-es-300h": [],
+    "byd-atto-2-gl": [
+      {
+        "id": "vedo-portatil-35kw",
+        "produto": "VEDO Carregador Portátil 3,5 kW",
+        "categoria": "carregador-portatil",
+        "precoAPartirDe": "R$ 700",
+        "precoReferenciaData": "10/12/2026",
+        "link": "https://link.amazon/B03NZ1B7L",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-10",
+        "nota": "Portátil 8–16 A ajustável, Tipo 2, cabo de 5 m; marca importada sem assistência local clara no Brasil — suporte via vendedor."
+      }
+    ],
     "byd-atto-2-gs": [
       {
         "id": "vigomot-portatil-7kw",

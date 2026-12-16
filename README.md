@@ -88,7 +88,7 @@ No [guiapbev.cloud](https://guiapbev.cloud), usuários inserem sua própria chav
 
 ### Métricas Atuais
 
-- **206 veículos** (BEV + híbridos) cadastrados (41 marcas)
+- **207 veículos** (BEV + híbridos) cadastrados (41 marcas)
 - **1 pré-lançamento(s)** com preço ou dados técnicos pendentes, separado(s) dos cálculos financeiros
 - **93 modelos** com certificação PBE/INMETRO oficial
 - **27 UFs** com referências ANP/ANEEL; IPVA SP revisado e demais UFs pendentes de auditoria
@@ -182,7 +182,7 @@ npm run preview       # Preview production build
 
 ### Current Metrics
 
-- **206 vehicles** (BEV + hybrids) registered (41 brands)
+- **207 vehicles** (BEV + hybrids) registered (41 brands)
 - **1 upcoming vehicle(s)** with pending prices or technical data, excluded from financial calculations
 - **93 models** with official PBE/INMETRO certification
 - **27 states** with ANP/ANEEL references; SP IPVA reviewed, other states awaiting audit

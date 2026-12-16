@@ -25,8 +25,8 @@ describe('Honda Civic Advanced Hybrid — fontes oficiais brasileiras', () => {
     expect(civic.chargeAC).toBeUndefined();
     expect(civic.electricRangeKm).toBeUndefined();
     expect(civic.fuelConsumptionKmlEthanol).toBeUndefined();
-    expect(civic.energyMJkm).toBeUndefined();
-    expect(civic.pbeRating).toBeUndefined();
+    expect(civic.energyMJkm).toBe(1.21); // Tabela PBEV dez/2026
+    expect(civic.pbeRating).toBe('B'); // Tabela PBEV dez/2026
     expect(primaryCarMetric(civic).unit).toBe('km/l');
   });
 

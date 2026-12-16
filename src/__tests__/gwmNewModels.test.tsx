@@ -34,7 +34,7 @@ describe('novas versões brasileiras GWM', () => {
     });
     expect(isCarNew(car!)).toBe(true);
     expect(car?.features?.join(' ')).toMatch(/568 km.*estimada/);
-    expect(car?.energyMJkm).toBeUndefined();
+    expect(car?.energyMJkm).toBe(1.23); // Tabela PBEV dez/2026
     expect(car?.taxProfile?.electricMotorKw).toBeUndefined();
     expect(car?.taxProfile?.voltageV).toBeUndefined();
     expect(car?.taxProfile?.regenerativeBraking).toBe(true);

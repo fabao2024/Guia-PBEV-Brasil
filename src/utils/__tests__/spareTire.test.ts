@@ -12,9 +12,9 @@ describe('estepe de fábrica', () => {
   const upTo250k = CAR_DB.filter((car) => car.price <= 250_000);
   const slugs250k = new Set(upTo250k.map((car) => toSlug(car.brand, car.model)));
 
-  it('cobre 82 das 90 versões até R$ 250 mil', () => {
-    expect(upTo250k).toHaveLength(90);
-    expect(Object.keys(SPARE_TIRE_BY_SLUG)).toHaveLength(82);
+  it('cobre 83 das 91 versões até R$ 250 mil', () => {
+    expect(upTo250k).toHaveLength(91);
+    expect(Object.keys(SPARE_TIRE_BY_SLUG)).toHaveLength(83);
     for (const slug of Object.keys(SPARE_TIRE_BY_SLUG)) {
       expect(slugs250k.has(slug), slug).toBe(true);
     }

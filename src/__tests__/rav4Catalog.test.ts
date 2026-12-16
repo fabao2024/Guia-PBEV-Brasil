@@ -16,7 +16,7 @@ describe('Brazilian Toyota RAV4 catalog', () => {
         cat: 'SUV', powertrain: 'HEV', fuelType2: 'gasolina', range: 0,
         power: 239, powerBasis: 'combined', combinedPowerCv: 239,
         traction: 'AWD', battery: 1.1,
-        fuelConsumptionKml: 16.1, energyMJkm: 1.42, pbeRating: 'B',
+        fuelConsumptionKml: 15.3, energyMJkm: 1.43, pbeRating: 'B', // PBEV dez/2026
         lengthMm: 4600, widthMm: 1855, heightMm: 1695, wheelbaseMm: 2690,
         warrantyYears: 5, warrantyBatteryYears: 8,
         url: 'https://www.toyota.com.br/modelos/rav4',
@@ -30,7 +30,7 @@ describe('Brazilian Toyota RAV4 catalog', () => {
       expect(car.groundClearanceMm).toBeUndefined();
       expect(isCarNew(car)).toBe(false);
       expect(resolveIpva(car, 'SP')).toMatchObject({ rate: 0.04, reason: 'fuel' });
-      expect(car.features?.some(feature => feature.includes('13,5 km/l'))).toBe(true);
+      expect(car.features?.some(feature => feature.includes('13,2 km/l'))).toBe(true);
       expect(car.features?.some(feature => feature.includes('Brasília') && feature.includes('referência'))).toBe(true);
       expect(car.features?.some(feature => feature.includes('Toyota 10') && feature.includes('condições'))).toBe(true);
     }

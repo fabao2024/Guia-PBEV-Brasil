@@ -8,7 +8,7 @@ describe('DataEvidence', () => {
     render(<DataEvidence />);
 
     expect(screen.getByText(/PBEV\/Inmetro/i)).toBeInTheDocument();
-    expect(screen.getByText(/2026_25_AGO/i)).toBeInTheDocument();
+    expect(screen.getByText(/2026_9_DEZ/i)).toBeInTheDocument();
     expect(screen.getByText(new RegExp(CATALOG_EVIDENCE.marketHistoryThrough.replace('/', '\\/'), 'i'))).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /fonte oficial do inmetro/i })).toHaveAttribute(
       'href',
