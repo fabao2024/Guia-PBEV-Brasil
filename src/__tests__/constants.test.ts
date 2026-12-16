@@ -127,7 +127,8 @@ describe('CAR_DB data integrity', () => {
     expect(car.features?.some(feature => /660|CLTC|7,5 s/.test(feature))).toBe(false);
     expect(car.features?.some(feature => feature.includes('Dimensões') && feature.includes('global oficial'))).toBe(true);
     // A adoção das quatro dimensões globais não autoriza completar outros campos.
-    for (const field of ['chargeAC', 'energyMJkm', 'weightKg', 'trunkLiters', 'groundClearanceMm',
+    expect(car.energyMJkm).toBe(0.52); // Tabela PBEV dez/2026
+    for (const field of ['chargeAC', 'weightKg', 'trunkLiters', 'groundClearanceMm',
       'warrantyYears', 'warrantyBatteryYears'] as const) {
       expect(car[field], field).toBeUndefined();
     }

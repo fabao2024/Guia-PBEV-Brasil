@@ -1,6 +1,6 @@
 export const CATALOG_EVIDENCE = {
   officialSourceLabel: 'PBEV/Inmetro',
-  officialReference: 'Tabela PBEV 2026_25_AGO',
+  officialReference: 'Tabela PBEV 2026_9_DEZ',
   officialSourceUrl: 'https://www.gov.br/inmetro/pt-br/assuntos/regulamentacao/avaliacao-da-conformidade/programa-brasileiro-de-etiquetagem/tabelas-de-eficiencia-energetica/veiculos-automotivos-pbe-veicular',
   marketSourceLabel: 'Pesquisa de mercado do Guia PBEV',
   // Último mês com snapshot registrado no histórico de preços (PRICE_HISTORY).

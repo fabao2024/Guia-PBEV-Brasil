@@ -90,6 +90,11 @@ export const TAX_PROFILES: Readonly<Record<string, TaxProfile>> = {
   },
   'Song Pro GL': song,
   'Song Pro GS': song,
+  'Atto 2 GL': {
+    regenerativeBraking: true,
+    sourceUrl: 'https://www.byd.com/material/__CN/byd-site/br/fichas-tecnicas-2026/update-13-07-2026/07-13-2026---ficha-txiunica/BYD_Atto2_V2.pdf',
+    scope: 'Brasil · Atto 2 DM-i Flex GL · ficha V2 (potência elétrica e tensão pendentes)', reviewedAt: '2026-12-16',
+  },
   'Atto 2 GS': {
     regenerativeBraking: true,
     sourceUrl: 'https://www.byd.com/material/__CN/byd-site/br/fichas-tecnicas-2026/update-13-07-2026/07-13-2026---ficha-txiunica/BYD_Atto2_V2.pdf',

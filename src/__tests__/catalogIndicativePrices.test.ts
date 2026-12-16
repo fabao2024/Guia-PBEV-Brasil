@@ -970,7 +970,7 @@ describe('CAR_DB indicative prices per official manufacturer sites', () => {
     const f3e = byModel('F3E');
     expect(f3e.powertrain).toBe('BEV');
     expect(f3e.price).toBe(240000);
-    expect(f3e.range).toBe(314);
+    expect(f3e.range).toBe(251); // PBEV dez/2026 (antes: 314 km WLTP)
   });
 
   it('Lote B hybrids should match official Brazilian sources (set/2026)', () => {
@@ -1028,8 +1028,8 @@ describe('CAR_DB indicative prices per official manufacturer sites', () => {
     expect(nx450.range).toBe(56);
     expect(nx450.energyMJkm).toBeCloseTo(0.61, 5);
     const rx450 = byModel('RX 450h+');
-    expect(rx450.range).toBe(56);
-    expect(rx450.fuelConsumptionKml).toBe(14.8);
+    expect(rx450.range).toBe(54); // PBEV dez/2026
+    expect(rx450.fuelConsumptionKml).toBe(14.1); // PBEV dez/2026
     const cayenne = byModel('Cayenne E-Hybrid');
     expect(cayenne.range).toBe(52);
     expect(cayenne.energyMJkm).toBeCloseTo(1.04, 5);
@@ -1158,7 +1158,7 @@ describe('CAR_DB indicative prices per official manufacturer sites', () => {
     // Motor1 17/09/2026 maker briefing: LFP 18.4 kWh, 76 km PBEV electric range,
     // 47 kgfm combined, AC 6.6 kW / DC 43 kW, 1,200 km combined.
     // Revista Carro 16/09/2026: 1,676 kg curb weight.
-    // Ethanol sustain is ESTIMATED (gasolina ÷1.30) pending the PBEV table.
+    // Sustentação PBEV dez/2026: 15,3 gasolina / 11,9 etanol (cidade).
     const cs55 = byModel('CS55 PHEV');
     expect(cs55.powertrain).toBe('PHEV');
     expect(cs55.price).toBe(189990);
@@ -1173,7 +1173,8 @@ describe('CAR_DB indicative prices per official manufacturer sites', () => {
     expect(cs55.lengthMm).toBe(4550);
     expect(cs55.trunkLiters).toBe(525);
     expect(cs55.weightKg).toBe(1676);
-    expect(cs55.fuelConsumptionKmlEthanol).toBeCloseTo(25.8, 5);
+    expect(cs55.fuelConsumptionKml).toBeCloseTo(15.3, 5);
+    expect(cs55.fuelConsumptionKmlEthanol).toBeCloseTo(11.9, 5);
   });
 
   it('traction should match the official drivetrain of the sold versions', () => {

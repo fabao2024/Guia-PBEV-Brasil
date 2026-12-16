@@ -22,8 +22,8 @@ describe('Chips multi-select e hero', () => {
   it('hero stat counts catalog cars only, excluding announced pre-launches', () => {
     renderHome();
     const label = screen.getByText('Veículos no catálogo');
-    // 206 hoje: CAR_DB sem o pré-lançamento (207 seria CAR_DB + anunciados).
-    expect(CAR_DB.length).toBe(206);
+    // 207 hoje: CAR_DB sem o pré-lançamento (208 seria CAR_DB + anunciados).
+    expect(CAR_DB.length).toBe(207);
     expect(ANNOUNCED_CARS.length).toBeGreaterThan(0);
     expect(label.parentElement?.textContent).toContain(String(CAR_DB.length));
     expect(label.parentElement?.textContent).not.toContain(
@@ -111,9 +111,9 @@ describe('Chips multi-select e hero', () => {
     });
 
     // Sem outros filtros: catálogo exibido (em linha dentro do teto padrão
-    // de preço + pré-lançamento BEV) = 206; soma das propulsões = total.
+    // de preço + pré-lançamento BEV) = 207; soma das propulsões = total.
     const initial = counts();
-    expect(initial).toEqual({ total: 206, bev: 127, phev: 49, reev: 3, hev: 27 });
+    expect(initial).toEqual({ total: 207, bev: 127, phev: 50, reev: 3, hev: 27 });
     expect(initial.bev + initial.phev + initial.reev + initial.hev).toBe(initial.total);
 
     // Selecionar propulsão não altera as contagens dos chips.

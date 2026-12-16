@@ -16,9 +16,9 @@
     "pbev": {
       "sourceType": "official_regulator",
       "sourceUrl": "https://www.gov.br/inmetro/pt-br/assuntos/regulamentacao/avaliacao-da-conformidade/programa-brasileiro-de-etiquetagem/tabelas-de-eficiencia-energetica/veiculos-automotivos-pbe-veicular",
-      "reference": "Tabela PBEV 2026_25_AGO.pdf",
-      "sourceUpdatedAt": "2026-08-31",
-      "verifiedAt": "2026-10-01",
+      "reference": "Tabela PBEV 2026_9_DEZ.pdf",
+      "sourceUpdatedAt": "2026-12-09",
+      "verifiedAt": "2026-12-16",
       "reviewStatus": "manual_diff_applied"
     },
     "anp": {
@@ -2358,6 +2358,82 @@
           "sourceUrl": null,
           "sourceUpdatedAt": null,
           "verifiedAt": null
+        },
+        "availability": {
+          "verificationStatus": "legacy_unverified",
+          "sourceType": null,
+          "sourceUrl": null,
+          "sourceUpdatedAt": null,
+          "verifiedAt": null
+        },
+        "dimensions": {
+          "verificationStatus": "legacy_unverified",
+          "sourceType": null,
+          "sourceUrl": null,
+          "sourceUpdatedAt": null,
+          "verifiedAt": null
+        },
+        "trunk": {
+          "verificationStatus": "legacy_unverified",
+          "sourceType": null,
+          "sourceUrl": null,
+          "sourceUpdatedAt": null,
+          "verifiedAt": null
+        },
+        "weight": {
+          "verificationStatus": "legacy_unverified",
+          "sourceType": null,
+          "sourceUrl": null,
+          "sourceUpdatedAt": null,
+          "verifiedAt": null
+        }
+      }
+    },
+    "byd-atto-2-gl": {
+      "brand": "BYD",
+      "model": "Atto 2 GL",
+      "fields": {
+        "price": {
+          "verificationStatus": "verified",
+          "sourceType": "official_manufacturer",
+          "sourceUrl": "https://www.byd.com/br/byd-atto2-o-primeiro-suv-compacto-hibrido-plug-in-flex-da-byd-no-mundo-2026",
+          "sourceUpdatedAt": "2026-06-10",
+          "verifiedAt": "2026-12-16"
+        },
+        "range_km": {
+          "verificationStatus": "verified",
+          "sourceType": "official_regulator",
+          "sourceUrl": "https://www.gov.br/inmetro/pt-br/assuntos/regulamentacao/avaliacao-da-conformidade/programa-brasileiro-de-etiquetagem/tabelas-de-eficiencia-energetica/veiculos-automotivos-pbe-veicular",
+          "sourceUpdatedAt": "2026-12-09",
+          "verifiedAt": "2026-12-16"
+        },
+        "consumption": {
+          "verificationStatus": "verified",
+          "sourceType": "official_manufacturer",
+          "sourceUrl": "https://www.byd.com/material/byd-site/br/product/atto-2-dmi/Ficha%20Tecnica%20-%20BYD%20Atto%202%20DM-i%20Flex%20-%20v1.pdf",
+          "sourceUpdatedAt": "2026-06-10",
+          "verifiedAt": "2026-12-16"
+        },
+        "power": {
+          "verificationStatus": "verified",
+          "sourceType": "official_manufacturer",
+          "sourceUrl": "https://www.byd.com/material/byd-site/br/product/atto-2-dmi/Ficha%20Tecnica%20-%20BYD%20Atto%202%20DM-i%20Flex%20-%20v1.pdf",
+          "sourceUpdatedAt": "2026-06-10",
+          "verifiedAt": "2026-12-16"
+        },
+        "battery": {
+          "verificationStatus": "verified",
+          "sourceType": "official_manufacturer",
+          "sourceUrl": "https://www.byd.com/material/byd-site/br/product/atto-2-dmi/Ficha%20Tecnica%20-%20BYD%20Atto%202%20DM-i%20Flex%20-%20v1.pdf",
+          "sourceUpdatedAt": "2026-06-10",
+          "verifiedAt": "2026-12-16"
+        },
+        "charging": {
+          "verificationStatus": "verified",
+          "sourceType": "official_manufacturer",
+          "sourceUrl": "https://www.byd.com/material/byd-site/br/product/atto-2-dmi/Ficha%20Tecnica%20-%20BYD%20Atto%202%20DM-i%20Flex%20-%20v1.pdf",
+          "sourceUpdatedAt": "2026-06-10",
+          "verifiedAt": "2026-12-16"
         },
         "availability": {
           "verificationStatus": "legacy_unverified",
@@ -21759,6 +21835,30 @@
       "reviewCondition": "Revisar com fonte oficial do fabricante, regulador ou comunicado oficial antes de alterar o valor.",
       "recordedAt": "2026-11-02",
       "field": "zeekr-x-premium.weight"
+    },
+    "byd-atto-2-gl.availability": {
+      "reason": "Campo herdado do catálogo anterior sem evidência histórica registrada no repositório.",
+      "reviewCondition": "Revisar com fonte oficial do fabricante, regulador ou comunicado oficial antes de alterar o valor.",
+      "recordedAt": "2026-12-16",
+      "field": "byd-atto-2-gs.availability"
+    },
+    "byd-atto-2-gl.dimensions": {
+      "reason": "Campo herdado do catálogo anterior sem evidência histórica registrada no repositório.",
+      "reviewCondition": "Revisar com fonte oficial do fabricante, regulador ou comunicado oficial antes de alterar o valor.",
+      "recordedAt": "2026-12-16",
+      "field": "byd-atto-2-gs.dimensions"
+    },
+    "byd-atto-2-gl.trunk": {
+      "reason": "Campo herdado do catálogo anterior sem evidência histórica registrada no repositório.",
+      "reviewCondition": "Revisar com fonte oficial do fabricante, regulador ou comunicado oficial antes de alterar o valor.",
+      "recordedAt": "2026-12-16",
+      "field": "byd-atto-2-gs.trunk"
+    },
+    "byd-atto-2-gl.weight": {
+      "reason": "Campo herdado do catálogo anterior sem evidência histórica registrada no repositório.",
+      "reviewCondition": "Revisar com fonte oficial do fabricante, regulador ou comunicado oficial antes de alterar o valor.",
+      "recordedAt": "2026-12-16",
+      "field": "byd-atto-2-gs.weight"
     }
   }
 }

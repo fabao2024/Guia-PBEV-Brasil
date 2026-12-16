@@ -280,7 +280,7 @@ describe('maintenance automation core', () => {
       'official_press_release',
     ]);
     expect(registry.datasets.pbev).toMatchObject({
-      reference: 'Tabela PBEV 2026_25_AGO.pdf',
+      reference: 'Tabela PBEV 2026_9_DEZ.pdf',
       reviewStatus: 'manual_diff_applied',
     });
     expect(registry.legacyExceptions).toBeDefined();
