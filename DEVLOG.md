@@ -2,6 +2,22 @@
 
 Notas técnicas selecionadas do produto público. Este documento não registra infraestrutura privada, dashboards administrativos, parceiros individuais, credenciais, dados pessoais ou runbooks operacionais.
 
+## 16/12/2026 — Vendas rotuladas no nível da fonte, fora de linha e Tabela PBEV de dezembro
+
+- Emplacamentos passam a ser rotulados exatamente no nível que a fonte divulga: rankings gerais/BEV somam as versões do modelo e os rankings ABVE de PHEV/HEV/REEV são por família e tecnologia — nenhuma fonte divulga por versão. Card, ficha e ordenação exibem "Família … (todas as versões)" quando esse é o nível do dado, sem duplicar o total da família como se fosse de cada versão.
+- Selo de posição/vendas no card apenas com o filtro Mais Vendidos ativo; bloco MERCADO na ficha acima da FIPE (mês, acumulado jan–nov/2026 quando publicado, posição e fonte; sem dado, sem linha) e link para a consulta oficial da Tabela FIPE com o código FIPE ao lado.
+- Mais vendidos por propulsão (Geral/BEV/PHEV/HEV/REEV) e ordenação 🏆 Mais vendidos no catálogo, a partir do ranking ABVE de nov/2026.
+- Gráfico FIPE mês a mês nas 15 fichas com valor FIPE (série real out–dez/2026; a fonte gratuita libera 3 referências e a série cresce na checagem mensal, sem interpolação).
+- 18 modelos confirmados marcados como fora de linha (selo no card e na ficha, contagem do catálogo mantida); prováveis sem anúncio formal não foram marcados.
+- Catálogo atualizado para a Tabela PBEV 2026_9_DEZ: 207 veículos, entrada do BYD Atto 2 GL e correções de consumo/autonomia e eficiência. Jaecoo 5 elétrico ficou fora por não ter autonomia publicada nem preço oficial — nada inventado.
+
+## 15/12/2026 — Mínimo de acessórios por modelo até R$ 250 mil
+
+- Todo modelo até R$ 250 mil, independente do powertrain, passa a ter o mínimo de acessórios sob medida quando há produto aprovado: carregador portátil, wallbox, tapete, kit de estepe para quem não tem estepe, capa específica do modelo, capa de chave compatível com o formato da chave e película de tela. Catálogo de afiliados chegou a 149 produtos.
+- HEV ganha box só de acessórios sob medida, sem itens de recarga. Tapete do Tiggo 8 ficou só em `/acessorios`, sem pinar na ficha, porque o anúncio não declara PHEV.
+- Nenhum kit de estepe foi aprovado: kits "por modelo" sem medida/cubo/carga declarados, ou com diâmetro 8–11% menor que o original, fora da Contran. Decisão: sem kit de estepe por ora, só ficha informativa — 82 das 90 versões declaram estepe/kit com fonte.
+- Execução em sessões A–E, cada uma em seu PR, mergeadas e verificadas ao vivo. Resta monitoramento de preço dos itens reprovados por preço, que só vira PR se algum cair a preço defensável.
+
 ## 14/12/2026 — Acessórios: regra de dois níveis (Recomendado × Compatível)
 
 - Catálogo de afiliados ganha `nivel` (`recomendado` | `compativel`) e `nivelDesde` (entrada no nível). Recomendado mantém a régua antiga (preço, vendas e reputação comprovados); Compatível exige encaixe exato para o modelo, preço defensável e vendedor sem sinal negativo, com janela de avaliação de 45/90 dias. Produtos atuais são Recomendados, exceto o plugue V2L do Ora 5, Compatível formal.
