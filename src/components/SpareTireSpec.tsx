@@ -28,7 +28,7 @@ export default function SpareTireSpec({ car }: { car: Car }) {
 
   const detail =
     entry.tipo === 'kit-reparo'
-      ? t('spare.kitDetail', 'Em caso de furo, o reparo é temporário e não serve para dano na lateral do pneu.')
+      ? t('spare.kitDetail', 'Reparo temporário; não serve p/ dano na lateral.')
       : entry.tipo === 'temporario'
         ? t('spare.temporaryDetail', 'Uso emergencial: respeite o limite de velocidade indicado no pneu/manual.')
         : null;

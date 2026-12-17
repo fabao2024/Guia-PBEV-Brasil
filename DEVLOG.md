@@ -2,6 +2,12 @@
 
 Notas técnicas selecionadas do produto público. Este documento não registra infraestrutura privada, dashboards administrativos, parceiros individuais, credenciais, dados pessoais ou runbooks operacionais.
 
+## 17/12/2026 — Textos curtos nos cards e boxes da ficha
+
+- Box IPVA enxuto: veredito único (isenção estimada já diz "confirme na Sefaz", sem status duplicado), motivo e ressalva visíveis ("não é o valor oficial. Confirme na Sefaz"); calendário, exceções, fontes técnicas e leis no expansível "Detalhes e fontes", fechado por padrão. Fundamentação completa segue na Metodologia (`ipva.detail.*`).
+- Demais textos medidos encurtados em PT/EN: ressalva Compatível, nota de dimensões (corrigido o typo "desalicerada"), "não vendemos carros", FIPE sem ano anterior/fonte, kit de reparo, nota de potência por motor e notas dos cards de pré-lançamento. Selo de afiliado inalterado.
+- Notas dos 149 produtos afiliados com teto de ~180 caracteres (91 reescritas; mediana 206 → 139, maior 416 → 179), mantendo compatibilidade exata e avisos técnicos (V2L não universal, capa não impermeável, rede trifásica); teste novo trava o teto.
+
 ## 16/12/2026 — Vendas rotuladas no nível da fonte, fora de linha e Tabela PBEV de dezembro
 
 - Emplacamentos passam a ser rotulados exatamente no nível que a fonte divulga: rankings gerais/BEV somam as versões do modelo e os rankings ABVE de PHEV/HEV/REEV são por família e tecnologia — nenhuma fonte divulga por versão. Card, ficha e ordenação exibem "Família … (todas as versões)" quando esse é o nível do dado, sem duplicar o total da família como se fosse de cada versão.

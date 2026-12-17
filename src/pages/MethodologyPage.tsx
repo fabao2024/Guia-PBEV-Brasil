@@ -182,17 +182,17 @@ export default function MethodologyPage() {
             <p className="text-sm text-[#a0a0a0] leading-relaxed mb-3">{t('methodology.ipvaIntro', '')}</p>
             <p className="text-sm font-mono text-[#72d7ff] bg-white/5 rounded-xl px-4 py-3 mb-4">{t('methodology.ipvaFormula', '')}</p>
             <div className="space-y-3 text-sm text-white/75">
-              <p>{t('ipva.reason.technical')}</p>
-              <p>{t('ipva.schedule')}</p>
-              <p>{t('ipva.baseDisclaimer')}</p>
-              <p>{t('ipva.otherBenefits')}</p>
-              <p>{t('ipva.paymentDisclaimer')}</p>
+              <p>{t('ipva.detail.technical')}</p>
+              <p>{t('ipva.detail.schedule')}</p>
+              <p>{t('ipva.detail.base')}</p>
+              <p>{t('ipva.detail.otherBenefits')}</p>
+              <p>{t('ipva.detail.payment')}</p>
               <p>{t('ipva.tcoScenario')}</p>
               <p>{t('ipva.projectionHelp')}</p>
               <p>{t('ipva.projectionDisclaimer')}</p>
               <p>{t('ipva.projectionTotals')}</p>
               <p>{t('ipva.tcoPartial')}</p>
-              <p>{t('ipva.reviewed', { date: SP_IPVA_REVIEWED })}</p>
+              <p>{t('ipva.detail.reviewed', { date: SP_IPVA_REVIEWED })}</p>
               <ul className="space-y-2">{SP_IPVA_SOURCES.map(source => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer" className="text-[#72d7ff] underline">{source.label}</a></li>)}</ul>
             </div>
           </section>
