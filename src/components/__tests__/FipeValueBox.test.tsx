@@ -33,7 +33,7 @@ describe('FipeValueBox', () => {
     render(<FipeValueBox car={atto2} />);
     expect(screen.getAllByText('R$ 153.201')[0]).toBeInTheDocument();
     expect(screen.getByText('R$ 170.833')).toBeInTheDocument();
-    expect(screen.getByText(/Sem ano-modelo anterior/)).toBeInTheDocument();
+    expect(screen.getByText(/Sem ano anterior: TCO usa 9,5/)).toBeInTheDocument();
     expect(screen.queryByText(/Retenção de 1 ano/)).not.toBeInTheDocument();
   });
 

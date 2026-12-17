@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "geradoEm": "2026-12-16T19:56:09.158Z",
+  "geradoEm": "2026-12-17T21:16:38.713Z",
   "databaseUpdatedMonth": "2026-12",
-  "contentHash": "3f9313eb50a4007abe15d1a4cacacd7202bfd447512ce6df54696b26dd206517",
+  "contentHash": "8e807742aaee5929d01838dfac3a7d9a803c77afc054432d03980ab819fa4b2f",
   "fonte": {
     "catalogo": "PBEV/Inmetro",
     "referenciaCatalogo": "Tabela PBEV 2026_9_DEZ",
@@ -4959,7 +4959,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Película fosca para a multimídia do Renault Kwid E-Tech elétrico (anúncio declara o E-Tech 2024) — não é a película do Kwid a combustão. Confira o ano-modelo e o tamanho da tela antes de comprar. Vendedor sem sinal negativo conhecido."
+        "nota": "Película fosca p/ multimídia do Kwid E-Tech 2024 — não é do Kwid a combustão. Confira ano-modelo e tamanho da tela antes de comprar."
       }
     ],
     "caoa-chery-icar-eq": [
@@ -5049,7 +5049,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "Cabo V2L de 5 m para uso externo, versão BYD — compatível com BYD e DENZA D9; adaptador V2L não é universal (cobertura GWM Ora/Haval não confirmada); confira a compatibilidade com o seu modelo antes de comprar."
+        "nota": "Cabo V2L de 5 m, versão BYD/DENZA D9. Não é universal (GWM Ora/Haval não confirmado): confira a compatibilidade com seu modelo."
       },
       {
         "id": "tapete-dolphin-mini",
@@ -5085,7 +5085,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave presencial BYD de 4 botões (Dolphin Mini, Dolphin, Song Plus, Song Pro e King). Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+        "nota": "Para a chave presencial BYD de 4 botões (Dolphin Mini, Dolphin, Song Plus, Song Pro e King). Confira o formato da sua chave antes de comprar; não é universal."
       },
       {
         "id": "pelicula-dolphin-mini",
@@ -5135,7 +5135,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "Cabo V2L de 5 m para uso externo, versão BYD — compatível com BYD e DENZA D9; adaptador V2L não é universal (cobertura GWM Ora/Haval não confirmada); confira a compatibilidade com o seu modelo antes de comprar."
+        "nota": "Cabo V2L de 5 m, versão BYD/DENZA D9. Não é universal (GWM Ora/Haval não confirmado): confira a compatibilidade com seu modelo."
       },
       {
         "id": "tapete-dolphin-mini",
@@ -5171,7 +5171,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave presencial BYD de 4 botões (Dolphin Mini, Dolphin, Song Plus, Song Pro e King). Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+        "nota": "Para a chave presencial BYD de 4 botões (Dolphin Mini, Dolphin, Song Plus, Song Pro e King). Confira o formato da sua chave antes de comprar; não é universal."
       },
       {
         "id": "pelicula-dolphin-mini",
@@ -5221,7 +5221,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-12",
-        "nota": "Usa a bateria do carro como tomada. Compatibilidade verificada para GAC Aion UT Premium/Elite, Aion Y Elite e BAIC Arcfox T1 Pro/Max; adaptador V2L não é universal — confira a versão do seu carro antes de comprar."
+        "nota": "Usa a bateria como tomada. Verificado p/ Aion UT Premium/Elite, Aion Y Elite e Arcfox T1 Pro/Max. V2L não é universal: confira sua versão."
       },
       {
         "id": "capa-aion-ut",
@@ -5245,7 +5245,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave presencial oval de 4 botões do GAC Aion UT (Premium e Elite), formato conferido na foto do anúncio; +100 vendidos, nota 5,0. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+        "nota": "Para a chave presencial oval de 4 botões do GAC Aion UT (Premium e Elite), formato conferido na foto. Confira o formato da sua chave antes de comprar; não é universal."
       }
     ],
     "gac-aion-ut-elite": [
@@ -5283,7 +5283,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-12",
-        "nota": "Usa a bateria do carro como tomada. Compatibilidade verificada para GAC Aion UT Premium/Elite, Aion Y Elite e BAIC Arcfox T1 Pro/Max; adaptador V2L não é universal — confira a versão do seu carro antes de comprar."
+        "nota": "Usa a bateria como tomada. Verificado p/ Aion UT Premium/Elite, Aion Y Elite e Arcfox T1 Pro/Max. V2L não é universal: confira sua versão."
       },
       {
         "id": "capa-aion-ut",
@@ -5307,7 +5307,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave presencial oval de 4 botões do GAC Aion UT (Premium e Elite), formato conferido na foto do anúncio; +100 vendidos, nota 5,0. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+        "nota": "Para a chave presencial oval de 4 botões do GAC Aion UT (Premium e Elite), formato conferido na foto. Confira o formato da sua chave antes de comprar; não é universal."
       }
     ],
     "geely-ex2-max": [
@@ -5357,7 +5357,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Sob medida para o Geely EX2 (Pro e Max). Preço com cupom do anúncio em 15/12/2026 (R$ 465 sem cupom). Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva."
+        "nota": "Sob medida para o Geely EX2 (Pro e Max). Preço com cupom do anúncio em 15/12/2026 (R$ 465 sem cupom). Só garagem coberta: não é impermeável, não use ao tempo."
       },
       {
         "id": "capa-chave-ex2",
@@ -5431,7 +5431,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Sob medida para o Geely EX2 (Pro e Max). Preço com cupom do anúncio em 15/12/2026 (R$ 465 sem cupom). Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva."
+        "nota": "Sob medida para o Geely EX2 (Pro e Max). Preço com cupom do anúncio em 15/12/2026 (R$ 465 sem cupom). Só garagem coberta: não é impermeável, não use ao tempo."
       },
       {
         "id": "capa-chave-ex2",
@@ -5531,7 +5531,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Kit com tapetes internos tipo bandeja e do porta-malas para o GWM Ora 03 (anúncio 2023–2026, sem distinguir Skin e GT — confira a versão do seu carro antes de comprar). Não é o tapete do Ora 5. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
+        "nota": "Tapetes internos bandeja + porta-malas p/ o Ora 03 (2023–2026, sem distinguir Skin e GT: confira sua versão). Não é do Ora 5."
       },
       {
         "id": "capa-ora03",
@@ -5543,7 +5543,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Sob medida para o GWM Ora 03 Skin (BEV48 e BEV58) — o anúncio declara o Skin, por isso o Ora 03 GT fica fora; não é a capa do Ora 5. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
+        "nota": "Sob medida p/ o Ora 03 Skin (BEV48/BEV58); o Ora 03 GT fica fora e não é capa do Ora 5. Só garagem coberta: não é impermeável."
       },
       {
         "id": "capa-chave-ora03",
@@ -5567,7 +5567,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para o velocímetro e a multimídia do GWM Ora 03 Skin (BEV48 e BEV58, anúncio 2023–2026) — não é película do Ora 5 e o anúncio não declara o Ora 03 GT, por isso o GT fica fora. Confira o ano-modelo e o tamanho das telas do seu carro antes de comprar. Vendedor sem sinal negativo conhecido."
+        "nota": "Velocímetro e multimídia do Ora 03 Skin (BEV48/BEV58) — não é do Ora 5 e não declara o Ora 03 GT (GT fora). Confira ano-modelo e telas."
       }
     ],
     "gwm-ora-03-skin-bev58": [
@@ -5617,7 +5617,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Kit com tapetes internos tipo bandeja e do porta-malas para o GWM Ora 03 (anúncio 2023–2026, sem distinguir Skin e GT — confira a versão do seu carro antes de comprar). Não é o tapete do Ora 5. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
+        "nota": "Tapetes internos bandeja + porta-malas p/ o Ora 03 (2023–2026, sem distinguir Skin e GT: confira sua versão). Não é do Ora 5."
       },
       {
         "id": "capa-ora03",
@@ -5629,7 +5629,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Sob medida para o GWM Ora 03 Skin (BEV48 e BEV58) — o anúncio declara o Skin, por isso o Ora 03 GT fica fora; não é a capa do Ora 5. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
+        "nota": "Sob medida p/ o Ora 03 Skin (BEV48/BEV58); o Ora 03 GT fica fora e não é capa do Ora 5. Só garagem coberta: não é impermeável."
       },
       {
         "id": "capa-chave-ora03",
@@ -5653,7 +5653,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para o velocímetro e a multimídia do GWM Ora 03 Skin (BEV48 e BEV58, anúncio 2023–2026) — não é película do Ora 5 e o anúncio não declara o Ora 03 GT, por isso o GT fica fora. Confira o ano-modelo e o tamanho das telas do seu carro antes de comprar. Vendedor sem sinal negativo conhecido."
+        "nota": "Velocímetro e multimídia do Ora 03 Skin (BEV48/BEV58) — não é do Ora 5 e não declara o Ora 03 GT (GT fora). Confira ano-modelo e telas."
       }
     ],
     "gwm-ora-03-gt-bev63": [
@@ -5703,7 +5703,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Kit com tapetes internos tipo bandeja e do porta-malas para o GWM Ora 03 (anúncio 2023–2026, sem distinguir Skin e GT — confira a versão do seu carro antes de comprar). Não é o tapete do Ora 5. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
+        "nota": "Tapetes internos bandeja + porta-malas p/ o Ora 03 (2023–2026, sem distinguir Skin e GT: confira sua versão). Não é do Ora 5."
       },
       {
         "id": "capa-chave-ora03",
@@ -5765,7 +5765,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Sob medida só para o GWM Ora 5 (BEV45 e BEV58) — anúncio declara \"serve somente no modelo GWM Ora 5\"; não é a capa do Ora 03. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva. Foto do anúncio é ilustrativa de outro modelo, por isso o card usa figura ilustrativa."
+        "nota": "Sob medida só p/ o Ora 5 (BEV45/BEV58): anúncio declara \"serve somente no modelo GWM Ora 5\"; não é do Ora 03. Só garagem coberta: não é impermeável. Foto do anúncio ilustrativa."
       },
       {
         "id": "capa-chave-ora5",
@@ -5777,7 +5777,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave oval de 3 botões do GWM Ora 5 (BEV45 e BEV58), formato conferido na foto do anúncio; +50 vendidos, nota 5,0. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+        "nota": "Para a chave oval de 3 botões do GWM Ora 5 (BEV45 e BEV58), formato conferido na foto. Confira o formato da sua chave antes de comprar; não é universal."
       },
       {
         "id": "pelicula-ora5",
@@ -5789,7 +5789,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Kit PPF com corte computadorizado para a central multimídia e o velocímetro do GWM Ora 5 (BEV45 e BEV58, ano-modelo 2026/2027) — não é película do Ora 03. Confira o ano-modelo do seu carro antes de comprar."
+        "nota": "Kit PPF p/ multimídia e velocímetro do Ora 5 (BEV45/BEV58, 2026/2027) — não é película do Ora 03. Confira o ano-modelo antes de comprar."
       }
     ],
     "gwm-ora-5": [
@@ -5839,7 +5839,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Sob medida só para o GWM Ora 5 (BEV45 e BEV58) — anúncio declara \"serve somente no modelo GWM Ora 5\"; não é a capa do Ora 03. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva. Foto do anúncio é ilustrativa de outro modelo, por isso o card usa figura ilustrativa."
+        "nota": "Sob medida só p/ o Ora 5 (BEV45/BEV58): anúncio declara \"serve somente no modelo GWM Ora 5\"; não é do Ora 03. Só garagem coberta: não é impermeável. Foto do anúncio ilustrativa."
       },
       {
         "id": "capa-chave-ora5",
@@ -5851,7 +5851,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave oval de 3 botões do GWM Ora 5 (BEV45 e BEV58), formato conferido na foto do anúncio; +50 vendidos, nota 5,0. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+        "nota": "Para a chave oval de 3 botões do GWM Ora 5 (BEV45 e BEV58), formato conferido na foto. Confira o formato da sua chave antes de comprar; não é universal."
       },
       {
         "id": "pelicula-ora5",
@@ -5863,7 +5863,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Kit PPF com corte computadorizado para a central multimídia e o velocímetro do GWM Ora 5 (BEV45 e BEV58, ano-modelo 2026/2027) — não é película do Ora 03. Confira o ano-modelo do seu carro antes de comprar."
+        "nota": "Kit PPF p/ multimídia e velocímetro do Ora 5 (BEV45/BEV58, 2026/2027) — não é película do Ora 03. Confira o ano-modelo antes de comprar."
       }
     ],
     "gwm-haval-h6-hev-one": [
@@ -5877,7 +5877,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Sob medida para o GWM Haval H6 — o título do anúncio não declara HEV nem ano (o H6 vendido no Brasil é HEV/PHEV); mapeado só para o H6 HEV (ONE e HEV2), pois o PHEV19/PHEV35 já tem o tapete Elri próprio. Confira o ano do seu H6 antes de comprar. +100 vendidos, nota 4,9, vendedor MercadoLíder Platinum."
+        "nota": "Sob medida p/ o Haval H6, só HEV (ONE/HEV2); PHEV19/PHEV35 têm tapete próprio. Título não declara HEV nem ano: confira o ano."
       },
       {
         "id": "capa-haval-h6-helanca",
@@ -5889,7 +5889,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Para o GWM Haval H6 de carroceria normal (variação \"Gwm Haval 6\" do anúncio: HEV, PHEV19 e PHEV35; GT é variação separada e fica fora); +100 vendidos, nota 4,8. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva."
+        "nota": "Haval H6 de carroceria normal (variação \"Gwm Haval 6\": HEV/PHEV19/PHEV35; GT fora). Só garagem coberta: não é impermeável."
       },
       {
         "id": "capa-chave-haval-h6",
@@ -5901,7 +5901,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave do GWM Haval H6 (HEV, PHEV19, PHEV35 e GT), formato conferido na foto do anúncio; +100 vendidos, nota 4,9. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+        "nota": "Para a chave do GWM Haval H6 (HEV, PHEV19, PHEV35 e GT), formato conferido na foto. Confira o formato da sua chave antes de comprar; não é universal."
       },
       {
         "id": "pelicula-haval-h6",
@@ -5913,7 +5913,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Para multimídia e velocímetro do GWM Haval H6 ano-modelo 2026 (HEV, PHEV19 e PHEV35; GT fora até confirmar a tela); +50 vendidos, nota 5,0. Confira o ano-modelo do seu carro antes de comprar."
+        "nota": "Para multimídia e velocímetro do GWM Haval H6 ano-modelo 2026 (HEV, PHEV19 e PHEV35; GT fora até confirmar a tela). Confira o ano-modelo antes de comprar."
       }
     ],
     "gwm-haval-h6-hev2": [
@@ -5927,7 +5927,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Sob medida para o GWM Haval H6 — o título do anúncio não declara HEV nem ano (o H6 vendido no Brasil é HEV/PHEV); mapeado só para o H6 HEV (ONE e HEV2), pois o PHEV19/PHEV35 já tem o tapete Elri próprio. Confira o ano do seu H6 antes de comprar. +100 vendidos, nota 4,9, vendedor MercadoLíder Platinum."
+        "nota": "Sob medida p/ o Haval H6, só HEV (ONE/HEV2); PHEV19/PHEV35 têm tapete próprio. Título não declara HEV nem ano: confira o ano."
       },
       {
         "id": "capa-haval-h6-helanca",
@@ -5939,7 +5939,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Para o GWM Haval H6 de carroceria normal (variação \"Gwm Haval 6\" do anúncio: HEV, PHEV19 e PHEV35; GT é variação separada e fica fora); +100 vendidos, nota 4,8. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva."
+        "nota": "Haval H6 de carroceria normal (variação \"Gwm Haval 6\": HEV/PHEV19/PHEV35; GT fora). Só garagem coberta: não é impermeável."
       },
       {
         "id": "capa-chave-haval-h6",
@@ -5951,7 +5951,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave do GWM Haval H6 (HEV, PHEV19, PHEV35 e GT), formato conferido na foto do anúncio; +100 vendidos, nota 4,9. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+        "nota": "Para a chave do GWM Haval H6 (HEV, PHEV19, PHEV35 e GT), formato conferido na foto. Confira o formato da sua chave antes de comprar; não é universal."
       },
       {
         "id": "pelicula-haval-h6",
@@ -5963,7 +5963,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Para multimídia e velocímetro do GWM Haval H6 ano-modelo 2026 (HEV, PHEV19 e PHEV35; GT fora até confirmar a tela); +50 vendidos, nota 5,0. Confira o ano-modelo do seu carro antes de comprar."
+        "nota": "Para multimídia e velocímetro do GWM Haval H6 ano-modelo 2026 (HEV, PHEV19 e PHEV35; GT fora até confirmar a tela). Confira o ano-modelo antes de comprar."
       }
     ],
     "gwm-haval-h6-phev19": [
@@ -6013,7 +6013,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Para o GWM Haval H6 de carroceria normal (variação \"Gwm Haval 6\" do anúncio: HEV, PHEV19 e PHEV35; GT é variação separada e fica fora); +100 vendidos, nota 4,8. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva."
+        "nota": "Haval H6 de carroceria normal (variação \"Gwm Haval 6\": HEV/PHEV19/PHEV35; GT fora). Só garagem coberta: não é impermeável."
       },
       {
         "id": "capa-chave-haval-h6",
@@ -6025,7 +6025,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave do GWM Haval H6 (HEV, PHEV19, PHEV35 e GT), formato conferido na foto do anúncio; +100 vendidos, nota 4,9. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+        "nota": "Para a chave do GWM Haval H6 (HEV, PHEV19, PHEV35 e GT), formato conferido na foto. Confira o formato da sua chave antes de comprar; não é universal."
       },
       {
         "id": "pelicula-haval-h6",
@@ -6037,7 +6037,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Para multimídia e velocímetro do GWM Haval H6 ano-modelo 2026 (HEV, PHEV19 e PHEV35; GT fora até confirmar a tela); +50 vendidos, nota 5,0. Confira o ano-modelo do seu carro antes de comprar."
+        "nota": "Para multimídia e velocímetro do GWM Haval H6 ano-modelo 2026 (HEV, PHEV19 e PHEV35; GT fora até confirmar a tela). Confira o ano-modelo antes de comprar."
       }
     ],
     "gwm-haval-h6-phev35": [
@@ -6075,7 +6075,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Para o GWM Haval H6 de carroceria normal (variação \"Gwm Haval 6\" do anúncio: HEV, PHEV19 e PHEV35; GT é variação separada e fica fora); +100 vendidos, nota 4,8. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva."
+        "nota": "Haval H6 de carroceria normal (variação \"Gwm Haval 6\": HEV/PHEV19/PHEV35; GT fora). Só garagem coberta: não é impermeável."
       },
       {
         "id": "capa-haval-h6",
@@ -6087,7 +6087,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Anúncio para o Haval H6 PHEV AWD — mapeada só para o H6 PHEV35; HEV, PHEV19 e GT fora até confirmar o molde. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva."
+        "nota": "Anúncio para o Haval H6 PHEV AWD — mapeada só para o H6 PHEV35; HEV, PHEV19 e GT fora até confirmar o molde. Só garagem coberta: não é impermeável, não use ao tempo."
       },
       {
         "id": "capa-chave-haval-h6",
@@ -6099,7 +6099,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave do GWM Haval H6 (HEV, PHEV19, PHEV35 e GT), formato conferido na foto do anúncio; +100 vendidos, nota 4,9. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+        "nota": "Para a chave do GWM Haval H6 (HEV, PHEV19, PHEV35 e GT), formato conferido na foto. Confira o formato da sua chave antes de comprar; não é universal."
       },
       {
         "id": "pelicula-haval-h6",
@@ -6111,7 +6111,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Para multimídia e velocímetro do GWM Haval H6 ano-modelo 2026 (HEV, PHEV19 e PHEV35; GT fora até confirmar a tela); +50 vendidos, nota 5,0. Confira o ano-modelo do seu carro antes de comprar."
+        "nota": "Para multimídia e velocímetro do GWM Haval H6 ano-modelo 2026 (HEV, PHEV19 e PHEV35; GT fora até confirmar a tela). Confira o ano-modelo antes de comprar."
       }
     ],
     "gwm-haval-h6-gt": [
@@ -6137,7 +6137,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave do GWM Haval H6 (HEV, PHEV19, PHEV35 e GT), formato conferido na foto do anúncio; +100 vendidos, nota 4,9. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+        "nota": "Para a chave do GWM Haval H6 (HEV, PHEV19, PHEV35 e GT), formato conferido na foto. Confira o formato da sua chave antes de comprar; não é universal."
       }
     ],
     "gwm-haval-h7-phev": [
@@ -6231,7 +6231,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave presencial em losango de 3 botões do Chevrolet Spark EUV, formato conferido na foto do anúncio. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. +100 vendidos, nota 5,0."
+        "nota": "Para a chave presencial em losango de 3 botões do Chevrolet Spark EUV, formato conferido na foto. Confira o formato da sua chave antes de comprar; não é universal."
       },
       {
         "id": "pelicula-spark-euv",
@@ -6243,7 +6243,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Kit para as duas telas do Chevrolet Spark EUV (anúncio 2025–2026); avaliação do anúncio confirma o tamanho exato. Confira o ano-modelo do seu carro antes de comprar. Vendedor sem sinal negativo conhecido."
+        "nota": "Kit para as duas telas do Chevrolet Spark EUV (anúncio 2025–2026); avaliação do anúncio confirma o tamanho exato. Confira o ano-modelo antes de comprar."
       }
     ],
     "byd-dolphin-gs": [
@@ -6281,7 +6281,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "Cabo V2L de 5 m para uso externo, versão BYD — compatível com BYD e DENZA D9; adaptador V2L não é universal (cobertura GWM Ora/Haval não confirmada); confira a compatibilidade com o seu modelo antes de comprar."
+        "nota": "Cabo V2L de 5 m, versão BYD/DENZA D9. Não é universal (GWM Ora/Haval não confirmado): confira a compatibilidade com seu modelo."
       },
       {
         "id": "tapete-dolphin",
@@ -6329,7 +6329,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave presencial BYD de 4 botões (Dolphin Mini, Dolphin, Song Plus, Song Pro e King). Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+        "nota": "Para a chave presencial BYD de 4 botões (Dolphin Mini, Dolphin, Song Plus, Song Pro e King). Confira o formato da sua chave antes de comprar; não é universal."
       },
       {
         "id": "pelicula-dolphin",
@@ -6429,7 +6429,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Para o Peugeot e-208 GT. Ressalva honesta: o anúncio é do Peugeot 208 2020–2023, mesma carroceria do e-208 — confira as medidas do seu carro antes de comprar. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva. +50 vendidos, nota 4,7."
+        "nota": "Peugeot e-208 GT; anúncio do 208 2020–2023, mesma carroceria do e-208: confira as medidas. Só garagem coberta: não é impermeável, não use ao tempo."
       },
       {
         "id": "capa-chave-e208",
@@ -6441,7 +6441,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave presencial de 3 botões do Peugeot e-208 GT, formato conferido na foto do anúncio. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. +100 vendidos, nota 4,9."
+        "nota": "Para a chave presencial de 3 botões do Peugeot e-208 GT, formato conferido na foto. Confira o formato da sua chave antes de comprar; não é universal."
       },
       {
         "id": "pelicula-e208",
@@ -6453,7 +6453,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Só multimídia (sem velocímetro), para o Peugeot e-208 GT. Ressalva honesta: o anúncio é da linha 208 2022–2026 e não declara \"e-208\" no título (a imagem é do e-208) — confira o formato e o tamanho da tela da sua versão, inclusive no facelift, antes de comprar. Vendedor loja oficial MercadoLíder Gold, sem sinal negativo conhecido."
+        "nota": "Só multimídia, p/ o e-208 GT. Anúncio da linha 208 2022–2026 e não declara \"e-208\" no título: confira formato/tamanho da tela, até no facelift."
       }
     ],
     "mini-cooper-e": [
@@ -6479,7 +6479,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "O flexível: 11 kW em trifásica 380 V, 7,2 kW em monofásica 220 V. App, IP66, cabo 7,2 m. Sem trifásica, wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "mini-cooper-se": [
@@ -6505,7 +6505,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "O flexível: 11 kW em trifásica 380 V, 7,2 kW em monofásica 220 V. App, IP66, cabo 7,2 m. Sem trifásica, wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "mini-jcw-e": [
@@ -6531,7 +6531,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "O flexível: 11 kW em trifásica 380 V, 7,2 kW em monofásica 220 V. App, IP66, cabo 7,2 m. Sem trifásica, wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "mini-aceman-se": [
@@ -6557,7 +6557,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "O flexível: 11 kW em trifásica 380 V, 7,2 kW em monofásica 220 V. App, IP66, cabo 7,2 m. Sem trifásica, wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "byd-dolphin-plus": [
@@ -6607,7 +6607,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "Cabo V2L de 5 m para uso externo, versão BYD — compatível com BYD e DENZA D9; adaptador V2L não é universal (cobertura GWM Ora/Haval não confirmada); confira a compatibilidade com o seu modelo antes de comprar."
+        "nota": "Cabo V2L de 5 m, versão BYD/DENZA D9. Não é universal (GWM Ora/Haval não confirmado): confira a compatibilidade com seu modelo."
       },
       {
         "id": "tapete-dolphin",
@@ -6631,7 +6631,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Capa em couro com forro para o BYD Dolphin Plus (o anúncio usa a sigla GS para o Plus, 2023–2027) — não é a capa do Dolphin GS nem do Dolphin Mini. Para garagem coberta: protege de poeira e arranhões, não é impermeável — não use ao tempo/chuva. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
+        "nota": "Capa com forro p/ o Dolphin Plus (anúncio usa a sigla GS para o Plus) — não é do Dolphin GS/Mini. Só garagem coberta: não é impermeável."
       },
       {
         "id": "capa-chave-byd",
@@ -6643,7 +6643,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave presencial BYD de 4 botões (Dolphin Mini, Dolphin, Song Plus, Song Pro e King). Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+        "nota": "Para a chave presencial BYD de 4 botões (Dolphin Mini, Dolphin, Song Plus, Song Pro e King). Confira o formato da sua chave antes de comprar; não é universal."
       },
       {
         "id": "capa-chave-dolphin-plus",
@@ -6655,7 +6655,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave presencial BYD de 4 botões do Dolphin Plus — ressalva: o título do anúncio cita Dolphin Mini, Song Plus e King; o Dolphin Plus entra pelo formato idêntico da chave, ainda sem histórico próprio. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
+        "nota": "Chave BYD de 4 botões do Dolphin Plus: o título do anúncio cita Dolphin Mini/Song Plus/King; entra pelo formato idêntico. Confira o formato da sua chave."
       },
       {
         "id": "pelicula-dolphin-plus",
@@ -6667,7 +6667,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Película de vidro para a multimídia do BYD Dolphin Plus (anúncio 2022–2025) — confira o ano-modelo e o tamanho da tela do seu carro antes de comprar. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
+        "nota": "Película de vidro para a multimídia do BYD Dolphin Plus (anúncio 2022–2025) — confira o ano-modelo e o tamanho da tela do seu carro antes de comprar."
       }
     ],
     "byd-dolphin-special-edition": [
@@ -6705,7 +6705,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "Cabo V2L de 5 m para uso externo, versão BYD — compatível com BYD e DENZA D9; adaptador V2L não é universal (cobertura GWM Ora/Haval não confirmada); confira a compatibilidade com o seu modelo antes de comprar."
+        "nota": "Cabo V2L de 5 m, versão BYD/DENZA D9. Não é universal (GWM Ora/Haval não confirmado): confira a compatibilidade com seu modelo."
       },
       {
         "id": "tapete-dolphin",
@@ -6741,7 +6741,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave presencial BYD de 4 botões (Dolphin Mini, Dolphin, Song Plus, Song Pro e King). Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+        "nota": "Para a chave presencial BYD de 4 botões (Dolphin Mini, Dolphin, Song Plus, Song Pro e King). Confira o formato da sua chave antes de comprar; não é universal."
       }
     ],
     "gac-aion-es": [
@@ -6817,7 +6817,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Sob medida para o BYD Yuan Pro (variação exata do anúncio) — não é a capa do Yuan Plus. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva. Vendedor loja oficial MercadoLíder Platinum, sem sinal negativo conhecido."
+        "nota": "Sob medida para o BYD Yuan Pro (variação exata do anúncio) — não é a capa do Yuan Plus. Só garagem coberta: não é impermeável, não use ao tempo."
       },
       {
         "id": "capa-chave-yuan",
@@ -6829,7 +6829,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave presencial BYD de 4 botões do Yuan Plus e do Yuan Pro, formato conferido na foto do anúncio (o título cita o Yuan Plus; o Yuan Pro entra pelo mesmo formato). Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. Vendedor loja oficial MercadoLíder Platinum, sem sinal negativo conhecido."
+        "nota": "Chave BYD de 4 botões do Yuan Plus/Pro, formato conferido na foto; o Yuan Pro entra pelo mesmo formato. Confira o formato da sua chave."
       },
       {
         "id": "pelicula-yuan-pro",
@@ -6841,7 +6841,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Película para a multimídia do BYD Yuan Pro (anúncio 2024–2025); ressalva: o campo número de peça do anúncio também cita Song Plus/Seal — confira o tamanho da tela do seu Yuan Pro antes de comprar. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
+        "nota": "Multimídia do Yuan Pro (2024–2025); nº de peça também cita Song Plus/Seal: confira o tamanho da tela do seu Yuan Pro."
       }
     ],
     "gac-aion-y-elite": [
@@ -6879,7 +6879,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-12",
-        "nota": "Usa a bateria do carro como tomada. Compatibilidade verificada para GAC Aion UT Premium/Elite, Aion Y Elite e BAIC Arcfox T1 Pro/Max; adaptador V2L não é universal — confira a versão do seu carro antes de comprar."
+        "nota": "Usa a bateria como tomada. Verificado p/ Aion UT Premium/Elite, Aion Y Elite e Arcfox T1 Pro/Max. V2L não é universal: confira sua versão."
       },
       {
         "id": "capa-chave-aion-y",
@@ -6891,7 +6891,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave alongada de 5 botões do GAC Aion Y Elite, formato conferido na foto do anúncio — diferente da chave do Aion V. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. Vendedor MercadoLíder, sem sinal negativo conhecido."
+        "nota": "Para a chave alongada de 5 botões do GAC Aion Y Elite, formato conferido na foto — diferente da chave do Aion V. Confira o formato da sua chave antes de comprar; não é universal."
       },
       {
         "id": "pelicula-aion-y",
@@ -6903,7 +6903,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Kit PPF fosco para multimídia e painel do GAC Aion Y Elite. Confira o ano-modelo e o tamanho das telas do seu carro antes de comprar. Vendedor pequeno, sem sinal negativo conhecido."
+        "nota": "Kit PPF fosco para multimídia e painel do GAC Aion Y Elite. Confira ano-modelo e tamanho das telas antes de comprar."
       }
     ],
     "gac-aion-v-elite": [
@@ -6941,7 +6941,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave oval de 4 botões do GAC Aion V Elite, formato conferido na foto do anúncio — não é a chave do Aion Y, que tem formato diferente. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. +50 vendidos, nota 5,0."
+        "nota": "Chave oval de 4 botões do Aion V Elite, formato conferido na foto — diferente da do Aion Y. Confira o formato da sua chave; não é universal."
       },
       {
         "id": "pelicula-aion-v",
@@ -6953,7 +6953,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Kit para multimídia e painel do GAC Aion V Elite. Ressalva honesta: o título do anúncio também cita o Aion UT — aqui só recomendamos para o Aion V, sem afirmar a medida do UT. Confira o ano-modelo e o tamanho das telas do seu carro antes de comprar. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
+        "nota": "Multimídia e painel do Aion V Elite. Título também cita o Aion UT — só recomendamos p/ o V. Confira ano-modelo e tamanho das telas."
       }
     ],
     "leapmotor-b10-bev": [
@@ -7003,7 +7003,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave cartão do Leapmotor B10 e do C10 (BEV e REEV), formato conferido na foto do anúncio. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. Vendedor MercadoLíder, sem sinal negativo conhecido."
+        "nota": "Para a chave cartão do Leapmotor B10 e do C10 (BEV e REEV), formato conferido na foto. Confira o formato da sua chave antes de comprar; não é universal."
       },
       {
         "id": "pelicula-leapmotor-b10",
@@ -7015,7 +7015,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Kit completo em hydrogel para a multimídia de 14,6 polegadas e o painel de 8,8 polegadas do Leapmotor B10 (BEV e REEV, anúncio 2025–2027) — confira a variação do kit completo antes de comprar. Confira também o ano-modelo do seu carro. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
+        "nota": "Kit hydrogel p/ multimídia de 14,6\" e painel de 8,8\" do Leapmotor B10 (BEV/REEV). Confira a variação do kit completo e o ano-modelo antes de comprar."
       }
     ],
     "leapmotor-b10-reev": [
@@ -7053,7 +7053,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave cartão do Leapmotor B10 e do C10 (BEV e REEV), formato conferido na foto do anúncio. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. Vendedor MercadoLíder, sem sinal negativo conhecido."
+        "nota": "Para a chave cartão do Leapmotor B10 e do C10 (BEV e REEV), formato conferido na foto. Confira o formato da sua chave antes de comprar; não é universal."
       },
       {
         "id": "pelicula-leapmotor-b10",
@@ -7065,7 +7065,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Kit completo em hydrogel para a multimídia de 14,6 polegadas e o painel de 8,8 polegadas do Leapmotor B10 (BEV e REEV, anúncio 2025–2027) — confira a variação do kit completo antes de comprar. Confira também o ano-modelo do seu carro. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
+        "nota": "Kit hydrogel p/ multimídia de 14,6\" e painel de 8,8\" do Leapmotor B10 (BEV/REEV). Confira a variação do kit completo e o ano-modelo antes de comprar."
       }
     ],
     "leapmotor-c10-bev": [
@@ -7115,7 +7115,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave cartão do Leapmotor B10 e do C10 (BEV e REEV), formato conferido na foto do anúncio. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. Vendedor MercadoLíder, sem sinal negativo conhecido."
+        "nota": "Para a chave cartão do Leapmotor B10 e do C10 (BEV e REEV), formato conferido na foto. Confira o formato da sua chave antes de comprar; não é universal."
       },
       {
         "id": "pelicula-leapmotor-c10",
@@ -7127,7 +7127,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Kit completo em hydrogel para a multimídia de 14,6 polegadas e o painel de 10,25 polegadas do Leapmotor C10 (BEV e REEV, anúncio 2025–2027) — confira a variação do kit completo antes de comprar. Confira também o ano-modelo do seu carro. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
+        "nota": "Kit hydrogel p/ multimídia de 14,6\" e painel de 10,25\" do Leapmotor C10 (BEV/REEV). Confira a variação do kit completo e o ano-modelo antes de comprar."
       }
     ],
     "chevrolet-captiva-ev": [
@@ -7215,7 +7215,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Sob medida para o Omoda E5 100% elétrico (E5, E5 Elite e E5 Prestige) — não mapeado para o Omoda 5 híbrido (SHS-H), que tem tapete próprio. Vendedor loja oficial MercadoLíder Gold, sem sinal negativo conhecido."
+        "nota": "Sob medida para o Omoda E5 100% elétrico (E5, E5 Elite e E5 Prestige) — não mapeado para o Omoda 5 híbrido (SHS-H), que tem tapete próprio."
       },
       {
         "id": "capa-omoda-5",
@@ -7227,7 +7227,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para o Omoda 5 SHS-H híbrido (Luxury e Prestige) e o Omoda E5 elétrico, mesma carroceria (anúncio 4,5 x 1,8 m) — confira as medidas do seu carro antes de comprar. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
+        "nota": "Omoda 5 SHS-H (Luxury/Prestige) e Omoda E5 elétrico, mesma carroceria (4,5 x 1,8 m): confira as medidas. Só garagem coberta: não é impermeável."
       },
       {
         "id": "capa-chave-omoda-5",
@@ -7239,7 +7239,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave presencial oval do Omoda 5 SHS-H (Luxury e Prestige) e do Omoda E5 elétrico, formato conferido na foto do anúncio. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. +500 vendidos, nota 4,9."
+        "nota": "Chave oval do Omoda 5 SHS-H (Luxury/Prestige) e do Omoda E5 elétrico, formato conferido na foto. Confira o formato da sua chave."
       },
       {
         "id": "pelicula-omoda-5-e5",
@@ -7251,7 +7251,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Kit PPF para tela e painel do Omoda E5 elétrico (anúncio 2024–2026) cuja descrição também inclui o Omoda 5 SHS-H híbrido — confira o ano-modelo e o tamanho das telas do seu carro antes de comprar. Vendedor sem sinal negativo conhecido."
+        "nota": "Kit PPF p/ tela e painel do Omoda E5 elétrico (2024–2026); descrição inclui o Omoda 5 SHS-H. Confira ano-modelo e tamanho das telas."
       }
     ],
     "omoda-omoda-e5-elite": [
@@ -7301,7 +7301,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Sob medida para o Omoda E5 100% elétrico (E5, E5 Elite e E5 Prestige) — não mapeado para o Omoda 5 híbrido (SHS-H), que tem tapete próprio. Vendedor loja oficial MercadoLíder Gold, sem sinal negativo conhecido."
+        "nota": "Sob medida para o Omoda E5 100% elétrico (E5, E5 Elite e E5 Prestige) — não mapeado para o Omoda 5 híbrido (SHS-H), que tem tapete próprio."
       },
       {
         "id": "capa-omoda-5",
@@ -7313,7 +7313,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para o Omoda 5 SHS-H híbrido (Luxury e Prestige) e o Omoda E5 elétrico, mesma carroceria (anúncio 4,5 x 1,8 m) — confira as medidas do seu carro antes de comprar. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
+        "nota": "Omoda 5 SHS-H (Luxury/Prestige) e Omoda E5 elétrico, mesma carroceria (4,5 x 1,8 m): confira as medidas. Só garagem coberta: não é impermeável."
       },
       {
         "id": "capa-chave-omoda-5",
@@ -7325,7 +7325,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave presencial oval do Omoda 5 SHS-H (Luxury e Prestige) e do Omoda E5 elétrico, formato conferido na foto do anúncio. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. +500 vendidos, nota 4,9."
+        "nota": "Chave oval do Omoda 5 SHS-H (Luxury/Prestige) e do Omoda E5 elétrico, formato conferido na foto. Confira o formato da sua chave."
       },
       {
         "id": "pelicula-omoda-5-e5",
@@ -7337,7 +7337,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Kit PPF para tela e painel do Omoda E5 elétrico (anúncio 2024–2026) cuja descrição também inclui o Omoda 5 SHS-H híbrido — confira o ano-modelo e o tamanho das telas do seu carro antes de comprar. Vendedor sem sinal negativo conhecido."
+        "nota": "Kit PPF p/ tela e painel do Omoda E5 elétrico (2024–2026); descrição inclui o Omoda 5 SHS-H. Confira ano-modelo e tamanho das telas."
       }
     ],
     "omoda-omoda-e5-prestige": [
@@ -7399,7 +7399,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Sob medida para o Omoda E5 100% elétrico (E5, E5 Elite e E5 Prestige) — não mapeado para o Omoda 5 híbrido (SHS-H), que tem tapete próprio. Vendedor loja oficial MercadoLíder Gold, sem sinal negativo conhecido."
+        "nota": "Sob medida para o Omoda E5 100% elétrico (E5, E5 Elite e E5 Prestige) — não mapeado para o Omoda 5 híbrido (SHS-H), que tem tapete próprio."
       },
       {
         "id": "capa-omoda-5",
@@ -7411,7 +7411,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para o Omoda 5 SHS-H híbrido (Luxury e Prestige) e o Omoda E5 elétrico, mesma carroceria (anúncio 4,5 x 1,8 m) — confira as medidas do seu carro antes de comprar. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
+        "nota": "Omoda 5 SHS-H (Luxury/Prestige) e Omoda E5 elétrico, mesma carroceria (4,5 x 1,8 m): confira as medidas. Só garagem coberta: não é impermeável."
       },
       {
         "id": "capa-chave-omoda-5",
@@ -7423,7 +7423,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave presencial oval do Omoda 5 SHS-H (Luxury e Prestige) e do Omoda E5 elétrico, formato conferido na foto do anúncio. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. +500 vendidos, nota 4,9."
+        "nota": "Chave oval do Omoda 5 SHS-H (Luxury/Prestige) e do Omoda E5 elétrico, formato conferido na foto. Confira o formato da sua chave."
       },
       {
         "id": "pelicula-omoda-5-e5",
@@ -7435,7 +7435,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Kit PPF para tela e painel do Omoda E5 elétrico (anúncio 2024–2026) cuja descrição também inclui o Omoda 5 SHS-H híbrido — confira o ano-modelo e o tamanho das telas do seu carro antes de comprar. Vendedor sem sinal negativo conhecido."
+        "nota": "Kit PPF p/ tela e painel do Omoda E5 elétrico (2024–2026); descrição inclui o Omoda 5 SHS-H. Confira ano-modelo e tamanho das telas."
       }
     ],
     "omoda-omoda-7-luxury": [
@@ -7477,7 +7477,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Sob medida para o Omoda 5 SHS-H híbrido (Luxury e Prestige, anúncio 2026–2027), tipo bandeja 3D de borda alta. Não mapeado para o Omoda E5 elétrico, que tem tapete próprio. Vendedor loja oficial MercadoLíder Platinum, sem sinal negativo conhecido."
+        "nota": "Sob medida para o Omoda 5 SHS-H híbrido (Luxury e Prestige, anúncio 2026–2027), tipo bandeja 3D de borda alta. Não mapeado para o Omoda E5 elétrico, que tem tapete próprio."
       },
       {
         "id": "capa-omoda-5",
@@ -7489,7 +7489,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para o Omoda 5 SHS-H híbrido (Luxury e Prestige) e o Omoda E5 elétrico, mesma carroceria (anúncio 4,5 x 1,8 m) — confira as medidas do seu carro antes de comprar. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
+        "nota": "Omoda 5 SHS-H (Luxury/Prestige) e Omoda E5 elétrico, mesma carroceria (4,5 x 1,8 m): confira as medidas. Só garagem coberta: não é impermeável."
       },
       {
         "id": "capa-chave-omoda-5",
@@ -7501,7 +7501,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave presencial oval do Omoda 5 SHS-H (Luxury e Prestige) e do Omoda E5 elétrico, formato conferido na foto do anúncio. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. +500 vendidos, nota 4,9."
+        "nota": "Chave oval do Omoda 5 SHS-H (Luxury/Prestige) e do Omoda E5 elétrico, formato conferido na foto. Confira o formato da sua chave."
       },
       {
         "id": "pelicula-omoda-5-e5",
@@ -7513,7 +7513,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Kit PPF para tela e painel do Omoda E5 elétrico (anúncio 2024–2026) cuja descrição também inclui o Omoda 5 SHS-H híbrido — confira o ano-modelo e o tamanho das telas do seu carro antes de comprar. Vendedor sem sinal negativo conhecido."
+        "nota": "Kit PPF p/ tela e painel do Omoda E5 elétrico (2024–2026); descrição inclui o Omoda 5 SHS-H. Confira ano-modelo e tamanho das telas."
       }
     ],
     "omoda-omoda-5-shs-h-prestige": [
@@ -7527,7 +7527,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Sob medida para o Omoda 5 SHS-H híbrido (Luxury e Prestige, anúncio 2026–2027), tipo bandeja 3D de borda alta. Não mapeado para o Omoda E5 elétrico, que tem tapete próprio. Vendedor loja oficial MercadoLíder Platinum, sem sinal negativo conhecido."
+        "nota": "Sob medida para o Omoda 5 SHS-H híbrido (Luxury e Prestige, anúncio 2026–2027), tipo bandeja 3D de borda alta. Não mapeado para o Omoda E5 elétrico, que tem tapete próprio."
       },
       {
         "id": "capa-omoda-5",
@@ -7539,7 +7539,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para o Omoda 5 SHS-H híbrido (Luxury e Prestige) e o Omoda E5 elétrico, mesma carroceria (anúncio 4,5 x 1,8 m) — confira as medidas do seu carro antes de comprar. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
+        "nota": "Omoda 5 SHS-H (Luxury/Prestige) e Omoda E5 elétrico, mesma carroceria (4,5 x 1,8 m): confira as medidas. Só garagem coberta: não é impermeável."
       },
       {
         "id": "capa-chave-omoda-5",
@@ -7551,7 +7551,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave presencial oval do Omoda 5 SHS-H (Luxury e Prestige) e do Omoda E5 elétrico, formato conferido na foto do anúncio. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. +500 vendidos, nota 4,9."
+        "nota": "Chave oval do Omoda 5 SHS-H (Luxury/Prestige) e do Omoda E5 elétrico, formato conferido na foto. Confira o formato da sua chave."
       },
       {
         "id": "pelicula-omoda-5-e5",
@@ -7563,7 +7563,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Kit PPF para tela e painel do Omoda E5 elétrico (anúncio 2024–2026) cuja descrição também inclui o Omoda 5 SHS-H híbrido — confira o ano-modelo e o tamanho das telas do seu carro antes de comprar. Vendedor sem sinal negativo conhecido."
+        "nota": "Kit PPF p/ tela e painel do Omoda E5 elétrico (2024–2026); descrição inclui o Omoda 5 SHS-H. Confira ano-modelo e tamanho das telas."
       }
     ],
     "jaecoo-jaecoo-7-elite": [
@@ -7613,7 +7613,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave presencial de 4 botões do Jaecoo 7 (Elite, Luxury e Prestige), formato conferido na foto do anúncio; +1.000 vendidos, nota 4,9. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+        "nota": "Para a chave presencial de 4 botões do Jaecoo 7 (Elite, Luxury e Prestige), formato conferido na foto. Confira o formato da sua chave antes de comprar; não é universal."
       },
       {
         "id": "pelicula-jaecoo7-elite",
@@ -7625,7 +7625,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para o Jaecoo 7 Elite ano-modelo 2027 — não é a película do Luxury/Prestige. Ressalva honesta: há relato de sobra lateral em outra versão; confira o ano-modelo e o tamanho da tela antes de comprar."
+        "nota": "Para o Jaecoo 7 Elite ano-modelo 2027 — não é a película do Luxury/Prestige. Há relato de sobra lateral em outra versão; confira o ano-modelo e o tamanho da tela antes de comprar."
       }
     ],
     "jaecoo-jaecoo-7-luxury": [
@@ -7675,7 +7675,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave presencial de 4 botões do Jaecoo 7 (Elite, Luxury e Prestige), formato conferido na foto do anúncio; +1.000 vendidos, nota 4,9. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+        "nota": "Para a chave presencial de 4 botões do Jaecoo 7 (Elite, Luxury e Prestige), formato conferido na foto. Confira o formato da sua chave antes de comprar; não é universal."
       },
       {
         "id": "pelicula-jaecoo7-luxury-prestige",
@@ -7687,7 +7687,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para o Jaecoo 7 Luxury e Prestige com tela de 14,8 polegadas — não serve no Elite (tamanho diferente, confirmado em avaliação do anúncio). Ressalva honesta: o anúncio é marcado como devolvido com frequência; confira o ano-modelo e o tamanho da tela antes de comprar."
+        "nota": "Jaecoo 7 Luxury/Prestige, tela de 14,8\" — não serve no Elite. Anúncio devolvido com frequência: confira ano-modelo e tamanho da tela antes de comprar."
       }
     ],
     "jaecoo-jaecoo-7-prestige": [
@@ -7725,7 +7725,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave presencial de 4 botões do Jaecoo 7 (Elite, Luxury e Prestige), formato conferido na foto do anúncio; +1.000 vendidos, nota 4,9. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+        "nota": "Para a chave presencial de 4 botões do Jaecoo 7 (Elite, Luxury e Prestige), formato conferido na foto. Confira o formato da sua chave antes de comprar; não é universal."
       },
       {
         "id": "pelicula-jaecoo7-luxury-prestige",
@@ -7737,7 +7737,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para o Jaecoo 7 Luxury e Prestige com tela de 14,8 polegadas — não serve no Elite (tamanho diferente, confirmado em avaliação do anúncio). Ressalva honesta: o anúncio é marcado como devolvido com frequência; confira o ano-modelo e o tamanho da tela antes de comprar."
+        "nota": "Jaecoo 7 Luxury/Prestige, tela de 14,8\" — não serve no Elite. Anúncio devolvido com frequência: confira ano-modelo e tamanho da tela antes de comprar."
       }
     ],
     "geely-ex5-max": [
@@ -7787,7 +7787,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "Usa a bateria do carro como tomada; 1.000+ vendidos, nota 4,9. Versão Geely — incompatível com Ora, King GL, Volvo, BMW, Omoda, Jaecoo e Leapmotor; confira a versão da sua marca antes de comprar."
+        "nota": "Usa a bateria como tomada; versão Geely — incompatível com Ora, King GL, Volvo, BMW, Omoda, Jaecoo e Leapmotor. Confira sua versão."
       },
       {
         "id": "tapete-ex5-eletrico",
@@ -7799,7 +7799,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Sob medida para o Geely EX5 elétrico (Pro e Max, anúncio 2025–2027), tipo bandeja 3D; o anúncio separa a variação do elétrico da do híbrido EM-i — confira a variação antes de comprar. Não mapeado para o EX5 EM-i, que tem tapete próprio. Vendedor loja oficial MercadoLíder Gold, sem sinal negativo conhecido."
+        "nota": "Sob medida p/ o EX5 elétrico (Pro/Max, 2025–2027), bandeja 3D; confira a variação. Não mapeado para o EX5 EM-i, que tem tapete próprio."
       },
       {
         "id": "pelicula-ex5-eletrico",
@@ -7811,7 +7811,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para o velocímetro e a multimídia do Geely EX5 elétrico (Pro e Max) — as telas diferem das do EX5 EM-i, que tem película própria. Confira o ano-modelo e o tamanho das telas do seu carro antes de comprar. Vendedor sem sinal negativo conhecido."
+        "nota": "Velocímetro e multimídia do EX5 elétrico (Pro/Max) — telas diferem do EM-i, que tem película própria. Confira ano-modelo e telas."
       },
       {
         "id": "capa-chave-ex5",
@@ -7823,7 +7823,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave de 3 botões do Geely EX5 EM-i (Pro, Max e Ultra) e do EX5 elétrico (Pro e Max), mesmo formato conferido na foto do anúncio. Ressalva honesta: o anúncio declara o EM-i (+100 vendidos, nota 4,9); o elétrico entra pelo formato idêntico, ainda sem histórico próprio — por isso o selo é Compatível. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+        "nota": "Chave de 3 botões do EX5 EM-i/elétrico, formato conferido na foto. Anúncio declara o EM-i; elétrico sem histórico — por isso o selo é Compatível. Confira o formato da sua chave."
       }
     ],
     "geely-ex5-pro": [
@@ -7873,7 +7873,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "Usa a bateria do carro como tomada; 1.000+ vendidos, nota 4,9. Versão Geely — incompatível com Ora, King GL, Volvo, BMW, Omoda, Jaecoo e Leapmotor; confira a versão da sua marca antes de comprar."
+        "nota": "Usa a bateria como tomada; versão Geely — incompatível com Ora, King GL, Volvo, BMW, Omoda, Jaecoo e Leapmotor. Confira sua versão."
       },
       {
         "id": "tapete-ex5-eletrico",
@@ -7885,7 +7885,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Sob medida para o Geely EX5 elétrico (Pro e Max, anúncio 2025–2027), tipo bandeja 3D; o anúncio separa a variação do elétrico da do híbrido EM-i — confira a variação antes de comprar. Não mapeado para o EX5 EM-i, que tem tapete próprio. Vendedor loja oficial MercadoLíder Gold, sem sinal negativo conhecido."
+        "nota": "Sob medida p/ o EX5 elétrico (Pro/Max, 2025–2027), bandeja 3D; confira a variação. Não mapeado para o EX5 EM-i, que tem tapete próprio."
       },
       {
         "id": "pelicula-ex5-eletrico",
@@ -7897,7 +7897,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para o velocímetro e a multimídia do Geely EX5 elétrico (Pro e Max) — as telas diferem das do EX5 EM-i, que tem película própria. Confira o ano-modelo e o tamanho das telas do seu carro antes de comprar. Vendedor sem sinal negativo conhecido."
+        "nota": "Velocímetro e multimídia do EX5 elétrico (Pro/Max) — telas diferem do EM-i, que tem película própria. Confira ano-modelo e telas."
       },
       {
         "id": "capa-chave-ex5",
@@ -7909,7 +7909,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave de 3 botões do Geely EX5 EM-i (Pro, Max e Ultra) e do EX5 elétrico (Pro e Max), mesmo formato conferido na foto do anúncio. Ressalva honesta: o anúncio declara o EM-i (+100 vendidos, nota 4,9); o elétrico entra pelo formato idêntico, ainda sem histórico próprio — por isso o selo é Compatível. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+        "nota": "Chave de 3 botões do EX5 EM-i/elétrico, formato conferido na foto. Anúncio declara o EM-i; elétrico sem histórico — por isso o selo é Compatível. Confira o formato da sua chave."
       }
     ],
     "geely-ex5-em-i-pro": [
@@ -7947,7 +7947,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "Usa a bateria do carro como tomada; 1.000+ vendidos, nota 4,9. Versão Geely — incompatível com Ora, King GL, Volvo, BMW, Omoda, Jaecoo e Leapmotor; confira a versão da sua marca antes de comprar."
+        "nota": "Usa a bateria como tomada; versão Geely — incompatível com Ora, King GL, Volvo, BMW, Omoda, Jaecoo e Leapmotor. Confira sua versão."
       },
       {
         "id": "tapete-ex5-emi-grid",
@@ -7971,7 +7971,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a multimídia e o painel do Geely EX5 EM-i híbrido (Pro, Max e Ultra, ano-modelo 2026–2027) — as telas diferem das do EX5 elétrico, que tem película própria. Confira o ano-modelo e o tamanho das telas do seu carro antes de comprar. Vendedor loja oficial MercadoLíder Gold, sem sinal negativo conhecido."
+        "nota": "Multimídia e painel do EX5 EM-i (Pro/Max/Ultra, 2026–2027) — telas diferem do EX5 elétrico. Confira ano-modelo e tamanho das telas."
       },
       {
         "id": "capa-chave-ex5",
@@ -7983,7 +7983,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave de 3 botões do Geely EX5 EM-i (Pro, Max e Ultra) e do EX5 elétrico (Pro e Max), mesmo formato conferido na foto do anúncio. Ressalva honesta: o anúncio declara o EM-i (+100 vendidos, nota 4,9); o elétrico entra pelo formato idêntico, ainda sem histórico próprio — por isso o selo é Compatível. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+        "nota": "Chave de 3 botões do EX5 EM-i/elétrico, formato conferido na foto. Anúncio declara o EM-i; elétrico sem histórico — por isso o selo é Compatível. Confira o formato da sua chave."
       }
     ],
     "geely-ex5-em-i-max": [
@@ -8021,7 +8021,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "Usa a bateria do carro como tomada; 1.000+ vendidos, nota 4,9. Versão Geely — incompatível com Ora, King GL, Volvo, BMW, Omoda, Jaecoo e Leapmotor; confira a versão da sua marca antes de comprar."
+        "nota": "Usa a bateria como tomada; versão Geely — incompatível com Ora, King GL, Volvo, BMW, Omoda, Jaecoo e Leapmotor. Confira sua versão."
       },
       {
         "id": "tapete-ex5-emi-grid",
@@ -8045,7 +8045,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a multimídia e o painel do Geely EX5 EM-i híbrido (Pro, Max e Ultra, ano-modelo 2026–2027) — as telas diferem das do EX5 elétrico, que tem película própria. Confira o ano-modelo e o tamanho das telas do seu carro antes de comprar. Vendedor loja oficial MercadoLíder Gold, sem sinal negativo conhecido."
+        "nota": "Multimídia e painel do EX5 EM-i (Pro/Max/Ultra, 2026–2027) — telas diferem do EX5 elétrico. Confira ano-modelo e tamanho das telas."
       },
       {
         "id": "capa-chave-ex5",
@@ -8057,7 +8057,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave de 3 botões do Geely EX5 EM-i (Pro, Max e Ultra) e do EX5 elétrico (Pro e Max), mesmo formato conferido na foto do anúncio. Ressalva honesta: o anúncio declara o EM-i (+100 vendidos, nota 4,9); o elétrico entra pelo formato idêntico, ainda sem histórico próprio — por isso o selo é Compatível. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+        "nota": "Chave de 3 botões do EX5 EM-i/elétrico, formato conferido na foto. Anúncio declara o EM-i; elétrico sem histórico — por isso o selo é Compatível. Confira o formato da sua chave."
       }
     ],
     "geely-ex5-em-i-ultra": [
@@ -8095,7 +8095,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "Usa a bateria do carro como tomada; 1.000+ vendidos, nota 4,9. Versão Geely — incompatível com Ora, King GL, Volvo, BMW, Omoda, Jaecoo e Leapmotor; confira a versão da sua marca antes de comprar."
+        "nota": "Usa a bateria como tomada; versão Geely — incompatível com Ora, King GL, Volvo, BMW, Omoda, Jaecoo e Leapmotor. Confira sua versão."
       },
       {
         "id": "tapete-ex5-emi-grid",
@@ -8119,7 +8119,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a multimídia e o painel do Geely EX5 EM-i híbrido (Pro, Max e Ultra, ano-modelo 2026–2027) — as telas diferem das do EX5 elétrico, que tem película própria. Confira o ano-modelo e o tamanho das telas do seu carro antes de comprar. Vendedor loja oficial MercadoLíder Gold, sem sinal negativo conhecido."
+        "nota": "Multimídia e painel do EX5 EM-i (Pro/Max/Ultra, 2026–2027) — telas diferem do EX5 elétrico. Confira ano-modelo e tamanho das telas."
       },
       {
         "id": "capa-chave-ex5",
@@ -8131,7 +8131,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave de 3 botões do Geely EX5 EM-i (Pro, Max e Ultra) e do EX5 elétrico (Pro e Max), mesmo formato conferido na foto do anúncio. Ressalva honesta: o anúncio declara o EM-i (+100 vendidos, nota 4,9); o elétrico entra pelo formato idêntico, ainda sem histórico próprio — por isso o selo é Compatível. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+        "nota": "Chave de 3 botões do EX5 EM-i/elétrico, formato conferido na foto. Anúncio declara o EM-i; elétrico sem histórico — por isso o selo é Compatível. Confira o formato da sua chave."
       }
     ],
     "hyundai-kona-ev": [
@@ -8207,7 +8207,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "Cabo V2L de 5 m para uso externo, versão BYD — compatível com BYD e DENZA D9; adaptador V2L não é universal (cobertura GWM Ora/Haval não confirmada); confira a compatibilidade com o seu modelo antes de comprar."
+        "nota": "Cabo V2L de 5 m, versão BYD/DENZA D9. Não é universal (GWM Ora/Haval não confirmado): confira a compatibilidade com seu modelo."
       },
       {
         "id": "tapete-yuan-plus",
@@ -8219,7 +8219,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Sob medida para o BYD Yuan Plus (anúncio 2023–2027), jogo tipo bandeja emborrachado. Não mapeado para o Yuan Plus AWD nem para o Yuan Pro até confirmar o molde. Vendedor loja oficial MercadoLíder Gold, sem sinal negativo conhecido."
+        "nota": "Sob medida para o BYD Yuan Plus (anúncio 2023–2027), jogo tipo bandeja emborrachado. Não mapeado para o Yuan Plus AWD nem para o Yuan Pro até confirmar o molde."
       },
       {
         "id": "capa-yuan-plus",
@@ -8231,7 +8231,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Sob medida para o BYD Yuan Plus (variação exata do anúncio) — não mapeada para o Yuan Plus AWD nem para o Yuan Pro, que tem capa própria. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
+        "nota": "Sob medida p/ o Yuan Plus (variação exata) — não mapeada p/ Yuan Plus AWD nem Yuan Pro. Só garagem coberta: não é impermeável."
       },
       {
         "id": "capa-chave-yuan",
@@ -8243,7 +8243,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave presencial BYD de 4 botões do Yuan Plus e do Yuan Pro, formato conferido na foto do anúncio (o título cita o Yuan Plus; o Yuan Pro entra pelo mesmo formato). Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. Vendedor loja oficial MercadoLíder Platinum, sem sinal negativo conhecido."
+        "nota": "Chave BYD de 4 botões do Yuan Plus/Pro, formato conferido na foto; o Yuan Pro entra pelo mesmo formato. Confira o formato da sua chave."
       },
       {
         "id": "pelicula-yuan-plus",
@@ -8255,7 +8255,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Película para a multimídia do BYD Yuan Plus (anúncio 2023–2025) — não mapeada para o Yuan Plus AWD nem para o Yuan Pro, que tem película própria. Confira o ano-modelo e o tamanho da tela antes de comprar. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
+        "nota": "Multimídia do Yuan Plus (2023–2025) — não mapeada p/ Yuan Plus AWD nem Yuan Pro. Confira ano-modelo e tamanho da tela antes de comprar."
       }
     ],
     "byd-yuan-plus-awd": [
@@ -8281,7 +8281,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "O flexível: 11 kW em trifásica 380 V, 7,2 kW em monofásica 220 V. App, IP66, cabo 7,2 m. Sem trifásica, wallbox 7,4 kW carrega mais rápido. Requer instalação."
       },
       {
         "id": "v2l-auxom-4kw",
@@ -8293,7 +8293,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "Cabo V2L de 5 m para uso externo, versão BYD — compatível com BYD e DENZA D9; adaptador V2L não é universal (cobertura GWM Ora/Haval não confirmada); confira a compatibilidade com o seu modelo antes de comprar."
+        "nota": "Cabo V2L de 5 m, versão BYD/DENZA D9. Não é universal (GWM Ora/Haval não confirmado): confira a compatibilidade com seu modelo."
       }
     ],
     "byd-song-pro-gl": [
@@ -8331,7 +8331,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "Cabo V2L de 5 m para uso externo, versão BYD — compatível com BYD e DENZA D9; adaptador V2L não é universal (cobertura GWM Ora/Haval não confirmada); confira a compatibilidade com o seu modelo antes de comprar."
+        "nota": "Cabo V2L de 5 m, versão BYD/DENZA D9. Não é universal (GWM Ora/Haval não confirmado): confira a compatibilidade com seu modelo."
       },
       {
         "id": "tapete-song-pro",
@@ -8367,7 +8367,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave presencial BYD de 4 botões (Dolphin Mini, Dolphin, Song Plus, Song Pro e King). Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+        "nota": "Para a chave presencial BYD de 4 botões (Dolphin Mini, Dolphin, Song Plus, Song Pro e King). Confira o formato da sua chave antes de comprar; não é universal."
       },
       {
         "id": "pelicula-song-pro",
@@ -8379,7 +8379,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Só multimídia (sem velocímetro), para o BYD Song Pro Flex ano-modelo 2027 com tela de 12,8 polegadas (GL e GS); +50 vendidos, nota 4,9. Confira o ano-modelo e o tamanho da tela do seu carro antes de comprar."
+        "nota": "Só multimídia (sem velocímetro), para o BYD Song Pro Flex ano-modelo 2027 com tela de 12,8 polegadas (GL e GS). Confira ano-modelo e tamanho da tela antes de comprar."
       }
     ],
     "byd-song-pro-gs": [
@@ -8417,7 +8417,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "Cabo V2L de 5 m para uso externo, versão BYD — compatível com BYD e DENZA D9; adaptador V2L não é universal (cobertura GWM Ora/Haval não confirmada); confira a compatibilidade com o seu modelo antes de comprar."
+        "nota": "Cabo V2L de 5 m, versão BYD/DENZA D9. Não é universal (GWM Ora/Haval não confirmado): confira a compatibilidade com seu modelo."
       },
       {
         "id": "tapete-song-pro",
@@ -8453,7 +8453,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave presencial BYD de 4 botões (Dolphin Mini, Dolphin, Song Plus, Song Pro e King). Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+        "nota": "Para a chave presencial BYD de 4 botões (Dolphin Mini, Dolphin, Song Plus, Song Pro e King). Confira o formato da sua chave antes de comprar; não é universal."
       },
       {
         "id": "pelicula-song-pro",
@@ -8465,7 +8465,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Só multimídia (sem velocímetro), para o BYD Song Pro Flex ano-modelo 2027 com tela de 12,8 polegadas (GL e GS); +50 vendidos, nota 4,9. Confira o ano-modelo e o tamanho da tela do seu carro antes de comprar."
+        "nota": "Só multimídia (sem velocímetro), para o BYD Song Pro Flex ano-modelo 2027 com tela de 12,8 polegadas (GL e GS). Confira ano-modelo e tamanho da tela antes de comprar."
       }
     ],
     "byd-shark": [
@@ -8491,7 +8491,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "Cabo V2L de 5 m para uso externo, versão BYD — compatível com BYD e DENZA D9; adaptador V2L não é universal (cobertura GWM Ora/Haval não confirmada); confira a compatibilidade com o seu modelo antes de comprar."
+        "nota": "Cabo V2L de 5 m, versão BYD/DENZA D9. Não é universal (GWM Ora/Haval não confirmado): confira a compatibilidade com seu modelo."
       }
     ],
     "ford-maverick-hybrid-lariat": [
@@ -8505,7 +8505,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Sob medida para a Ford Maverick Hybrid (anúncio 2022–2027) — não é o tapete da Maverick antiga nem da versão a combustão. Vendedor loja oficial MercadoLíder Gold, sem sinal negativo conhecido."
+        "nota": "Sob medida para a Ford Maverick Hybrid (anúncio 2022–2027) — não é o tapete da Maverick antiga nem da versão a combustão."
       },
       {
         "id": "capa-chave-maverick",
@@ -8517,7 +8517,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave presencial da Ford Maverick Hybrid (anúncio cita Lariat, Black e Tremor). Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. Vendedor sem sinal negativo conhecido."
+        "nota": "Para a chave presencial da Ford Maverick Hybrid (anúncio cita Lariat, Black e Tremor). Confira o formato da sua chave antes de comprar; não é universal."
       },
       {
         "id": "pelicula-maverick",
@@ -8529,7 +8529,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Película de nanogel para a central multimídia de 13,2 polegadas da Ford Maverick (anúncio 2025–2027) — confira o ano-modelo e o tamanho da tela da sua Maverick Hybrid antes de comprar. Vendedor sem sinal negativo conhecido."
+        "nota": "Nanogel p/ multimídia de 13,2 polegadas da Maverick (2025–2027). Confira ano-modelo e tamanho da tela da sua Maverick Hybrid."
       }
     ],
     "byd-song-plus": [
@@ -8567,7 +8567,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "Cabo V2L de 5 m para uso externo, versão BYD — compatível com BYD e DENZA D9; adaptador V2L não é universal (cobertura GWM Ora/Haval não confirmada); confira a compatibilidade com o seu modelo antes de comprar."
+        "nota": "Cabo V2L de 5 m, versão BYD/DENZA D9. Não é universal (GWM Ora/Haval não confirmado): confira a compatibilidade com seu modelo."
       },
       {
         "id": "tapete-song-plus",
@@ -8603,7 +8603,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave presencial BYD de 4 botões (Dolphin Mini, Dolphin, Song Plus, Song Pro e King). Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+        "nota": "Para a chave presencial BYD de 4 botões (Dolphin Mini, Dolphin, Song Plus, Song Pro e King). Confira o formato da sua chave antes de comprar; não é universal."
       },
       {
         "id": "pelicula-song-plus",
@@ -8615,7 +8615,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Para o BYD Song Plus ano-modelo 2026 com tela de 15,6 polegadas; +100 vendidos, nota 5,0. Não mapeada para o Song Plus Premium. Confira o ano-modelo e o tamanho da tela do seu carro antes de comprar."
+        "nota": "Para o BYD Song Plus ano-modelo 2026 com tela de 15,6 polegadas. Não mapeada para o Song Plus Premium. Confira ano-modelo e tamanho da tela antes de comprar."
       }
     ],
     "byd-song-plus-premium": [
@@ -8641,7 +8641,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "Cabo V2L de 5 m para uso externo, versão BYD — compatível com BYD e DENZA D9; adaptador V2L não é universal (cobertura GWM Ora/Haval não confirmada); confira a compatibilidade com o seu modelo antes de comprar."
+        "nota": "Cabo V2L de 5 m, versão BYD/DENZA D9. Não é universal (GWM Ora/Haval não confirmado): confira a compatibilidade com seu modelo."
       }
     ],
     "byd-king-gl": [
@@ -8679,7 +8679,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para o BYD King (GL e GS), com ressalva honesta: é helanca universal, não sob medida declarada no anúncio — confira as medidas do carro antes de comprar. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva."
+        "nota": "BYD King (GL/GS), mas é helanca universal, não sob medida declarada: confira as medidas. Só garagem coberta: não é impermeável."
       },
       {
         "id": "capa-chave-byd",
@@ -8691,7 +8691,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave presencial BYD de 4 botões (Dolphin Mini, Dolphin, Song Plus, Song Pro e King). Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+        "nota": "Para a chave presencial BYD de 4 botões (Dolphin Mini, Dolphin, Song Plus, Song Pro e King). Confira o formato da sua chave antes de comprar; não é universal."
       },
       {
         "id": "pelicula-king",
@@ -8753,7 +8753,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para o BYD King (GL e GS), com ressalva honesta: é helanca universal, não sob medida declarada no anúncio — confira as medidas do carro antes de comprar. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva."
+        "nota": "BYD King (GL/GS), mas é helanca universal, não sob medida declarada: confira as medidas. Só garagem coberta: não é impermeável."
       },
       {
         "id": "capa-chave-byd",
@@ -8765,7 +8765,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave presencial BYD de 4 botões (Dolphin Mini, Dolphin, Song Plus, Song Pro e King). Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+        "nota": "Para a chave presencial BYD de 4 botões (Dolphin Mini, Dolphin, Song Plus, Song Pro e King). Confira o formato da sua chave antes de comprar; não é universal."
       },
       {
         "id": "pelicula-king",
@@ -8791,7 +8791,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Sob medida para o Toyota Corolla sedã (anúncio 2020–2026, todos os modelos incluindo o Hybrid GLi e Altis), tipo bandeja Grid de borda alta; +100 vendidos, nota 4,9. Não é o tapete do Corolla Cross."
+        "nota": "Sob medida para o Toyota Corolla sedã (anúncio 2020–2026, todos os modelos incluindo o Hybrid GLi e Altis), tipo bandeja Grid de borda alta. Não é o tapete do Corolla Cross."
       },
       {
         "id": "capa-corolla-hybrid",
@@ -8803,7 +8803,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Sob medida para o Toyota Corolla sedã Hybrid (GLi e Altis) — não é a capa do Corolla Cross. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva. +50 vendidos, nota 5,0; vendedor sem sinal negativo conhecido."
+        "nota": "Sob medida para o Toyota Corolla sedã Hybrid (GLi e Altis) — não é a capa do Corolla Cross. Só garagem coberta: não é impermeável, não use ao tempo."
       },
       {
         "id": "capa-chave-corolla-hybrid",
@@ -8815,7 +8815,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave presencial Toyota de 3 botões do Corolla Hybrid sedã (GLi e Altis) — não é a capa do Corolla Cross. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. +1.000 vendidos, nota 4,9."
+        "nota": "Para a chave presencial Toyota de 3 botões do Corolla Hybrid sedã (GLi e Altis) — não é a capa do Corolla Cross. Confira o formato da sua chave antes de comprar; não é universal."
       },
       {
         "id": "pelicula-corolla-hybrid",
@@ -8827,7 +8827,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para multimídia e velocímetro do Toyota Corolla Hybrid sedã (GLi e Altis, anúncio ano-modelo 2025/2026) — não é a película do Corolla Cross. Confira o ano-modelo e o tamanho das telas do seu carro antes de comprar. Vendedor MercadoLíder Gold, sem sinal negativo conhecido."
+        "nota": "Multimídia e velocímetro do Corolla Hybrid sedã (GLi/Altis, 2025/2026) — não é do Corolla Cross. Confira ano-modelo e tamanho das telas."
       }
     ],
     "toyota-corolla-altis-hybrid": [
@@ -8841,7 +8841,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Sob medida para o Toyota Corolla sedã (anúncio 2020–2026, todos os modelos incluindo o Hybrid GLi e Altis), tipo bandeja Grid de borda alta; +100 vendidos, nota 4,9. Não é o tapete do Corolla Cross."
+        "nota": "Sob medida para o Toyota Corolla sedã (anúncio 2020–2026, todos os modelos incluindo o Hybrid GLi e Altis), tipo bandeja Grid de borda alta. Não é o tapete do Corolla Cross."
       },
       {
         "id": "capa-corolla-hybrid",
@@ -8853,7 +8853,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Sob medida para o Toyota Corolla sedã Hybrid (GLi e Altis) — não é a capa do Corolla Cross. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva. +50 vendidos, nota 5,0; vendedor sem sinal negativo conhecido."
+        "nota": "Sob medida para o Toyota Corolla sedã Hybrid (GLi e Altis) — não é a capa do Corolla Cross. Só garagem coberta: não é impermeável, não use ao tempo."
       },
       {
         "id": "capa-chave-corolla-hybrid",
@@ -8865,7 +8865,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave presencial Toyota de 3 botões do Corolla Hybrid sedã (GLi e Altis) — não é a capa do Corolla Cross. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. +1.000 vendidos, nota 4,9."
+        "nota": "Para a chave presencial Toyota de 3 botões do Corolla Hybrid sedã (GLi e Altis) — não é a capa do Corolla Cross. Confira o formato da sua chave antes de comprar; não é universal."
       },
       {
         "id": "pelicula-corolla-hybrid",
@@ -8877,7 +8877,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para multimídia e velocímetro do Toyota Corolla Hybrid sedã (GLi e Altis, anúncio ano-modelo 2025/2026) — não é a película do Corolla Cross. Confira o ano-modelo e o tamanho das telas do seu carro antes de comprar. Vendedor MercadoLíder Gold, sem sinal negativo conhecido."
+        "nota": "Multimídia e velocímetro do Corolla Hybrid sedã (GLi/Altis, 2025/2026) — não é do Corolla Cross. Confira ano-modelo e tamanho das telas."
       }
     ],
     "honda-civic-advanced-hybrid": [],
@@ -8957,7 +8957,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "Cabo V2L de 5 m para uso externo, versão BYD — compatível com BYD e DENZA D9; adaptador V2L não é universal (cobertura GWM Ora/Haval não confirmada); confira a compatibilidade com o seu modelo antes de comprar."
+        "nota": "Cabo V2L de 5 m, versão BYD/DENZA D9. Não é universal (GWM Ora/Haval não confirmado): confira a compatibilidade com seu modelo."
       },
       {
         "id": "capa-atto2",
@@ -8981,7 +8981,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave presencial oval de 4 botões do BYD Atto 2 GS, formato conferido na foto do anúncio (o título do anúncio lista outros BYD do mesmo formato, sem citar o Atto 2). Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+        "nota": "Chave oval de 4 botões do Atto 2 GS, formato conferido na foto (título lista outros BYD). Confira o formato da sua chave; não é universal."
       },
       {
         "id": "pelicula-atto2-gs-26-27",
@@ -9005,7 +9005,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Kit PPF para multimídia e velocímetro do BYD Atto 2 ano-modelo 2025/2026. Confira o ano-modelo e o tamanho da tela do seu carro antes de comprar — a versão GS 2026/2027 de tela 12,8 polegadas tem película própria."
+        "nota": "Kit PPF p/ multimídia e velocímetro do Atto 2 2025/2026. Confira ano-modelo/tela: o GS 2026/2027 de 12,8\" tem película própria."
       }
     ],
     "byd-atto-8": [
@@ -9097,7 +9097,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "O flexível: 11 kW em trifásica 380 V, 7,2 kW em monofásica 220 V. App, IP66, cabo 7,2 m. Sem trifásica, wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "denza-d9-ev": [
@@ -9135,7 +9135,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "Cabo V2L de 5 m para uso externo, versão BYD — compatível com BYD e DENZA D9; adaptador V2L não é universal (cobertura GWM Ora/Haval não confirmada); confira a compatibilidade com o seu modelo antes de comprar."
+        "nota": "Cabo V2L de 5 m, versão BYD/DENZA D9. Não é universal (GWM Ora/Haval não confirmado): confira a compatibilidade com seu modelo."
       }
     ],
     "volvo-ex30-plus": [
@@ -9185,7 +9185,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Sob medida para o Volvo EX30 Plus. Ressalva: o anúncio pede prazo de preparo de 22 dias. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva. Vendedor sem sinal negativo conhecido."
+        "nota": "Sob medida para o Volvo EX30 Plus. O anúncio pede prazo de preparo de 22 dias. Só garagem coberta: não é impermeável, não use ao tempo."
       },
       {
         "id": "pelicula-ex30",
@@ -9197,7 +9197,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Película para a multimídia do Volvo EX30 (anúncio 2024–2026), mapeada só para o EX30 Plus — confira o ano-modelo e o tamanho da tela antes de comprar. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
+        "nota": "Película para a multimídia do Volvo EX30 (anúncio 2024–2026), mapeada só para o EX30 Plus — confira o ano-modelo e o tamanho da tela antes de comprar."
       }
     ],
     "volvo-ex30-ultra": [
@@ -9223,7 +9223,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "O flexível: 11 kW em trifásica 380 V, 7,2 kW em monofásica 220 V. App, IP66, cabo 7,2 m. Sem trifásica, wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "peugeot-e-2008": [
@@ -9249,7 +9249,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "O flexível: 11 kW em trifásica 380 V, 7,2 kW em monofásica 220 V. App, IP66, cabo 7,2 m. Sem trifásica, wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "renault-megane-e-tech": [
@@ -9275,7 +9275,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O melhor wallbox 22 kW avaliado; marca nacional, Inmetro, RFID/Wi-Fi, RCD integrado. Só entrega 22 kW com rede trifásica 380 V — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "Wallbox 22 kW nacional, Inmetro, RFID/Wi-Fi e RCD. Só entrega 22 kW com trifásica 380 V; sem ela, 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "mini-countryman-se": [
@@ -9301,7 +9301,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "O flexível: 11 kW em trifásica 380 V, 7,2 kW em monofásica 220 V. App, IP66, cabo 7,2 m. Sem trifásica, wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "chevrolet-equinox-ev": [
@@ -9327,7 +9327,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "O flexível: 11 kW em trifásica 380 V, 7,2 kW em monofásica 220 V. App, IP66, cabo 7,2 m. Sem trifásica, wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "volkswagen-id-4": [
@@ -9353,7 +9353,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "O flexível: 11 kW em trifásica 380 V, 7,2 kW em monofásica 220 V. App, IP66, cabo 7,2 m. Sem trifásica, wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "byd-sealion-7": [
@@ -9379,7 +9379,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "O flexível: 11 kW em trifásica 380 V, 7,2 kW em monofásica 220 V. App, IP66, cabo 7,2 m. Sem trifásica, wallbox 7,4 kW carrega mais rápido. Requer instalação."
       },
       {
         "id": "v2l-auxom-4kw",
@@ -9391,7 +9391,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "Cabo V2L de 5 m para uso externo, versão BYD — compatível com BYD e DENZA D9; adaptador V2L não é universal (cobertura GWM Ora/Haval não confirmada); confira a compatibilidade com o seu modelo antes de comprar."
+        "nota": "Cabo V2L de 5 m, versão BYD/DENZA D9. Não é universal (GWM Ora/Haval não confirmado): confira a compatibilidade com seu modelo."
       }
     ],
     "volvo-ex40-xc40": [
@@ -9417,7 +9417,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "O flexível: 11 kW em trifásica 380 V, 7,2 kW em monofásica 220 V. App, IP66, cabo 7,2 m. Sem trifásica, wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "volvo-ec40-c40": [
@@ -9443,7 +9443,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "O flexível: 11 kW em trifásica 380 V, 7,2 kW em monofásica 220 V. App, IP66, cabo 7,2 m. Sem trifásica, wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "volvo-ex90-twin": [
@@ -9469,7 +9469,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "O flexível: 11 kW em trifásica 380 V, 7,2 kW em monofásica 220 V. App, IP66, cabo 7,2 m. Sem trifásica, wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "bmw-ix2-xdrive30": [
@@ -9495,7 +9495,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "O flexível: 11 kW em trifásica 380 V, 7,2 kW em monofásica 220 V. App, IP66, cabo 7,2 m. Sem trifásica, wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "bmw-ix1-edrive20": [
@@ -9521,7 +9521,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "O flexível: 11 kW em trifásica 380 V, 7,2 kW em monofásica 220 V. App, IP66, cabo 7,2 m. Sem trifásica, wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "kia-ev5-land": [
@@ -9547,7 +9547,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "O flexível: 11 kW em trifásica 380 V, 7,2 kW em monofásica 220 V. App, IP66, cabo 7,2 m. Sem trifásica, wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "hyundai-ioniq-5": [
@@ -9573,7 +9573,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "O flexível: 11 kW em trifásica 380 V, 7,2 kW em monofásica 220 V. App, IP66, cabo 7,2 m. Sem trifásica, wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "mercedes-benz-eqa-250": [
@@ -9599,7 +9599,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "O flexível: 11 kW em trifásica 380 V, 7,2 kW em monofásica 220 V. App, IP66, cabo 7,2 m. Sem trifásica, wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "mercedes-benz-eqb-250": [
@@ -9625,7 +9625,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "O flexível: 11 kW em trifásica 380 V, 7,2 kW em monofásica 220 V. App, IP66, cabo 7,2 m. Sem trifásica, wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "mercedes-benz-eqe-350": [
@@ -9651,7 +9651,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O melhor wallbox 22 kW avaliado; marca nacional, Inmetro, RFID/Wi-Fi, RCD integrado. Só entrega 22 kW com rede trifásica 380 V — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "Wallbox 22 kW nacional, Inmetro, RFID/Wi-Fi e RCD. Só entrega 22 kW com trifásica 380 V; sem ela, 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "neta-neta-x-500": [
@@ -9781,7 +9781,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "O flexível: 11 kW em trifásica 380 V, 7,2 kW em monofásica 220 V. App, IP66, cabo 7,2 m. Sem trifásica, wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "zeekr-x-flagship": [
@@ -9807,7 +9807,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O melhor wallbox 22 kW avaliado; marca nacional, Inmetro, RFID/Wi-Fi, RCD integrado. Só entrega 22 kW com rede trifásica 380 V — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "Wallbox 22 kW nacional, Inmetro, RFID/Wi-Fi e RCD. Só entrega 22 kW com trifásica 380 V; sem ela, 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "zeekr-7x-flagship": [
@@ -9833,7 +9833,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "O flexível: 11 kW em trifásica 380 V, 7,2 kW em monofásica 220 V. App, IP66, cabo 7,2 m. Sem trifásica, wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "zeekr-7x-premium": [
@@ -9885,7 +9885,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "O flexível: 11 kW em trifásica 380 V, 7,2 kW em monofásica 220 V. App, IP66, cabo 7,2 m. Sem trifásica, wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "bmw-530e-m-sport": [
@@ -9975,7 +9975,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave presencial Toyota de 3 botões do Corolla Cross Hybrid (anúncio do Corolla Cross; Yaris Cross fora até confirmar o formato). Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+        "nota": "Chave Toyota de 3 botões do Corolla Cross Hybrid; Yaris Cross fora até confirmar o formato. Confira o formato da sua chave; não é universal."
       },
       {
         "id": "pelicula-corolla-cross-xrx",
@@ -9987,7 +9987,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para multimídia e velocímetro do Toyota Corolla Cross XRX Hybrid (anúncio ano-modelo 2026). Ressalva honesta: o anúncio declara a versão XRX — confira a versão, o ano-modelo e o tamanho das telas do seu carro antes de comprar. Vendedor sem sinal negativo conhecido."
+        "nota": "Multimídia e velocímetro do Corolla Cross XRX Hybrid 2026; o anúncio declara a versão XRX. Confira versão, ano-modelo e tamanho das telas."
       }
     ],
     "toyota-yaris-cross-xre-hybrid": [
@@ -10025,7 +10025,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave presencial Toyota de 3 botões do Yaris Cross Hybrid (XRE e XRX), formato conferido na foto do anúncio; +100 vendidos, nota 4,9. Existe chave Toyota de 2 botões em outras versões. Confira o formato da sua chave (desenho e número de botões) antes de comprar; capa de chave não é universal."
+        "nota": "Chave Toyota de 3 botões do Yaris Cross Hybrid (XRE/XRX), formato conferido na foto; há Toyota de 2 botões. Confira o formato da sua chave."
       },
       {
         "id": "pelicula-yaris-cross",
@@ -10037,7 +10037,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a multimídia do Toyota Yaris Cross Hybrid (XRE e XRX), tela grande flutuante da foto do anúncio. Ressalva honesta: o anúncio não especifica versão/medida — confira o tamanho da tela da sua versão antes de comprar."
+        "nota": "Multimídia do Yaris Cross Hybrid (XRE/XRX), tela grande da foto. Anúncio não especifica versão/medida: confira o tamanho da sua tela."
       }
     ],
     "toyota-yaris-cross-xrx-hybrid": [
@@ -10075,7 +10075,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave presencial Toyota de 3 botões do Yaris Cross Hybrid (XRE e XRX), formato conferido na foto do anúncio; +100 vendidos, nota 4,9. Existe chave Toyota de 2 botões em outras versões. Confira o formato da sua chave (desenho e número de botões) antes de comprar; capa de chave não é universal."
+        "nota": "Chave Toyota de 3 botões do Yaris Cross Hybrid (XRE/XRX), formato conferido na foto; há Toyota de 2 botões. Confira o formato da sua chave."
       },
       {
         "id": "pelicula-yaris-cross",
@@ -10087,7 +10087,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a multimídia do Toyota Yaris Cross Hybrid (XRE e XRX), tela grande flutuante da foto do anúncio. Ressalva honesta: o anúncio não especifica versão/medida — confira o tamanho da tela da sua versão antes de comprar."
+        "nota": "Multimídia do Yaris Cross Hybrid (XRE/XRX), tela grande da foto. Anúncio não especifica versão/medida: confira o tamanho da sua tela."
       }
     ],
     "toyota-rav4-s-hybrid": [],
@@ -10105,7 +10105,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave do Hyundai Kona Hybrid (anúncio 2023–2024) — não mapeada para o Kona EV. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. Vendedor sem sinal negativo conhecido."
+        "nota": "Para a chave do Hyundai Kona Hybrid (anúncio 2023–2024) — não mapeada para o Kona EV. Confira o formato da sua chave antes de comprar; não é universal."
       },
       {
         "id": "pelicula-kona-hybrid",
@@ -10117,7 +10117,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Kit de película para as telas do Hyundai Kona Hybrid HEV (anúncio 2023–2025) — não mapeado para o Kona EV. Confira o ano-modelo e o tamanho das telas antes de comprar. Vendedor sem sinal negativo conhecido."
+        "nota": "Kit de película para as telas do Hyundai Kona Hybrid HEV (anúncio 2023–2025) — não mapeado para o Kona EV. Confira o ano-modelo e o tamanho das telas antes de comprar."
       }
     ],
     "caoa-chery-tiggo-7-pro-phev": [
@@ -10155,7 +10155,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para o CAOA Chery Tiggo 7 Pro PHEV (variação Tiggo 7 do anúncio). Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
+        "nota": "Para o CAOA Chery Tiggo 7 Pro PHEV (variação Tiggo 7 do anúncio). Só garagem coberta: não é impermeável, não use ao tempo."
       },
       {
         "id": "capa-chave-tiggo",
@@ -10167,7 +10167,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave presencial do Tiggo 7 Pro PHEV e do Tiggo 8 Pro PHEV (anúncio 2021–2025, formato conferido na foto). Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. +1.000 vendidos, nota 4,9."
+        "nota": "Para a chave presencial do Tiggo 7 Pro PHEV e do Tiggo 8 Pro PHEV (anúncio 2021–2025, formato conferido na foto). Confira o formato da sua chave antes de comprar; não é universal."
       },
       {
         "id": "pelicula-tiggo7-phev",
@@ -10179,7 +10179,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a tela dupla do CAOA Chery Tiggo 7 Pro PHEV (anúncio ano-modelo 2025). Confira o ano-modelo e o tamanho da tela do seu carro antes de comprar. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
+        "nota": "Para a tela dupla do CAOA Chery Tiggo 7 Pro PHEV (anúncio ano-modelo 2025). Confira ano-modelo e tamanho da tela antes de comprar."
       }
     ],
     "caoa-chery-tiggo-8-pro-phev": [
@@ -10217,7 +10217,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para o CAOA Chery Tiggo 8 Pro PHEV (variação Tiggo 8 do anúncio, mesma carroceria). Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
+        "nota": "Para o CAOA Chery Tiggo 8 Pro PHEV (variação Tiggo 8 do anúncio, mesma carroceria). Só garagem coberta: não é impermeável, não use ao tempo."
       },
       {
         "id": "capa-chave-tiggo",
@@ -10229,7 +10229,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave presencial do Tiggo 7 Pro PHEV e do Tiggo 8 Pro PHEV (anúncio 2021–2025, formato conferido na foto). Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. +1.000 vendidos, nota 4,9."
+        "nota": "Para a chave presencial do Tiggo 7 Pro PHEV e do Tiggo 8 Pro PHEV (anúncio 2021–2025, formato conferido na foto). Confira o formato da sua chave antes de comprar; não é universal."
       },
       {
         "id": "pelicula-tiggo8-pro-hybrid",
@@ -10241,7 +10241,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a tela dupla do CAOA Chery Tiggo 8 Pro Hybrid/PHEV (anúncio ano-modelo 2025–2026). Confira o ano-modelo e o tamanho da tela do seu carro antes de comprar. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
+        "nota": "Para a tela dupla do CAOA Chery Tiggo 8 Pro Hybrid/PHEV (anúncio ano-modelo 2025–2026). Confira ano-modelo e tamanho da tela antes de comprar."
       }
     ],
     "caoa-chery-tiggo-9-phev": [
@@ -10307,7 +10307,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave cartão do Leapmotor B10 e do C10 (BEV e REEV), formato conferido na foto do anúncio. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. Vendedor MercadoLíder, sem sinal negativo conhecido."
+        "nota": "Para a chave cartão do Leapmotor B10 e do C10 (BEV e REEV), formato conferido na foto. Confira o formato da sua chave antes de comprar; não é universal."
       },
       {
         "id": "pelicula-leapmotor-c10",
@@ -10319,7 +10319,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Kit completo em hydrogel para a multimídia de 14,6 polegadas e o painel de 10,25 polegadas do Leapmotor C10 (BEV e REEV, anúncio 2025–2027) — confira a variação do kit completo antes de comprar. Confira também o ano-modelo do seu carro. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
+        "nota": "Kit hydrogel p/ multimídia de 14,6\" e painel de 10,25\" do Leapmotor C10 (BEV/REEV). Confira a variação do kit completo e o ano-modelo antes de comprar."
       }
     ],
     "volvo-xc60-t8-plus": [
@@ -10508,7 +10508,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave presencial em formato losango do Jetour S06 (Advance e Premium), formato conferido na foto do anúncio. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. +100 vendidos, nota 4,9."
+        "nota": "Para a chave presencial em formato losango do Jetour S06 (Advance e Premium), formato conferido na foto. Confira o formato da sua chave antes de comprar; não é universal."
       },
       {
         "id": "pelicula-jetour-s06",
@@ -10520,7 +10520,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Película para multimídia e velocímetro do Jetour S06 (anúncio sem ano no título) — confira o ano-modelo e o tamanho das telas do seu carro antes de comprar. Vendedor sem sinal negativo conhecido."
+        "nota": "Película para multimídia e velocímetro do Jetour S06 (anúncio sem ano no título) — confira o ano-modelo e o tamanho das telas do seu carro antes de comprar."
       }
     ],
     "jetour-s06-premium": [
@@ -10558,7 +10558,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave presencial em formato losango do Jetour S06 (Advance e Premium), formato conferido na foto do anúncio. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. +100 vendidos, nota 4,9."
+        "nota": "Para a chave presencial em formato losango do Jetour S06 (Advance e Premium), formato conferido na foto. Confira o formato da sua chave antes de comprar; não é universal."
       },
       {
         "id": "pelicula-jetour-s06",
@@ -10570,7 +10570,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Película para multimídia e velocímetro do Jetour S06 (anúncio sem ano no título) — confira o ano-modelo e o tamanho das telas do seu carro antes de comprar. Vendedor sem sinal negativo conhecido."
+        "nota": "Película para multimídia e velocímetro do Jetour S06 (anúncio sem ano no título) — confira o ano-modelo e o tamanho das telas do seu carro antes de comprar."
       }
     ],
     "jetour-t1-advance": [
@@ -10728,7 +10728,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "Cabo V2L de 5 m para uso externo, versão BYD — compatível com BYD e DENZA D9; adaptador V2L não é universal (cobertura GWM Ora/Haval não confirmada); confira a compatibilidade com o seu modelo antes de comprar."
+        "nota": "Cabo V2L de 5 m, versão BYD/DENZA D9. Não é universal (GWM Ora/Haval não confirmado): confira a compatibilidade com seu modelo."
       }
     ],
     "zeekr-001-premium": [
@@ -10754,7 +10754,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "O flexível: 11 kW em trifásica 380 V, 7,2 kW em monofásica 220 V. App, IP66, cabo 7,2 m. Sem trifásica, wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "zeekr-001-flagship": [
@@ -10780,7 +10780,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "O flexível: 11 kW em trifásica 380 V, 7,2 kW em monofásica 220 V. App, IP66, cabo 7,2 m. Sem trifásica, wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "bmw-i4-edrive35": [
@@ -10806,7 +10806,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "O flexível: 11 kW em trifásica 380 V, 7,2 kW em monofásica 220 V. App, IP66, cabo 7,2 m. Sem trifásica, wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "ford-mustang-mach-e": [
@@ -10832,7 +10832,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "O flexível: 11 kW em trifásica 380 V, 7,2 kW em monofásica 220 V. App, IP66, cabo 7,2 m. Sem trifásica, wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "chevrolet-blazer-ev-rs": [
@@ -10858,7 +10858,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "O flexível: 11 kW em trifásica 380 V, 7,2 kW em monofásica 220 V. App, IP66, cabo 7,2 m. Sem trifásica, wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "byd-tan-ev": [
@@ -10884,7 +10884,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "O flexível: 11 kW em trifásica 380 V, 7,2 kW em monofásica 220 V. App, IP66, cabo 7,2 m. Sem trifásica, wallbox 7,4 kW carrega mais rápido. Requer instalação."
       },
       {
         "id": "v2l-auxom-4kw",
@@ -10896,7 +10896,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "Cabo V2L de 5 m para uso externo, versão BYD — compatível com BYD e DENZA D9; adaptador V2L não é universal (cobertura GWM Ora/Haval não confirmada); confira a compatibilidade com o seu modelo antes de comprar."
+        "nota": "Cabo V2L de 5 m, versão BYD/DENZA D9. Não é universal (GWM Ora/Haval não confirmado): confira a compatibilidade com seu modelo."
       }
     ],
     "byd-han-ev": [
@@ -10934,7 +10934,7 @@
         "wallboxFixo": false,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "Cabo V2L de 5 m para uso externo, versão BYD — compatível com BYD e DENZA D9; adaptador V2L não é universal (cobertura GWM Ora/Haval não confirmada); confira a compatibilidade com o seu modelo antes de comprar."
+        "nota": "Cabo V2L de 5 m, versão BYD/DENZA D9. Não é universal (GWM Ora/Haval não confirmado): confira a compatibilidade com seu modelo."
       }
     ],
     "porsche-macan-ev": [
@@ -10960,7 +10960,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "O flexível: 11 kW em trifásica 380 V, 7,2 kW em monofásica 220 V. App, IP66, cabo 7,2 m. Sem trifásica, wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "audi-q8-e-tron": [
@@ -10986,7 +10986,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O melhor wallbox 22 kW avaliado; marca nacional, Inmetro, RFID/Wi-Fi, RCD integrado. Só entrega 22 kW com rede trifásica 380 V — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "Wallbox 22 kW nacional, Inmetro, RFID/Wi-Fi e RCD. Só entrega 22 kW com trifásica 380 V; sem ela, 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "audi-a6-sportback-e-tron": [
@@ -11012,7 +11012,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "O flexível: 11 kW em trifásica 380 V, 7,2 kW em monofásica 220 V. App, IP66, cabo 7,2 m. Sem trifásica, wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "audi-q6-e-tron": [
@@ -11038,7 +11038,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "O flexível: 11 kW em trifásica 380 V, 7,2 kW em monofásica 220 V. App, IP66, cabo 7,2 m. Sem trifásica, wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "audi-q6-sportback-e-tron": [
@@ -11064,7 +11064,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "O flexível: 11 kW em trifásica 380 V, 7,2 kW em monofásica 220 V. App, IP66, cabo 7,2 m. Sem trifásica, wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "audi-sq6-sportback-e-tron": [
@@ -11090,7 +11090,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "O flexível: 11 kW em trifásica 380 V, 7,2 kW em monofásica 220 V. App, IP66, cabo 7,2 m. Sem trifásica, wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "bmw-ix-xdrive40": [
@@ -11116,7 +11116,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "O flexível: 11 kW em trifásica 380 V, 7,2 kW em monofásica 220 V. App, IP66, cabo 7,2 m. Sem trifásica, wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "bmw-i5-m60": [
@@ -11142,7 +11142,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "O flexível: 11 kW em trifásica 380 V, 7,2 kW em monofásica 220 V. App, IP66, cabo 7,2 m. Sem trifásica, wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "porsche-taycan-4s": [
@@ -11168,7 +11168,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "O flexível: 11 kW em trifásica 380 V, 7,2 kW em monofásica 220 V. App, IP66, cabo 7,2 m. Sem trifásica, wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "kia-ev9-gt-line": [
@@ -11194,7 +11194,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "O flexível: 11 kW em trifásica 380 V, 7,2 kW em monofásica 220 V. App, IP66, cabo 7,2 m. Sem trifásica, wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "kia-niro-ex": [],
@@ -11237,7 +11237,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave oval de 4 botões do GAC GS4 Hybrid (Premium e Elite), formato conferido na foto do anúncio. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
+        "nota": "Para a chave oval de 4 botões do GAC GS4 Hybrid (Premium e Elite), formato conferido na foto. Confira o formato da sua chave antes de comprar; não é universal."
       },
       {
         "id": "pelicula-gs4-hybrid",
@@ -11249,7 +11249,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para multimídia e velocímetro do GAC GS4 Hybrid (Premium e Elite, anúncio ano-modelo 2026); nota 5,0 nas opiniões do anúncio. Confira o ano-modelo e o tamanho das telas do seu carro antes de comprar. Vendedor MercadoLíder Gold, sem sinal negativo conhecido."
+        "nota": "Multimídia e velocímetro do GS4 Hybrid (Premium/Elite, 2026). Confira ano-modelo e tamanho das telas antes de comprar."
       }
     ],
     "gac-gs4-elite": [
@@ -11263,7 +11263,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave oval de 4 botões do GAC GS4 Hybrid (Premium e Elite), formato conferido na foto do anúncio. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
+        "nota": "Para a chave oval de 4 botões do GAC GS4 Hybrid (Premium e Elite), formato conferido na foto. Confira o formato da sua chave antes de comprar; não é universal."
       },
       {
         "id": "pelicula-gs4-hybrid",
@@ -11275,7 +11275,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para multimídia e velocímetro do GAC GS4 Hybrid (Premium e Elite, anúncio ano-modelo 2026); nota 5,0 nas opiniões do anúncio. Confira o ano-modelo e o tamanho das telas do seu carro antes de comprar. Vendedor MercadoLíder Gold, sem sinal negativo conhecido."
+        "nota": "Multimídia e velocímetro do GS4 Hybrid (Premium/Elite, 2026). Confira ano-modelo e tamanho das telas antes de comprar."
       }
     ],
     "gac-gs9-ultra": [
@@ -11315,7 +11315,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "O flexível: 11 kW em trifásica 380 V, 7,2 kW em monofásica 220 V. App, IP66, cabo 7,2 m. Sem trifásica, wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "bmw-i7-xdrive60": [
@@ -11341,7 +11341,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "O flexível: 11 kW em trifásica 380 V, 7,2 kW em monofásica 220 V. App, IP66, cabo 7,2 m. Sem trifásica, wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "mercedes-benz-eqe-300-suv": [
@@ -11367,7 +11367,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "O flexível: 11 kW em trifásica 380 V, 7,2 kW em monofásica 220 V. App, IP66, cabo 7,2 m. Sem trifásica, wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "porsche-cayenne-ev": [
@@ -11393,7 +11393,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "O flexível: 11 kW em trifásica 380 V, 7,2 kW em monofásica 220 V. App, IP66, cabo 7,2 m. Sem trifásica, wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "ford-e-transit": [
@@ -11419,7 +11419,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "O flexível: 11 kW em trifásica 380 V, 7,2 kW em monofásica 220 V. App, IP66, cabo 7,2 m. Sem trifásica, wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "renault-kangoo-e-tech": [
@@ -11445,7 +11445,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "O flexível: 11 kW em trifásica 380 V, 7,2 kW em monofásica 220 V. App, IP66, cabo 7,2 m. Sem trifásica, wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "volkswagen-id-buzz": [
@@ -11471,7 +11471,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "O flexível: 11 kW em trifásica 380 V, 7,2 kW em monofásica 220 V. App, IP66, cabo 7,2 m. Sem trifásica, wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "byd-et3": [
@@ -11523,7 +11523,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "O flexível: 11 kW em trifásica 380 V, 7,2 kW em monofásica 220 V. App, IP66, cabo 7,2 m. Sem trifásica, wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "fiat-e-scudo": [
@@ -11549,7 +11549,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "O flexível: 11 kW em trifásica 380 V, 7,2 kW em monofásica 220 V. App, IP66, cabo 7,2 m. Sem trifásica, wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "citroen-e-jumpy": [
@@ -11575,7 +11575,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "O flexível: 11 kW em trifásica 380 V, 7,2 kW em monofásica 220 V. App, IP66, cabo 7,2 m. Sem trifásica, wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "mg-motor-mg4-urban-comfort": [
@@ -11625,7 +11625,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Usa a bateria do carro como tomada. Anúncio declara compatibilidade com MG4, MGS5 e MG4 Urban (Tipo 2, 110/220 V, 16 A); as fotos mostram tomada de 3 pinos, mas o anúncio não cita a norma NBR 14136 — confirme o padrão da tomada com o vendedor antes de comprar. A potência de saída é a do carro; adaptador V2L não é universal."
+        "nota": "Usa a bateria como tomada. Anúncio declara MG4, MGS5 e MG4 Urban (Tipo 2, 16 A), mas não cita a norma NBR 14136 da tomada — confirme com o vendedor. V2L não é universal."
       },
       {
         "id": "capa-mg4-urban",
@@ -11649,7 +11649,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave de 3 botões do MG MG4 Urban (Comfort e Luxury) e do MG MGS5 (Comfort e Luxury) — o anúncio declara os dois modelos, formato conferido na foto. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+        "nota": "Chave de 3 botões do MG4 Urban e do MG MGS5 (Comfort/Luxury), formato conferido na foto. Confira o formato da sua chave; não é universal."
       }
     ],
     "mg-motor-mg4-urban-luxury": [
@@ -11699,7 +11699,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Usa a bateria do carro como tomada. Anúncio declara compatibilidade com MG4, MGS5 e MG4 Urban (Tipo 2, 110/220 V, 16 A); as fotos mostram tomada de 3 pinos, mas o anúncio não cita a norma NBR 14136 — confirme o padrão da tomada com o vendedor antes de comprar. A potência de saída é a do carro; adaptador V2L não é universal."
+        "nota": "Usa a bateria como tomada. Anúncio declara MG4, MGS5 e MG4 Urban (Tipo 2, 16 A), mas não cita a norma NBR 14136 da tomada — confirme com o vendedor. V2L não é universal."
       },
       {
         "id": "capa-mg4-urban",
@@ -11723,7 +11723,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave de 3 botões do MG MG4 Urban (Comfort e Luxury) e do MG MGS5 (Comfort e Luxury) — o anúncio declara os dois modelos, formato conferido na foto. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+        "nota": "Chave de 3 botões do MG4 Urban e do MG MGS5 (Comfort/Luxury), formato conferido na foto. Confira o formato da sua chave; não é universal."
       }
     ],
     "mg-motor-mg4-urban-luxury-54kwh": [
@@ -11773,7 +11773,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Usa a bateria do carro como tomada. Anúncio declara compatibilidade com MG4, MGS5 e MG4 Urban (Tipo 2, 110/220 V, 16 A); as fotos mostram tomada de 3 pinos, mas o anúncio não cita a norma NBR 14136 — confirme o padrão da tomada com o vendedor antes de comprar. A potência de saída é a do carro; adaptador V2L não é universal."
+        "nota": "Usa a bateria como tomada. Anúncio declara MG4, MGS5 e MG4 Urban (Tipo 2, 16 A), mas não cita a norma NBR 14136 da tomada — confirme com o vendedor. V2L não é universal."
       },
       {
         "id": "capa-mg4-urban",
@@ -11797,7 +11797,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave de 3 botões do MG MG4 Urban (Comfort e Luxury) e do MG MGS5 (Comfort e Luxury) — o anúncio declara os dois modelos, formato conferido na foto. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+        "nota": "Chave de 3 botões do MG4 Urban e do MG MGS5 (Comfort/Luxury), formato conferido na foto. Confira o formato da sua chave; não é universal."
       }
     ],
     "mg-motor-mg4-comfort": [
@@ -11847,7 +11847,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Usa a bateria do carro como tomada. Anúncio declara compatibilidade com MG4, MGS5 e MG4 Urban (Tipo 2, 110/220 V, 16 A); as fotos mostram tomada de 3 pinos, mas o anúncio não cita a norma NBR 14136 — confirme o padrão da tomada com o vendedor antes de comprar. A potência de saída é a do carro; adaptador V2L não é universal."
+        "nota": "Usa a bateria como tomada. Anúncio declara MG4, MGS5 e MG4 Urban (Tipo 2, 16 A), mas não cita a norma NBR 14136 da tomada — confirme com o vendedor. V2L não é universal."
       },
       {
         "id": "pelicula-mg4",
@@ -11859,7 +11859,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Película de nanogel para a central multimídia de 12,8 polegadas do MG MG4 (Comfort, Luxury e XPower) — não é a película do MG4 Urban. Confira o tamanho da tela do seu carro antes de comprar. Vendedor sem sinal negativo conhecido."
+        "nota": "Nanogel p/ multimídia de 12,8\" do MG4 (Comfort/Luxury/XPower) — não é do MG4 Urban. Confira o tamanho da tela antes de comprar."
       }
     ],
     "mg-motor-mg4-luxury": [
@@ -11909,7 +11909,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Usa a bateria do carro como tomada. Anúncio declara compatibilidade com MG4, MGS5 e MG4 Urban (Tipo 2, 110/220 V, 16 A); as fotos mostram tomada de 3 pinos, mas o anúncio não cita a norma NBR 14136 — confirme o padrão da tomada com o vendedor antes de comprar. A potência de saída é a do carro; adaptador V2L não é universal."
+        "nota": "Usa a bateria como tomada. Anúncio declara MG4, MGS5 e MG4 Urban (Tipo 2, 16 A), mas não cita a norma NBR 14136 da tomada — confirme com o vendedor. V2L não é universal."
       },
       {
         "id": "pelicula-mg4",
@@ -11921,7 +11921,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Película de nanogel para a central multimídia de 12,8 polegadas do MG MG4 (Comfort, Luxury e XPower) — não é a película do MG4 Urban. Confira o tamanho da tela do seu carro antes de comprar. Vendedor sem sinal negativo conhecido."
+        "nota": "Nanogel p/ multimídia de 12,8\" do MG4 (Comfort/Luxury/XPower) — não é do MG4 Urban. Confira o tamanho da tela antes de comprar."
       }
     ],
     "mg-motor-mg4-xpower": [
@@ -11971,7 +11971,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Usa a bateria do carro como tomada. Anúncio declara compatibilidade com MG4, MGS5 e MG4 Urban (Tipo 2, 110/220 V, 16 A); as fotos mostram tomada de 3 pinos, mas o anúncio não cita a norma NBR 14136 — confirme o padrão da tomada com o vendedor antes de comprar. A potência de saída é a do carro; adaptador V2L não é universal."
+        "nota": "Usa a bateria como tomada. Anúncio declara MG4, MGS5 e MG4 Urban (Tipo 2, 16 A), mas não cita a norma NBR 14136 da tomada — confirme com o vendedor. V2L não é universal."
       },
       {
         "id": "pelicula-mg4",
@@ -11983,7 +11983,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Película de nanogel para a central multimídia de 12,8 polegadas do MG MG4 (Comfort, Luxury e XPower) — não é a película do MG4 Urban. Confira o tamanho da tela do seu carro antes de comprar. Vendedor sem sinal negativo conhecido."
+        "nota": "Nanogel p/ multimídia de 12,8\" do MG4 (Comfort/Luxury/XPower) — não é do MG4 Urban. Confira o tamanho da tela antes de comprar."
       }
     ],
     "mg-motor-mgs5-comfort": [
@@ -12021,7 +12021,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Usa a bateria do carro como tomada. Anúncio declara compatibilidade com MG4, MGS5 e MG4 Urban (Tipo 2, 110/220 V, 16 A); as fotos mostram tomada de 3 pinos, mas o anúncio não cita a norma NBR 14136 — confirme o padrão da tomada com o vendedor antes de comprar. A potência de saída é a do carro; adaptador V2L não é universal."
+        "nota": "Usa a bateria como tomada. Anúncio declara MG4, MGS5 e MG4 Urban (Tipo 2, 16 A), mas não cita a norma NBR 14136 da tomada — confirme com o vendedor. V2L não é universal."
       },
       {
         "id": "capa-chave-mg4-urban",
@@ -12033,7 +12033,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave de 3 botões do MG MG4 Urban (Comfort e Luxury) e do MG MGS5 (Comfort e Luxury) — o anúncio declara os dois modelos, formato conferido na foto. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+        "nota": "Chave de 3 botões do MG4 Urban e do MG MGS5 (Comfort/Luxury), formato conferido na foto. Confira o formato da sua chave; não é universal."
       }
     ],
     "mg-motor-mgs5-luxury": [
@@ -12071,7 +12071,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Usa a bateria do carro como tomada. Anúncio declara compatibilidade com MG4, MGS5 e MG4 Urban (Tipo 2, 110/220 V, 16 A); as fotos mostram tomada de 3 pinos, mas o anúncio não cita a norma NBR 14136 — confirme o padrão da tomada com o vendedor antes de comprar. A potência de saída é a do carro; adaptador V2L não é universal."
+        "nota": "Usa a bateria como tomada. Anúncio declara MG4, MGS5 e MG4 Urban (Tipo 2, 16 A), mas não cita a norma NBR 14136 da tomada — confirme com o vendedor. V2L não é universal."
       },
       {
         "id": "capa-chave-mg4-urban",
@@ -12083,7 +12083,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave de 3 botões do MG MG4 Urban (Comfort e Luxury) e do MG MGS5 (Comfort e Luxury) — o anúncio declara os dois modelos, formato conferido na foto. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal."
+        "nota": "Chave de 3 botões do MG4 Urban e do MG MGS5 (Comfort/Luxury), formato conferido na foto. Confira o formato da sua chave; não é universal."
       }
     ],
     "mg-motor-cyberster": [
@@ -12109,7 +12109,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "O flexível: 11 kW em trifásica 380 V, 7,2 kW em monofásica 220 V. App, IP66, cabo 7,2 m. Sem trifásica, wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "mg-motor-im6-signature": [
@@ -12187,7 +12187,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "O flexível: 11 kW em trifásica 380 V, 7,2 kW em monofásica 220 V. App, IP66, cabo 7,2 m. Sem trifásica, wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "farizon-v6e": [
@@ -12277,7 +12277,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O único flexível: 11 kW em rede trifásica 380 V e 7,2 kW em 220 V monofásico. App, agendamento, IP66, cabo 7,2 m. Só entrega 11 kW com trifásica — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "O flexível: 11 kW em trifásica 380 V, 7,2 kW em monofásica 220 V. App, IP66, cabo 7,2 m. Sem trifásica, wallbox 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "foton-ewonder": [
@@ -12407,7 +12407,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O melhor wallbox 22 kW avaliado; marca nacional, Inmetro, RFID/Wi-Fi, RCD integrado. Só entrega 22 kW com rede trifásica 380 V — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "Wallbox 22 kW nacional, Inmetro, RFID/Wi-Fi e RCD. Só entrega 22 kW com trifásica 380 V; sem ela, 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "lexus-rz-500e": [
@@ -12433,7 +12433,7 @@
         "wallboxFixo": true,
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
-        "nota": "O melhor wallbox 22 kW avaliado; marca nacional, Inmetro, RFID/Wi-Fi, RCD integrado. Só entrega 22 kW com rede trifásica 380 V — em casa monofásica, o wallbox 7,4 kW carrega mais rápido. Requer instalação."
+        "nota": "Wallbox 22 kW nacional, Inmetro, RFID/Wi-Fi e RCD. Só entrega 22 kW com trifásica 380 V; sem ela, 7,4 kW carrega mais rápido. Requer instalação."
       }
     ],
     "caoa-changan-avatr-11": [
@@ -12499,7 +12499,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave do Jaecoo 5 (Comfort e Prestige) — não é a capa de chave do Jaecoo 7. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
+        "nota": "Para a chave do Jaecoo 5 (Comfort e Prestige) — não é a capa de chave do Jaecoo 7. Confira o formato da sua chave antes de comprar; não é universal."
       }
     ],
     "jaecoo-jaecoo-5-prestige": [
@@ -12513,7 +12513,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave do Jaecoo 5 (Comfort e Prestige) — não é a capa de chave do Jaecoo 7. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
+        "nota": "Para a chave do Jaecoo 5 (Comfort e Prestige) — não é a capa de chave do Jaecoo 7. Confira o formato da sua chave antes de comprar; não é universal."
       }
     ],
     "dfm-box-urban": [
@@ -12615,7 +12615,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave do BAIC Arcfox T1 Pro e Max. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
+        "nota": "Para a chave do BAIC Arcfox T1 Pro e Max. Confira o formato da sua chave antes de comprar; não é universal."
       },
       {
         "id": "pelicula-arcfox-t1",
@@ -12627,7 +12627,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Película de hydrogel para a central multimídia de 15,6 polegadas do BAIC Arcfox T1 Pro e Max (anúncio 2026–2027) — confira o ano-modelo e o tamanho da tela antes de comprar. Vendedor sem sinal negativo conhecido."
+        "nota": "Película de hydrogel para a central multimídia de 15,6 polegadas do BAIC Arcfox T1 Pro e Max (anúncio 2026–2027) — confira o ano-modelo e o tamanho da tela antes de comprar."
       }
     ],
     "baic-arcfox-t1-max": [
@@ -12677,7 +12677,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Para a chave do BAIC Arcfox T1 Pro e Max. Confira o formato da sua chave (desenho e número de botões) antes de comprar — capa de chave não é universal. Vendedor MercadoLíder Platinum, sem sinal negativo conhecido."
+        "nota": "Para a chave do BAIC Arcfox T1 Pro e Max. Confira o formato da sua chave antes de comprar; não é universal."
       },
       {
         "id": "pelicula-arcfox-t1",
@@ -12689,7 +12689,7 @@
         "wallboxFixo": false,
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
-        "nota": "Película de hydrogel para a central multimídia de 15,6 polegadas do BAIC Arcfox T1 Pro e Max (anúncio 2026–2027) — confira o ano-modelo e o tamanho da tela antes de comprar. Vendedor sem sinal negativo conhecido."
+        "nota": "Película de hydrogel para a central multimídia de 15,6 polegadas do BAIC Arcfox T1 Pro e Max (anúncio 2026–2027) — confira o ano-modelo e o tamanho da tela antes de comprar."
       }
     ],
     "baic-arcfox-t5": [

@@ -642,8 +642,13 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
       compativel: 'Compatível com o seu modelo',
     });
     expect(AFFILIATE_COMPATIVEL_CAVEAT).toBe(
-      '"Compatível" = encaixe confirmado para este modelo e preço justo, mas ainda sem histórico de vendas no Guia. "Recomendado" = preço, vendas e reputação do vendedor já comprovados.',
+      'Compatível: encaixe confirmado, ainda sem vendas no Guia. Recomendado: já comprovado.',
     );
+    // Teto de ~180 caracteres por nota de produto (corte aprovado 17/12/2026),
+    // mantidos compatibilidade exata e avisos técnicos.
+    for (const product of PRODUCT_AFFILIATE_LINKS) {
+      expect(product.note.length, `${product.id}: nota acima do teto`).toBeLessThanOrEqual(180);
+    }
   });
 
   it('leva de 15/12/2026: 20 produtos com link, preço inteiro e nível', () => {

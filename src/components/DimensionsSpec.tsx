@@ -45,7 +45,7 @@ export default function DimensionsSpec({ car, headingLevel = 3, className = '' }
         ))}
       </dl>
       <p className="mt-2 text-xs leading-relaxed text-pbev-faint">
-        {t('details.dimensionsNote', 'Largura sem espelhos · peso em ordem de marcha · porta-malas declarado pela fabricante (método pode variar) · altura do solo desalicerada')}
+        {t('details.dimensionsNote', 'Largura sem espelhos · porta-malas da fabricante')}
       </p>
     </section>
   );

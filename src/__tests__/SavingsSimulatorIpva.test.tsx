@@ -20,7 +20,7 @@ it('recomputes the selected UF and labels partial TCO without zero IPVA', () => 
   expect(screen.queryByText(/Elegibilidade não determinada/)).not.toBeInTheDocument();
   goToResult();
   fireEvent.click(screen.getByRole('button', { name: 'Custo Total 4 Anos' }));
-  expect(screen.getByText(/Isenção estimada — não confirmada/)).toBeInTheDocument();
+  expect(screen.getByText(/Isenção estimada — confirme na Sefaz/)).toBeInTheDocument();
   goToUsage();
   fireEvent.change(screen.getByRole('combobox', { name: 'Selecione o Estado' }), { target: { value: 'MG' } });
   goToResult();
