@@ -6,6 +6,7 @@ import { AFFILIATE_DISCLOSURE, PRODUCT_AFFILIATE_LINKS, type ProductAffiliateLin
 import {
   AffiliateCompativelCaveat,
   AffiliateProductItem,
+  ChargingSpNotice,
   sortByAffiliateNivel,
 } from '../components/AffiliateProductBox';
 
@@ -152,6 +153,13 @@ export default function AccessoriesPage() {
                     />
                   ))}
                 </div>
+                {(category === 'carregador-portatil' || category === 'wallbox-fixo') && (
+                  <ChargingSpNotice
+                    className="mt-4"
+                    showPortable={category === 'carregador-portatil'}
+                    showWallbox={category === 'wallbox-fixo'}
+                  />
+                )}
                 {products.some((product) => product.nivel === 'compativel') && (
                   <AffiliateCompativelCaveat className="mt-4" />
                 )}

@@ -2,6 +2,12 @@
 
 Notas técnicas selecionadas do produto público. Este documento não registra infraestrutura privada, dashboards administrativos, parceiros individuais, credenciais, dados pessoais ou runbooks operacionais.
 
+## 19/12/2026 — Aviso de recarga em prédio (São Paulo)
+
+- Box "Para carregar em casa" (ficha e comparação) e seções de portáteis/wallbox em `/acessorios` ganham aviso paulista: carregador portátil em tomada comum é para casa unifamiliar, não para garagem de prédio — a IT 41 do Corpo de Bombeiros de SP só admite recarga fixa (modos 3/4) em área interna de edificação, sem tomada de uso geral, adaptador ou extensão.
+- Junto ao CTA de instalação do wallbox, a base legal: Lei estadual SP 18.403/2026 assegura ao condômino instalar estação de recarga na vaga privativa, às suas expensas e respeitadas as normas técnicas e de segurança. Fontes oficiais citadas no aviso (Diário Oficial SP e ALESP); escopo limitado a São Paulo, informação geral sem recomendação jurídica individual.
+- CTA de instalação junto ao wallbox e selo de afiliado inalterados.
+
 ## 17/12/2026 — Textos curtos nos cards e boxes da ficha
 
 - Box IPVA enxuto: veredito único (isenção estimada já diz "confirme na Sefaz", sem status duplicado), motivo e ressalva visíveis ("não é o valor oficial. Confirme na Sefaz"); calendário, exceções, fontes técnicas e leis no expansível "Detalhes e fontes", fechado por padrão. Fundamentação completa segue na Metodologia (`ipva.detail.*`).
