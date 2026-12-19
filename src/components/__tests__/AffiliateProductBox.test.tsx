@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import AffiliateProductBox, {
   AffiliateProductItem,
+  ChargingSpNotice,
   FE_YR_EE_IDS,
   applyAffiliateNivelRules,
   sortByAffiliateNivel,
@@ -1164,5 +1165,23 @@ describe('dois níveis — selo, ressalva, ordenação e teto (14/12/2026)', () 
         expect(product.nivelDesde).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       }
     }
+  });
+});
+
+
+describe('ChargingSpNotice — aviso paulista de recarga (19/12/2026)', () => {
+  it('portátil: casa unifamiliar, não garagem de prédio, com fonte IT 41', () => {
+    render(<ChargingSpNotice showPortable showWallbox={false} />);
+    expect(screen.getByText(/casa unifamiliar — não para garagem de prédio/)).toBeTruthy();
+    expect(screen.getByRole('link', { name: /IT 41/ })).toBeTruthy();
+  });
+  it('wallbox: Lei 18.403/2026 vaga privativa, com fonte ALESP', () => {
+    render(<ChargingSpNotice showPortable={false} showWallbox />);
+    expect(screen.getByText(/Lei 18\.403\/2026 assegura ao condômino/)).toBeTruthy();
+    expect(screen.getByRole('link', { name: /18\.403/ })).toBeTruthy();
+  });
+  it('sem portátil nem wallbox: não renderiza', () => {
+    const { container } = render(<ChargingSpNotice showPortable={false} showWallbox={false} />);
+    expect(container.querySelector('[data-charging-sp-notice]')).toBeNull();
   });
 });

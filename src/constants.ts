@@ -70,6 +70,29 @@ export const AFFILIATE_NIVEL_LABELS: Record<AffiliateNivel, string> = {
 export const AFFILIATE_COMPATIVEL_CAVEAT =
   'Compatível: encaixe confirmado, ainda sem vendas no Guia. Recomendado: já comprovado.';
 
+/**
+ * Aviso de recarga em São Paulo (19/12/2026). Fontes oficiais:
+ * - IT 41 do Corpo de Bombeiros de SP (SAVE), atualizada pela Portaria
+ *   CCB-003/970/2026 (Diário Oficial de 17/03/2026) e pela edição 2026
+ *   (Portaria CCB-021/812/2026, DOE de 07/12/2026): em área interna de
+ *   edificação só modos 3 e 4; proibida recarga em tomada de uso geral,
+ *   adaptador ou extensão; residência unifamiliar fica com recomendação.
+ * - Lei estadual SP 18.403/2026, art. 1º: condômino pode instalar, às
+ *   suas expensas, estação de recarga individual na vaga privativa,
+ *   respeitadas normas técnicas/segurança, ART/RRT e comunicação prévia;
+ *   convenção só proíbe com justificativa técnica/de segurança documentada.
+ * Escopo: Estado de São Paulo. Informação geral, não recomendação jurídica.
+ */
+export const CHARGING_SP_PORTABLE_NOTICE =
+  'Em São Paulo: portátil em tomada comum é para casa unifamiliar — não para garagem de prédio. No prédio, a IT 41 dos Bombeiros só admite recarga fixa (modo 3/4), sem tomada de uso geral, adaptador ou extensão.';
+export const CHARGING_SP_WALLBOX_NOTICE =
+  'Em São Paulo, a Lei 18.403/2026 assegura ao condômino instalar estação de recarga na vaga privativa, às suas expensas e com as normas técnicas e de segurança — por isso o wallbox aqui sempre vem junto ao CTA de instalação.';
+export const CHARGING_SP_SOURCES = [
+  { label: 'IT 41 — Portaria CCB-003/970/2026 (Diário Oficial SP)', url: 'https://doe.sp.gov.br/executivo/secretaria-da-seguranca-publica/portaria-n-003-970-2026-de-17-de-marco-de-2026-20260316113816712141709068' },
+  { label: 'Lei estadual SP 18.403/2026 (ALESP)', url: 'https://www.al.sp.gov.br/repositorio/legislacao/lei/2026/original-lei-18403-18.02.2026.html' },
+] as const;
+
+
 export interface ProductAffiliateLink {
   id: string;                 // slug estável, ex.: 'tayniu-portatil-7kw'
   name: string;               // ex.: 'TAYNIU Carregador Portátil 7 kW'

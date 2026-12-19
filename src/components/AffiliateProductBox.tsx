@@ -8,6 +8,9 @@ import {
   AFFILIATE_COMPATIVEL_CAVEAT,
   AFFILIATE_DISCLOSURE,
   AFFILIATE_NIVEL_LABELS,
+  CHARGING_SP_PORTABLE_NOTICE,
+  CHARGING_SP_SOURCES,
+  CHARGING_SP_WALLBOX_NOTICE,
   type AffiliateNivel,
   type ProductAffiliateLink,
 } from '../constants';
@@ -73,6 +76,37 @@ export function AffiliateCompativelCaveat({ className = '' }: { className?: stri
     <p className={`m-0 text-xs leading-relaxed text-pbev-faint ${className}`}>
       {t('accessories.nivelCompativelCaveat', AFFILIATE_COMPATIVEL_CAVEAT)}
     </p>
+  );
+}
+
+
+/**
+ * Aviso paulista de recarga (19/12/2026): portátil em tomada comum é
+ * para casa unifamiliar, não garagem de prédio (IT 41); wallbox em vaga
+ * privativa tem base na Lei estadual SP 18.403/2026, junto ao CTA de
+ * instalação. Escopo São Paulo, fontes oficiais citadas.
+ */
+export function ChargingSpNotice({ showPortable, showWallbox, className = '' }: {
+  showPortable: boolean;
+  showWallbox: boolean;
+  className?: string;
+}) {
+  if (!showPortable && !showWallbox) return null;
+  return (
+    <div data-charging-sp-notice className={`rounded-pbev border border-amber-400/30 bg-amber-400/[0.06] px-3 py-2.5 text-xs leading-relaxed text-pbev-muted ${className}`}>
+      {showPortable && <p className="m-0">{CHARGING_SP_PORTABLE_NOTICE}</p>}
+      {showWallbox && <p className="m-0 mt-1.5">{CHARGING_SP_WALLBOX_NOTICE}</p>}
+      <p className="m-0 mt-1.5 text-pbev-faint">
+        Fontes (SP):{' '}
+        {CHARGING_SP_SOURCES.map((src, i) => (
+          <span key={src.url}>
+            {i > 0 && ' · '}
+            <a href={src.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-pbev-cyan-soft underline-offset-2 hover:underline">{src.label}</a>
+          </span>
+        ))}
+        . Informação geral, não é recomendação jurídica para o seu caso.
+      </p>
+    </div>
   );
 }
 
@@ -282,6 +316,10 @@ export default function AffiliateProductBox({
           onInstallRequest={onInstallRequest}
         />
       ))}
+      <ChargingSpNotice
+        showPortable={products.some((product) => product.category === 'carregador-portatil')}
+        showWallbox={products.some((product) => product.fixedWallbox)}
+      />
       {/*
         Âncora simples (não <Link>): o box também é testado sem
         contexto de Router.
