@@ -4,7 +4,7 @@ Notas técnicas selecionadas do produto público. Este documento não registra i
 
 ## 21/12/2026 — Qualificação do formulário de interesse (Fase 1 parceiros)
 
-- Formulário `/interesse` (wallbox e energia solar) ganha campos obrigatórios de marca e modelo do veículo, pré-preenchidos quando a solicitação parte da ficha de um carro e editáveis; cidade, tipo de imóvel e prazo já eram obrigatórios e seguem. Limpeza de placas não pede veículo.
+- Formulário `/interesse` (wallbox e energia solar) ganha campos opcionais de marca e modelo do veículo, pré-preenchidos quando a solicitação parte da ficha de um carro e editáveis; quem ainda não tem veículo marca "Ainda não tenho veículo / pretendo comprar" e envia sem travar (a indicação acompanha a solicitação). Se preencher marca ou modelo, o outro passa a ser exigido. Cidade, tipo de imóvel e prazo já eram obrigatórios e seguem. Limpeza de placas não pede veículo.
 - Medição do funil: `lead_cta_click` passa a emitir pageview virtual do funil e o sucesso do envio passa a ser o evento `lead_submit` (mesmo caminho virtual de sucesso), ao lado de `lead_submit_attempt` e `lead_error`. Sem dados pessoais nos eventos.
 - Preços e página de parceiros inalterados nesta fase.
 

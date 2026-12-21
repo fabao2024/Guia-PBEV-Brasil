@@ -56,6 +56,7 @@ export default function LeadCaptureModal({ isOpen, selectedCar, source, initialI
   const [leadId, setLeadId] = useState<number | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [validationError, setValidationError] = useState(false);
+  const [noVehicleYet, setNoVehicleYet] = useState(false);
   const formStartedRef = useRef(false);
   const validationReportedRef = useRef(false);
   const idempotencyKeyRef = useRef<string | null>(null);
@@ -78,6 +79,7 @@ export default function LeadCaptureModal({ isOpen, selectedCar, source, initialI
     setLeadId(null);
     setSubmitError(null);
     setValidationError(false);
+    setNoVehicleYet(false);
     formStartedRef.current = false;
     validationReportedRef.current = false;
     idempotencyKeyRef.current = crypto.randomUUID();
@@ -92,9 +94,12 @@ export default function LeadCaptureModal({ isOpen, selectedCar, source, initialI
 
   const hydratedForm = useMemo<LeadFormData>(() => ({
     ...form,
-    vehicleBrand: form.vehicleBrand || selectedCar?.brand || '',
-    vehicleModel: form.vehicleModel || selectedCar?.model || '',
-  }), [form, selectedCar]);
+    vehicleBrand: noVehicleYet ? '' : (form.vehicleBrand || '').trim(),
+    vehicleModel: noVehicleYet ? '' : (form.vehicleModel || '').trim(),
+    message: noVehicleYet
+      ? ['[Veículo: ainda não tenho / pretendo comprar]', form.message.trim()].filter(Boolean).join(' ')
+      : form.message,
+  }), [form, noVehicleYet]);
 
   if (!isOpen) return null;
 
@@ -190,7 +195,7 @@ export default function LeadCaptureModal({ isOpen, selectedCar, source, initialI
             O Guia qualifica sua solicitação e, após revisão humana, pode encaminhá-la a um parceiro compatível com a região e o serviço solicitado.
           </p>
           <p className="mt-2 text-xs font-semibold text-[#37f29b]">
-            O parceiro selecionado receberá serviço, veículo, cidade, perfil, imóvel, prazo e preferência de contato antes de falar com você.
+            O parceiro selecionado receberá serviço, veículo (se informado), cidade, perfil, imóvel, prazo e preferência de contato antes de falar com você.
           </p>
           <div className="mt-4 flex flex-col gap-2 rounded-2xl border border-[#37f29b]/20 bg-[#37f29b]/5 p-3 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-xs text-white/60">Prefere conversar antes de preencher? A equipe atende manualmente.</p>
@@ -241,13 +246,18 @@ export default function LeadCaptureModal({ isOpen, selectedCar, source, initialI
           {(form.interest === 'wallbox' || form.interest === 'energia_solar_recarga') && (
             <>
               <label className="flex flex-col gap-1 text-sm font-bold text-white/80">
-                Marca do veículo
-                <input required name="vehicleBrand" value={form.vehicleBrand} onChange={e => updateField('vehicleBrand', e.target.value)} className={inputClass} placeholder="Ex: BYD" autoComplete="off" />
+                Marca do veículo (opcional)
+                <input required={!noVehicleYet && Boolean((form.vehicleModel || '').trim())} disabled={noVehicleYet} name="vehicleBrand" value={form.vehicleBrand} onChange={e => updateField('vehicleBrand', e.target.value)} className={inputClass} placeholder="Ex: BYD" autoComplete="off" />
               </label>
 
               <label className="flex flex-col gap-1 text-sm font-bold text-white/80">
-                Modelo do veículo
-                <input required name="vehicleModel" value={form.vehicleModel} onChange={e => updateField('vehicleModel', e.target.value)} className={inputClass} placeholder="Ex: Dolphin Mini GS" autoComplete="off" />
+                Modelo do veículo (opcional)
+                <input required={!noVehicleYet && Boolean((form.vehicleBrand || '').trim())} disabled={noVehicleYet} name="vehicleModel" value={form.vehicleModel} onChange={e => updateField('vehicleModel', e.target.value)} className={inputClass} placeholder="Ex: Dolphin Mini GS" autoComplete="off" />
+              </label>
+
+              <label className="md:col-span-2 flex items-center gap-3 text-sm font-semibold text-white/80">
+                <input type="checkbox" name="noVehicleYet" checked={noVehicleYet} onChange={e => { markFormStarted(); setNoVehicleYet(e.target.checked); if (e.target.checked) setForm(prev => ({ ...prev, vehicleBrand: '', vehicleModel: '' })); }} className="h-4 w-4 accent-[#00b4ff]" />
+                Ainda não tenho veículo / pretendo comprar
               </label>
             </>
           )}
