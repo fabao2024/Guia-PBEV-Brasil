@@ -49,10 +49,11 @@ describe('track()', () => {
     ['partner_submit_attempt', 'partners', 'submit-attempt'],
     ['partner_submit_success', 'partners', 'submit-success'],
     ['partner_submit_error', 'partners', 'submit-error'],
+    ['lead_cta_click', 'leads', 'cta'],
     ['lead_form_start', 'leads', 'form-start'],
     ['lead_form_validation_error', 'leads', 'validation-error'],
     ['lead_submit_attempt', 'leads', 'submit-attempt'],
-    ['lead_success', 'leads', 'submit-success'],
+    ['lead_submit', 'leads', 'submit-success'],
     ['lead_error', 'leads', 'submit-error'],
     ['whatsapp_cta_click', 'whatsapp', 'cta'],
   ])('emits a virtual pageview for %s', (eventName, funnel, virtualStage) => {

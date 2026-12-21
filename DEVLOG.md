@@ -2,6 +2,12 @@
 
 Notas técnicas selecionadas do produto público. Este documento não registra infraestrutura privada, dashboards administrativos, parceiros individuais, credenciais, dados pessoais ou runbooks operacionais.
 
+## 21/12/2026 — Qualificação do formulário de interesse (Fase 1 parceiros)
+
+- Formulário `/interesse` (wallbox e energia solar) ganha campos obrigatórios de marca e modelo do veículo, pré-preenchidos quando a solicitação parte da ficha de um carro e editáveis; cidade, tipo de imóvel e prazo já eram obrigatórios e seguem. Limpeza de placas não pede veículo.
+- Medição do funil: `lead_cta_click` passa a emitir pageview virtual do funil e o sucesso do envio passa a ser o evento `lead_submit` (mesmo caminho virtual de sucesso), ao lado de `lead_submit_attempt` e `lead_error`. Sem dados pessoais nos eventos.
+- Preços e página de parceiros inalterados nesta fase.
+
 ## 19/12/2026 — Aviso de recarga em prédio (São Paulo)
 
 - Box "Para carregar em casa" (ficha e comparação) e seções de portáteis/wallbox em `/acessorios` ganham aviso paulista: carregador portátil em tomada comum é para casa unifamiliar, não para garagem de prédio — a IT 41 do Corpo de Bombeiros de SP só admite recarga fixa (modos 3/4) em área interna de edificação, sem tomada de uso geral, adaptador ou extensão.
