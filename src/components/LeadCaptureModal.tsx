@@ -92,8 +92,8 @@ export default function LeadCaptureModal({ isOpen, selectedCar, source, initialI
 
   const hydratedForm = useMemo<LeadFormData>(() => ({
     ...form,
-    vehicleBrand: selectedCar?.brand || form.vehicleBrand,
-    vehicleModel: selectedCar?.model || form.vehicleModel,
+    vehicleBrand: form.vehicleBrand || selectedCar?.brand || '',
+    vehicleModel: form.vehicleModel || selectedCar?.model || '',
   }), [form, selectedCar]);
 
   if (!isOpen) return null;
@@ -144,7 +144,7 @@ export default function LeadCaptureModal({ isOpen, selectedCar, source, initialI
       const result = await submitLead(hydratedForm, source, idempotencyKeyRef.current ?? undefined);
       setLeadId(result.lead_id);
       setSubmitted(true);
-      track('lead_success', {
+      track('lead_submit', {
         source,
         interest: hydratedForm.interest,
       });
@@ -190,7 +190,7 @@ export default function LeadCaptureModal({ isOpen, selectedCar, source, initialI
             O Guia qualifica sua solicitação e, após revisão humana, pode encaminhá-la a um parceiro compatível com a região e o serviço solicitado.
           </p>
           <p className="mt-2 text-xs font-semibold text-[#37f29b]">
-            O parceiro selecionado receberá serviço, cidade, perfil, imóvel, prazo e preferência de contato antes de falar com você.
+            O parceiro selecionado receberá serviço, veículo, cidade, perfil, imóvel, prazo e preferência de contato antes de falar com você.
           </p>
           <div className="mt-4 flex flex-col gap-2 rounded-2xl border border-[#37f29b]/20 bg-[#37f29b]/5 p-3 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-xs text-white/60">Prefere conversar antes de preencher? A equipe atende manualmente.</p>
@@ -237,6 +237,20 @@ export default function LeadCaptureModal({ isOpen, selectedCar, source, initialI
               {INTEREST_OPTIONS.map(option => <option key={option.value || 'empty'} value={option.value} disabled={option.value === ''}>{option.label}</option>)}
             </select>
           </label>
+
+          {(form.interest === 'wallbox' || form.interest === 'energia_solar_recarga') && (
+            <>
+              <label className="flex flex-col gap-1 text-sm font-bold text-white/80">
+                Marca do veículo
+                <input required name="vehicleBrand" value={form.vehicleBrand} onChange={e => updateField('vehicleBrand', e.target.value)} className={inputClass} placeholder="Ex: BYD" autoComplete="off" />
+              </label>
+
+              <label className="flex flex-col gap-1 text-sm font-bold text-white/80">
+                Modelo do veículo
+                <input required name="vehicleModel" value={form.vehicleModel} onChange={e => updateField('vehicleModel', e.target.value)} className={inputClass} placeholder="Ex: Dolphin Mini GS" autoComplete="off" />
+              </label>
+            </>
+          )}
 
           <label className="flex flex-col gap-1 text-sm font-bold text-white/80">
             Tipo de imóvel

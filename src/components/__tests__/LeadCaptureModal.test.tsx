@@ -125,11 +125,10 @@ describe('LeadCaptureModal', () => {
       interest: 'wallbox',
       customer_type: 'pf',
     });
-    expect(track).toHaveBeenCalledWith('lead_success', {
+    expect(track).toHaveBeenCalledWith('lead_submit', {
       source: 'vehicle_detail',
       interest: 'wallbox',
     });
-    expect(track).not.toHaveBeenCalledWith('lead_submit', expect.anything());
   });
 
   it('offers solar-panel cleaning with system-size qualification across the active coverage', async () => {
@@ -177,4 +176,47 @@ describe('LeadCaptureModal', () => {
       expect.any(String),
     );
   });
+  it('requires vehicle brand and model for wallbox without a preselected car', async () => {
+    const user = userEvent.setup();
+    render(
+      <LeadCaptureModal
+        isOpen
+        selectedCar={null}
+        source="interest_page"
+        initialInterest="wallbox"
+        onClose={vi.fn()}
+      />
+    );
+
+    await user.type(screen.getByLabelText(/^nome/i), 'Cliente Wallbox');
+    await user.type(screen.getByLabelText(/whatsapp/i), '11999999999');
+    await user.selectOptions(screen.getByLabelText(/cidade atendida/i), 'Jundiaí');
+    await user.selectOptions(screen.getByLabelText(/tipo de imóvel/i), 'condominio_apartamento');
+    await user.selectOptions(screen.getByLabelText(/prazo para contratar/i), 'imediato');
+    await user.selectOptions(screen.getByLabelText(/necessidade de recarga/i), 'equipamento_instalacao');
+    await user.selectOptions(screen.getByLabelText(/como prefere o primeiro contato/i), 'whatsapp_primeiro');
+    await user.click(screen.getByLabelText(/autorizo o guia pbev brasil/i));
+    await user.click(screen.getByRole('button', { name: /solicitar contato/i }));
+    expect(submitLead).not.toHaveBeenCalled();
+
+    await user.type(screen.getByLabelText(/marca do veículo/i), 'BYD');
+    await user.type(screen.getByLabelText(/modelo do veículo/i), 'Dolphin Mini GS');
+    await user.click(screen.getByRole('button', { name: /solicitar contato/i }));
+
+    await waitFor(() => expect(submitLead).toHaveBeenCalledTimes(1));
+    expect(submitLead).toHaveBeenCalledWith(
+      expect.objectContaining({
+        interest: 'wallbox',
+        vehicleBrand: 'BYD',
+        vehicleModel: 'Dolphin Mini GS',
+      }),
+      'interest_page',
+      expect.any(String),
+    );
+    expect(track).toHaveBeenCalledWith('lead_submit', {
+      source: 'interest_page',
+      interest: 'wallbox',
+    });
+  });
+
 });
