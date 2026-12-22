@@ -17,7 +17,7 @@ const SERVICE_CATEGORIES = [
 const STATES = ['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO'];
 
 const PILOT_CONTRACT = {
-  termsVersion: '2026-08-14-pilot-one-lead-v2',
+  termsVersion: '2026-12-21-parceiros-fase2-v1',
   freePilotLeadLimit: 1,
 } as const;
 
@@ -123,7 +123,7 @@ export default function PartnerApplicationsPage() {
       commercialModelInterest: 'piloto_gratuito_com_cpl_futuro',
       acceptablePriceRange: 'Piloto gratuito; CPL futuro conforme modalidade',
       leadPriceByModality: {
-        wallbox: 'PF R$ 100; PJ R$ 150 por lead aceito após o piloto',
+        wallbox: 'PF R$ 100; PJ/condomínio R$ 250 por lead aceito após o piloto',
         energia_solar_recarga: 'PF/PJ R$ 250 por lead aceito após o piloto',
         limpeza_sistema_solar: 'PF/PJ R$ 35 por lead aceito após o piloto',
       },
@@ -263,7 +263,7 @@ export default function PartnerApplicationsPage() {
           <p className="mt-3 text-white/65">O primeiro lead qualificado e aceito não tem custo. Os valores abaixo só passam a valer após nova proposta, contrato, definição de estrutura jurídica e fiscal adequadas, forma de pagamento e concordância formal.</p>
           <div className="mt-5 grid gap-3 md:grid-cols-2 lg:grid-cols-4">
             <div className="rounded-2xl border border-white/10 bg-black/20 p-4"><strong className="text-white">Wallbox PF · R$ 100</strong><p className="mt-1 text-sm text-white/55">por lead qualificado e aceito após o piloto</p></div>
-            <div className="rounded-2xl border border-white/10 bg-black/20 p-4"><strong className="text-white">Wallbox PJ · R$ 150</strong><p className="mt-1 text-sm text-white/55">por lead qualificado e aceito após o piloto</p></div>
+            <div className="rounded-2xl border border-white/10 bg-black/20 p-4"><strong className="text-white">Wallbox PJ/condomínio · R$ 250</strong><p className="mt-1 text-sm text-white/55">por lead qualificado e aceito após o piloto</p></div>
             <div className="rounded-2xl border border-white/10 bg-black/20 p-4"><strong className="text-white">Energia solar PF/PJ · R$ 250</strong><p className="mt-1 text-sm text-white/55">por lead qualificado e aceito após o piloto</p></div>
             <div className="rounded-2xl border border-white/10 bg-black/20 p-4"><strong className="text-white">Limpeza de sistema solar PF/PJ · R$ 35</strong><p className="mt-1 text-sm text-white/55">por lead qualificado e aceito após o piloto</p></div>
           </div>

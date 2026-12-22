@@ -27,14 +27,14 @@ const application: PartnerApplicationFormData = {
   commercialModelInterest: 'piloto_gratuito_com_cpl_futuro',
   acceptablePriceRange: 'Piloto gratuito; CPL futuro conforme modalidade',
   leadPriceByModality: {
-    wallbox: 'PF R$ 100; PJ R$ 150 por lead aceito após o piloto',
+    wallbox: 'PF R$ 100; PJ/condomínio R$ 250 por lead aceito após o piloto',
     energia_solar_recarga: 'PF/PJ R$ 250 por lead aceito após o piloto',
     limpeza_sistema_solar: 'PF/PJ R$ 35 por lead aceito após o piloto',
   },
   matchCodes: ['uf_exact', 'city_priority', 'home_charging', 'fast_sla_4h'],
   notes: 'Teste de candidatura.',
   lgpdAcceptance: true,
-  termsVersion: '2026-08-14-pilot-one-lead-v2',
+  termsVersion: '2026-12-21-parceiros-fase2-v1',
   freePilotLeadLimit: 1,
 };
 

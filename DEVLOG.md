@@ -2,6 +2,10 @@
 
 Notas técnicas selecionadas do produto público. Este documento não registra infraestrutura privada, dashboards administrativos, parceiros individuais, credenciais, dados pessoais ou runbooks operacionais.
 
+## 22/12/2026 — Página de parceiros na matriz da Fase 2
+
+- Página `/parceiros/` e candidatura passam a apresentar e enviar os termos `2026-12-21-parceiros-fase2-v1`: wallbox PF R$ 100, wallbox PJ/condomínio R$ 250, energia solar R$ 250 e limpeza de sistema solar R$ 35 por lead qualificado e aceito após o piloto. Primeiro lead do piloto segue sem custo; valores só valem após formalização.
+
 ## 21/12/2026 — Qualificação do formulário de interesse (Fase 1 parceiros)
 
 - Formulário `/interesse` (wallbox e energia solar) ganha campos opcionais de marca e modelo do veículo, pré-preenchidos quando a solicitação parte da ficha de um carro e editáveis; quem ainda não tem veículo marca "Ainda não tenho veículo / pretendo comprar" e envia sem travar (a indicação acompanha a solicitação). Se preencher marca ou modelo, o outro passa a ser exigido. Cidade, tipo de imóvel e prazo já eram obrigatórios e seguem. Limpeza de placas não pede veículo.

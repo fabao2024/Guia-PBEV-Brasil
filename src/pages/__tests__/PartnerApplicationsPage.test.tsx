@@ -59,7 +59,7 @@ describe('PartnerApplicationsPage', () => {
     expect(screen.getByText(/o primeiro lead qualificado e aceito não tem custo/i)).toBeInTheDocument();
     expect(screen.queryByText(/2 leads/i)).not.toBeInTheDocument();
     expect(screen.getByText(/wallbox pf/i)).toHaveTextContent(/r\$\s*100/i);
-    expect(screen.getByText(/wallbox pj/i)).toHaveTextContent(/r\$\s*150/i);
+    expect(screen.getByText(/wallbox pj/i)).toHaveTextContent(/r\$\s*250/i);
     expect(screen.getByText(/energia solar pf\/pj/i)).toHaveTextContent(/r\$\s*250/i);
     expect(screen.getByText(/limpeza de sistema solar pf\/pj/i)).toHaveTextContent(/r\$\s*35/i);
     expect(screen.getByText(/nenhum lead adicional será encaminhado antes da formalização/i)).toBeInTheDocument();
@@ -123,7 +123,7 @@ describe('PartnerApplicationsPage', () => {
 
     await waitFor(() => expect(submitPartnerApplication).toHaveBeenCalledTimes(1));
     expect(submitPartnerApplication).toHaveBeenCalledWith(expect.objectContaining({
-      termsVersion: '2026-08-14-pilot-one-lead-v2',
+      termsVersion: '2026-12-21-parceiros-fase2-v1',
       freePilotLeadLimit: 1,
     }));
   });
@@ -163,11 +163,11 @@ describe('PartnerApplicationsPage', () => {
       commercialModelInterest: 'piloto_gratuito_com_cpl_futuro',
       acceptablePriceRange: 'Piloto gratuito; CPL futuro conforme modalidade',
       leadPriceByModality: {
-        wallbox: 'PF R$ 100; PJ R$ 150 por lead aceito após o piloto',
+        wallbox: 'PF R$ 100; PJ/condomínio R$ 250 por lead aceito após o piloto',
         energia_solar_recarga: 'PF/PJ R$ 250 por lead aceito após o piloto',
         limpeza_sistema_solar: 'PF/PJ R$ 35 por lead aceito após o piloto',
       },
-      termsVersion: '2026-08-14-pilot-one-lead-v2',
+      termsVersion: '2026-12-21-parceiros-fase2-v1',
       freePilotLeadLimit: 1,
       matchCodes: expect.arrayContaining(['uf_exact', 'serves_pf', 'serves_pj_fleet', 'home_charging', 'solar_cross_sell', 'solar_cleaning']),
       lgpdAcceptance: true,
