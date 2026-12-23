@@ -1,8 +1,10 @@
 import { Car, powertrainOf } from '../types';
 
 /** Exercício explícito: não mudar silenciosamente com o relógio do navegador. */
-export const IPVA_REFERENCE_YEAR = 2026;
-export const SP_IPVA_REVIEWED = '06/11/2026';
+export const IPVA_REFERENCE_YEAR = 2027;
+/** Último exercício com teto oficial do benefício cadastrado; atualizar junto com SP_CEILINGS. */
+export const SP_CEILING_YEAR = 2026;
+export const SP_IPVA_REVIEWED = '22/12/2026';
 export const SP_IPVA_SOURCES = [
   { label: 'Lei 13.296/2008, arts. 7–13', url: 'https://www.al.sp.gov.br/repositorio/legislacao/lei/2008/lei-13296-23.12.2008.html' },
   { label: 'Lei 18.065/2024', url: 'https://www.al.sp.gov.br/repositorio/legislacao/lei/2024/lei-18065-18.12.2024.html' },
@@ -13,6 +15,9 @@ export const SP_IPVA_SOURCES = [
 
 // Não estender o teto atual a exercícios futuros nem usar depreciação como teto legal.
 const SP_CEILINGS: Readonly<Record<number, number>> = { 2025: 250000, 2026: 261154.45 };
+// O teto é corrigido pelo IPCA. No exercício logo após o último teto oficial, valor
+// mais de 10% acima dele fica fora do benefício sem precisar presumir o novo número.
+const NEXT_CEILING_MARGIN = 1.10;
 
 export function spHybridRate(year: number): number | null {
   if (year === 2025 || year === 2026) return 0;
@@ -62,7 +67,9 @@ export function resolveIpva(car: Car, state: string, options: { year?: number; b
   const benefitRate = spHybridRate(year);
   if (benefitRate === standardRate) return regular;
   const ceiling = SP_CEILINGS[year];
-  if (ceiling !== undefined && baseValue > ceiling) return { ...regular, reason: 'threshold', benefitRate };
+  const clearlyAboveNext = ceiling === undefined && year === SP_CEILING_YEAR + 1
+    && baseValue > SP_CEILINGS[SP_CEILING_YEAR] * NEXT_CEILING_MARGIN;
+  if ((ceiling !== undefined && baseValue > ceiling) || clearlyAboveNext) return { ...regular, reason: 'threshold', benefitRate };
   const missing: string[] = [];
   if (!car.fuelType2) missing.push('fuelType2');
   if (!hasEvidence || !Number.isFinite(profile?.electricMotorKw)) missing.push('electricMotorKw');
@@ -77,4 +84,15 @@ export function resolveIpva(car: Car, state: string, options: { year?: number; b
   if (missing.length) return { ...pending, reason: 'technical', missing };
   if (ceiling === undefined) return { ...pending, reason: 'futureCeiling' };
   return { ...regular, rate: benefitRate, amount: Math.round(baseValue * benefitRate!), reason: 'eligible', benefitRate };
+}
+
+/**
+ * Valor previsto pelo calendário legal quando só falta o teto oficial do exercício e
+ * o carro se enquadrava no último teto conhecido. Não é enquadramento confirmado.
+ */
+export function expectedSpBenefit(car: Car, state: string): { rate: number; amount: number } | null {
+  const result = resolveIpva(car, state);
+  if (result.reason !== 'futureCeiling' || result.benefitRate === null) return null;
+  if (resolveIpva(car, state, { year: SP_CEILING_YEAR }).reason !== 'eligible') return null;
+  return { rate: result.benefitRate, amount: Math.round(result.baseValue * result.benefitRate) };
 }

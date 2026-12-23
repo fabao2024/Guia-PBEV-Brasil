@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { Car } from '../types';
-import { resolveIpva, SP_IPVA_REVIEWED, SP_IPVA_SOURCES } from '../utils/ipva';
+import { expectedSpBenefit, resolveIpva, SP_IPVA_REVIEWED, SP_IPVA_SOURCES } from '../utils/ipva';
 
 export default function IpvaEstimate({ car, state }: { car: Car; state: string }) {
   const { t, i18n } = useTranslation();
@@ -8,14 +8,17 @@ export default function IpvaEstimate({ car, state }: { car: Car; state: string }
   const locale = i18n?.language?.startsWith('en') ? 'en-US' : 'pt-BR';
   const rate = result.rate === null ? '—' : `${(result.rate * 100).toLocaleString(locale, { maximumFractionDigits: 2 })}%`;
   const eligible = result.reason === 'eligible';
+  const expected = expectedSpBenefit(car, state);
   return (
     <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3 text-left text-xs text-white/70">
       <p className="font-semibold text-white/90">IPVA · {state} · {result.year} {result.rate !== null && `· ${rate}`}</p>
       {/* Veredito único: isenção estimada já diz "confirme na Sefaz", sem
           repetir status + valor em linhas separadas (corte aprovado 17/12/2026). */}
-      <p className="mt-1 font-semibold text-amber-200">{eligible ? t('ipva.estimatedExemption') : t(`ipva.status.${result.status}`)}</p>
+      <p className="mt-1 font-semibold text-amber-200">{eligible ? t('ipva.estimatedExemption')
+        : expected ? t('ipva.expected', { rate: `${(expected.rate * 100).toLocaleString(locale)}%`, amount: `R$ ${expected.amount.toLocaleString(locale)}` })
+        : t(`ipva.status.${result.status}`)}</p>
       {result.amount !== null && !eligible && <p className="mt-1 font-bold text-white">{`R$ ${result.amount.toLocaleString(locale)}`}</p>}
-      <p className="mt-1 leading-relaxed">{t(`ipva.reason.${result.reason}`)}</p>
+      <p className="mt-1 leading-relaxed">{expected ? t('ipva.expectedNote', { year: result.year }) : t(`ipva.reason.${result.reason}`)}</p>
       {result.missing.length > 0 && <p className="mt-1">{t('ipva.missing')}: {result.missing.map(key => t(`ipva.fields.${key}`)).join(', ')}.</p>}
       <p className="mt-2 leading-relaxed">{t('ipva.baseDisclaimer')}</p>
       {/* Fundamentação (calendário, exceções, fontes técnicas e leis) fora da

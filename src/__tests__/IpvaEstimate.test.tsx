@@ -15,17 +15,17 @@ it('shows pending eligibility without a determined rate or amount', () => {
   expect(screen.getByText(/40 kW/)).toBeInTheDocument();
   expect(screen.getByText(/não é o valor oficial\. Confirme na Sefaz/)).toBeInTheDocument();
   expect(screen.queryByText(/^Isento$/)).not.toBeInTheDocument();
-  expect(screen.getByText('IPVA · SP · 2026')).toBeInTheDocument();
+  expect(screen.getByText('IPVA · SP · 2027')).toBeInTheDocument();
   expect(screen.queryByText(/^R\$ \d/)).not.toBeInTheDocument();
   expect(screen.getByRole('link', { name: /Portaria SRE/ })).toHaveAttribute('href', expect.stringContaining('fazenda.sp.gov.br'));
 });
 
-it('shows sourced exemption and the technical evidence for the selected version', () => {
+it('shows the expected statutory rate and the technical evidence for the selected version', () => {
   render(<IpvaEstimate car={hybrid} state="SP" />);
-  expect(screen.getByText(/IPVA · SP · 2026 · 0%/)).toBeInTheDocument();
-  expect(screen.getByText('Isenção estimada — confirme na Sefaz')).toBeInTheDocument();
+  expect(screen.getByText('IPVA · SP · 2027')).toBeInTheDocument();
+  expect(screen.getByText('Previsão: 1% (R$ 2.261) — confirme na Sefaz')).toBeInTheDocument();
   // Veredito fundido: sem a linha duplicada de status.
-  expect(screen.queryByText('Estimativa — confirme na Sefaz')).not.toBeInTheDocument();
+  expect(screen.queryByText(/Elegibilidade não determinada/)).not.toBeInTheDocument();
   // Leis/fontes/calendário no expansível, fechado por padrão.
   const details = document.querySelector('details');
   expect(details).not.toBeNull();
@@ -36,7 +36,7 @@ it('shows sourced exemption and the technical evidence for the selected version'
 
 it('updates the model and state without stale rates or SP fallback', () => {
   const { rerender } = render(<IpvaEstimate car={bev} state="SP" />);
-  expect(screen.getByText(/IPVA · SP · 2026 · 4%/)).toBeInTheDocument();
+  expect(screen.getByText(/IPVA · SP · 2027 · 4%/)).toBeInTheDocument();
   rerender(<IpvaEstimate car={bev} state="MG" />);
   expect(screen.getByText('Cálculo indisponível')).toBeInTheDocument();
   expect(screen.queryByText(/4%/)).not.toBeInTheDocument();

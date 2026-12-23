@@ -18,7 +18,7 @@ describe('consultant state data', () => {
     expect(summary).not.toContain('descreva somente o cenário sem benefício');
   });
   it('shares sourced model eligibility and does not invent a rate for a pending model', () => {
-    expect(buildCarTaxSummary(CAR_DB.find(car => car.model === 'Yaris Cross XRE Hybrid')!)).toContain('0% estimados');
+    expect(buildCarTaxSummary(CAR_DB.find(car => car.model === 'Yaris Cross XRE Hybrid')!)).toContain('previsão de 1%, condicionada ao teto');
     const pending = buildCarTaxSummary(CAR_DB.find(car => car.model === 'Song Pro GL')!);
     expect(pending).toContain('alíquota não determinada');
     expect(pending).toContain('120 kW');

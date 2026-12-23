@@ -2,6 +2,10 @@
 
 Escopo: triagem dos 74 híbridos HEV/PHEV/REEV do catálogo e extração de evidências técnicas brasileiras dos 16 flex. **Não é auditoria concluída das 27 UFs**, laudo de homologação ou confirmação individual de benefício. Os 58 híbridos a gasolina não satisfazem o requisito etanol/flex; duas picapes da categoria comercial continuam sem classe fiscal comprovada. O combustível do Wey 07 foi preenchido como gasolina após consulta ao manual brasileiro, p. 366.
 
+## Atualização para o exercício 2027 · 22/12/2026
+
+O exercício de referência passou a 2027. Pelo calendário da Lei 18.065/2024, híbridos elegíveis pagam 1%. O teto de valor de 2027, corrigido pelo IPCA, não foi localizado até esta data: `SP_CEILING_YEAR` segue em 2026. As versões enquadradas em 2026 mostram a previsão de 1%, sem tratá-la como enquadramento confirmado. Só valores mais de 10% acima do teto de 2026 são tratados como fora do benefício. Quando o teto oficial sair, cadastrar em `SP_CEILINGS` e avançar `SP_CEILING_YEAR`.
+
 ## Critério legal
 
 [Lei 18.065/2024](https://www.al.sp.gov.br/repositorio/legislacao/lei/2024/lei-18065-18.12.2024.html), [Portaria SRE 94/2024, arts. 1–4](https://legislacao.fazenda.sp.gov.br/Paginas/Portaria-SRE-94-de-2024.aspx) e [SIPET/Sefaz-SP](https://www3.fazenda.sp.gov.br/SIPET/ServicosInstrucao/Instrucao/321): etanol/flex, potência elétrica total ≥40 kW, sistema elétrico ≥150 V, recuperação de energia, classe do art. 9º III e teto anual. Teto de referência de 2026: R$ 261.154,45.
