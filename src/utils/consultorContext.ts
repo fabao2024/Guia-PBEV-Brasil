@@ -24,7 +24,7 @@
  *   'compativel' de recomendado/mais vendido. `nivelDesde` é a data ISO
  *   de entrada no nível (janela de avaliação de 45/90 dias).
  * - `fipe` só aparece nas versões com correspondência exata em
- *   src/constants/fipeValues.ts (15 mais vendidas, referência dez/2026);
+ *   src/constants/fipeValues.ts (modelos dos rankings, referência dez/2026);
  *   sem correspondência, o campo é omitido — nunca estimado nem herdado
  *   de outra versão. `retencao1Ano`/`desvalorizacaoAnualObservada` só
  *   existem quando há ano-modelo anterior (src/utils/fipe.ts).

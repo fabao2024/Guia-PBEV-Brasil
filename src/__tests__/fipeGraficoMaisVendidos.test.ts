@@ -5,11 +5,13 @@ import { CAR_DB } from '../constants';
 import { toSlug } from '../utils/slug';
 
 describe('série mensal FIPE', () => {
-  it('todas as 15 versões têm série real out–dez/2026 terminando no valor atual', () => {
+  it('todas as versões têm série real até dez/2026 terminando no valor atual', () => {
     const entries = Object.values(FIPE_VALUES);
-    expect(entries).toHaveLength(15);
+    expect(entries).toHaveLength(60);
     for (const entry of entries) {
-      expect(entry.history.length).toBeGreaterThanOrEqual(2);
+      // Omoda E5 Elite e Prestige entraram na tabela em dez/2026.
+      const single = ['omoda-omoda-e5-elite', 'omoda-omoda-e5-prestige'].includes(entry.slug);
+      expect(entry.history.length, entry.slug).toBeGreaterThanOrEqual(single ? 1 : 2);
       const months = entry.history.map(p => p.month);
       expect(months).toEqual([...months].sort());
       expect(months[months.length - 1]).toBe('2026-12');

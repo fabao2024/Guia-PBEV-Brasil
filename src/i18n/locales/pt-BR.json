@@ -760,7 +760,9 @@
   "fipe": {
     "title": "Tabela FIPE · referência {{reference}}",
     "vsCatalog": "{{pct}} vs. preço de catálogo do Guia",
-    "noPreviousYear": "Sem ano anterior: TCO usa 9,5%/ano (padrão).",
+    "noPreviousYear": "Sem base para a taxa de 1 ano: o simulador usa 9,5%/ano (padrão).",
+    "firstYearCapped": "desvalorização observada em 1 ano-modelo; o simulador limita a {{max}}%/ano",
+    "singleMonth": "Entrou na tabela neste mês. O gráfico aparece a partir da próxima referência.",
     "source": "{{source}} · cód. {{code}} · valor de referência",
     "historyPeriod": "no período",
     "officialLink": "Histórico completo na Tabela FIPE ↗",
@@ -776,7 +778,7 @@
     "firstYearDetail": "desvalorização observada em 1 ano-modelo",
     "oldest": "Zero km → ano-modelo {{year}}",
     "oldestDetail": "diferença acumulada até o ano mais antigo da tabela",
-    "yearsNote": "Valores de {{reference}} para cada ano-modelo da mesma versão. Anos anteriores podem ter equipamentos diferentes."
+    "yearsNote": "Valores de {{reference}} para cada ano-modelo da mesma versão. Anos anteriores podem ser de outra geração ou ter equipamentos diferentes."
   },
   "market": {
     "title": "Mercado",

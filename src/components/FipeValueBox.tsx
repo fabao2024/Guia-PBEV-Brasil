@@ -4,7 +4,8 @@ import { Car } from '../types';
 import { FIPE_REFERENCE_LABEL, FIPE_SOURCE_LABEL } from '../constants/fipeValues';
 import {
   FipeYearRow,
-  fipeObservedAnnualDepreciation,
+  FIPE_DEPR_MAX,
+  fipeRetention,
   fipeVsCatalogPct,
   fipeYearRows,
   getFipeEntry,
@@ -43,15 +44,17 @@ export default function FipeValueBox({ car }: { car: Car }) {
   const selected = rows.find(row => row.modelYear === selectedYear)
     ?? rows.find(row => row.modelYear === entry.current.modelYear)!;
   const vsCatalog = fipeVsCatalogPct(entry, car.price);
-  const observedRate = fipeObservedAnnualDepreciation(entry);
+  const retention = fipeRetention(entry);
   const oldest = entry.older.length > 0 ? rows[rows.length - 1] : null;
 
   const facts: { label: string; value: string; detail: string }[] = [];
-  if (entry.previous && observedRate !== null) {
+  if (entry.previous && retention !== null) {
     facts.push({
       label: t('fipe.firstYear', { year: entry.previous.modelYear }),
-      value: signed(-observedRate * 100),
-      detail: t('fipe.firstYearDetail'),
+      value: signed((retention - 1) * 100),
+      detail: 1 - retention > FIPE_DEPR_MAX
+        ? t('fipe.firstYearCapped', { max: FIPE_DEPR_MAX * 100 })
+        : t('fipe.firstYearDetail'),
     });
   }
   if (oldest) {
@@ -139,14 +142,14 @@ export default function FipeValueBox({ car }: { car: Car }) {
                 ))}
               </dl>
             )}
-            {observedRate === null && (
+            {retention === null && (
               <p className="mt-4 text-xs leading-relaxed text-pbev-muted">{t('fipe.noPreviousYear')}</p>
             )}
           </div>
         </div>
 
         <div className="mt-4 space-y-1 border-t border-pbev-border pt-3 text-xs leading-relaxed text-pbev-muted">
-          {entry.previous && <p>{t('fipe.yearsNote', { reference: FIPE_REFERENCE_LABEL })}</p>}
+          {rows.length > 2 && <p>{t('fipe.yearsNote', { reference: FIPE_REFERENCE_LABEL })}</p>}
           <p>{t('fipe.source', { source: FIPE_SOURCE_LABEL, code: entry.fipeCode })}</p>
           <p>
             <a
