@@ -22,6 +22,7 @@ describe('tools/fipe-check parser', () => {
       expect(entry.current).toEqual(stored.current);
       expect(entry.previous).toEqual(stored.previous);
       expect(entry.zeroKm).toEqual(stored.zeroKm);
+      expect(entry.older).toEqual(stored.older);
     }
   });
 

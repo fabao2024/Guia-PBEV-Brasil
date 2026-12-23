@@ -73,6 +73,8 @@ export interface ConsultorFipeSummary {
   anoModeloAtual: { anoModelo: number; valorBrl: number };
   /** Omitido quando a tabela não tem ano-modelo anterior. */
   anoModeloAnterior?: { anoModelo: number; valorBrl: number };
+  /** Anos-modelo mais antigos da mesma versão; omitido quando não há. */
+  anosModeloMaisAntigos?: { anoModelo: number; valorBrl: number }[];
   valorZeroKmBrl: number;
   /** Série mensal real (mês/valor) do ano-modelo atual, out–dez/2026. */
   historicoMensal?: { mes: string; valorBrl: number }[];
@@ -264,6 +266,9 @@ function summarizeFipe(car: Car): ConsultorFipeSummary | undefined {
       valorBrl: entry.previous.value,
     };
   }
+  if (entry.older.length > 0) {
+    summary.anosModeloMaisAntigos = entry.older.map(o => ({ anoModelo: o.modelYear, valorBrl: o.value }));
+  }
   const retention = fipeRetention(entry);
   if (retention !== null) summary.retencao1Ano = retention;
   const observedRate = fipeObservedAnnualDepreciation(entry);
@@ -402,7 +407,7 @@ export function buildConsultorContext(generatedAt: Date = new Date()): Consultor
       avisoTempoRecarga:
         'tempoRecargaAcEstimado (0→100%) e tempoRecargaDcEstimado (10→80%) são estimativas da ficha, não tempos homologados.',
       avisoFipe:
-        'fipe só aparece nas versões com correspondência exata na Tabela FIPE (mais vendidas); campo ausente = sem dado FIPE no Guia, nunca estimar nem usar a FIPE de outra versão. retencao1Ano = ano-modelo anterior ÷ zero km na mesma referência; desvalorizacaoAnualObservada = 1 − retenção, limitada a 3–20%/ano. Sem ano-modelo anterior, retenção e taxa são omitidas. Sempre citar fonte e mês de referência (fipe.fonte/fipe.mesReferencia).',
+        'fipe só aparece nas versões com correspondência exata na Tabela FIPE (mais vendidas); campo ausente = sem dado FIPE no Guia, nunca estimar nem usar a FIPE de outra versão. retencao1Ano = ano-modelo anterior ÷ zero km na mesma referência; desvalorizacaoAnualObservada = 1 − retenção, limitada a 3–20%/ano. Sem ano-modelo anterior, retenção e taxa são omitidas. anosModeloMaisAntigos traz o valor de hoje dos outros anos-modelo da mesma versão; ano fora da lista = sem valor na tabela. Sempre citar fonte e mês de referência (fipe.fonte/fipe.mesReferencia).',
       avisoNivelAfiliado:
         'nivel=recomendado: preço, vendas e reputação do vendedor comprovados. nivel=compativel: encaixe confirmado para o modelo e preço justo, mas ainda sem histórico de vendas no Guia — ao indicar um compativel, dizer isso e nunca chamá-lo de recomendado ou mais vendido. nivelDesde é a entrada no nível (janela de avaliação de 45/90 dias).',
     },

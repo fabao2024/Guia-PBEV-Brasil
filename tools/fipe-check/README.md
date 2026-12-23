@@ -13,7 +13,7 @@ mantenedor (PR + merge).
   serviço independente que reproduz a Tabela FIPE mensal. A FIPE
   oficial (veiculos.fipe.org.br) não oferece API pública gratuita.
 - Limite gratuito: 500 requisições/dia sem autenticação (1.000 com
-  token gratuito). Uma rodada usa ~4 requisições por versão mapeada.
+  token gratuito). Uma rodada usa ~5 requisições por versão mapeada.
 - Risco conhecido: fonte não-oficial reproduzindo tabela pública.
   Conferir valores amostrados contra outras reproduções da mesma
   referência (ou fipe.org.br) antes de aprovar a atualização mensal.
@@ -62,11 +62,19 @@ Dolphin Plus/SE, Song Plus Premium, Jaecoo 7 Prestige e Yaris Cross
 XRX Hybrid. Novas versões entram pelo mesmo processo: mapear
 marca → modelo → ano na API, pinar nos testes e revisar em PR.
 
+## Série mensal por ano-modelo
+
+`history` (ano mais recente) e `historyByYear` (demais anos e zero km,
+chave 32000) vêm de `/api/v2/cars/{codigoFipe}/years/{anoId}/history`,
+que na versão gratuita cobre as 3 referências mais recentes. A cada mês,
+acrescentar o ponto novo sem apagar os anteriores.
+
 ## Como o dado é usado
 
 - **Ficha** (`/carro/:slug`): bloco FIPE só quando há dado — valor do
-  ano-modelo mais recente, variação vs preço de catálogo, zero km,
-  ano-modelo anterior e retenção observada, com fonte e código FIPE.
+  zero km e de todos os anos-modelo publicados, percentual do zero km,
+  série mensal de cada ano, variação vs preço de catálogo e retenção
+  observada, com fonte e código FIPE.
 - **TCO**: com retenção observada (ano-modelo anterior ÷ zero km), a
   desvalorização do lado EV usa a taxa observada limitada a
   3–20%/ano, com premissa explícita no simulador. Sem retenção

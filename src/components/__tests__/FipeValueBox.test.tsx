@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import FipeValueBox from '../FipeValueBox';
 import { CAR_DB } from '../../constants';
 import '../../i18n';
@@ -12,14 +12,15 @@ describe('FipeValueBox', () => {
   it('shows current/previous/zero-km values, retention, code and labeled source', () => {
     render(<FipeValueBox car={miniGs} />);
     expect(screen.getByRole('heading', { name: /Tabela FIPE.*dez\/2026/ })).toBeInTheDocument();
-    expect(screen.getByText(/ano-modelo 2027/)).toBeInTheDocument();
-    expect(screen.getAllByText('R$ 113.374')[0]).toBeInTheDocument();
-    expect(screen.getByText(/vs\. preço de catálogo do Guia/)).toBeInTheDocument();
-    expect(screen.getByText('R$ 120.722')).toBeInTheDocument(); // zero km
-    expect(screen.getByText(/ano-modelo 2026/)).toBeInTheDocument();
-    expect(screen.getByText('R$ 108.823')).toBeInTheDocument();
-    expect(screen.getByText(/Retenção de 1 ano: 90,1% do zero km/)).toBeInTheDocument();
-    expect(screen.getByText(/desvalorização observada de 9,9%\/ano/)).toBeInTheDocument();
+    const labels = screen.getAllByRole('button').map(b => b.textContent);
+    expect(labels).toHaveLength(5); // zero km + 2027, 2026, 2025 e 2024
+    expect(labels[0]).toMatch(/Zero km.*R\$ 120\.722/);
+    expect(labels[1]).toMatch(/Ano-modelo 2027.*R\$ 113\.374.*93,9% do zero km.*vs\. preço de catálogo do Guia/);
+    expect(labels[2]).toMatch(/Ano-modelo 2026.*R\$ 108\.823.*90,1% do zero km/);
+    expect(labels[3]).toMatch(/Ano-modelo 2025.*R\$ 101\.757/);
+    expect(labels[4]).toMatch(/Ano-modelo 2024.*R\$ 97\.818.*81,0% do zero km/);
+    expect(screen.getByText('-9,9%')).toBeInTheDocument(); // zero km → 2026
+    expect(screen.getByText('-19,0%')).toBeInTheDocument(); // zero km → 2024
     expect(screen.getByText(/Tabela FIPE, referência dez\/2026, via API Parallelum/)).toBeInTheDocument();
     expect(screen.getAllByText(/095010-6/).length).toBeGreaterThanOrEqual(2);
     const official = screen.getByRole('link', { name: /Histórico completo na Tabela FIPE/ });
@@ -31,10 +32,22 @@ describe('FipeValueBox', () => {
 
   it('shows FIPE without retention when there is no previous model year', () => {
     render(<FipeValueBox car={atto2} />);
+    expect(screen.getAllByRole('button')).toHaveLength(2);
     expect(screen.getAllByText('R$ 153.201')[0]).toBeInTheDocument();
-    expect(screen.getByText('R$ 170.833')).toBeInTheDocument();
+    expect(screen.getAllByText('R$ 170.833')[0]).toBeInTheDocument();
     expect(screen.getByText(/Sem ano anterior: TCO usa 9,5/)).toBeInTheDocument();
-    expect(screen.queryByText(/Retenção de 1 ano/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/desvalorização observada/)).not.toBeInTheDocument();
+  });
+
+  it('troca o gráfico para o ano escolhido', () => {
+    render(<FipeValueBox car={miniGs} />);
+    expect(screen.getByText('Ano-modelo 2027 · mês a mês')).toBeInTheDocument();
+    const y2024 = screen.getByRole('button', { name: /Ano-modelo 2024/ });
+    expect(y2024).toHaveAttribute('aria-pressed', 'false');
+    fireEvent.click(y2024);
+    expect(y2024).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByText('Ano-modelo 2024 · mês a mês')).toBeInTheDocument();
+    expect(screen.getByRole('img')).toHaveAccessibleName(/out\/26 R\$ 100\.189.*dez\/26 R\$ 97\.818/);
   });
 
   it('renders nothing for cars without FIPE data', () => {
