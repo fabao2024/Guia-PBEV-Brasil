@@ -10,7 +10,7 @@ export default function DataEvidence({ compact = false }: DataEvidenceProps) {
     <aside
       aria-label="Evidência e atualização dos dados"
       className={compact
-        ? 'rounded-xl border border-white/8 bg-white/[0.025] px-3 py-2 text-[11px] text-white/45'
+        ? 'rounded-xl border border-white/8 bg-white/[0.025] px-3 py-2 text-xs text-pbev-muted'
         : 'rounded-2xl border border-[#00b4ff]/15 bg-[#00b4ff]/[0.04] px-4 py-3 text-xs text-white/55'}
     >
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">

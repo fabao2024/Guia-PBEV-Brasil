@@ -1,5 +1,5 @@
 import type { Car } from '../types';
-import { bestSellerRegistrations } from '../constants/bestSellers';
+import { BEST_SELLERS, bestSellerRegistrations } from '../constants/bestSellers';
 import { toSlug } from './slug';
 
 export type RankMode = 'catalog' | 'best-sellers' | 'price-asc' | 'range-desc' | 'efficiency-asc' | 'power-desc';
@@ -42,5 +42,20 @@ export function sortCars(cars: Car[], mode: RankMode): Car[] {
     const priceTieBreak = compareNumbers(a.price, b.price, 'asc');
     if (priceTieBreak !== 0) return priceTieBreak;
     return `${a.brand} ${a.model}`.localeCompare(`${b.brand} ${b.model}`, 'pt-BR');
+  });
+}
+
+/**
+ * Destaques da home: uma versão por modelo do ranking geral, na ordem dos
+ * emplacamentos. Mostra a versão em linha de menor preço, porque a fonte
+ * não separa as vendas por versão.
+ */
+export function topSellerHighlights(cars: Car[]): Car[] {
+  const bySlug = new Map(cars.map(car => [toSlug(car.brand, car.model), car]));
+  return BEST_SELLERS.flatMap(({ slugs }) => {
+    const versions = slugs
+      .map(slug => bySlug.get(slug))
+      .filter((car): car is Car => car !== undefined && !car.discontinued);
+    return versions.length > 0 ? [sortCars(versions, 'price-asc')[0]] : [];
   });
 }

@@ -2,6 +2,15 @@
 
 Notas técnicas selecionadas do produto público. Este documento não registra infraestrutura privada, dashboards administrativos, parceiros individuais, credenciais, dados pessoais ou runbooks operacionais.
 
+## 23/12/2026 — Nova home
+
+- Topo mais curto: busca, filtros e três entradas (escolher um carro, calcular economia, equipar meu carro). No celular, os carros aparecem na primeira tela.
+- A lista abre com os modelos mais vendidos, uma versão por modelo (a de entrada, em linha). Busca, filtros, ordenação e "Ver os N veículos" mostram todas as versões.
+- Celular e tablet ganham barra de navegação própria, no lugar dos cinco botões do topo e da bolha do consultor. No computador, mapa, rota e consultor têm nome no cabeçalho.
+- Serviços de recarga em casa aparecem entre os carros. Números do catálogo, fonte e links secundários vão para o fim da página.
+- Card com menos informação: potência, tração, link do fabricante e rival ficam na ficha.
+- Medição: evento `home_intent_click` (`choose`, `savings`, `equip`).
+
 ## 22/12/2026 — Consumo dos híbridos no simulador
 
 - Ajuste manual de km/l em híbridos passa a valer só para o próprio carro; o combustão de comparação mantém a média da categoria. Nos elétricos, o ajuste segue no carro de comparação.

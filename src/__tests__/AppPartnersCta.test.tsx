@@ -40,7 +40,7 @@ describe('App partner CTA', () => {
       </HelmetProvider>,
     );
 
-    expect(screen.getByRole('link', { name: /continuar no whatsapp/i })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /pedir pelo whatsapp/i })).toHaveAttribute(
       'href',
       expect.stringContaining('https://wa.me/551133958879'),
     );
@@ -56,11 +56,6 @@ describe('App partner CTA', () => {
       </HelmetProvider>,
     );
 
-    // Aguarda o boundary lazy resolver por completo: quando o botão do chat
-    // (renderizado dentro do mesmo Suspense) existe, todos os chunks — inclusive
-    // o do LeadCaptureModal — já montaram, e o click não corre risco de perder
-    // a atualização de estado.
-    await screen.findByRole('button', { name: /consultor ia/i }, { timeout: 20_000 });
 
     await user.click(screen.getByRole('button', { name: /quero limpeza de placas/i }));
     const serviceSelect = await screen.findByLabelText(/serviço desejado/i, {}, { timeout: 10_000 });
@@ -76,8 +71,6 @@ describe('App partner CTA', () => {
       </HelmetProvider>,
     );
 
-    // Aguarda o boundary lazy resolver por completo (mesma estratégia acima).
-    await screen.findByRole('button', { name: /consultor ia/i }, { timeout: 20_000 });
 
     const serviceSelect = await screen.findByLabelText(/serviço desejado/i, {}, { timeout: 10_000 });
     await waitFor(() => expect(serviceSelect).toHaveDisplayValue(/limpeza de placas solares/i), { timeout: 10_000 });

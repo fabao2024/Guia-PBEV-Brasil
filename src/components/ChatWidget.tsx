@@ -458,9 +458,14 @@ interface ChatWidgetProps {
   compareBarVisible?: boolean;
   triggerSuggest?: boolean;
   onTriggerSuggestHandled?: () => void;
+  /** Abre o chat a partir da navegação da página. */
+  openRequested?: boolean;
+  onOpenHandled?: () => void;
+  /** Sem o botão flutuante, quando a página já tem o item Consultor. */
+  hideLauncher?: boolean;
 }
 
-export default function ChatWidget({ compareBarVisible = false, triggerSuggest = false, onTriggerSuggestHandled }: ChatWidgetProps) {
+export default function ChatWidget({ compareBarVisible = false, triggerSuggest = false, onTriggerSuggestHandled, openRequested = false, onOpenHandled, hideLauncher = false }: ChatWidgetProps) {
   const { t, i18n } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<WidgetMessage[]>([
@@ -494,6 +499,12 @@ export default function ChatWidget({ compareBarVisible = false, triggerSuggest =
       setSuggestIssueURL('');
     }
   }, [i18n.language, t]);
+
+  useEffect(() => {
+    if (!openRequested) return;
+    setIsOpen(true);
+    onOpenHandled?.();
+  }, [openRequested, onOpenHandled]);
 
   // Auto-trigger suggest EV flow when requested from outside
   useEffect(() => {
@@ -656,7 +667,9 @@ export default function ChatWidget({ compareBarVisible = false, triggerSuggest =
   const affiliateSeal = t('details.affiliateDisclosure', AFFILIATE_DISCLOSURE);
 
   return (
-    <div className={`fixed right-4 sm:right-6 z-50 flex flex-col items-end transition-all duration-300 ${compareBarVisible ? 'bottom-28 sm:bottom-24' : 'bottom-[max(1rem,env(safe-area-inset-bottom))] sm:bottom-6'}`}>
+    <div className={`fixed right-4 sm:right-6 z-50 flex flex-col items-end transition-all duration-300 ${hideLauncher
+      ? (compareBarVisible ? 'bottom-44 xl:bottom-24' : 'bottom-[calc(4.5rem+env(safe-area-inset-bottom))] xl:bottom-6')
+      : (compareBarVisible ? 'bottom-28 sm:bottom-24' : 'bottom-[max(1rem,env(safe-area-inset-bottom))] sm:bottom-6')}`}>
       {isOpen && (
         <div className="w-[calc(100vw-2rem)] max-w-96 h-[min(500px,72dvh)] bg-[#1c1e26] rounded-2xl shadow-2xl border border-white/10 flex flex-col mb-4 overflow-hidden animate-in fade-in slide-in-from-bottom-5 duration-300">
           {/* Header */}
@@ -866,7 +879,7 @@ export default function ChatWidget({ compareBarVisible = false, triggerSuggest =
       )}
 
       {/* Toggle Button */}
-      {!isOpen && (
+      {!isOpen && !hideLauncher && (
         <button
           onClick={() => setIsOpen(true)}
           aria-label={t('chat.toggleLabel', 'Consultor IA')}
