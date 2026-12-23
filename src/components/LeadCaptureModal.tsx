@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Send, ShieldCheck, X, Zap } from 'lucide-react';
 import { Car, LeadFormData, LeadInterest } from '../types';
 import { track } from '../utils/analytics';
+import { hasAreaCode, NAME_MESSAGE, PHONE_MESSAGE, submitErrorMessage } from '../utils/contactForm';
 import { submitLead } from '../utils/leads';
 import WhatsAppCta from './WhatsAppCta';
 
@@ -55,7 +56,7 @@ export default function LeadCaptureModal({ isOpen, selectedCar, source, initialI
   const [submitting, setSubmitting] = useState(false);
   const [leadId, setLeadId] = useState<number | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
-  const [validationError, setValidationError] = useState(false);
+  const [validationError, setValidationError] = useState<string | null>(null);
   const [noVehicleYet, setNoVehicleYet] = useState(false);
   const formStartedRef = useRef(false);
   const validationReportedRef = useRef(false);
@@ -78,7 +79,7 @@ export default function LeadCaptureModal({ isOpen, selectedCar, source, initialI
     setSubmitting(false);
     setLeadId(null);
     setSubmitError(null);
-    setValidationError(false);
+    setValidationError(null);
     setNoVehicleYet(false);
     formStartedRef.current = false;
     validationReportedRef.current = false;
@@ -134,11 +135,20 @@ export default function LeadCaptureModal({ isOpen, selectedCar, source, initialI
     }));
   };
 
+  const rejectField = (field: string, message: string) => {
+    setValidationError(message);
+    track('lead_form_validation_error', { source, interest: hydratedForm.interest, field });
+  };
+
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
-    setSubmitting(true);
     setSubmitError(null);
-    setValidationError(false);
+    // O navegador confere campo vazio; aqui fica o que ele deixa passar e a API recusa.
+    if (hydratedForm.name.trim().length < 2) return rejectField('name', NAME_MESSAGE);
+    if (!hasAreaCode(hydratedForm.whatsapp)) return rejectField('whatsapp', PHONE_MESSAGE);
+
+    setSubmitting(true);
+    setValidationError(null);
     track('lead_submit_attempt', {
       source,
       interest: hydratedForm.interest,
@@ -154,8 +164,7 @@ export default function LeadCaptureModal({ isOpen, selectedCar, source, initialI
         interest: hydratedForm.interest,
       });
     } catch (error) {
-      const message = error instanceof Error ? error.message : 'Falha ao enviar solicitação';
-      setSubmitError(message);
+      setSubmitError(submitErrorMessage(error));
       track('lead_error', {
         source,
         interest: hydratedForm.interest,
@@ -167,7 +176,7 @@ export default function LeadCaptureModal({ isOpen, selectedCar, source, initialI
   };
 
   const handleInvalid = (event: React.InvalidEvent<HTMLFormElement>) => {
-    setValidationError(true);
+    setValidationError('Preencha todos os campos obrigatórios e marque a autorização antes de enviar.');
     if (validationReportedRef.current) return;
     validationReportedRef.current = true;
     const field = (event.target as HTMLInputElement | HTMLSelectElement).name || 'unknown';
@@ -217,7 +226,7 @@ export default function LeadCaptureModal({ isOpen, selectedCar, source, initialI
 
           <label className="flex flex-col gap-1 text-sm font-bold text-white/80">
             WhatsApp
-            <input required name="whatsapp" minLength={8} value={form.whatsapp} onChange={e => updateField('whatsapp', e.target.value)} className={inputClass} placeholder="(11) 99999-9999" inputMode="tel" autoComplete="tel" />
+            <input required name="whatsapp" value={form.whatsapp} onChange={e => updateField('whatsapp', e.target.value)} className={inputClass} placeholder="(11) 99999-9999" inputMode="tel" autoComplete="tel" />
           </label>
 
           <label className="flex flex-col gap-1 text-sm font-bold text-white/80">
@@ -353,7 +362,7 @@ export default function LeadCaptureModal({ isOpen, selectedCar, source, initialI
 
           {validationError && (
             <div role="alert" className="md:col-span-2 rounded-xl border border-amber-400/30 bg-amber-400/10 p-3 text-sm font-semibold text-amber-100">
-              Preencha todos os campos obrigatórios e marque a autorização antes de enviar.
+              {validationError}
             </div>
           )}
 
@@ -373,8 +382,8 @@ export default function LeadCaptureModal({ isOpen, selectedCar, source, initialI
           )}
 
           {submitError && !submitted && (
-            <div className="md:col-span-2 bg-amber-400/10 border border-amber-400/20 text-amber-100 rounded-xl p-3 text-sm font-semibold flex items-center gap-2">
-              <Zap className="w-4 h-4" /> Não foi possível enviar agora. Seus dados não foram armazenados neste dispositivo. Tente novamente em instantes.
+            <div role="alert" className="md:col-span-2 bg-amber-400/10 border border-amber-400/20 text-amber-100 rounded-xl p-3 text-sm font-semibold flex items-center gap-2">
+              <Zap className="w-4 h-4" /> {submitError} Seus dados não foram armazenados neste dispositivo.
             </div>
           )}
         </form>

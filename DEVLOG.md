@@ -2,6 +2,11 @@
 
 Notas técnicas selecionadas do produto público. Este documento não registra infraestrutura privada, dashboards administrativos, parceiros individuais, credenciais, dados pessoais ou runbooks operacionais.
 
+## 23/12/2026 — Formulários avisam quando falta o DDD
+
+- Pedido de serviço e cadastro de parceiro conferem o WhatsApp com DDD antes de enviar. Antes, número sem DDD era recusado e a tela pedia para tentar de novo, sem dizer o motivo.
+- Mensagens de erro claras no lugar da resposta técnica.
+
 ## 23/12/2026 — Consultor: quiz, perguntas prontas e memória da conversa
 
 - Quiz: "60–120 km" e "mais de 120 km" davam o mesmo resultado. Corrigido. O orçamento vira teto, carro fora de linha sai, o tipo escolhido é respeitado e cada modelo aparece uma vez. "Marca conhecida" vira "Mais vendidos", com base nos emplacamentos.

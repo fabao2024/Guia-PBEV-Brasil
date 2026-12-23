@@ -2,6 +2,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import LeadCaptureModal from '../LeadCaptureModal';
 import { Car } from '../../types';
+import { SubmitError } from '../../utils/contactForm';
 import { submitLead } from '../../utils/leads';
 import { track } from '../../utils/analytics';
 
@@ -258,4 +259,34 @@ describe('LeadCaptureModal', () => {
     );
   });
 
+  it('avisa que falta o DDD antes de enviar e traduz a recusa da API', async () => {
+    const user = userEvent.setup();
+    vi.mocked(submitLead).mockRejectedValueOnce(new SubmitError('Falha ao enviar lead: 422 {"detail":[]}', 422));
+    render(
+      <LeadCaptureModal isOpen selectedCar={null} source="interest_page" initialInterest="wallbox" onClose={vi.fn()} />
+    );
+
+    await user.type(screen.getByLabelText(/^nome/i), 'Cliente Wallbox');
+    await user.type(screen.getByLabelText(/whatsapp/i), '99999-9999');
+    await user.selectOptions(screen.getByLabelText(/cidade atendida/i), 'Jundiaí');
+    await user.selectOptions(screen.getByLabelText(/tipo de imóvel/i), 'casa_propria');
+    await user.selectOptions(screen.getByLabelText(/prazo para contratar/i), '30_dias');
+    await user.selectOptions(screen.getByLabelText(/necessidade de recarga/i), 'equipamento_instalacao');
+    await user.selectOptions(screen.getByLabelText(/como prefere o primeiro contato/i), 'whatsapp_primeiro');
+    await user.click(screen.getByLabelText(/autorizo o guia pbev brasil/i));
+    await user.click(screen.getByRole('button', { name: /solicitar contato/i }));
+
+    expect(submitLead).not.toHaveBeenCalled();
+    expect(screen.getByRole('alert')).toHaveTextContent(/inclua o ddd/i);
+    expect(track).toHaveBeenCalledWith('lead_form_validation_error', {
+      source: 'interest_page', interest: 'wallbox', field: 'whatsapp',
+    });
+
+    await user.clear(screen.getByLabelText(/whatsapp/i));
+    await user.type(screen.getByLabelText(/whatsapp/i), '(11) 99999-9999');
+    await user.click(screen.getByRole('button', { name: /solicitar contato/i }));
+    await waitFor(() => expect(submitLead).toHaveBeenCalledTimes(1));
+    expect(await screen.findByRole('alert')).toHaveTextContent(/algum dado não foi aceito/i);
+    expect(screen.queryByText(/422/)).not.toBeInTheDocument();
+  });
 });
