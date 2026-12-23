@@ -2,6 +2,13 @@
 
 Notas técnicas selecionadas do produto público. Este documento não registra infraestrutura privada, dashboards administrativos, parceiros individuais, credenciais, dados pessoais ou runbooks operacionais.
 
+## 23/12/2026 — Acessórios para os modelos mais vendidos
+
+- 24 produtos novos no catálogo de acessórios (149 → 173), com preço, vendas, nota e vendedor conferidos no anúncio em 23/12/2026.
+- Tapetes para Atto 2, Jaecoo 7, Ora 5, Aion UT, C10, B10, Spark EUV, Jaecoo 5, GS4, MG4 Urban e Haval H7. Capas para C10, B10, Jaecoo 5 e EX5 elétrico. Películas para Haval H7 e Aion UT.
+- Categorias novas: porta-malas sob medida, tomada para recarga (industrial 32 A) e proteção solar.
+- Cada item sob medida aparece só nos modelos que o anúncio declara. Quando o anúncio não separa versões, a nota avisa.
+
 ## 23/12/2026 — Ranking de emplacamentos em arquivo público
 
 - O ranking mensal que o site já mostra passa a sair também em `/data/market-ranking.json`, com mês, fonte e emplacamentos por modelo. É gerado no build a partir de `src/constants/bestSellers.ts`.

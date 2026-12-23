@@ -19,11 +19,13 @@ import {
 
 const CATEGORY_ORDER: ProductAffiliateLink['category'][] = [
   'carregador-portatil',
+  'tomada-recarga',
   'wallbox-fixo',
   'cabo',
   'v2l',
   'kit-porta-malas',
   'tapetes',
+  'porta-malas',
   'capas',
   'capa-de-chave',
   'dashcam',
@@ -35,6 +37,7 @@ const CATEGORY_ORDER: ProductAffiliateLink['category'][] = [
   'energia-no-carro',
   'limpeza',
   'suporte-celular',
+  'protecao-solar',
 ];
 
 const CATEGORY_TITLES: Record<ProductAffiliateLink['category'], string> = {
@@ -55,6 +58,9 @@ const CATEGORY_TITLES: Record<ProductAffiliateLink['category'], string> = {
   'energia-no-carro': 'accessories.catEnergiaNoCarro',
   limpeza: 'accessories.catLimpeza',
   'suporte-celular': 'accessories.catSuporteCelular',
+  'porta-malas': 'accessories.catPortaMalas',
+  'tomada-recarga': 'accessories.catTomadaRecarga',
+  'protecao-solar': 'accessories.catProtecaoSolar',
 };
 
 const CATEGORY_DEFAULTS: Record<ProductAffiliateLink['category'], string> = {
@@ -75,14 +81,18 @@ const CATEGORY_DEFAULTS: Record<ProductAffiliateLink['category'], string> = {
   'energia-no-carro': 'Energia no carro',
   limpeza: 'Limpeza',
   'suporte-celular': 'Suporte de celular',
+  'porta-malas': 'Porta-malas sob medida',
+  'tomada-recarga': 'Tomada para recarga',
+  'protecao-solar': 'Proteção solar',
 };
 
 /** Categorias que não dependem do modelo; as de recarga só valem para plug-in. */
 const GENERAL_CATEGORIES: ProductAffiliateLink['category'][] = [
   'kit-porta-malas', 'dashcam', 'conectividade', 'energia-no-carro', 'limpeza', 'suporte-celular',
+  'protecao-solar',
 ];
 const CHARGING_CATEGORIES: ProductAffiliateLink['category'][] = [
-  'cabo', 'protecao-eletrica', 'organizacao', 'protecao-recarga',
+  'tomada-recarga', 'cabo', 'protecao-eletrica', 'organizacao', 'protecao-recarga',
 ];
 const MODEL_PINNED_IDS = new Set(Object.values(MODEL_ACCESSORY_PRODUCTS).flat());
 

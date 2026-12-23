@@ -55,6 +55,9 @@ const FIGURE_BY_CATEGORY: Record<
   'energia-no-carro': 'adaptador',
   limpeza: 'compressor',
   'suporte-celular': 'adaptador',
+  'porta-malas': 'compressor',
+  'tomada-recarga': 'adaptador',
+  'protecao-solar': 'compressor',
 };
 
 /** Figura a desenhar para o produto: por id, com fallback pela categoria. */

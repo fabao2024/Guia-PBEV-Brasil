@@ -89,7 +89,7 @@ describe('selectProductsForCar — estratégia por propulsão + AC (revisão 09/
       if (powertrainOf(car) !== 'HEV') continue;
       for (const product of selectProductsForCar(car)) {
         expect(
-          ['tapetes', 'capas', 'capa-de-chave', 'protecao-tela'],
+          ['tapetes', 'porta-malas', 'capas', 'capa-de-chave', 'protecao-tela'],
           `${car.brand} ${car.model}: ${product.id} (${product.category})`,
         ).toContain(product.category);
         expect(product.fixedWallbox, `${car.model}: ${product.id}`).toBe(false);
@@ -137,6 +137,7 @@ describe('selectProductsForCar — estratégia por propulsão + AC (revisão 09/
       'mfpower-wallbox-7kw',
       'enelx-waybox-t2',
       'v2l-mg',
+      'tapete-mg4-urban',
       'capa-mg4-urban',
       'capa-chave-mg4-urban',
     ]);
@@ -153,6 +154,7 @@ describe('selectProductsForCar — estratégia por propulsão + AC (revisão 09/
       'vigomot-portatil-7kw',
       'enelx-waybox-t2',
       'v2l-mg',
+      'tapete-mg4-urban',
       'capa-mg4-urban',
       'capa-chave-mg4-urban',
     ]);
@@ -208,9 +210,11 @@ describe('selectProductsForCar — estratégia por propulsão + AC (revisão 09/
     expect(selectProductsForCar(carJaecoo7Elite).map((p) => p.id)).toEqual([
       'vigomot-portatil-7kw',
       'mfpower-wallbox-7kw',
+      'tapete-jaecoo7',
       'capa-jaecoo7',
       'capa-chave-jaecoo7',
       'pelicula-jaecoo7-elite',
+      'porta-malas-jaecoo7',
     ]);
     expect(byModel('Tiggo 7 Pro PHEV').chargeAC).toBe(7);
   });
@@ -580,7 +584,7 @@ describe('selectProductsForCar — estratégia por propulsão + AC (revisão 09/
       // +película do kit Omoda 5/E5 na sessão E.
       'pelicula-omoda-5-e5',
     ]);
-    expect(idsFor('GS4 Premium')).toEqual(['capa-chave-gs4', 'pelicula-gs4-hybrid']);
+    expect(idsFor('GS4 Premium')).toEqual(['tapete-gs4', 'capa-chave-gs4', 'pelicula-gs4-hybrid']);
   });
 
   it('sessão A + Ora 5 (15/12/2026): pinagem exata por modelo/ano/versão', () => {

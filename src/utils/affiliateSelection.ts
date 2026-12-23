@@ -287,25 +287,25 @@ export const MODEL_ACCESSORY_PRODUCTS: Readonly<Record<string, readonly string[]
   // no modelo/ano/versão exatos; película Jaecoo 7 separada por versão
   // (Elite ≠ Luxury/Prestige), Atto 2 com duas películas por ano/tela
   // (Recomendado GS 26-27 ordena antes; máx. 1 Compatível no slot).
-  'gwm-ora-5-bev45': ['capa-ora5', 'capa-chave-ora5', 'pelicula-ora5'],
-  'gwm-ora-5': ['capa-ora5', 'capa-chave-ora5', 'pelicula-ora5'],
-  'byd-atto-2-gs': ['capa-atto2', 'capa-chave-atto2', 'pelicula-atto2-gs-26-27', 'pelicula-atto2-25-26'],
-  'jaecoo-jaecoo-7-elite': ['capa-jaecoo7', 'capa-chave-jaecoo7', 'pelicula-jaecoo7-elite'],
-  'jaecoo-jaecoo-7-luxury': ['capa-jaecoo7', 'capa-chave-jaecoo7', 'pelicula-jaecoo7-luxury-prestige'],
-  'jaecoo-jaecoo-7-prestige': ['capa-jaecoo7', 'capa-chave-jaecoo7', 'pelicula-jaecoo7-luxury-prestige'],
-  'mg-motor-mg4-urban-comfort': ['capa-mg4-urban', 'capa-chave-mg4-urban'],
-  'mg-motor-mg4-urban-luxury': ['capa-mg4-urban', 'capa-chave-mg4-urban'],
-  'mg-motor-mg4-urban-luxury-54kwh': ['capa-mg4-urban', 'capa-chave-mg4-urban'],
-  'gac-aion-ut-premium': ['capa-aion-ut', 'capa-chave-aion-ut'],
-  'gac-aion-ut-elite': ['capa-aion-ut', 'capa-chave-aion-ut'],
+  'gwm-ora-5-bev45': ['tapete-ora5', 'capa-ora5', 'capa-chave-ora5', 'pelicula-ora5'],
+  'gwm-ora-5': ['tapete-ora5', 'capa-ora5', 'capa-chave-ora5', 'pelicula-ora5'],
+  'byd-atto-2-gs': ['tapete-atto2', 'capa-atto2', 'capa-chave-atto2', 'pelicula-atto2-gs-26-27', 'pelicula-atto2-25-26', 'porta-malas-atto2'],
+  'jaecoo-jaecoo-7-elite': ['tapete-jaecoo7', 'capa-jaecoo7', 'capa-chave-jaecoo7', 'pelicula-jaecoo7-elite', 'porta-malas-jaecoo7'],
+  'jaecoo-jaecoo-7-luxury': ['tapete-jaecoo7', 'capa-jaecoo7', 'capa-chave-jaecoo7', 'pelicula-jaecoo7-luxury-prestige', 'porta-malas-jaecoo7'],
+  'jaecoo-jaecoo-7-prestige': ['tapete-jaecoo7', 'capa-jaecoo7', 'capa-chave-jaecoo7', 'pelicula-jaecoo7-luxury-prestige', 'porta-malas-jaecoo7'],
+  'mg-motor-mg4-urban-comfort': ['tapete-mg4-urban', 'capa-mg4-urban', 'capa-chave-mg4-urban'],
+  'mg-motor-mg4-urban-luxury': ['tapete-mg4-urban', 'capa-mg4-urban', 'capa-chave-mg4-urban'],
+  'mg-motor-mg4-urban-luxury-54kwh': ['tapete-mg4-urban', 'capa-mg4-urban', 'capa-chave-mg4-urban'],
+  'gac-aion-ut-premium': ['tapete-aion-ut', 'capa-aion-ut', 'capa-chave-aion-ut', 'pelicula-aion-ut'],
+  'gac-aion-ut-elite': ['tapete-aion-ut', 'capa-aion-ut', 'capa-chave-aion-ut', 'pelicula-aion-ut'],
   // Sessão B do mínimo por modelo (15/12/2026): tapetes e películas
   // pinados no modelo/ano/versão exatos. EX5 elétrico ≠ EM-i (molde e
   // telas separados); Yuan Plus AWD fora do tapete; tapete Tiggo 8
   // Pro/Max sem pinagem (anúncio não declara PHEV e o catálogo só tem o
   // Pro PHEV); película Aion V sem pinar o UT; Ora 03 GT fora da
   // película Skin; Corolla Cross com ressalva de versão XRX na nota.
-  'geely-ex5-pro': ['tapete-ex5-eletrico', 'pelicula-ex5-eletrico', 'capa-chave-ex5'],
-  'geely-ex5-max': ['tapete-ex5-eletrico', 'pelicula-ex5-eletrico', 'capa-chave-ex5'],
+  'geely-ex5-pro': ['tapete-ex5-eletrico', 'pelicula-ex5-eletrico', 'capa-chave-ex5', 'capa-ex5-eletrico'],
+  'geely-ex5-max': ['tapete-ex5-eletrico', 'pelicula-ex5-eletrico', 'capa-chave-ex5', 'capa-ex5-eletrico'],
   'byd-yuan-plus': ['tapete-yuan-plus', 'capa-yuan-plus', 'capa-chave-yuan', 'pelicula-yuan-plus'],
   'byd-yuan-pro': ['tapete-yuan-pro', 'capa-yuan-pro', 'capa-chave-yuan', 'pelicula-yuan-pro'],
   'omoda-omoda-5-shs-h-luxury': ['tapete-omoda-5-shs-h', 'capa-omoda-5', 'capa-chave-omoda-5', 'pelicula-omoda-5-e5'],
@@ -316,13 +316,13 @@ export const MODEL_ACCESSORY_PRODUCTS: Readonly<Record<string, readonly string[]
   'caoa-chery-tiggo-8-pro-phev': ['capa-tiggo8', 'capa-chave-tiggo', 'pelicula-tiggo8-pro-hybrid'],
   'gac-aion-v-elite': ['capa-chave-aion-v', 'pelicula-aion-v'],
   'gac-aion-y-elite': ['capa-chave-aion-y', 'pelicula-aion-y'],
-  'gac-gs4-premium': ['capa-chave-gs4', 'pelicula-gs4-hybrid'],
-  'gac-gs4-elite': ['capa-chave-gs4', 'pelicula-gs4-hybrid'],
-  'leapmotor-b10-bev': ['capa-chave-leapmotor', 'pelicula-leapmotor-b10'],
-  'leapmotor-b10-reev': ['capa-chave-leapmotor', 'pelicula-leapmotor-b10'],
-  'leapmotor-c10-bev': ['capa-chave-leapmotor', 'pelicula-leapmotor-c10'],
-  'leapmotor-c10-reev': ['capa-chave-leapmotor', 'pelicula-leapmotor-c10'],
-  'chevrolet-spark-euv': ['capa-chave-spark-euv', 'pelicula-spark-euv'],
+  'gac-gs4-premium': ['tapete-gs4', 'capa-chave-gs4', 'pelicula-gs4-hybrid'],
+  'gac-gs4-elite': ['tapete-gs4', 'capa-chave-gs4', 'pelicula-gs4-hybrid'],
+  'leapmotor-b10-bev': ['tapete-b10', 'capa-chave-leapmotor', 'pelicula-leapmotor-b10', 'capa-b10'],
+  'leapmotor-b10-reev': ['tapete-b10', 'capa-chave-leapmotor', 'pelicula-leapmotor-b10', 'capa-b10'],
+  'leapmotor-c10-bev': ['tapete-c10', 'capa-chave-leapmotor', 'pelicula-leapmotor-c10', 'porta-malas-c10', 'capa-c10'],
+  'leapmotor-c10-reev': ['tapete-c10', 'capa-chave-leapmotor', 'pelicula-leapmotor-c10', 'porta-malas-c10', 'capa-c10'],
+  'chevrolet-spark-euv': ['tapete-spark-euv', 'capa-chave-spark-euv', 'pelicula-spark-euv'],
   'peugeot-e-208-gt': ['capa-e208', 'capa-chave-e208', 'pelicula-e208'],
   // Sessão C do mínimo por modelo (15/12/2026): capas/capas de chave
   // pinadas no modelo exato. Yuan Plus AWD fora (capa/chave do Plus);
@@ -345,8 +345,12 @@ export const MODEL_ACCESSORY_PRODUCTS: Readonly<Record<string, readonly string[]
   'mg-motor-mg4-xpower': ['pelicula-mg4'],
   'baic-arcfox-t1-pro': ['capa-chave-arcfox-t1', 'pelicula-arcfox-t1'],
   'baic-arcfox-t1-max': ['capa-chave-arcfox-t1', 'pelicula-arcfox-t1'],
-  'jaecoo-jaecoo-5-comfort': ['capa-chave-jaecoo5'],
-  'jaecoo-jaecoo-5-prestige': ['capa-chave-jaecoo5'],
+  'jaecoo-jaecoo-5-comfort': ['tapete-jaecoo5', 'capa-chave-jaecoo5', 'porta-malas-jaecoo5', 'capa-jaecoo5'],
+  'jaecoo-jaecoo-5-prestige': ['tapete-jaecoo5', 'capa-chave-jaecoo5', 'porta-malas-jaecoo5', 'capa-jaecoo5'],
+  // Leva de 23/12/2026: Atto 2 GL só com o que o anúncio declara para toda
+  // a linha; capa, chave e película seguem só no GS.
+  'byd-atto-2-gl': ['tapete-atto2', 'porta-malas-atto2'],
+  'gwm-haval-h7-phev': ['tapete-haval-h7', 'pelicula-haval-h7'],
 };
 
 /** Acessórios sob medida do modelo exato (slug), se houver. */
