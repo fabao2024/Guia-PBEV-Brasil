@@ -7,6 +7,12 @@ Notas técnicas selecionadas do produto público. Este documento não registra i
 - O ranking mensal que o site já mostra passa a sair também em `/data/market-ranking.json`, com mês, fonte e emplacamentos por modelo. É gerado no build a partir de `src/constants/bestSellers.ts`.
 - Teste novo barra a publicação se o mês de referência e o mês da fonte forem atualizados separadamente.
 
+## 23/12/2026 — Fim da tela em branco
+
+- Se um arquivo carregado sob demanda (chat, simulador, mapa, rota, comparação, formulário) falhasse ao baixar, a página inteira ficava em branco. Agora o download é repetido e, se continuar falhando, só aquela parte deixa de abrir, com aviso e botão de recarregar.
+- Erro inesperado no restante da página mostra uma tela com botão de recarregar.
+- Medição: evento `screen_error` com `area`.
+
 ## 23/12/2026 — Consultor: quiz, perguntas prontas e memória da conversa
 
 - Quiz: "60–120 km" e "mais de 120 km" davam o mesmo resultado. Corrigido. O orçamento vira teto, carro fora de linha sai, o tipo escolhido é respeitado e cada modelo aparece uma vez. "Marca conhecida" vira "Mais vendidos", com base nos emplacamentos.

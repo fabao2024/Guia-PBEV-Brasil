@@ -5,6 +5,7 @@ import { HelmetProvider } from 'react-helmet-async';
 import './i18n';
 import './index.css';
 import App from './App';
+import { ErrorBoundary, PageErrorNotice } from './components/ErrorBoundary';
 
 // GitHub Pages SPA redirect support:
 // 404.html encodes the original path as /?/path/here
@@ -37,10 +38,12 @@ if (!rootElement) {
 const root = ReactDOM.createRoot(rootElement);
 root.render(
   <React.StrictMode>
-    <HelmetProvider>
-      <BrowserRouter>
-        <App />
-      </BrowserRouter>
-    </HelmetProvider>
+    <ErrorBoundary area="pagina" fallback={<PageErrorNotice />}>
+      <HelmetProvider>
+        <BrowserRouter>
+          <App />
+        </BrowserRouter>
+      </HelmetProvider>
+    </ErrorBoundary>
   </React.StrictMode>
 );
