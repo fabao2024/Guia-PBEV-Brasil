@@ -1,4 +1,4 @@
-import React, { Fragment, useMemo, useState, useEffect, useRef, lazy, Suspense } from 'react';
+import React, { Fragment, useMemo, useState, useEffect, useRef } from 'react';
 import { Routes, Route, useLocation, useNavigate } from 'react-router-dom';
 import CarDetailPage from './pages/CatalogCarDetailPage';
 import CompareDetailPage from './pages/CompareDetailPage';
@@ -18,15 +18,17 @@ import WhatsAppCta from './components/WhatsAppCta';
 import LanguageToggle from './components/LanguageToggle';
 import MobileHeaderMenu from './components/MobileHeaderMenu';
 import CompareBar from './components/CompareBar';
+import { LazyPanel } from './components/ErrorBoundary';
+import { lazyWithRetry } from './utils/lazyWithRetry';
 
 // Componentes interaction-gated carregados sob demanda para reduzir o bundle
 // crítico (chat IA, mapa/rota com leaflet, simulador e modais de detalhe).
-const ChatWidget = lazy(() => import('./components/ChatWidget'));
-const LeadCaptureModal = lazy(() => import('./components/LeadCaptureModal'));
-const ComparisonModal = lazy(() => import('./components/ComparisonModal'));
-const SavingsSimulatorModal = lazy(() => import('./components/SavingsSimulatorModal'));
-const ChargingMapModal = lazy(() => import('./components/ChargingMapModal').then(m => ({ default: m.ChargingMapModal })));
-const RoutePlannerModal = lazy(() => import('./components/RoutePlannerModal').then(m => ({ default: m.RoutePlannerModal })));
+const ChatWidget = lazyWithRetry(() => import('./components/ChatWidget'));
+const LeadCaptureModal = lazyWithRetry(() => import('./components/LeadCaptureModal'));
+const ComparisonModal = lazyWithRetry(() => import('./components/ComparisonModal'));
+const SavingsSimulatorModal = lazyWithRetry(() => import('./components/SavingsSimulatorModal'));
+const ChargingMapModal = lazyWithRetry(() => import('./components/ChargingMapModal').then(m => ({ default: m.ChargingMapModal })));
+const RoutePlannerModal = lazyWithRetry(() => import('./components/RoutePlannerModal').then(m => ({ default: m.RoutePlannerModal })));
 import { isLeadCapturePath, LEAD_CAPTURE_ENABLED } from './config/leadCapture';
 import { Zap, Search, X, Heart, Calculator, XCircle, MapPin, PlugZap, CarFront, MessageSquare } from 'lucide-react';
 import { useCarFilter } from './hooks/useCarFilter';
@@ -764,9 +766,9 @@ export default function App() {
         )}
 
         {/* Modais e chat sob demanda */}
-        <Suspense fallback={null}>
-          {/* Comparison Modal */}
-          {isCompareModalOpen && (
+        {/* Comparison Modal */}
+        {isCompareModalOpen && (
+          <LazyPanel area="comparar" onClose={() => setIsCompareModalOpen(false)}>
             <ComparisonModal
               cars={compareList}
               allCars={CAR_DB}
@@ -777,10 +779,12 @@ export default function App() {
               }}
               onAdd={(car) => toggleCompare(car)}
             />
-          )}
+          </LazyPanel>
+        )}
 
-          {/* Simulator Modal */}
-          {isSimulatorModalOpen && (
+        {/* Simulator Modal */}
+        {isSimulatorModalOpen && (
+          <LazyPanel area="simulador" onClose={() => setIsSimulatorModalOpen(false)}>
             <SavingsSimulatorModal
               onClose={() => setIsSimulatorModalOpen(false)}
               onLeadRequest={(interest) => {
@@ -795,19 +799,25 @@ export default function App() {
                     : []
               }
             />
-          )}
+          </LazyPanel>
+        )}
 
-          {/* Charging Map Modal */}
-          {isChargingMapOpen && (
+        {/* Charging Map Modal */}
+        {isChargingMapOpen && (
+          <LazyPanel area="mapa" onClose={() => setIsChargingMapOpen(false)}>
             <ChargingMapModal onClose={() => setIsChargingMapOpen(false)} />
-          )}
+          </LazyPanel>
+        )}
 
-          {/* Route Planner Modal */}
-          {isRoutePlannerOpen && (
+        {/* Route Planner Modal */}
+        {isRoutePlannerOpen && (
+          <LazyPanel area="rota" onClose={() => setIsRoutePlannerOpen(false)}>
             <RoutePlannerModal onClose={() => setIsRoutePlannerOpen(false)} />
-          )}
+          </LazyPanel>
+        )}
 
-          {/* AI CHAT */}
+        {/* AI CHAT */}
+        <LazyPanel area="consultor" silent={!chatRequested && !triggerSuggestChat} onClose={() => { setChatRequested(false); setTriggerSuggestChat(false); }}>
           <ChatWidget
             compareBarVisible={compareList.length > 0}
             triggerSuggest={triggerSuggestChat}
@@ -816,8 +826,10 @@ export default function App() {
             onOpenHandled={() => setChatRequested(false)}
             onOpenSimulator={openSimulator}
           />
+        </LazyPanel>
 
-          {LEAD_CAPTURE_ENABLED && (
+        {LEAD_CAPTURE_ENABLED && (
+          <LazyPanel area="pedido" silent={!leadModalOpen} onClose={closeLeadModal}>
             <LeadCaptureModal
               isOpen={leadModalOpen}
               selectedCar={leadCar}
@@ -825,8 +837,8 @@ export default function App() {
               initialInterest={leadInitialInterest}
               onClose={closeLeadModal}
             />
-          )}
-        </Suspense>
+          </LazyPanel>
+        )}
 
         {/* Favorite toast */}
         {toast && (

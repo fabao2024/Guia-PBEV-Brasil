@@ -956,5 +956,12 @@
       "yes": "Sim",
       "no": "Não"
     }
+  },
+  "loadError": {
+    "pageTitle": "A página não carregou por completo",
+    "pageText": "Pode ser a conexão ou uma atualização do site. Recarregar costuma resolver.",
+    "panelText": "Esta parte não carregou. Confira a conexão e recarregue a página.",
+    "reload": "Recarregar",
+    "close": "Fechar"
   }
 }

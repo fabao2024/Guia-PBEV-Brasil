@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
@@ -16,8 +16,10 @@ import DataEvidence from '../components/DataEvidence';
 import CarPicker from '../components/CarPicker';
 import AffiliateProductBox, { selectProductsForCar } from '../components/AffiliateProductBox';
 
-const SavingsSimulatorModal = lazy(() => import('../components/SavingsSimulatorModal'));
-const LeadCaptureModal = lazy(() => import('../components/LeadCaptureModal'));
+import { LazyPanel } from '../components/ErrorBoundary';
+import { lazyWithRetry } from '../utils/lazyWithRetry';
+const SavingsSimulatorModal = lazyWithRetry(() => import('../components/SavingsSimulatorModal'));
+const LeadCaptureModal = lazyWithRetry(() => import('../components/LeadCaptureModal'));
 
 function imgSrc(car: Car): string {
   return resolveCarImageUrl(car.img, 800);
@@ -434,7 +436,7 @@ export default function CompareDetailPage() {
           )}
         </div>
 
-        <Suspense fallback={null}>
+        <LazyPanel area="comparacao" onClose={() => { setSimulatorOpen(false); setLeadOpen(false); }}>
           {simulatorOpen && (
             <SavingsSimulatorModal
               onClose={() => setSimulatorOpen(false)}
@@ -457,7 +459,7 @@ export default function CompareDetailPage() {
               onClose={() => setLeadOpen(false)}
             />
           )}
-        </Suspense>
+        </LazyPanel>
       </div>
     </>
   );

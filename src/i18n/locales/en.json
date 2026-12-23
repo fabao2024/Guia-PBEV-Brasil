@@ -956,5 +956,12 @@
       "yes": "Yes",
       "no": "No"
     }
+  },
+  "loadError": {
+    "pageTitle": "The page did not fully load",
+    "pageText": "It may be your connection or a site update. Reloading usually fixes it.",
+    "panelText": "This part did not load. Check your connection and reload the page.",
+    "reload": "Reload",
+    "close": "Close"
   }
 }

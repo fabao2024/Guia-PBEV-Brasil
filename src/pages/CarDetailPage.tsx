@@ -1,4 +1,4 @@
-import { useMemo, useState, useEffect, lazy, Suspense } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 import { useParams, Link, useNavigate, useLocation } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
@@ -29,7 +29,9 @@ import DataEvidence from '../components/DataEvidence';
 import MotorPowerDetails from '../components/MotorPowerDetails';
 import { powerLabelKey, powerProperties } from '../utils/power';
 
-const SavingsSimulatorModal = lazy(() => import('../components/SavingsSimulatorModal'));
+import { LazyPanel } from '../components/ErrorBoundary';
+import { lazyWithRetry } from '../utils/lazyWithRetry';
+const SavingsSimulatorModal = lazyWithRetry(() => import('../components/SavingsSimulatorModal'));
 
 const TRACTION_LABEL_KEY: Record<string, string> = {
   AWD: 'card.tractionAWD',
@@ -663,7 +665,7 @@ export default function CarDetailPage({
         </main>
 
         {simulatorSlug !== null && simulatorSlug === slug && (
-          <Suspense fallback={null}>
+          <LazyPanel area="simulador" onClose={() => setSimulatorSlug(null)}>
             <SavingsSimulatorModal
               initialCars={[car]}
               onClose={() => setSimulatorSlug(null)}
@@ -675,7 +677,7 @@ export default function CarDetailPage({
                   }
                 : undefined}
             />
-          </Suspense>
+          </LazyPanel>
         )}
       </div>
     </>
