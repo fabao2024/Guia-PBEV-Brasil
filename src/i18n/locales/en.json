@@ -41,6 +41,12 @@
     "reev": "Range-extended EV (REEV)"
   },
   "header": {
+    "cars": "Cars",
+    "savings": "Savings",
+    "chargingMap": "Charging map",
+    "charging": "Charging",
+    "planRoute": "Plan a route",
+    "consultant": "Advisor",
     "moreOptions": "More options",
     "partners": "Partner program",
     "accessories": "Accessories",
@@ -64,6 +70,26 @@
     "mainNav": "Main navigation"
   },
   "home": {
+    "dataLine": "{{vehicles}} vehicles from {{brands}} brands. PBEV/Inmetro table, {{month}}.",
+    "intents": "What would you like to do",
+    "intentChoose": "Choose a car",
+    "intentChooseDesc": "Filter by price, range and powertrain",
+    "intentSavings": "Calculate savings",
+    "intentSavingsDesc": "Compare with a combustion car",
+    "intentEquip": "Equip my car",
+    "intentEquipDesc": "Accessories and charger for your model",
+    "bestSellersTitle": "Best sellers",
+    "bestSellersNote": "Entry version of each model. ABVE, {{reference}}.",
+    "showAll": "See all {{count}} vehicles",
+    "servicesTitle": "Charging at home?",
+    "servicesText": "Request a quote for a wallbox, solar power or panel cleaning.",
+    "servicesWhatsapp": "Ask on WhatsApp",
+    "footer": "Guide data and links",
+    "shortBev": "Electric",
+    "shortPhev": "Plug-in",
+    "shortHev": "Hybrid",
+    "shortReev": "Extender",
+    "filters": "Filters",
     "eyebrow": "Official PBEV / Inmetro data",
     "headline": "Brazil's electrified cars, no guesswork.",
     "subheadline": "Price, official range, total cost of ownership (TCO) and comparisons for every electric and hybrid car certified in the country.",
@@ -93,6 +119,8 @@
     "partnersDesc": "Wallbox, solar energy and cleaning with qualified partners"
   },
   "sidebar": {
+    "more": "Brand, category and charging",
+    "noLimit": "R$ 1.5 million",
     "filters": "Filters",
     "clear": "Clear",
     "closeFilters": "Close filters",
@@ -117,6 +145,7 @@
     "bestSellersGeneral": "Overall"
   },
   "card": {
+    "open": "View details",
     "manufacturerLink": "View on manufacturer site: {{brand}} {{model}}",
     "viewDetails": "View details: {{brand}} {{model}}",
     "compare": "Compare",
@@ -509,6 +538,7 @@
     "ar_digital": "Dual-Zone Digital A/C"
   },
   "search": {
+    "short": "Model or brand",
     "placeholder": "Search by model, brand or category...",
     "clearSearch": "Clear search",
     "resultsFor": "{{count}} result for \"{{query}}\"",

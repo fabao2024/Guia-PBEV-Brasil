@@ -13,10 +13,16 @@ function setup() {
   return { onClick, onToggleCompare };
 }
 describe('CarCard mobile controls', () => {
-  it('names the manufacturer link even when its visual text is hidden', () => {
+  it('keeps the card to its two actions and leaves the manufacturer link to the car page', () => {
     setup();
-    expect(screen.getByRole('link', { name: `Ver no fabricante: ${car.brand} ${car.model}` }))
-      .toHaveAttribute('target', '_blank');
+    expect(screen.getAllByRole('button')).toHaveLength(3); // ficha, comparar e favoritar
+    expect(screen.queryByRole('link')).not.toBeInTheDocument();
+  });
+  it('does not repeat the brand when the model name already has it', () => {
+    const jaecoo = CAR_DB.find(c => c.brand === 'Jaecoo' && c.model.startsWith('Jaecoo'))!;
+    render(<MemoryRouter><CarCard car={jaecoo} onClick={vi.fn()} onToggleCompare={vi.fn()}
+      isSelectedForCompare={false} isFavorite={false} onToggleFavorite={vi.fn()} /></MemoryRouter>);
+    expect(screen.getByText(jaecoo.model)).toBeInTheDocument();
   });
   it('offers a native button to open the card by keyboard without double bubbling', () => {
     const { onClick } = setup();

@@ -3,7 +3,7 @@ import { Menu, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import LanguageToggle from './LanguageToggle';
 
-export default function MobileHeaderMenu({ onSuggestChat, onCompare }: { onSuggestChat: () => void; onCompare?: () => void }) {
+export default function MobileHeaderMenu({ onSuggestChat, onCompare, onRoute }: { onSuggestChat: () => void; onCompare?: () => void; onRoute?: () => void }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
@@ -26,7 +26,7 @@ export default function MobileHeaderMenu({ onSuggestChat, onCompare }: { onSugge
   }, [open]);
   const item = 'flex items-center min-h-11 rounded-lg px-3 py-2 text-left text-sm font-semibold text-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-[#00b4ff]';
   return (
-    <div ref={root} className="relative md:hidden" onBlur={event => {
+    <div ref={root} className="relative xl:hidden" onBlur={event => {
       if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget as Node)) setOpen(false);
     }}>
       <button ref={trigger} type="button" aria-label={t('header.moreOptions')} aria-expanded={open}
@@ -39,6 +39,9 @@ export default function MobileHeaderMenu({ onSuggestChat, onCompare }: { onSugge
         <a className={item} href="/" onClick={() => setOpen(false)}>{t('header.catalog')}</a>
         {onCompare && (
           <button type="button" className={item} onClick={() => { setOpen(false); onCompare(); }}>{t('header.compare')}</button>
+        )}
+        {onRoute && (
+          <button type="button" className={item} onClick={() => { setOpen(false); onRoute(); }}>{t('header.planRoute')}</button>
         )}
         <a className={item} href="/parceiros/" onClick={() => setOpen(false)}>{t('header.partners')}</a>
         <a className={item} href="/acessorios" onClick={() => setOpen(false)}>{t('header.accessories', 'Acessórios')}</a>

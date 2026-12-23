@@ -21,6 +21,7 @@ describe('Redesign Fase 2', () => {
       </HelmetProvider>,
     );
 
+    await user.click(screen.getByRole('button', { name: 'Ver os 207 veículos' }));
     await user.click(screen.getByRole('button', { name: 'Ver ficha: BYD Dolphin Mini GS' }));
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Dolphin Mini GS' })).toBeInTheDocument();

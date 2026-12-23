@@ -12,7 +12,7 @@ interface CompareBarProps {
 export default function CompareBar({ cars, onRemove, onClear, onCompare }: CompareBarProps) {
   const { t } = useTranslation();
   return (
-    <section aria-label={t('compareBar.selection')} className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#0a0b12]/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-lg backdrop-blur-xl md:p-4">
+    <section aria-label={t('compareBar.selection')} className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-40 xl:bottom-0 border-t border-white/10 bg-[#0a0b12]/95 p-3 shadow-lg backdrop-blur-xl md:p-4">
       <div className="mx-auto flex w-full max-w-[1600px] flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
         <div className="flex min-w-0 items-center gap-2 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <p className="hidden shrink-0 text-sm font-semibold text-white sm:block" aria-live="polite">{t('compareBar.selectedOf3', { count: cars.length })}</p>

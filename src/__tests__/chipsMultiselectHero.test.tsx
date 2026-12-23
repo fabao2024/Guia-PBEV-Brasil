@@ -21,14 +21,11 @@ describe('Chips multi-select e hero', () => {
 
   it('hero stat counts catalog cars only, excluding announced pre-launches', () => {
     renderHome();
-    const label = screen.getByText('Veículos no catálogo');
     // 207 hoje: CAR_DB sem o pré-lançamento (208 seria CAR_DB + anunciados).
     expect(CAR_DB.length).toBe(207);
     expect(ANNOUNCED_CARS.length).toBeGreaterThan(0);
-    expect(label.parentElement?.textContent).toContain(String(CAR_DB.length));
-    expect(label.parentElement?.textContent).not.toContain(
-      String(CAR_DB.length + ANNOUNCED_CARS.length),
-    );
+    expect(screen.getAllByText(new RegExp(`^${CAR_DB.length} veículos de \\d+ marcas`)).length).toBeGreaterThan(0);
+    expect(screen.queryByText(new RegExp(`${CAR_DB.length + ANNOUNCED_CARS.length} veículos`))).not.toBeInTheDocument();
   }, 30_000);
 
   it('chips allow selecting multiple powertrains, synced with the sidebar', async () => {

@@ -9,12 +9,11 @@ import i18n from '../i18n';
 beforeEach(async () => { await i18n.changeLanguage('pt-BR'); });
 
 describe('RAV4 HEV discovery and detail routes', () => {
-  it('shows fuel economy and combined power on the catalog card', () => {
+  it('shows fuel economy on the catalog card', () => {
     const car = CAR_DB.find(entry => entry.model === 'RAV4 S Hybrid')!;
     render(<MemoryRouter><CarCard car={car} onClick={vi.fn()} isSelectedForCompare={false}
       onToggleCompare={vi.fn()} isFavorite={false} onToggleFavorite={vi.fn()} /></MemoryRouter>);
-    expect(screen.getByText('RAV4 S Hybrid')).toBeInTheDocument();
-    expect(screen.getByText('Potência combinada')).toBeInTheDocument();
+    expect(screen.getByText('Toyota RAV4 S Hybrid')).toBeInTheDocument();
     expect(screen.getByText(/15[.,]3/)).toBeInTheDocument();
     expect(screen.queryByText(/^0 km$/)).not.toBeInTheDocument();
   });

@@ -60,14 +60,14 @@ describe('Honda Civic Advanced Hybrid — fontes oficiais brasileiras', () => {
     }
   });
 
-  it('mostra 184 cv no card, em vez dos 89 cv inferidos do preço pelo fallback', () => {
+  it('não mostra no card potência inferida do preço', () => {
     render(
       <MemoryRouter>
         <CarCard car={civic} onClick={vi.fn()} isSelectedForCompare={false}
           onToggleCompare={vi.fn()} isFavorite={false} onToggleFavorite={vi.fn()} />
       </MemoryRouter>,
     );
-    expect(screen.getByText('184', { exact: false })).toBeInTheDocument();
+    expect(civic.power).toBe(184);
     expect(screen.queryByText('89', { exact: true })).not.toBeInTheDocument();
   });
 });

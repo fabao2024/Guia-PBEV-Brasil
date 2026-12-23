@@ -41,6 +41,12 @@
     "reev": "Elétrico c/ extensor (REEV)"
   },
   "header": {
+    "cars": "Carros",
+    "savings": "Economia",
+    "chargingMap": "Mapa de recarga",
+    "charging": "Recarga",
+    "planRoute": "Planejar rota",
+    "consultant": "Consultor",
     "moreOptions": "Mais opções",
     "partners": "Programa de parceiros",
     "accessories": "Acessórios",
@@ -64,6 +70,26 @@
     "mainNav": "Navegação principal"
   },
   "home": {
+    "dataLine": "{{vehicles}} veículos de {{brands}} marcas. Tabela PBEV/Inmetro de {{month}}.",
+    "intents": "O que você quer fazer",
+    "intentChoose": "Escolher um carro",
+    "intentChooseDesc": "Filtre por preço, autonomia e propulsão",
+    "intentSavings": "Calcular economia",
+    "intentSavingsDesc": "Compare com um carro a combustão",
+    "intentEquip": "Equipar meu carro",
+    "intentEquipDesc": "Acessórios e carregador para o seu modelo",
+    "bestSellersTitle": "Mais vendidos",
+    "bestSellersNote": "Versão de entrada de cada modelo. ABVE, {{reference}}.",
+    "showAll": "Ver os {{count}} veículos",
+    "servicesTitle": "Vai carregar em casa?",
+    "servicesText": "Peça orçamento de wallbox, energia solar ou limpeza de placas.",
+    "servicesWhatsapp": "Pedir pelo WhatsApp",
+    "footer": "Dados e links do Guia",
+    "shortBev": "Elétrico",
+    "shortPhev": "Plug-in",
+    "shortHev": "Híbrido",
+    "shortReev": "C/ extensor",
+    "filters": "Filtros",
     "eyebrow": "Dados oficiais PBEV / Inmetro",
     "headline": "Eletrificados do Brasil, sem achismo.",
     "subheadline": "Preço, autonomia oficial, custo de uso (TCO) e comparativos de todos os elétricos e híbridos homologados no país.",
@@ -93,6 +119,8 @@
     "partnersDesc": "Wallbox, energia solar e limpeza com parceiros qualificados"
   },
   "sidebar": {
+    "more": "Marca, categoria e recarga",
+    "noLimit": "R$ 1,5 milhão",
     "filters": "Filtros",
     "clear": "Limpar",
     "closeFilters": "Fechar filtros",
@@ -117,6 +145,7 @@
     "bestSellersGeneral": "Geral"
   },
   "card": {
+    "open": "Ver ficha",
     "manufacturerLink": "Ver no fabricante: {{brand}} {{model}}",
     "viewDetails": "Ver ficha: {{brand}} {{model}}",
     "compare": "Comparar",
@@ -509,6 +538,7 @@
     "ar_digital": "Ar-Cond. Digital Bizona"
   },
   "search": {
+    "short": "Modelo ou marca",
     "placeholder": "Buscar por modelo, marca ou categoria...",
     "clearSearch": "Limpar busca",
     "resultsFor": "{{count}} resultado para \"{{query}}\"",

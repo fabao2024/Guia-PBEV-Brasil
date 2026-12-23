@@ -81,11 +81,10 @@ describe('potências Honda e:HEV — motores não são somados', () => {
     expect(car.features!.join(' ')).toContain('Potência combinada não confirmada');
   });
 
-  it.each(honda)('$model exibe 184 cv com rótulo de motor elétrico, nunca estimativa pelo preço', car => {
+  it.each(honda)('$model não exibe no card estimativa de potência pelo preço', car => {
     render(<MemoryRouter><CarCard car={car} onClick={vi.fn()} isSelectedForCompare={false}
       onToggleCompare={vi.fn()} isFavorite={false} onToggleFavorite={vi.fn()} /></MemoryRouter>);
-    expect(screen.getByText('Motor elétrico de tração')).toBeInTheDocument();
-    expect(screen.getByText('184', { exact: false })).toBeInTheDocument();
+    expect(screen.queryByText(/\bcv\b/)).not.toBeInTheDocument();
     expect(screen.queryByText(String(Math.round(car.price / 3000)), { exact: true })).not.toBeInTheDocument();
   });
 
