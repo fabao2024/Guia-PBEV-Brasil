@@ -134,6 +134,8 @@ export function stripRawLinkUrls(text: string, links: ConsultorLink[]): string {
       .replace(/\(\s*\)/g, '')
       .replace(/[ \t]{2,}/g, ' ')
       .replace(/\s+([.,;:!?])/g, '$1')
+      // "no simulador: https://… ." sem o endereço viraria "no simulador:."
+      .replace(/:([.,;!?])/g, '$1')
       .trim();
     // Linha que era só o rótulo do link ("Ficha completa:") some junto.
     if (!cleaned || (cleaned.endsWith(':') && cleaned.length <= 60)) continue;
