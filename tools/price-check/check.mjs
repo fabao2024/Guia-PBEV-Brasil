@@ -330,6 +330,36 @@ const SLOTS = {
       'capa-chave-arcfox-t1': { role: 'box-pick', note: 'Sessão E: só no modelo/versão pinado.' },
     },
   },
+  // Leva de 23/12/2026: lacunas dos modelos mais vendidos + itens gerais.
+  'leva-2026-12-23': {
+    label: 'Leva 23/12/2026 (modelos mais vendidos, tomada de recarga e quebra-sol)',
+    members: {
+      'tapete-atto2': { role: 'box-pick', note: 'Só no modelo pinado.' },
+      'tapete-jaecoo7': { role: 'box-pick', note: 'Só no modelo pinado.' },
+      'tapete-ora5': { role: 'box-pick', note: 'Só no modelo pinado.' },
+      'tapete-aion-ut': { role: 'box-pick', note: 'Só no modelo pinado.' },
+      'tapete-c10': { role: 'box-pick', note: 'Só no modelo pinado.' },
+      'tapete-spark-euv': { role: 'box-pick', note: 'Só no modelo pinado.' },
+      'tapete-jaecoo5': { role: 'box-pick', note: 'Só no modelo pinado.' },
+      'tapete-gs4': { role: 'box-pick', note: 'Só no modelo pinado.' },
+      'tapete-mg4-urban': { role: 'box-pick', note: 'Só no modelo pinado.' },
+      'tapete-b10': { role: 'box-pick', note: 'Só no modelo pinado.' },
+      'tapete-haval-h7': { role: 'box-pick', note: 'Só no modelo pinado.' },
+      'porta-malas-jaecoo7': { role: 'box-pick', note: 'Só no modelo pinado.' },
+      'porta-malas-atto2': { role: 'box-pick', note: 'Só no modelo pinado.' },
+      'porta-malas-c10': { role: 'box-pick', note: 'Só no modelo pinado.' },
+      'porta-malas-jaecoo5': { role: 'box-pick', note: 'Só no modelo pinado.' },
+      'capa-c10': { role: 'box-pick', note: 'Só no modelo pinado.' },
+      'capa-b10': { role: 'box-pick', note: 'Só no modelo pinado.' },
+      'capa-jaecoo5': { role: 'box-pick', note: 'Só no modelo pinado.' },
+      'capa-ex5-eletrico': { role: 'box-pick', note: 'Só no modelo pinado.' },
+      'pelicula-haval-h7': { role: 'box-pick', note: 'Só no modelo pinado.' },
+      'pelicula-aion-ut': { role: 'box-pick', note: 'Só no modelo pinado.' },
+      'tomada-industrial-32a': { role: 'accessories', note: 'Item geral de /acessorios.' },
+      'kit-tomada-plugue-32a': { role: 'accessories', note: 'Item geral de /acessorios.' },
+      'quebra-sol-parabrisa': { role: 'accessories', note: 'Item geral de /acessorios.' },
+    },
+  },
   // Tapete sob medida é por modelo (13/12/2026): pick só do Dolphin Mini
   // GL/GS, sem disputa com tapete de outro carro.
   'tapete-dolphin-mini': {

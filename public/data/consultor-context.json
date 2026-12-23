@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "geradoEm": "2026-12-17T21:16:38.713Z",
+  "geradoEm": "2026-12-23T18:33:07.664Z",
   "databaseUpdatedMonth": "2026-12",
-  "contentHash": "8e807742aaee5929d01838dfac3a7d9a803c77afc054432d03980ab819fa4b2f",
+  "contentHash": "2e6f0a6f1f3d8b9e67144b5d4e2257d2b2ea5e02eae742f66b68d8b8bb694a16",
   "fonte": {
     "catalogo": "PBEV/Inmetro",
     "referenciaCatalogo": "Tabela PBEV 2026_9_DEZ",
@@ -34,6 +34,10 @@
       "tempoRecargaAcEstimado": "~4h15",
       "tempoRecargaDcEstimado": "~60min",
       "tracao": "FWD",
+      "consumoEletricoKwh100km": 12.22,
+      "portaMalasLitros": 290,
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 8,
       "foraDeLinha": true,
       "estepe": {
         "tipo": "Estepe integral",
@@ -61,6 +65,9 @@
       "tempoRecargaAcEstimado": "~5h15",
       "tempoRecargaDcEstimado": "~40min",
       "tracao": "RWD",
+      "portaMalasLitros": 100,
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 8,
       "foraDeLinha": true,
       "estepe": {
         "tipo": "Sem estepe — kit de reparo",
@@ -86,6 +93,10 @@
       "tempoRecargaAcEstimado": "~5h30",
       "tempoRecargaDcEstimado": "~50min",
       "tracao": "FWD",
+      "consumoEletricoKwh100km": 13.89,
+      "portaMalasLitros": 121,
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 8,
       "estepe": {
         "tipo": "Sem estepe — kit de reparo",
         "fonte": "Mobiauto (avaliação)"
@@ -110,6 +121,10 @@
       "tempoRecargaAcEstimado": "~6h45",
       "tempoRecargaDcEstimado": "~65min",
       "tracao": "FWD",
+      "consumoEletricoKwh100km": 11.39,
+      "portaMalasLitros": 230,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8,
       "fipe": {
         "codigoFipe": "095010-6",
         "modeloFipe": "Dolphin Mini GS (Elétrico)",
@@ -165,6 +180,10 @@
       "tempoRecargaAcEstimado": "~5h15",
       "tempoRecargaDcEstimado": "~65min",
       "tracao": "FWD",
+      "consumoEletricoKwh100km": 10.83,
+      "portaMalasLitros": 230,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8,
       "fipe": {
         "codigoFipe": "095022-0",
         "modeloFipe": "Dolphin Mini GL",
@@ -220,6 +239,10 @@
       "tempoRecargaAcEstimado": "~7h30",
       "tempoRecargaDcEstimado": "~45min",
       "tracao": "FWD",
+      "consumoEletricoKwh100km": 14.17,
+      "portaMalasLitros": 340,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8,
       "estepe": {
         "tipo": "Estepe temporário",
         "fonte": "Autoentusiastas (lançamento no Brasil)"
@@ -244,6 +267,10 @@
       "tempoRecargaAcEstimado": "~10h15",
       "tempoRecargaDcEstimado": "~45min",
       "tracao": "FWD",
+      "consumoEletricoKwh100km": 15.83,
+      "portaMalasLitros": 340,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8,
       "estepe": {
         "tipo": "Estepe temporário",
         "fonte": "Autoentusiastas (lançamento no Brasil)"
@@ -268,6 +295,10 @@
       "tempoRecargaAcEstimado": "~6h45",
       "tempoRecargaDcEstimado": "~35min",
       "tracao": "RWD",
+      "consumoEletricoKwh100km": 10.83,
+      "portaMalasLitros": 375,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8,
       "fipe": {
         "codigoFipe": "088006-0",
         "modeloFipe": "EX2 MAX",
@@ -317,6 +348,10 @@
       "tempoRecargaAcEstimado": "~6h45",
       "tempoRecargaDcEstimado": "~35min",
       "tracao": "RWD",
+      "consumoEletricoKwh100km": 10.83,
+      "portaMalasLitros": 375,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8,
       "fipe": {
         "codigoFipe": "088005-1",
         "modeloFipe": "EX2 PRO",
@@ -365,7 +400,9 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~7h",
       "tempoRecargaDcEstimado": "~35min",
-      "tracao": "FWD"
+      "tracao": "FWD",
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 8
     },
     {
       "slug": "gwm-ora-03-skin-bev48",
@@ -386,6 +423,10 @@
       "tempoRecargaAcEstimado": "~5h",
       "tempoRecargaDcEstimado": "~50min",
       "tracao": "FWD",
+      "consumoEletricoKwh100km": 14.44,
+      "portaMalasLitros": 228,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8,
       "foraDeLinha": true,
       "estepe": {
         "tipo": "Estepe temporário",
@@ -412,6 +453,10 @@
       "tempoRecargaAcEstimado": "~6h",
       "tempoRecargaDcEstimado": "~60min",
       "tracao": "FWD",
+      "consumoEletricoKwh100km": 14.17,
+      "portaMalasLitros": 228,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8,
       "foraDeLinha": true,
       "estepe": {
         "tipo": "Estepe temporário",
@@ -438,6 +483,10 @@
       "tempoRecargaAcEstimado": "~6h30",
       "tempoRecargaDcEstimado": "~60min",
       "tracao": "FWD",
+      "consumoEletricoKwh100km": 15,
+      "portaMalasLitros": 228,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8,
       "foraDeLinha": true,
       "estepe": {
         "tipo": "Estepe temporário",
@@ -460,6 +509,7 @@
       "potenciaCv": 177,
       "bateriaKwh": 45.3,
       "tracao": "FWD",
+      "portaMalasLitros": 362,
       "estepe": {
         "tipo": "Estepe temporário",
         "fonte": "Revista FullPower"
@@ -484,6 +534,10 @@
       "tempoRecargaAcEstimado": "~10h",
       "tempoRecargaDcEstimado": "~45min",
       "tracao": "FWD",
+      "consumoEletricoKwh100km": 13.61,
+      "portaMalasLitros": 362,
+      "garantiaAnos": 6,
+      "garantiaBateriaAnos": 8,
       "estepe": {
         "tipo": "Estepe temporário",
         "medida": "135/90 R17",
@@ -717,6 +771,7 @@
       "tempoRecargaAcEstimado": "~4h45",
       "tempoRecargaDcEstimado": "~45min",
       "tracao": "AWD",
+      "portaMalasLitros": 586,
       "consumoCombustivelKmL": 11.9,
       "consumoEtanolKmL": 7.7,
       "combustivel": "flex"
@@ -762,6 +817,7 @@
       "tempoRecargaAcEstimado": "~6h30",
       "tempoRecargaDcEstimado": "~50min",
       "tracao": "AWD",
+      "portaMalasLitros": 789,
       "consumoCombustivelKmL": 7.1,
       "consumoEtanolKmL": 4.8,
       "combustivel": "flex"
@@ -786,6 +842,7 @@
       "tempoRecargaAcEstimado": "~7h15",
       "tempoRecargaDcEstimado": "~45min",
       "tracao": "AWD",
+      "portaMalasLitros": 239,
       "consumoCombustivelKmL": 10.8,
       "combustivel": "gasolina"
     },
@@ -808,6 +865,10 @@
       "tempoRecargaAcEstimado": "~7h15",
       "tempoRecargaDcEstimado": "~55min",
       "tracao": "FWD",
+      "consumoEletricoKwh100km": 13.89,
+      "portaMalasLitros": 355,
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 8,
       "estepe": {
         "tipo": "Sem estepe — kit de reparo",
         "fonte": "Autoentusiastas"
@@ -832,6 +893,10 @@
       "tempoRecargaAcEstimado": "~7h45",
       "tempoRecargaDcEstimado": "~50min",
       "tracao": "FWD",
+      "consumoEletricoKwh100km": 11.67,
+      "portaMalasLitros": 250,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8,
       "fipe": {
         "codigoFipe": "095007-6",
         "modeloFipe": "Dolphin EV GS (Elétrico)",
@@ -887,6 +952,10 @@
       "tempoRecargaAcEstimado": "~4h15",
       "tempoRecargaDcEstimado": "~30min",
       "tracao": "FWD",
+      "consumoEletricoKwh100km": 12.78,
+      "portaMalasLitros": 185,
+      "garantiaAnos": 2,
+      "garantiaBateriaAnos": 8,
       "estepe": {
         "tipo": "Sem estepe — kit de reparo",
         "fonte": "Autoentusiastas (lista de equipamentos)",
@@ -912,6 +981,10 @@
       "tempoRecargaAcEstimado": "~5h15",
       "tempoRecargaDcEstimado": "~30min",
       "tracao": "FWD",
+      "consumoEletricoKwh100km": 16.39,
+      "portaMalasLitros": 311,
+      "garantiaAnos": 2,
+      "garantiaBateriaAnos": 8,
       "foraDeLinha": true,
       "estepe": {
         "tipo": "Sem estepe — kit de reparo",
@@ -937,7 +1010,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~4h15",
       "tempoRecargaDcEstimado": "~35min",
-      "tracao": "FWD"
+      "tracao": "FWD",
+      "consumoEletricoKwh100km": 12.78,
+      "portaMalasLitros": 210,
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 8
     },
     {
       "slug": "mini-cooper-se",
@@ -957,7 +1034,10 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~5h30",
       "tempoRecargaDcEstimado": "~35min",
-      "tracao": "FWD"
+      "tracao": "FWD",
+      "consumoEletricoKwh100km": 13.33,
+      "portaMalasLitros": 210,
+      "garantiaAnos": 2
     },
     {
       "slug": "mini-jcw-e",
@@ -977,7 +1057,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~5h30",
       "tempoRecargaDcEstimado": "~35min",
-      "tracao": "FWD"
+      "tracao": "FWD",
+      "consumoEletricoKwh100km": 13.33,
+      "portaMalasLitros": 210,
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 8
     },
     {
       "slug": "mini-aceman-se",
@@ -997,7 +1081,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~5h30",
       "tempoRecargaDcEstimado": "~35min",
-      "tracao": "FWD"
+      "tracao": "FWD",
+      "consumoEletricoKwh100km": 14.44,
+      "portaMalasLitros": 300,
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 8
     },
     {
       "slug": "byd-dolphin-plus",
@@ -1018,6 +1106,10 @@
       "tempoRecargaAcEstimado": "~6h15",
       "tempoRecargaDcEstimado": "~50min",
       "tracao": "FWD",
+      "consumoEletricoKwh100km": 14.17,
+      "portaMalasLitros": 345,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8,
       "estepe": {
         "tipo": "Sem estepe — kit de reparo",
         "fonte": "ficha técnica oficial BYD Brasil (rev. 09/07/2026)"
@@ -1042,6 +1134,10 @@
       "tempoRecargaAcEstimado": "~7h45",
       "tempoRecargaDcEstimado": "~35min",
       "tracao": "FWD",
+      "consumoEletricoKwh100km": 13.61,
+      "portaMalasLitros": 250,
+      "garantiaAnos": 6,
+      "garantiaBateriaAnos": 8,
       "estepe": {
         "tipo": "Estepe temporário",
         "fonte": "ficha técnica oficial BYD Brasil (2026)"
@@ -1065,7 +1161,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~9h30",
       "tempoRecargaDcEstimado": "~50min",
-      "tracao": "FWD"
+      "tracao": "FWD",
+      "consumoEletricoKwh100km": 12.5,
+      "portaMalasLitros": 453,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8
     },
     {
       "slug": "byd-yuan-pro",
@@ -1086,6 +1186,10 @@
       "tempoRecargaAcEstimado": "~7h45",
       "tempoRecargaDcEstimado": "~45min",
       "tracao": "FWD",
+      "consumoEletricoKwh100km": 14.17,
+      "portaMalasLitros": 265,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8,
       "estepe": {
         "tipo": "Estepe temporário",
         "fonte": "ficha técnica oficial BYD Brasil (rev. 09/07/2026)"
@@ -1110,6 +1214,10 @@
       "tempoRecargaAcEstimado": "~11h",
       "tempoRecargaDcEstimado": "~55min",
       "tracao": "FWD",
+      "consumoEletricoKwh100km": 15.83,
+      "portaMalasLitros": 361,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8,
       "estepe": {
         "tipo": "Sem estepe — kit de reparo",
         "fonte": "Autoentusiastas (teste no Brasil)"
@@ -1134,6 +1242,10 @@
       "tempoRecargaAcEstimado": "~13h",
       "tempoRecargaDcEstimado": "~25min",
       "tracao": "FWD",
+      "consumoEletricoKwh100km": 15,
+      "portaMalasLitros": 427,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8,
       "estepe": {
         "tipo": "Estepe temporário",
         "medida": "T125/80 R17",
@@ -1160,6 +1272,10 @@
       "tempoRecargaAcEstimado": "~5h45",
       "tempoRecargaDcEstimado": "~45min",
       "tracao": "RWD",
+      "consumoEletricoKwh100km": 15.28,
+      "portaMalasLitros": 405,
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 8,
       "estepe": {
         "tipo": "Sem estepe — kit de reparo",
         "fonte": "configurador oficial Leapmotor Brasil; Notícias Automotivas (REEV)"
@@ -1185,6 +1301,9 @@
       "tempoRecargaAcEstimado": "~3h15",
       "tempoRecargaDcEstimado": "~25min",
       "tracao": "RWD",
+      "portaMalasLitros": 350,
+      "garantiaAnos": 6,
+      "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 13.5,
       "combustivel": "gasolina",
       "estepe": {
@@ -1211,6 +1330,10 @@
       "tempoRecargaAcEstimado": "~7h15",
       "tempoRecargaDcEstimado": "~55min",
       "tracao": "RWD",
+      "consumoEletricoKwh100km": 16.94,
+      "portaMalasLitros": 465,
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 8,
       "estepe": {
         "tipo": "Sem estepe — kit de reparo",
         "fonte": "Mobiauto (lançamento no Brasil)"
@@ -1235,6 +1358,10 @@
       "tempoRecargaAcEstimado": "~9h45",
       "tempoRecargaDcEstimado": "~50min",
       "tracao": "FWD",
+      "consumoEletricoKwh100km": 17.22,
+      "portaMalasLitros": 403,
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 8,
       "estepe": {
         "tipo": "Estepe temporário",
         "medida": "135/80 R17",
@@ -1260,6 +1387,10 @@
       "tempoRecargaAcEstimado": "~6h15",
       "tempoRecargaDcEstimado": "~50min",
       "tracao": "FWD",
+      "consumoEletricoKwh100km": 14.17,
+      "portaMalasLitros": 340,
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 8,
       "foraDeLinha": true,
       "estepe": {
         "tipo": "Estepe temporário",
@@ -1286,6 +1417,10 @@
       "tempoRecargaAcEstimado": "~8h45",
       "tempoRecargaDcEstimado": "~30min",
       "tracao": "FWD",
+      "consumoEletricoKwh100km": 14.72,
+      "portaMalasLitros": 372,
+      "garantiaAnos": 7,
+      "garantiaBateriaAnos": 8,
       "estepe": {
         "tipo": "Estepe temporário",
         "medida": "125/80 R17",
@@ -1311,6 +1446,10 @@
       "tempoRecargaAcEstimado": "~6h15",
       "tempoRecargaDcEstimado": "~30min",
       "tracao": "FWD",
+      "consumoEletricoKwh100km": 15,
+      "portaMalasLitros": 372,
+      "garantiaAnos": 7,
+      "garantiaBateriaAnos": 8,
       "estepe": {
         "tipo": "Estepe temporário",
         "medida": "125/80 R17",
@@ -1375,6 +1514,7 @@
       "potenciaCv": 224,
       "bateriaKwh": 1.83,
       "tracao": "FWD",
+      "portaMalasLitros": 372,
       "consumoCombustivelKmL": 15.1,
       "combustivel": "gasolina",
       "estepe": {
@@ -1394,6 +1534,7 @@
       "potenciaCv": 224,
       "bateriaKwh": 1.83,
       "tracao": "FWD",
+      "portaMalasLitros": 372,
       "consumoCombustivelKmL": 15.1,
       "combustivel": "gasolina",
       "estepe": {
@@ -1421,6 +1562,7 @@
       "tempoRecargaAcEstimado": "~3h15",
       "tempoRecargaDcEstimado": "~30min",
       "tracao": "FWD",
+      "portaMalasLitros": 500,
       "consumoCombustivelKmL": 15.1,
       "combustivel": "gasolina",
       "fipe": {
@@ -1473,6 +1615,7 @@
       "tempoRecargaAcEstimado": "~3h15",
       "tempoRecargaDcEstimado": "~30min",
       "tracao": "FWD",
+      "portaMalasLitros": 500,
       "consumoCombustivelKmL": 15.1,
       "combustivel": "gasolina",
       "fipe": {
@@ -1529,6 +1672,7 @@
       "suportaRecargaDc": true,
       "tempoRecargaDcEstimado": "~30min",
       "tracao": "FWD",
+      "portaMalasLitros": 500,
       "consumoCombustivelKmL": 15.1,
       "combustivel": "gasolina"
     },
@@ -1551,6 +1695,10 @@
       "tempoRecargaAcEstimado": "~6h15",
       "tempoRecargaDcEstimado": "~40min",
       "tracao": "FWD",
+      "consumoEletricoKwh100km": 14.17,
+      "portaMalasLitros": 461,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8,
       "estepe": {
         "tipo": "Sem estepe — kit de reparo",
         "fonte": "ficha técnica oficial Geely Brasil"
@@ -1575,6 +1723,10 @@
       "tempoRecargaAcEstimado": "~6h15",
       "tempoRecargaDcEstimado": "~40min",
       "tracao": "FWD",
+      "consumoEletricoKwh100km": 11.67,
+      "portaMalasLitros": 461,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8,
       "estepe": {
         "tipo": "Sem estepe — kit de reparo",
         "fonte": "ficha técnica oficial Geely Brasil"
@@ -1599,6 +1751,9 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~3h15",
       "tempoRecargaDcEstimado": "~40min",
+      "portaMalasLitros": 428,
+      "garantiaAnos": 6,
+      "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 14.6,
       "combustivel": "gasolina",
       "estepe": {
@@ -1625,6 +1780,9 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~3h15",
       "tempoRecargaDcEstimado": "~40min",
+      "portaMalasLitros": 428,
+      "garantiaAnos": 6,
+      "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 14.6,
       "combustivel": "gasolina",
       "estepe": {
@@ -1651,6 +1809,9 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~5h15",
       "tempoRecargaDcEstimado": "~30min",
+      "portaMalasLitros": 428,
+      "garantiaAnos": 6,
+      "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 14.8,
       "combustivel": "gasolina",
       "estepe": {
@@ -1677,6 +1838,9 @@
       "tempoRecargaAcEstimado": "~4h",
       "tempoRecargaDcEstimado": "~25min",
       "tracao": "FWD",
+      "portaMalasLitros": 332,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8,
       "foraDeLinha": true,
       "estepe": {
         "tipo": "Estepe temporário",
@@ -1702,6 +1866,10 @@
       "tempoRecargaAcEstimado": "~9h45",
       "tempoRecargaDcEstimado": "~45min",
       "tracao": "FWD",
+      "consumoEletricoKwh100km": 15.56,
+      "portaMalasLitros": 312,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8,
       "foraDeLinha": true
     },
     {
@@ -1722,7 +1890,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~7h45",
       "tempoRecargaDcEstimado": "~25min",
-      "tracao": "AWD"
+      "tracao": "AWD",
+      "consumoEletricoKwh100km": 16.11,
+      "portaMalasLitros": 490,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8
     },
     {
       "slug": "byd-song-pro-gl",
@@ -1741,6 +1913,9 @@
       "recargaAcKw": 6.6,
       "tempoRecargaAcEstimado": "~2h15",
       "tracao": "FWD",
+      "portaMalasLitros": 530,
+      "garantiaAnos": 6,
+      "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 16,
       "consumoEtanolKmL": 12.1,
       "combustivel": "flex",
@@ -1766,6 +1941,9 @@
       "recargaAcKw": 6.6,
       "tempoRecargaAcEstimado": "~3h15",
       "tracao": "FWD",
+      "portaMalasLitros": 530,
+      "garantiaAnos": 6,
+      "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 15.9,
       "consumoEtanolKmL": 11.7,
       "combustivel": "flex",
@@ -1794,6 +1972,8 @@
       "tempoRecargaAcEstimado": "~5h",
       "tempoRecargaDcEstimado": "~35min",
       "tracao": "AWD",
+      "garantiaAnos": 6,
+      "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 8.7,
       "combustivel": "gasolina"
     },
@@ -1808,6 +1988,8 @@
       "precoReferenciaBrl": 239900,
       "potenciaCv": 194,
       "tracao": "AWD",
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 15.4,
       "combustivel": "gasolina",
       "estepe": {
@@ -1837,6 +2019,9 @@
       "tempoRecargaAcEstimado": "~4h30",
       "tempoRecargaDcEstimado": "~95min",
       "tracao": "FWD",
+      "portaMalasLitros": 552,
+      "garantiaAnos": 6,
+      "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 15,
       "combustivel": "gasolina",
       "fipe": {
@@ -1895,6 +2080,9 @@
       "tempoRecargaAcEstimado": "~4h30",
       "tempoRecargaDcEstimado": "~95min",
       "tracao": "AWD",
+      "portaMalasLitros": 552,
+      "garantiaAnos": 6,
+      "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 12.2,
       "combustivel": "gasolina"
     },
@@ -1915,6 +2103,9 @@
       "recargaAcKw": 3.3,
       "tempoRecargaAcEstimado": "~2h45",
       "tracao": "FWD",
+      "portaMalasLitros": 450,
+      "garantiaAnos": 6,
+      "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 17.1,
       "combustivel": "gasolina",
       "fipe": {
@@ -1970,6 +2161,9 @@
       "recargaAcKw": 6.6,
       "tempoRecargaAcEstimado": "~3h15",
       "tracao": "FWD",
+      "portaMalasLitros": 450,
+      "garantiaAnos": 6,
+      "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 16.4,
       "combustivel": "gasolina",
       "fipe": {
@@ -2019,6 +2213,9 @@
       "precoReferenciaBrl": 194790,
       "potenciaCv": 122,
       "tracao": "FWD",
+      "portaMalasLitros": 470,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 17.5,
       "consumoEtanolKmL": 12.5,
       "combustivel": "flex",
@@ -2040,6 +2237,9 @@
       "precoReferenciaBrl": 210090,
       "potenciaCv": 122,
       "tracao": "FWD",
+      "portaMalasLitros": 470,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 17.5,
       "consumoEtanolKmL": 12.5,
       "combustivel": "flex",
@@ -2063,6 +2263,9 @@
       "bateriaKwh": 1.05,
       "suportaRecargaDc": false,
       "tracao": "FWD",
+      "portaMalasLitros": 495,
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 18.4,
       "combustivel": "gasolina"
     },
@@ -2077,13 +2280,15 @@
       "precoReferenciaBrl": 465950,
       "autonomiaPbevKm": 61,
       "autonomiaEletricaKm": 61,
-      "autonomiaCombinadaKm": 885,
+      "autonomiaCombinadaKm": 429,
       "potenciaCv": 292,
       "bateriaKwh": 19.5,
       "recargaAcKw": 11,
       "tempoRecargaAcEstimado": "~2h",
       "tracao": "RWD",
-      "consumoCombustivelKmL": 20.6,
+      "portaMalasLitros": 375,
+      "garantiaAnos": 2,
+      "consumoCombustivelKmL": 9.2,
       "combustivel": "gasolina"
     },
     {
@@ -2096,6 +2301,9 @@
       "v2l": false,
       "precoReferenciaBrl": 360990,
       "potenciaCv": 211,
+      "portaMalasLitros": 454,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 15.8,
       "combustivel": "gasolina",
       "foraDeLinha": true
@@ -2117,6 +2325,9 @@
       "recargaAcKw": 3.3,
       "tempoRecargaAcEstimado": "~2h45",
       "tracao": "FWD",
+      "portaMalasLitros": 455,
+      "garantiaAnos": 6,
+      "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 15.8,
       "consumoEtanolKmL": 11.7,
       "combustivel": "flex",
@@ -2142,6 +2353,9 @@
       "recargaAcKw": 6.6,
       "tempoRecargaAcEstimado": "~3h",
       "tracao": "FWD",
+      "portaMalasLitros": 455,
+      "garantiaAnos": 6,
+      "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 15.5,
       "consumoEtanolKmL": 11.8,
       "combustivel": "flex",
@@ -2191,6 +2405,8 @@
       "tempoRecargaAcEstimado": "~6h15",
       "tempoRecargaDcEstimado": "~30min",
       "tracao": "AWD",
+      "garantiaAnos": 6,
+      "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 11.4,
       "combustivel": "gasolina"
     },
@@ -2214,6 +2430,8 @@
       "tempoRecargaAcEstimado": "~3h15",
       "tempoRecargaDcEstimado": "~20min",
       "tracao": "AWD",
+      "portaMalasLitros": 470,
+      "garantiaAnos": 6,
       "consumoCombustivelKmL": 8,
       "combustivel": "gasolina"
     },
@@ -2237,6 +2455,8 @@
       "tempoRecargaAcEstimado": "~3h15",
       "tempoRecargaDcEstimado": "~20min",
       "tracao": "AWD",
+      "portaMalasLitros": 470,
+      "garantiaAnos": 6,
       "consumoCombustivelKmL": 8.4,
       "combustivel": "gasolina"
     },
@@ -2255,7 +2475,9 @@
       "bateriaKwh": 122.4,
       "recargaAcKw": 11,
       "tempoRecargaAcEstimado": "~12h45",
-      "tracao": "AWD"
+      "tracao": "AWD",
+      "portaMalasLitros": 495,
+      "garantiaAnos": 6
     },
     {
       "slug": "denza-d9-ev",
@@ -2275,7 +2497,10 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~18h45",
       "tempoRecargaDcEstimado": "~5min",
-      "tracao": "AWD"
+      "tracao": "AWD",
+      "consumoEletricoKwh100km": 22.5,
+      "portaMalasLitros": 689,
+      "garantiaAnos": 6
     },
     {
       "slug": "volvo-ex30-plus",
@@ -2296,6 +2521,10 @@
       "tempoRecargaAcEstimado": "~5h15",
       "tempoRecargaDcEstimado": "~20min",
       "tracao": "RWD",
+      "consumoEletricoKwh100km": 15.28,
+      "portaMalasLitros": 318,
+      "garantiaAnos": 4,
+      "garantiaBateriaAnos": 8,
       "estepe": {
         "tipo": "Sem estepe — kit de reparo",
         "fonte": "Autoentusiastas"
@@ -2319,7 +2548,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~7h15",
       "tempoRecargaDcEstimado": "~30min",
-      "tracao": "AWD"
+      "tracao": "AWD",
+      "consumoEletricoKwh100km": 17.22,
+      "portaMalasLitros": 318,
+      "garantiaAnos": 4,
+      "garantiaBateriaAnos": 8
     },
     {
       "slug": "peugeot-e-2008",
@@ -2340,6 +2573,10 @@
       "tempoRecargaAcEstimado": "~5h30",
       "tempoRecargaDcEstimado": "~35min",
       "tracao": "FWD",
+      "consumoEletricoKwh100km": 15.28,
+      "portaMalasLitros": 434,
+      "garantiaAnos": 2,
+      "garantiaBateriaAnos": 8,
       "foraDeLinha": true
     },
     {
@@ -2360,7 +2597,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~3h",
       "tempoRecargaDcEstimado": "~30min",
-      "tracao": "FWD"
+      "tracao": "FWD",
+      "consumoEletricoKwh100km": 14.17,
+      "portaMalasLitros": 440,
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 8
     },
     {
       "slug": "mini-countryman-se",
@@ -2380,7 +2621,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~6h45",
       "tempoRecargaDcEstimado": "~35min",
-      "tracao": "AWD"
+      "tracao": "AWD",
+      "consumoEletricoKwh100km": 16.94,
+      "portaMalasLitros": 460,
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 8
     },
     {
       "slug": "chevrolet-equinox-ev",
@@ -2401,6 +2646,10 @@
       "tempoRecargaAcEstimado": "~8h30",
       "tempoRecargaDcEstimado": "~35min",
       "tracao": "AWD",
+      "consumoEletricoKwh100km": 15.56,
+      "portaMalasLitros": 441,
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 8,
       "foraDeLinha": true
     },
     {
@@ -2421,7 +2670,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~8h",
       "tempoRecargaDcEstimado": "~35min",
-      "tracao": "RWD"
+      "tracao": "RWD",
+      "consumoEletricoKwh100km": 15.83,
+      "portaMalasLitros": 543,
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 8
     },
     {
       "slug": "byd-sealion-7",
@@ -2441,7 +2694,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~8h30",
       "tempoRecargaDcEstimado": "~35min",
-      "tracao": "AWD"
+      "tracao": "AWD",
+      "consumoEletricoKwh100km": 18.33,
+      "portaMalasLitros": 500,
+      "garantiaAnos": 6,
+      "garantiaBateriaAnos": 8
     },
     {
       "slug": "volvo-ex40-xc40",
@@ -2461,7 +2718,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~7h15",
       "tempoRecargaDcEstimado": "~30min",
-      "tracao": "RWD"
+      "tracao": "RWD",
+      "consumoEletricoKwh100km": 15.28,
+      "portaMalasLitros": 410,
+      "garantiaAnos": 4,
+      "garantiaBateriaAnos": 8
     },
     {
       "slug": "volvo-ec40-c40",
@@ -2481,7 +2742,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~7h15",
       "tempoRecargaDcEstimado": "~30min",
-      "tracao": "RWD"
+      "tracao": "RWD",
+      "consumoEletricoKwh100km": 14.17,
+      "portaMalasLitros": 404,
+      "garantiaAnos": 4,
+      "garantiaBateriaAnos": 8
     },
     {
       "slug": "volvo-ex90-twin",
@@ -2501,7 +2766,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~11h30",
       "tempoRecargaDcEstimado": "~30min",
-      "tracao": "AWD"
+      "tracao": "AWD",
+      "consumoEletricoKwh100km": 18.89,
+      "portaMalasLitros": 324,
+      "garantiaAnos": 4,
+      "garantiaBateriaAnos": 8
     },
     {
       "slug": "bmw-ix2-xdrive30",
@@ -2521,7 +2790,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~6h45",
       "tempoRecargaDcEstimado": "~30min",
-      "tracao": "AWD"
+      "tracao": "AWD",
+      "consumoEletricoKwh100km": 16.39,
+      "portaMalasLitros": 525,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8
     },
     {
       "slug": "bmw-ix1-edrive20",
@@ -2541,7 +2814,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~6h45",
       "tempoRecargaDcEstimado": "~30min",
-      "tracao": "FWD"
+      "tracao": "FWD",
+      "consumoEletricoKwh100km": 15.28,
+      "portaMalasLitros": 490,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8
     },
     {
       "slug": "kia-ev5-land",
@@ -2561,7 +2838,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~9h",
       "tempoRecargaDcEstimado": "~40min",
-      "tracao": "FWD"
+      "tracao": "FWD",
+      "consumoEletricoKwh100km": 16.67,
+      "portaMalasLitros": 513,
+      "garantiaAnos": 7,
+      "garantiaBateriaAnos": 7
     },
     {
       "slug": "hyundai-ioniq-5",
@@ -2581,7 +2862,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~8h45",
       "tempoRecargaDcEstimado": "~25min",
-      "tracao": "AWD"
+      "tracao": "AWD",
+      "consumoEletricoKwh100km": 18.33,
+      "portaMalasLitros": 520,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8
     },
     {
       "slug": "mercedes-benz-eqa-250",
@@ -2601,7 +2886,10 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~6h45",
       "tempoRecargaDcEstimado": "~45min",
-      "tracao": "FWD"
+      "tracao": "FWD",
+      "portaMalasLitros": 340,
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 10
     },
     {
       "slug": "mercedes-benz-eqb-250",
@@ -2622,6 +2910,10 @@
       "tempoRecargaAcEstimado": "~7h15",
       "tempoRecargaDcEstimado": "~45min",
       "tracao": "FWD",
+      "consumoEletricoKwh100km": 14.72,
+      "portaMalasLitros": 495,
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 10,
       "foraDeLinha": true
     },
     {
@@ -2642,7 +2934,10 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~5h",
       "tempoRecargaDcEstimado": "~35min",
-      "tracao": "RWD"
+      "tracao": "RWD",
+      "portaMalasLitros": 430,
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 10
     },
     {
       "slug": "neta-neta-x-500",
@@ -2662,7 +2957,10 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~11h",
       "tempoRecargaDcEstimado": "~50min",
-      "tracao": "FWD"
+      "tracao": "FWD",
+      "portaMalasLitros": 508,
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 8
     },
     {
       "slug": "jac-e-js4",
@@ -2683,6 +2981,10 @@
       "tempoRecargaAcEstimado": "~9h",
       "tempoRecargaDcEstimado": "~45min",
       "tracao": "FWD",
+      "consumoEletricoKwh100km": 13.06,
+      "portaMalasLitros": 650,
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 8,
       "foraDeLinha": true
     },
     {
@@ -2704,6 +3006,10 @@
       "tempoRecargaAcEstimado": "~8h30",
       "tempoRecargaDcEstimado": "~80min",
       "tracao": "FWD",
+      "consumoEletricoKwh100km": 13.89,
+      "portaMalasLitros": 590,
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 8,
       "foraDeLinha": true
     },
     {
@@ -2725,6 +3031,8 @@
       "tempoRecargaAcEstimado": "~13h15",
       "tempoRecargaDcEstimado": "~45min",
       "tracao": "AWD",
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 8,
       "foraDeLinha": true
     },
     {
@@ -2746,6 +3054,10 @@
       "tempoRecargaAcEstimado": "~6h45",
       "tempoRecargaDcEstimado": "~30min",
       "tracao": "RWD",
+      "consumoEletricoKwh100km": 15.28,
+      "portaMalasLitros": 362,
+      "garantiaAnos": 4,
+      "garantiaBateriaAnos": 8,
       "foraDeLinha": true
     },
     {
@@ -2767,6 +3079,10 @@
       "tempoRecargaAcEstimado": "~3h30",
       "tempoRecargaDcEstimado": "~30min",
       "tracao": "AWD",
+      "consumoEletricoKwh100km": 16.39,
+      "portaMalasLitros": 362,
+      "garantiaAnos": 4,
+      "garantiaBateriaAnos": 8,
       "foraDeLinha": true
     },
     {
@@ -2787,7 +3103,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~10h15",
       "tempoRecargaDcEstimado": "~30min",
-      "tracao": "AWD"
+      "tracao": "AWD",
+      "consumoEletricoKwh100km": 17.78,
+      "portaMalasLitros": 616,
+      "garantiaAnos": 4,
+      "garantiaBateriaAnos": 8
     },
     {
       "slug": "zeekr-7x-premium",
@@ -2802,7 +3122,11 @@
       "autonomiaEletricaKm": 491,
       "potenciaCv": 421,
       "bateriaKwh": 100,
-      "tracao": "RWD"
+      "tracao": "RWD",
+      "consumoEletricoKwh100km": 15.28,
+      "portaMalasLitros": 616,
+      "garantiaAnos": 4,
+      "garantiaBateriaAnos": 8
     },
     {
       "slug": "bmw-ix3",
@@ -2822,7 +3146,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~8h15",
       "tempoRecargaDcEstimado": "~15min",
-      "tracao": "AWD"
+      "tracao": "AWD",
+      "consumoEletricoKwh100km": 15,
+      "portaMalasLitros": 520,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8
     },
     {
       "slug": "bmw-530e-m-sport",
@@ -2841,6 +3169,8 @@
       "recargaAcKw": 7.4,
       "tempoRecargaAcEstimado": "~3h",
       "tracao": "RWD",
+      "portaMalasLitros": 520,
+      "garantiaAnos": 2,
       "consumoCombustivelKmL": 10.9,
       "combustivel": "gasolina"
     },
@@ -2861,6 +3191,8 @@
       "recargaAcKw": 7.4,
       "tempoRecargaAcEstimado": "~4h",
       "tracao": "AWD",
+      "portaMalasLitros": 500,
+      "garantiaAnos": 2,
       "consumoCombustivelKmL": 9.2,
       "combustivel": "gasolina"
     },
@@ -2875,6 +3207,9 @@
       "precoReferenciaBrl": 226120,
       "potenciaCv": 122,
       "tracao": "FWD",
+      "portaMalasLitros": 440,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 16.6,
       "consumoEtanolKmL": 11.6,
       "combustivel": "flex",
@@ -2895,6 +3230,8 @@
       "v2l": false,
       "precoReferenciaBrl": 172390,
       "potenciaCv": 111,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 17.9,
       "consumoEtanolKmL": 13.2,
       "combustivel": "flex",
@@ -2946,6 +3283,8 @@
       "v2l": false,
       "precoReferenciaBrl": 189990,
       "potenciaCv": 111,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 17.9,
       "consumoEtanolKmL": 13.2,
       "combustivel": "flex",
@@ -2968,6 +3307,9 @@
       "potenciaCv": 239,
       "bateriaKwh": 1.1,
       "tracao": "AWD",
+      "portaMalasLitros": 514,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 15.3,
       "combustivel": "gasolina"
     },
@@ -2983,6 +3325,9 @@
       "potenciaCv": 239,
       "bateriaKwh": 1.1,
       "tracao": "AWD",
+      "portaMalasLitros": 456,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 15.3,
       "combustivel": "gasolina"
     },
@@ -2997,6 +3342,9 @@
       "precoReferenciaBrl": 353500,
       "potenciaCv": 184,
       "tracao": "AWD",
+      "portaMalasLitros": 581,
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 14.1,
       "combustivel": "gasolina"
     },
@@ -3011,6 +3359,9 @@
       "precoReferenciaBrl": 333000,
       "potenciaCv": 184,
       "bateriaKwh": 1.05,
+      "portaMalasLitros": 574,
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 17.5,
       "combustivel": "gasolina"
     },
@@ -3026,6 +3377,9 @@
       "potenciaCv": 141,
       "bateriaKwh": 1.32,
       "tracao": "FWD",
+      "portaMalasLitros": 407,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 18.4,
       "combustivel": "gasolina"
     },
@@ -3046,6 +3400,9 @@
       "recargaAcKw": 7,
       "tempoRecargaAcEstimado": "~3h",
       "tracao": "FWD",
+      "portaMalasLitros": 484,
+      "garantiaAnos": 7,
+      "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 15.4,
       "combustivel": "gasolina",
       "estepe": {
@@ -3100,7 +3457,9 @@
       "tempoRecargaAcEstimado": "~6h",
       "tempoRecargaDcEstimado": "~30min",
       "tracao": "AWD",
-      "consumoCombustivelKmL": 28,
+      "portaMalasLitros": 448,
+      "garantiaAnos": 7,
+      "garantiaBateriaAnos": 8,
       "combustivel": "gasolina"
     },
     {
@@ -3121,6 +3480,8 @@
       "suportaRecargaDc": false,
       "tempoRecargaAcEstimado": "~6h30",
       "tracao": "AWD",
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 11.6,
       "combustivel": "gasolina"
     },
@@ -3144,6 +3505,9 @@
       "tempoRecargaAcEstimado": "~5h",
       "tempoRecargaDcEstimado": "~30min",
       "tracao": "RWD",
+      "portaMalasLitros": 435,
+      "garantiaAnos": 4,
+      "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 12,
       "combustivel": "gasolina",
       "estepe": {
@@ -3168,6 +3532,8 @@
       "recargaAcKw": 6.4,
       "tempoRecargaAcEstimado": "~3h15",
       "tracao": "AWD",
+      "portaMalasLitros": 468,
+      "garantiaAnos": 2,
       "consumoCombustivelKmL": 9.5,
       "combustivel": "gasolina"
     },
@@ -3186,6 +3552,7 @@
       "potenciaCv": 462,
       "bateriaKwh": 18.8,
       "tracao": "AWD",
+      "garantiaAnos": 2,
       "consumoCombustivelKmL": 9.4,
       "combustivel": "gasolina"
     },
@@ -3199,6 +3566,9 @@
       "v2l": false,
       "precoReferenciaBrl": 314990,
       "potenciaCv": 198,
+      "portaMalasLitros": 268,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 17.3,
       "combustivel": "gasolina"
     },
@@ -3213,6 +3583,9 @@
       "precoReferenciaBrl": 409990,
       "potenciaCv": 246,
       "tracao": "AWD",
+      "portaMalasLitros": 520,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 15.7,
       "combustivel": "gasolina"
     },
@@ -3231,6 +3604,9 @@
       "potenciaCv": 308,
       "bateriaKwh": 18.1,
       "tracao": "AWD",
+      "portaMalasLitros": 520,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 14.5,
       "combustivel": "gasolina"
     },
@@ -3245,6 +3621,9 @@
       "precoReferenciaBrl": 619990,
       "potenciaCv": 371,
       "tracao": "AWD",
+      "portaMalasLitros": 612,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 10.8,
       "combustivel": "gasolina"
     },
@@ -3262,6 +3641,9 @@
       "autonomiaCombinadaKm": 870,
       "potenciaCv": 308,
       "tracao": "AWD",
+      "portaMalasLitros": 612,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 14.1,
       "combustivel": "gasolina"
     },
@@ -3303,6 +3685,7 @@
       "tempoRecargaAcEstimado": "~6h15",
       "tempoRecargaDcEstimado": "~50min",
       "tracao": "AWD",
+      "garantiaAnos": 3,
       "consumoCombustivelKmL": 7.5,
       "combustivel": "gasolina"
     },
@@ -3323,6 +3706,9 @@
       "recargaAcKw": 7,
       "tempoRecargaAcEstimado": "~3h",
       "tracao": "AWD",
+      "portaMalasLitros": 568,
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 6,
       "consumoCombustivelKmL": 8.3,
       "combustivel": "gasolina"
     },
@@ -3346,6 +3732,9 @@
       "tempoRecargaAcEstimado": "~6h15",
       "tempoRecargaDcEstimado": "~50min",
       "tracao": "AWD",
+      "portaMalasLitros": 818,
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 6,
       "consumoCombustivelKmL": 7.5,
       "combustivel": "gasolina"
     },
@@ -3368,6 +3757,9 @@
       "tempoRecargaAcEstimado": "~3h15",
       "tempoRecargaDcEstimado": "~30min",
       "tracao": "FWD",
+      "portaMalasLitros": 416,
+      "garantiaAnos": 7,
+      "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 14,
       "combustivel": "gasolina",
       "estepe": {
@@ -3394,6 +3786,9 @@
       "tempoRecargaAcEstimado": "~3h15",
       "tempoRecargaDcEstimado": "~30min",
       "tracao": "FWD",
+      "portaMalasLitros": 416,
+      "garantiaAnos": 7,
+      "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 14,
       "combustivel": "gasolina",
       "estepe": {
@@ -3420,6 +3815,9 @@
       "tempoRecargaAcEstimado": "~4h30",
       "tempoRecargaDcEstimado": "~45min",
       "tracao": "FWD",
+      "portaMalasLitros": 574,
+      "garantiaAnos": 7,
+      "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 13.6,
       "combustivel": "gasolina",
       "estepe": {
@@ -3446,6 +3844,9 @@
       "tempoRecargaAcEstimado": "~4h30",
       "tempoRecargaDcEstimado": "~45min",
       "tracao": "FWD",
+      "portaMalasLitros": 574,
+      "garantiaAnos": 7,
+      "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 13.6,
       "combustivel": "gasolina"
     },
@@ -3469,6 +3870,9 @@
       "tempoRecargaAcEstimado": "~4h15",
       "tempoRecargaDcEstimado": "~45min",
       "tracao": "FWD",
+      "portaMalasLitros": 580,
+      "garantiaAnos": 7,
+      "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 11.4,
       "combustivel": "gasolina"
     },
@@ -3492,6 +3896,9 @@
       "tempoRecargaAcEstimado": "~4h15",
       "tempoRecargaDcEstimado": "~45min",
       "tracao": "FWD",
+      "portaMalasLitros": 580,
+      "garantiaAnos": 7,
+      "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 11.4,
       "combustivel": "gasolina"
     },
@@ -3509,6 +3916,8 @@
       "autonomiaCombinadaKm": 1300,
       "bateriaKwh": 43.2,
       "tracao": "AWD",
+      "garantiaAnos": 7,
+      "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 10.5,
       "combustivel": "gasolina"
     },
@@ -3532,6 +3941,9 @@
       "tempoRecargaAcEstimado": "~3h15",
       "tempoRecargaDcEstimado": "~30min",
       "tracao": "FWD",
+      "portaMalasLitros": 658,
+      "garantiaAnos": 7,
+      "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 11.5,
       "combustivel": "gasolina"
     },
@@ -3553,7 +3965,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~14h15",
       "tempoRecargaDcEstimado": "~35min",
-      "tracao": "AWD"
+      "tracao": "AWD",
+      "consumoEletricoKwh100km": 17.22,
+      "portaMalasLitros": 400,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8
     },
     {
       "slug": "zeekr-001-premium",
@@ -3574,6 +3990,10 @@
       "tempoRecargaAcEstimado": "~10h15",
       "tempoRecargaDcEstimado": "~30min",
       "tracao": "AWD",
+      "consumoEletricoKwh100km": 17.5,
+      "portaMalasLitros": 539,
+      "garantiaAnos": 4,
+      "garantiaBateriaAnos": 8,
       "foraDeLinha": true
     },
     {
@@ -3595,6 +4015,10 @@
       "tempoRecargaAcEstimado": "~10h15",
       "tempoRecargaDcEstimado": "~30min",
       "tracao": "AWD",
+      "consumoEletricoKwh100km": 17.5,
+      "portaMalasLitros": 539,
+      "garantiaAnos": 4,
+      "garantiaBateriaAnos": 8,
       "foraDeLinha": true
     },
     {
@@ -3616,6 +4040,9 @@
       "tempoRecargaAcEstimado": "~7h15",
       "tempoRecargaDcEstimado": "~25min",
       "tracao": "RWD",
+      "portaMalasLitros": 470,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8,
       "foraDeLinha": true
     },
     {
@@ -3636,7 +4063,10 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~9h30",
       "tempoRecargaDcEstimado": "~40min",
-      "tracao": "AWD"
+      "tracao": "AWD",
+      "portaMalasLitros": 402,
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 8
     },
     {
       "slug": "chevrolet-blazer-ev-rs",
@@ -3656,7 +4086,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~8h30",
       "tempoRecargaDcEstimado": "~35min",
-      "tracao": "RWD"
+      "tracao": "RWD",
+      "consumoEletricoKwh100km": 17.5,
+      "portaMalasLitros": 436,
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 8
     },
     {
       "slug": "byd-tan-ev",
@@ -3676,7 +4110,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~11h15",
       "tempoRecargaDcEstimado": "~40min",
-      "tracao": "AWD"
+      "tracao": "AWD",
+      "consumoEletricoKwh100km": 20.28,
+      "portaMalasLitros": 235,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8
     },
     {
       "slug": "byd-han-ev",
@@ -3696,7 +4134,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~14h45",
       "tempoRecargaDcEstimado": "~45min",
-      "tracao": "AWD"
+      "tracao": "AWD",
+      "consumoEletricoKwh100km": 19.17,
+      "portaMalasLitros": 410,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8
     },
     {
       "slug": "porsche-macan-ev",
@@ -3716,7 +4158,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~10h15",
       "tempoRecargaDcEstimado": "~25min",
-      "tracao": "AWD"
+      "tracao": "AWD",
+      "consumoEletricoKwh100km": 16.67,
+      "portaMalasLitros": 540,
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 8
     },
     {
       "slug": "audi-q8-e-tron",
@@ -3737,6 +4183,10 @@
       "tempoRecargaAcEstimado": "~5h30",
       "tempoRecargaDcEstimado": "~40min",
       "tracao": "AWD",
+      "consumoEletricoKwh100km": 16.94,
+      "portaMalasLitros": 569,
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 8,
       "foraDeLinha": true
     },
     {
@@ -3757,7 +4207,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~9h45",
       "tempoRecargaDcEstimado": "~25min",
-      "tracao": "RWD"
+      "tracao": "RWD",
+      "consumoEletricoKwh100km": 16.39,
+      "portaMalasLitros": 502,
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 8
     },
     {
       "slug": "audi-q6-e-tron",
@@ -3777,7 +4231,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~9h45",
       "tempoRecargaDcEstimado": "~25min",
-      "tracao": "AWD"
+      "tracao": "AWD",
+      "consumoEletricoKwh100km": 17.78,
+      "portaMalasLitros": 526,
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 8
     },
     {
       "slug": "audi-q6-sportback-e-tron",
@@ -3797,7 +4255,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~9h45",
       "tempoRecargaDcEstimado": "~25min",
-      "tracao": "AWD"
+      "tracao": "AWD",
+      "consumoEletricoKwh100km": 16.94,
+      "portaMalasLitros": 511,
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 8
     },
     {
       "slug": "audi-sq6-sportback-e-tron",
@@ -3817,7 +4279,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~10h15",
       "tempoRecargaDcEstimado": "~25min",
-      "tracao": "AWD"
+      "tracao": "AWD",
+      "consumoEletricoKwh100km": 16.67,
+      "portaMalasLitros": 499,
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 8
     },
     {
       "slug": "bmw-ix-xdrive40",
@@ -3838,6 +4304,10 @@
       "tempoRecargaAcEstimado": "~7h15",
       "tempoRecargaDcEstimado": "~25min",
       "tracao": "AWD",
+      "consumoEletricoKwh100km": 16.39,
+      "portaMalasLitros": 500,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8,
       "foraDeLinha": true
     },
     {
@@ -3859,6 +4329,10 @@
       "tempoRecargaAcEstimado": "~8h45",
       "tempoRecargaDcEstimado": "~25min",
       "tracao": "AWD",
+      "consumoEletricoKwh100km": 16.94,
+      "portaMalasLitros": 490,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8,
       "foraDeLinha": true
     },
     {
@@ -3879,7 +4353,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~10h45",
       "tempoRecargaDcEstimado": "~20min",
-      "tracao": "AWD"
+      "tracao": "AWD",
+      "consumoEletricoKwh100km": 19.17,
+      "portaMalasLitros": 446,
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 8
     },
     {
       "slug": "kia-ev9-gt-line",
@@ -3899,7 +4377,10 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~10h15",
       "tempoRecargaDcEstimado": "~25min",
-      "tracao": "AWD"
+      "tracao": "AWD",
+      "portaMalasLitros": 333,
+      "garantiaAnos": 7,
+      "garantiaBateriaAnos": 7
     },
     {
       "slug": "kia-niro-ex",
@@ -3913,6 +4394,9 @@
       "potenciaCv": 141,
       "bateriaKwh": 1.32,
       "tracao": "FWD",
+      "portaMalasLitros": 425,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 18.3,
       "combustivel": "gasolina",
       "estepe": {
@@ -3933,6 +4417,9 @@
       "potenciaCv": 141,
       "bateriaKwh": 1.32,
       "tracao": "FWD",
+      "portaMalasLitros": 425,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 18.3,
       "combustivel": "gasolina",
       "estepe": {
@@ -3953,6 +4440,9 @@
       "potenciaCv": 245,
       "bateriaKwh": 1.485,
       "tracao": "FWD",
+      "portaMalasLitros": 627,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 11.9,
       "combustivel": "gasolina"
     },
@@ -3974,7 +4464,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~14h15",
       "tempoRecargaDcEstimado": "~20min",
-      "tracao": "RWD"
+      "tracao": "RWD",
+      "consumoEletricoKwh100km": 14.72,
+      "portaMalasLitros": 670,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8
     },
     {
       "slug": "gac-gs4-premium",
@@ -3988,6 +4482,9 @@
       "potenciaCv": 235,
       "bateriaKwh": 2.1,
       "tracao": "FWD",
+      "portaMalasLitros": 638,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 14.1,
       "combustivel": "gasolina",
       "estepe": {
@@ -4007,6 +4504,9 @@
       "potenciaCv": 235,
       "bateriaKwh": 2.1,
       "tracao": "FWD",
+      "portaMalasLitros": 638,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 14.1,
       "combustivel": "gasolina",
       "estepe": {
@@ -4034,6 +4534,9 @@
       "tempoRecargaAcEstimado": "~8h30",
       "tempoRecargaDcEstimado": "~20min",
       "tracao": "AWD",
+      "portaMalasLitros": 255,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 10.3,
       "combustivel": "gasolina"
     },
@@ -4055,7 +4558,10 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~9h45",
       "tempoRecargaDcEstimado": "~20min",
-      "tracao": "AWD"
+      "tracao": "AWD",
+      "portaMalasLitros": 405,
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 8
     },
     {
       "slug": "bmw-i7-xdrive60",
@@ -4075,7 +4581,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~10h30",
       "tempoRecargaDcEstimado": "~35min",
-      "tracao": "AWD"
+      "tracao": "AWD",
+      "consumoEletricoKwh100km": 18.06,
+      "portaMalasLitros": 500,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8
     },
     {
       "slug": "mercedes-benz-eqe-300-suv",
@@ -4096,6 +4606,9 @@
       "tempoRecargaAcEstimado": "~9h15",
       "tempoRecargaDcEstimado": "~35min",
       "tracao": "RWD",
+      "portaMalasLitros": 520,
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 10,
       "foraDeLinha": true
     },
     {
@@ -4116,7 +4629,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~11h45",
       "tempoRecargaDcEstimado": "~20min",
-      "tracao": "AWD"
+      "tracao": "AWD",
+      "consumoEletricoKwh100km": 17.5,
+      "portaMalasLitros": 781,
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 8
     },
     {
       "slug": "ford-e-transit",
@@ -4136,7 +4653,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~6h45",
       "tempoRecargaDcEstimado": "~40min",
-      "tracao": "RWD"
+      "tracao": "RWD",
+      "consumoEletricoKwh100km": 28.33,
+      "portaMalasLitros": 9500,
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 8
     },
     {
       "slug": "renault-kangoo-e-tech",
@@ -4156,7 +4677,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~4h45",
       "tempoRecargaDcEstimado": "~35min",
-      "tracao": "FWD"
+      "tracao": "FWD",
+      "consumoEletricoKwh100km": 16.67,
+      "portaMalasLitros": 4300,
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 8
     },
     {
       "slug": "volkswagen-id-buzz",
@@ -4177,6 +4702,9 @@
       "tempoRecargaAcEstimado": "~8h",
       "tempoRecargaDcEstimado": "~35min",
       "tracao": "RWD",
+      "portaMalasLitros": 1121,
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 8,
       "foraDeLinha": true
     },
     {
@@ -4198,6 +4726,9 @@
       "tempoRecargaAcEstimado": "~8h15",
       "tempoRecargaDcEstimado": "~40min",
       "tracao": "FWD",
+      "consumoEletricoKwh100km": 19.72,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8,
       "foraDeLinha": true
     },
     {
@@ -4219,6 +4750,10 @@
       "tempoRecargaAcEstimado": "~7h45",
       "tempoRecargaDcEstimado": "~50min",
       "tracao": "FWD",
+      "consumoEletricoKwh100km": 20.83,
+      "portaMalasLitros": 6100,
+      "garantiaAnos": 2,
+      "garantiaBateriaAnos": 8,
       "foraDeLinha": true
     },
     {
@@ -4240,6 +4775,9 @@
       "tempoRecargaAcEstimado": "~7h45",
       "tempoRecargaDcEstimado": "~50min",
       "tracao": "FWD",
+      "portaMalasLitros": 6100,
+      "garantiaAnos": 2,
+      "garantiaBateriaAnos": 8,
       "foraDeLinha": true
     },
     {
@@ -4261,6 +4799,10 @@
       "tempoRecargaAcEstimado": "~7h45",
       "tempoRecargaDcEstimado": "~50min",
       "tracao": "FWD",
+      "consumoEletricoKwh100km": 20.83,
+      "portaMalasLitros": 6100,
+      "garantiaAnos": 2,
+      "garantiaBateriaAnos": 8,
       "foraDeLinha": true
     },
     {
@@ -4282,6 +4824,10 @@
       "tempoRecargaAcEstimado": "~4h30",
       "tempoRecargaDcEstimado": "~35min",
       "tracao": "FWD",
+      "consumoEletricoKwh100km": 11.11,
+      "portaMalasLitros": 577,
+      "garantiaAnos": 7,
+      "garantiaBateriaAnos": 7,
       "estepe": {
         "tipo": "Sem estepe — kit de reparo",
         "fonte": "ficha técnica oficial MG Motor Brasil"
@@ -4306,6 +4852,10 @@
       "tempoRecargaAcEstimado": "~4h30",
       "tempoRecargaDcEstimado": "~35min",
       "tracao": "FWD",
+      "consumoEletricoKwh100km": 11.11,
+      "portaMalasLitros": 577,
+      "garantiaAnos": 7,
+      "garantiaBateriaAnos": 7,
       "estepe": {
         "tipo": "Sem estepe — kit de reparo",
         "fonte": "ficha técnica oficial MG Motor Brasil"
@@ -4330,6 +4880,10 @@
       "tempoRecargaAcEstimado": "~5h30",
       "tempoRecargaDcEstimado": "~40min",
       "tracao": "FWD",
+      "consumoEletricoKwh100km": 11.67,
+      "portaMalasLitros": 568,
+      "garantiaAnos": 7,
+      "garantiaBateriaAnos": 7,
       "estepe": {
         "tipo": "Sem estepe — kit de reparo",
         "fonte": "ficha técnica oficial MG Motor Brasil"
@@ -4354,6 +4908,10 @@
       "tempoRecargaAcEstimado": "~6h30",
       "tempoRecargaDcEstimado": "~30min",
       "tracao": "RWD",
+      "consumoEletricoKwh100km": 13.89,
+      "portaMalasLitros": 350,
+      "garantiaAnos": 7,
+      "garantiaBateriaAnos": 7,
       "estepe": {
         "tipo": "Sem estepe — kit de reparo",
         "fonte": "ficha técnica oficial MG Motor Brasil (25/26)"
@@ -4378,6 +4936,10 @@
       "tempoRecargaAcEstimado": "~6h30",
       "tempoRecargaDcEstimado": "~30min",
       "tracao": "RWD",
+      "consumoEletricoKwh100km": 13.89,
+      "portaMalasLitros": 350,
+      "garantiaAnos": 7,
+      "garantiaBateriaAnos": 7,
       "estepe": {
         "tipo": "Sem estepe — kit de reparo",
         "fonte": "ficha técnica oficial MG Motor Brasil (25/26)"
@@ -4402,6 +4964,10 @@
       "tempoRecargaAcEstimado": "~6h30",
       "tempoRecargaDcEstimado": "~30min",
       "tracao": "AWD",
+      "consumoEletricoKwh100km": 16.39,
+      "portaMalasLitros": 350,
+      "garantiaAnos": 7,
+      "garantiaBateriaAnos": 7,
       "estepe": {
         "tipo": "Sem estepe — kit de reparo",
         "fonte": "ficha técnica oficial MG Motor Brasil (25/26)"
@@ -4426,6 +4992,10 @@
       "tempoRecargaAcEstimado": "~10h30",
       "tempoRecargaDcEstimado": "~30min",
       "tracao": "RWD",
+      "consumoEletricoKwh100km": 14.17,
+      "portaMalasLitros": 453,
+      "garantiaAnos": 7,
+      "garantiaBateriaAnos": 7,
       "estepe": {
         "tipo": "Sem estepe — kit de reparo",
         "fonte": "ficha técnica oficial MG Motor Brasil"
@@ -4450,6 +5020,10 @@
       "tempoRecargaAcEstimado": "~10h30",
       "tempoRecargaDcEstimado": "~30min",
       "tracao": "RWD",
+      "consumoEletricoKwh100km": 14.17,
+      "portaMalasLitros": 453,
+      "garantiaAnos": 7,
+      "garantiaBateriaAnos": 7,
       "estepe": {
         "tipo": "Sem estepe — kit de reparo",
         "fonte": "ficha técnica oficial MG Motor Brasil"
@@ -4473,7 +5047,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~8h",
       "tempoRecargaDcEstimado": "~35min",
-      "tracao": "AWD"
+      "tracao": "AWD",
+      "consumoEletricoKwh100km": 15.56,
+      "portaMalasLitros": 249,
+      "garantiaAnos": 7,
+      "garantiaBateriaAnos": 7
     },
     {
       "slug": "mg-motor-im6-signature",
@@ -4491,7 +5069,9 @@
       "recargaDcKw": 153,
       "suportaRecargaDc": true,
       "tempoRecargaDcEstimado": "~30min",
-      "tracao": "RWD"
+      "tracao": "RWD",
+      "consumoEletricoKwh100km": 16.94,
+      "portaMalasLitros": 665
     },
     {
       "slug": "mg-motor-im6-performance-signature",
@@ -4509,7 +5089,9 @@
       "recargaDcKw": 396,
       "suportaRecargaDc": true,
       "tempoRecargaDcEstimado": "~15min",
-      "tracao": "AWD"
+      "tracao": "AWD",
+      "consumoEletricoKwh100km": 20.56,
+      "portaMalasLitros": 665
     },
     {
       "slug": "suzuki-e-vitara",
@@ -4526,7 +5108,11 @@
       "recargaAcKw": 11,
       "recargaDcKw": 100,
       "suportaRecargaDc": true,
-      "tracao": "AWD"
+      "tracao": "AWD",
+      "consumoEletricoKwh100km": 16.11,
+      "portaMalasLitros": 310,
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 8
     },
     {
       "slug": "farizon-v6e",
@@ -4546,7 +5132,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~7h15",
       "tempoRecargaDcEstimado": "~65min",
-      "tracao": "RWD"
+      "tracao": "RWD",
+      "consumoEletricoKwh100km": 20,
+      "portaMalasLitros": 6000,
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 5
     },
     {
       "slug": "farizon-f3e",
@@ -4566,7 +5156,10 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~7h30",
       "tempoRecargaDcEstimado": "~45min",
-      "tracao": "RWD"
+      "tracao": "RWD",
+      "consumoEletricoKwh100km": 23.06,
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 8
     },
     {
       "slug": "farizon-supervan-sv",
@@ -4586,7 +5179,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~8h30",
       "tempoRecargaDcEstimado": "~65min",
-      "tracao": "FWD"
+      "tracao": "FWD",
+      "consumoEletricoKwh100km": 25.56,
+      "portaMalasLitros": 7920,
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 5
     },
     {
       "slug": "foton-ewonder",
@@ -4606,7 +5203,10 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~7h15",
       "tempoRecargaDcEstimado": "~65min",
-      "tracao": "RWD"
+      "tracao": "RWD",
+      "consumoEletricoKwh100km": 16.11,
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 5
     },
     {
       "slug": "foton-eview-grand",
@@ -4626,7 +5226,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~13h15",
       "tempoRecargaDcEstimado": "~65min",
-      "tracao": "FWD"
+      "tracao": "FWD",
+      "consumoEletricoKwh100km": 27.78,
+      "portaMalasLitros": 6800,
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 5
     },
     {
       "slug": "jac-e-jv5-5",
@@ -4646,7 +5250,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~8h15",
       "tempoRecargaDcEstimado": "~55min",
-      "tracao": "FWD"
+      "tracao": "FWD",
+      "consumoEletricoKwh100km": 17.5,
+      "portaMalasLitros": 5500,
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 8
     },
     {
       "slug": "jac-iev330p",
@@ -4661,7 +5269,10 @@
       "autonomiaEletricaKm": 226,
       "potenciaCv": 204,
       "bateriaKwh": 65.3,
-      "tracao": "RWD"
+      "tracao": "RWD",
+      "consumoEletricoKwh100km": 20.83,
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 8
     },
     {
       "slug": "mercedes-benz-esprinter-320",
@@ -4681,7 +5292,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~5h45",
       "tempoRecargaDcEstimado": "~65min",
-      "tracao": "RWD"
+      "tracao": "RWD",
+      "consumoEletricoKwh100km": 30.28,
+      "portaMalasLitros": 10500,
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 10
     },
     {
       "slug": "lexus-rz-500e",
@@ -4701,7 +5316,11 @@
       "suportaRecargaDc": true,
       "tempoRecargaAcEstimado": "~4h",
       "tempoRecargaDcEstimado": "~35min",
-      "tracao": "AWD"
+      "tracao": "AWD",
+      "consumoEletricoKwh100km": 15.83,
+      "portaMalasLitros": 522,
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 10
     },
     {
       "slug": "caoa-changan-avatr-11",
@@ -4716,7 +5335,10 @@
       "autonomiaEletricaKm": 497,
       "potenciaCv": 578,
       "bateriaKwh": 116,
-      "tracao": "AWD"
+      "tracao": "AWD",
+      "consumoEletricoKwh100km": 16.67,
+      "garantiaAnos": 3,
+      "garantiaBateriaAnos": 8
     },
     {
       "slug": "caoa-changan-cs55-phev",
@@ -4738,6 +5360,9 @@
       "tempoRecargaAcEstimado": "~3h15",
       "tempoRecargaDcEstimado": "~30min",
       "tracao": "FWD",
+      "portaMalasLitros": 525,
+      "garantiaAnos": 7,
+      "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 15.3,
       "consumoEtanolKmL": 11.9,
       "combustivel": "flex",
@@ -4761,6 +5386,9 @@
       "bateriaKwh": 1.83,
       "suportaRecargaDc": false,
       "tracao": "FWD",
+      "portaMalasLitros": 480,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 15.5,
       "combustivel": "gasolina",
       "estepe": {
@@ -4782,6 +5410,9 @@
       "bateriaKwh": 1.83,
       "suportaRecargaDc": false,
       "tracao": "FWD",
+      "portaMalasLitros": 480,
+      "garantiaAnos": 5,
+      "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 15.5,
       "combustivel": "gasolina",
       "estepe": {
@@ -4808,6 +5439,9 @@
       "tempoRecargaAcEstimado": "~7h30",
       "tempoRecargaDcEstimado": "~30min",
       "tracao": "FWD",
+      "portaMalasLitros": 309,
+      "garantiaAnos": 7,
+      "garantiaBateriaAnos": 10,
       "estepe": {
         "tipo": "Sem estepe — kit de reparo",
         "fonte": "ficha técnica oficial DFM (via concessionária DFM Leauto)"
@@ -4832,6 +5466,9 @@
       "tempoRecargaAcEstimado": "~9h",
       "tempoRecargaDcEstimado": "~20min",
       "tracao": "FWD",
+      "portaMalasLitros": 500,
+      "garantiaAnos": 7,
+      "garantiaBateriaAnos": 10,
       "estepe": {
         "tipo": "Sem estepe — kit de reparo",
         "fonte": "ficha técnica oficial DFM (via concessionária DFM Leauto)"
@@ -4853,6 +5490,8 @@
       "recargaAcKw": 6.6,
       "tempoRecargaAcEstimado": "~7h15",
       "tracao": "FWD",
+      "consumoEletricoKwh100km": 12.22,
+      "portaMalasLitros": 459,
       "estepe": {
         "tipo": "Estepe temporário",
         "medida": "T125/80 R17",
@@ -4875,6 +5514,8 @@
       "recargaAcKw": 6.6,
       "tempoRecargaAcEstimado": "~7h15",
       "tracao": "FWD",
+      "consumoEletricoKwh100km": 12.22,
+      "portaMalasLitros": 459,
       "estepe": {
         "tipo": "Estepe temporário",
         "medida": "T125/80 R17",
@@ -4898,6 +5539,7 @@
       "suportaRecargaDc": true,
       "tempoRecargaDcEstimado": "~20min",
       "tracao": "FWD",
+      "consumoEletricoKwh100km": 14.44,
       "estepe": {
         "tipo": "Sem estepe — kit de reparo",
         "fonte": "Quatro Rodas (teste)"
@@ -5224,6 +5866,18 @@
         "nota": "Usa a bateria como tomada. Verificado p/ Aion UT Premium/Elite, Aion Y Elite e Arcfox T1 Pro/Max. V2L não é universal: confira sua versão."
       },
       {
+        "id": "tapete-aion-ut",
+        "produto": "Tapete Tapkar Kapazi 3 Peças — GAC Aion UT",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 491",
+        "precoReferenciaData": "23/12/2026",
+        "link": "https://meli.la/2fj3h8n",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-23",
+        "nota": "Sob medida para o GAC Aion UT (anúncio 2026/2027), capacho vinílico. +100 vendidos, nota 4,8 (40 opiniões), loja oficial."
+      },
+      {
         "id": "capa-aion-ut",
         "produto": "Capa Automotiva Sob Medida Helanca/Lycra — GAC Aion UT",
         "categoria": "capas",
@@ -5246,6 +5900,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
         "nota": "Para a chave presencial oval de 4 botões do GAC Aion UT (Premium e Elite), formato conferido na foto. Confira o formato da sua chave antes de comprar; não é universal."
+      },
+      {
+        "id": "pelicula-aion-ut",
+        "produto": "Película PPF Multimídia + Painel — GAC Aion UT",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 94",
+        "precoReferenciaData": "23/12/2026",
+        "link": "https://meli.la/1P6VEec",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-23",
+        "nota": "Kit PPF transparente para a multimídia e o painel do GAC Aion UT. +25 vendidos, vendedor MercadoLíder Gold. Não é a do Aion V nem do Aion Y."
       }
     ],
     "gac-aion-ut-elite": [
@@ -5286,6 +5952,18 @@
         "nota": "Usa a bateria como tomada. Verificado p/ Aion UT Premium/Elite, Aion Y Elite e Arcfox T1 Pro/Max. V2L não é universal: confira sua versão."
       },
       {
+        "id": "tapete-aion-ut",
+        "produto": "Tapete Tapkar Kapazi 3 Peças — GAC Aion UT",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 491",
+        "precoReferenciaData": "23/12/2026",
+        "link": "https://meli.la/2fj3h8n",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-23",
+        "nota": "Sob medida para o GAC Aion UT (anúncio 2026/2027), capacho vinílico. +100 vendidos, nota 4,8 (40 opiniões), loja oficial."
+      },
+      {
         "id": "capa-aion-ut",
         "produto": "Capa Automotiva Sob Medida Helanca/Lycra — GAC Aion UT",
         "categoria": "capas",
@@ -5308,6 +5986,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-15",
         "nota": "Para a chave presencial oval de 4 botões do GAC Aion UT (Premium e Elite), formato conferido na foto. Confira o formato da sua chave antes de comprar; não é universal."
+      },
+      {
+        "id": "pelicula-aion-ut",
+        "produto": "Película PPF Multimídia + Painel — GAC Aion UT",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 94",
+        "precoReferenciaData": "23/12/2026",
+        "link": "https://meli.la/1P6VEec",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-23",
+        "nota": "Kit PPF transparente para a multimídia e o painel do GAC Aion UT. +25 vendidos, vendedor MercadoLíder Gold. Não é a do Aion V nem do Aion Y."
       }
     ],
     "geely-ex2-max": [
@@ -5756,6 +6446,18 @@
         "nota": "Usa a bateria do carro como tomada. Anúncio declara compatibilidade GWM; adaptador V2L não é universal — confira a versão do seu carro antes de comprar."
       },
       {
+        "id": "tapete-ora5",
+        "produto": "Tapete Tapkar Kapazi 3 Peças — GWM Ora 5",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 491",
+        "precoReferenciaData": "23/12/2026",
+        "link": "https://meli.la/1L7hKzw",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-23",
+        "nota": "Sob medida para o GWM Ora 5 (anúncio 2026/2027), capacho vinílico. +100 vendidos, nota 4,8 (24 opiniões), loja oficial. Não é o tapete do Ora 03."
+      },
+      {
         "id": "capa-ora5",
         "produto": "Capa Automotiva Sob Medida Helanca/Lycra — GWM Ora 5",
         "categoria": "capas",
@@ -5828,6 +6530,18 @@
         "nivel": "compativel",
         "nivelDesde": "2026-12-11",
         "nota": "Usa a bateria do carro como tomada. Anúncio declara compatibilidade GWM; adaptador V2L não é universal — confira a versão do seu carro antes de comprar."
+      },
+      {
+        "id": "tapete-ora5",
+        "produto": "Tapete Tapkar Kapazi 3 Peças — GWM Ora 5",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 491",
+        "precoReferenciaData": "23/12/2026",
+        "link": "https://meli.la/1L7hKzw",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-23",
+        "nota": "Sob medida para o GWM Ora 5 (anúncio 2026/2027), capacho vinílico. +100 vendidos, nota 4,8 (24 opiniões), loja oficial. Não é o tapete do Ora 03."
       },
       {
         "id": "capa-ora5",
@@ -6152,6 +6866,30 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "O mais vendido do segmento no ML (+1.000 vendidos, 4,8★). Atenção: não use adaptador 32 A em tomada 20 A nem fiação subdimensionada."
+      },
+      {
+        "id": "tapete-haval-h7",
+        "produto": "Tapete de Borracha TFcar Eco 3 Peças — GWM Haval H7",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 265",
+        "precoReferenciaData": "23/12/2026",
+        "link": "https://meli.la/27DLfii",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-23",
+        "nota": "Para o GWM Haval H7 2027, 3 peças com fixação. Loja oficial MercadoLíder Platinum, ainda com poucas vendas. Não é o tapete do H6."
+      },
+      {
+        "id": "pelicula-haval-h7",
+        "produto": "Película PPF Multimídia + Painel — GWM Haval H7",
+        "categoria": "protecao-tela",
+        "precoAPartirDe": "R$ 126",
+        "precoReferenciaData": "23/12/2026",
+        "link": "https://meli.la/19d2Tuo",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-23",
+        "nota": "Kit PPF para a multimídia e o painel do GWM Haval H7, com espátula e solução de aplicação. Vendedor MercadoLíder Gold, ainda com poucas vendas."
       }
     ],
     "gwm-tank-300": [
@@ -6220,6 +6958,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Fixo 7 kW com app e RFID; +1.000 vendidos. Requer instalação."
+      },
+      {
+        "id": "tapete-spark-euv",
+        "produto": "Tapete de Borracha GP 3 Peças — Chevrolet Spark EUV",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 152",
+        "precoReferenciaData": "23/12/2026",
+        "link": "https://meli.la/2isHRXu",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-23",
+        "nota": "Sob medida para o Chevrolet Spark EUV (anúncio 2025–2027), traseiro inteiriço. +25 vendidos, vendedor MercadoLíder Platinum."
       },
       {
         "id": "capa-chave-spark-euv",
@@ -6994,6 +7744,18 @@
         "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
       },
       {
+        "id": "tapete-b10",
+        "produto": "Tapete de Borracha Wcar — Leapmotor B10",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 278",
+        "precoReferenciaData": "23/12/2026",
+        "link": "https://meli.la/1C3vcVe",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-23",
+        "nota": "Jogo completo para o Leapmotor B10 (anúncio 2025–2027, sem separar BEV e REEV: confirme com o vendedor). Nota 5,0 (4 opiniões)."
+      },
+      {
         "id": "capa-chave-leapmotor",
         "produto": "Capa TPU para Chave Cartão — Leapmotor B10 e C10",
         "categoria": "capa-de-chave",
@@ -7016,6 +7778,18 @@
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
         "nota": "Kit hydrogel p/ multimídia de 14,6\" e painel de 8,8\" do Leapmotor B10 (BEV/REEV). Confira a variação do kit completo e o ano-modelo antes de comprar."
+      },
+      {
+        "id": "capa-b10",
+        "produto": "Capa Automotiva Lycra — Leapmotor B10",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 389",
+        "precoReferenciaData": "23/12/2026",
+        "link": "https://meli.la/2DAzaRq",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-23",
+        "nota": "Sob medida para o Leapmotor B10, tecido lycra. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva."
       }
     ],
     "leapmotor-b10-reev": [
@@ -7044,6 +7818,18 @@
         "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
       },
       {
+        "id": "tapete-b10",
+        "produto": "Tapete de Borracha Wcar — Leapmotor B10",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 278",
+        "precoReferenciaData": "23/12/2026",
+        "link": "https://meli.la/1C3vcVe",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-23",
+        "nota": "Jogo completo para o Leapmotor B10 (anúncio 2025–2027, sem separar BEV e REEV: confirme com o vendedor). Nota 5,0 (4 opiniões)."
+      },
+      {
         "id": "capa-chave-leapmotor",
         "produto": "Capa TPU para Chave Cartão — Leapmotor B10 e C10",
         "categoria": "capa-de-chave",
@@ -7066,6 +7852,18 @@
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
         "nota": "Kit hydrogel p/ multimídia de 14,6\" e painel de 8,8\" do Leapmotor B10 (BEV/REEV). Confira a variação do kit completo e o ano-modelo antes de comprar."
+      },
+      {
+        "id": "capa-b10",
+        "produto": "Capa Automotiva Lycra — Leapmotor B10",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 389",
+        "precoReferenciaData": "23/12/2026",
+        "link": "https://meli.la/2DAzaRq",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-23",
+        "nota": "Sob medida para o Leapmotor B10, tecido lycra. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva."
       }
     ],
     "leapmotor-c10-bev": [
@@ -7106,6 +7904,18 @@
         "nota": "Upgrade para rede trifásica 380 V: entrega os 11 kW que seu carro aceita; em 220 V monofásico fica em 7,2 kW. App, agendamento, IP66, cabo 7,2 m. Requer instalação."
       },
       {
+        "id": "tapete-c10",
+        "produto": "Tapete de Borracha TFcar Eco 3 Peças — Leapmotor C10",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 221",
+        "precoReferenciaData": "23/12/2026",
+        "link": "https://meli.la/1Ab6CHe",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-23",
+        "nota": "Para o Leapmotor C10 (anúncio 2026/2027, sem separar BEV e REEV: confirme com o vendedor). +50 vendidos, nota 5,0 (8 opiniões), loja oficial."
+      },
+      {
         "id": "capa-chave-leapmotor",
         "produto": "Capa TPU para Chave Cartão — Leapmotor B10 e C10",
         "categoria": "capa-de-chave",
@@ -7128,6 +7938,30 @@
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
         "nota": "Kit hydrogel p/ multimídia de 14,6\" e painel de 10,25\" do Leapmotor C10 (BEV/REEV). Confira a variação do kit completo e o ano-modelo antes de comprar."
+      },
+      {
+        "id": "porta-malas-c10",
+        "produto": "Tapete de Porta-malas TFcar Eco — Leapmotor C10",
+        "categoria": "porta-malas",
+        "precoAPartirDe": "R$ 239",
+        "precoReferenciaData": "23/12/2026",
+        "link": "https://meli.la/1kb2a1p",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-23",
+        "nota": "Para o Leapmotor C10 (anúncio 2026/2027, sem separar BEV e REEV: confirme com o vendedor). +50 vendidos, nota 5,0 (5 opiniões)."
+      },
+      {
+        "id": "capa-c10",
+        "produto": "Capa Automotiva Lycra — Leapmotor C10",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 389",
+        "precoReferenciaData": "23/12/2026",
+        "link": "https://meli.la/131GiDx",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-23",
+        "nota": "Sob medida para o Leapmotor C10, tecido lycra. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva."
       }
     ],
     "chevrolet-captiva-ev": [
@@ -7592,6 +8426,18 @@
         "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
       },
       {
+        "id": "tapete-jaecoo7",
+        "produto": "Tapete de Borracha W8 Linha Premium 3 Peças — Jaecoo 7",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 169",
+        "precoReferenciaData": "23/12/2026",
+        "link": "https://meli.la/2sSsm5d",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-23",
+        "nota": "Sob medida para o Jaecoo 7 (anúncio 2025–2027), borracha reforçada. +100 vendidos, nota 4,7 (70 opiniões). Não é o tapete do Jaecoo 5."
+      },
+      {
         "id": "capa-jaecoo7",
         "produto": "Capa Automotiva Lycra — Jaecoo 7",
         "categoria": "capas",
@@ -7626,6 +8472,18 @@
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
         "nota": "Para o Jaecoo 7 Elite ano-modelo 2027 — não é a película do Luxury/Prestige. Há relato de sobra lateral em outra versão; confira o ano-modelo e o tamanho da tela antes de comprar."
+      },
+      {
+        "id": "porta-malas-jaecoo7",
+        "produto": "Bandeja de Porta-malas Carbag — Jaecoo 7",
+        "categoria": "porta-malas",
+        "precoAPartirDe": "R$ 301",
+        "precoReferenciaData": "23/12/2026",
+        "link": "https://meli.la/1peUBFP",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-23",
+        "nota": "Sob medida para o porta-malas do Jaecoo 7 (anúncio 2026), plástico rígido. +100 vendidos, nota 4,6 (20 opiniões), loja oficial."
       }
     ],
     "jaecoo-jaecoo-7-luxury": [
@@ -7654,6 +8512,18 @@
         "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
       },
       {
+        "id": "tapete-jaecoo7",
+        "produto": "Tapete de Borracha W8 Linha Premium 3 Peças — Jaecoo 7",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 169",
+        "precoReferenciaData": "23/12/2026",
+        "link": "https://meli.la/2sSsm5d",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-23",
+        "nota": "Sob medida para o Jaecoo 7 (anúncio 2025–2027), borracha reforçada. +100 vendidos, nota 4,7 (70 opiniões). Não é o tapete do Jaecoo 5."
+      },
+      {
         "id": "capa-jaecoo7",
         "produto": "Capa Automotiva Lycra — Jaecoo 7",
         "categoria": "capas",
@@ -7688,6 +8558,18 @@
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
         "nota": "Jaecoo 7 Luxury/Prestige, tela de 14,8\" — não serve no Elite. Anúncio devolvido com frequência: confira ano-modelo e tamanho da tela antes de comprar."
+      },
+      {
+        "id": "porta-malas-jaecoo7",
+        "produto": "Bandeja de Porta-malas Carbag — Jaecoo 7",
+        "categoria": "porta-malas",
+        "precoAPartirDe": "R$ 301",
+        "precoReferenciaData": "23/12/2026",
+        "link": "https://meli.la/1peUBFP",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-23",
+        "nota": "Sob medida para o porta-malas do Jaecoo 7 (anúncio 2026), plástico rígido. +100 vendidos, nota 4,6 (20 opiniões), loja oficial."
       }
     ],
     "jaecoo-jaecoo-7-prestige": [
@@ -7704,6 +8586,18 @@
         "nota": "Portátil 8–16 A ajustável, Tipo 2, cabo de 5 m; marca importada sem assistência local clara no Brasil — suporte via vendedor."
       },
       {
+        "id": "tapete-jaecoo7",
+        "produto": "Tapete de Borracha W8 Linha Premium 3 Peças — Jaecoo 7",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 169",
+        "precoReferenciaData": "23/12/2026",
+        "link": "https://meli.la/2sSsm5d",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-23",
+        "nota": "Sob medida para o Jaecoo 7 (anúncio 2025–2027), borracha reforçada. +100 vendidos, nota 4,7 (70 opiniões). Não é o tapete do Jaecoo 5."
+      },
+      {
         "id": "capa-jaecoo7",
         "produto": "Capa Automotiva Lycra — Jaecoo 7",
         "categoria": "capas",
@@ -7738,6 +8632,18 @@
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
         "nota": "Jaecoo 7 Luxury/Prestige, tela de 14,8\" — não serve no Elite. Anúncio devolvido com frequência: confira ano-modelo e tamanho da tela antes de comprar."
+      },
+      {
+        "id": "porta-malas-jaecoo7",
+        "produto": "Bandeja de Porta-malas Carbag — Jaecoo 7",
+        "categoria": "porta-malas",
+        "precoAPartirDe": "R$ 301",
+        "precoReferenciaData": "23/12/2026",
+        "link": "https://meli.la/1peUBFP",
+        "wallboxFixo": false,
+        "nivel": "recomendado",
+        "nivelDesde": "2026-12-23",
+        "nota": "Sob medida para o porta-malas do Jaecoo 7 (anúncio 2026), plástico rígido. +100 vendidos, nota 4,6 (20 opiniões), loja oficial."
       }
     ],
     "geely-ex5-max": [
@@ -7824,6 +8730,18 @@
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
         "nota": "Chave de 3 botões do EX5 EM-i/elétrico, formato conferido na foto. Anúncio declara o EM-i; elétrico sem histórico — por isso o selo é Compatível. Confira o formato da sua chave."
+      },
+      {
+        "id": "capa-ex5-eletrico",
+        "produto": "Capa Automotiva Lycra — Geely EX5 Elétrico",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 389",
+        "precoReferenciaData": "23/12/2026",
+        "link": "https://meli.la/1hfEjYW",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-23",
+        "nota": "Sob medida para o Geely EX5, tecido lycra. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva. Não mapeada para o EX5 EM-i."
       }
     ],
     "geely-ex5-pro": [
@@ -7910,6 +8828,18 @@
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
         "nota": "Chave de 3 botões do EX5 EM-i/elétrico, formato conferido na foto. Anúncio declara o EM-i; elétrico sem histórico — por isso o selo é Compatível. Confira o formato da sua chave."
+      },
+      {
+        "id": "capa-ex5-eletrico",
+        "produto": "Capa Automotiva Lycra — Geely EX5 Elétrico",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 389",
+        "precoReferenciaData": "23/12/2026",
+        "link": "https://meli.la/1hfEjYW",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-23",
+        "nota": "Sob medida para o Geely EX5, tecido lycra. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva. Não mapeada para o EX5 EM-i."
       }
     ],
     "geely-ex5-em-i-pro": [
@@ -8920,6 +9850,30 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-10",
         "nota": "Portátil 8–16 A ajustável, Tipo 2, cabo de 5 m; marca importada sem assistência local clara no Brasil — suporte via vendedor."
+      },
+      {
+        "id": "tapete-atto2",
+        "produto": "Tapete de Borracha Wcar 3 Peças — BYD Atto 2",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 267",
+        "precoReferenciaData": "23/12/2026",
+        "link": "https://meli.la/25DT59v",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-23",
+        "nota": "Sob medida para o BYD Atto 2 (anúncio 2026–2028, sem separar GL e GS), borracha PVC de 5 mm. +50 vendidos, nota 4,8 (5 opiniões)."
+      },
+      {
+        "id": "porta-malas-atto2",
+        "produto": "Bandeja de Porta-malas Carbag — BYD Atto 2",
+        "categoria": "porta-malas",
+        "precoAPartirDe": "R$ 250",
+        "precoReferenciaData": "23/12/2026",
+        "link": "https://meli.la/1YTnFk8",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-23",
+        "nota": "Para o BYD Atto 2 linha 2027, todas as versões segundo o anúncio, plástico rígido. +25 vendidos, nota 5,0 (4 opiniões)."
       }
     ],
     "byd-atto-2-gs": [
@@ -8958,6 +9912,18 @@
         "nivel": "recomendado",
         "nivelDesde": "2026-12-09",
         "nota": "Cabo V2L de 5 m, versão BYD/DENZA D9. Não é universal (GWM Ora/Haval não confirmado): confira a compatibilidade com seu modelo."
+      },
+      {
+        "id": "tapete-atto2",
+        "produto": "Tapete de Borracha Wcar 3 Peças — BYD Atto 2",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 267",
+        "precoReferenciaData": "23/12/2026",
+        "link": "https://meli.la/25DT59v",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-23",
+        "nota": "Sob medida para o BYD Atto 2 (anúncio 2026–2028, sem separar GL e GS), borracha PVC de 5 mm. +50 vendidos, nota 4,8 (5 opiniões)."
       },
       {
         "id": "capa-atto2",
@@ -9006,6 +9972,18 @@
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
         "nota": "Kit PPF p/ multimídia e velocímetro do Atto 2 2025/2026. Confira ano-modelo/tela: o GS 2026/2027 de 12,8\" tem película própria."
+      },
+      {
+        "id": "porta-malas-atto2",
+        "produto": "Bandeja de Porta-malas Carbag — BYD Atto 2",
+        "categoria": "porta-malas",
+        "precoAPartirDe": "R$ 250",
+        "precoReferenciaData": "23/12/2026",
+        "link": "https://meli.la/1YTnFk8",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-23",
+        "nota": "Para o BYD Atto 2 linha 2027, todas as versões segundo o anúncio, plástico rígido. +25 vendidos, nota 5,0 (4 opiniões)."
       }
     ],
     "byd-atto-8": [
@@ -10298,6 +11276,18 @@
         "nota": "Opcional para quem carrega toda noite em casa: fixo 7 kW com app e RFID; +1.000 vendidos. O portátil já resolve — o wallbox é conveniência, fica instalado sem montar cabo. Requer instalação."
       },
       {
+        "id": "tapete-c10",
+        "produto": "Tapete de Borracha TFcar Eco 3 Peças — Leapmotor C10",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 221",
+        "precoReferenciaData": "23/12/2026",
+        "link": "https://meli.la/1Ab6CHe",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-23",
+        "nota": "Para o Leapmotor C10 (anúncio 2026/2027, sem separar BEV e REEV: confirme com o vendedor). +50 vendidos, nota 5,0 (8 opiniões), loja oficial."
+      },
+      {
         "id": "capa-chave-leapmotor",
         "produto": "Capa TPU para Chave Cartão — Leapmotor B10 e C10",
         "categoria": "capa-de-chave",
@@ -10320,6 +11310,30 @@
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
         "nota": "Kit hydrogel p/ multimídia de 14,6\" e painel de 10,25\" do Leapmotor C10 (BEV/REEV). Confira a variação do kit completo e o ano-modelo antes de comprar."
+      },
+      {
+        "id": "porta-malas-c10",
+        "produto": "Tapete de Porta-malas TFcar Eco — Leapmotor C10",
+        "categoria": "porta-malas",
+        "precoAPartirDe": "R$ 239",
+        "precoReferenciaData": "23/12/2026",
+        "link": "https://meli.la/1kb2a1p",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-23",
+        "nota": "Para o Leapmotor C10 (anúncio 2026/2027, sem separar BEV e REEV: confirme com o vendedor). +50 vendidos, nota 5,0 (5 opiniões)."
+      },
+      {
+        "id": "capa-c10",
+        "produto": "Capa Automotiva Lycra — Leapmotor C10",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 389",
+        "precoReferenciaData": "23/12/2026",
+        "link": "https://meli.la/131GiDx",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-23",
+        "nota": "Sob medida para o Leapmotor C10, tecido lycra. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva."
       }
     ],
     "volvo-xc60-t8-plus": [
@@ -11228,6 +12242,18 @@
     ],
     "gac-gs4-premium": [
       {
+        "id": "tapete-gs4",
+        "produto": "Tapete Impermeável Lanzi — GAC GS4",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 131",
+        "precoReferenciaData": "23/12/2026",
+        "link": "https://meli.la/31qqAu3",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-23",
+        "nota": "Sob medida para o GAC GS4 2026. +50 vendidos, nota 4,8 (21 opiniões), loja oficial. O anúncio não informa o número de peças: confirme antes."
+      },
+      {
         "id": "capa-chave-gs4",
         "produto": "Capa de Silicone para Chave — GAC GS4 Hybrid",
         "categoria": "capa-de-chave",
@@ -11253,6 +12279,18 @@
       }
     ],
     "gac-gs4-elite": [
+      {
+        "id": "tapete-gs4",
+        "produto": "Tapete Impermeável Lanzi — GAC GS4",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 131",
+        "precoReferenciaData": "23/12/2026",
+        "link": "https://meli.la/31qqAu3",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-23",
+        "nota": "Sob medida para o GAC GS4 2026. +50 vendidos, nota 4,8 (21 opiniões), loja oficial. O anúncio não informa o número de peças: confirme antes."
+      },
       {
         "id": "capa-chave-gs4",
         "produto": "Capa de Silicone para Chave — GAC GS4 Hybrid",
@@ -11628,6 +12666,18 @@
         "nota": "Usa a bateria como tomada. Anúncio declara MG4, MGS5 e MG4 Urban (Tipo 2, 16 A), mas não cita a norma NBR 14136 da tomada — confirme com o vendedor. V2L não é universal."
       },
       {
+        "id": "tapete-mg4-urban",
+        "produto": "Tapete Tapkar Kapazi — MG4 Urban",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 491",
+        "precoReferenciaData": "23/12/2026",
+        "link": "https://meli.la/1EdMe5Z",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-23",
+        "nota": "Sob medida para o MG4 Urban, capacho vinílico, loja oficial. Avise ao vendedor o ano e o tipo de ilhós (fixação). Não é o tapete do MG4 comum."
+      },
+      {
         "id": "capa-mg4-urban",
         "produto": "Capa Automotiva Sob Medida Helanca/Lycra — MG MG4 Urban",
         "categoria": "capas",
@@ -11702,6 +12752,18 @@
         "nota": "Usa a bateria como tomada. Anúncio declara MG4, MGS5 e MG4 Urban (Tipo 2, 16 A), mas não cita a norma NBR 14136 da tomada — confirme com o vendedor. V2L não é universal."
       },
       {
+        "id": "tapete-mg4-urban",
+        "produto": "Tapete Tapkar Kapazi — MG4 Urban",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 491",
+        "precoReferenciaData": "23/12/2026",
+        "link": "https://meli.la/1EdMe5Z",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-23",
+        "nota": "Sob medida para o MG4 Urban, capacho vinílico, loja oficial. Avise ao vendedor o ano e o tipo de ilhós (fixação). Não é o tapete do MG4 comum."
+      },
+      {
         "id": "capa-mg4-urban",
         "produto": "Capa Automotiva Sob Medida Helanca/Lycra — MG MG4 Urban",
         "categoria": "capas",
@@ -11774,6 +12836,18 @@
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
         "nota": "Usa a bateria como tomada. Anúncio declara MG4, MGS5 e MG4 Urban (Tipo 2, 16 A), mas não cita a norma NBR 14136 da tomada — confirme com o vendedor. V2L não é universal."
+      },
+      {
+        "id": "tapete-mg4-urban",
+        "produto": "Tapete Tapkar Kapazi — MG4 Urban",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 491",
+        "precoReferenciaData": "23/12/2026",
+        "link": "https://meli.la/1EdMe5Z",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-23",
+        "nota": "Sob medida para o MG4 Urban, capacho vinílico, loja oficial. Avise ao vendedor o ano e o tipo de ilhós (fixação). Não é o tapete do MG4 comum."
       },
       {
         "id": "capa-mg4-urban",
@@ -12490,19 +13564,17 @@
     ],
     "jaecoo-jaecoo-5-comfort": [
       {
-        "id": "capa-chave-jaecoo5",
-        "produto": "Capa de Silicone para Chave — Jaecoo 5",
-        "categoria": "capa-de-chave",
-        "precoAPartirDe": "R$ 78",
-        "precoReferenciaData": "15/12/2026",
-        "link": "https://meli.la/1KW9UdZ",
+        "id": "tapete-jaecoo5",
+        "produto": "Tapete de Borracha W8 Linha Premium 3 Peças — Jaecoo 5",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 170",
+        "precoReferenciaData": "23/12/2026",
+        "link": "https://meli.la/1uTAjr1",
         "wallboxFixo": false,
         "nivel": "compativel",
-        "nivelDesde": "2026-12-15",
-        "nota": "Para a chave do Jaecoo 5 (Comfort e Prestige) — não é a capa de chave do Jaecoo 7. Confira o formato da sua chave antes de comprar; não é universal."
-      }
-    ],
-    "jaecoo-jaecoo-5-prestige": [
+        "nivelDesde": "2026-12-23",
+        "nota": "Sob medida para o Jaecoo 5 (anúncio 2026/2027), borracha reforçada. Vendedor MercadoLíder Platinum. Não é o tapete do Jaecoo 7."
+      },
       {
         "id": "capa-chave-jaecoo5",
         "produto": "Capa de Silicone para Chave — Jaecoo 5",
@@ -12514,6 +13586,80 @@
         "nivel": "compativel",
         "nivelDesde": "2026-12-15",
         "nota": "Para a chave do Jaecoo 5 (Comfort e Prestige) — não é a capa de chave do Jaecoo 7. Confira o formato da sua chave antes de comprar; não é universal."
+      },
+      {
+        "id": "porta-malas-jaecoo5",
+        "produto": "Bandeja de Porta-malas ProBag — Jaecoo 5",
+        "categoria": "porta-malas",
+        "precoAPartirDe": "R$ 323",
+        "precoReferenciaData": "23/12/2026",
+        "link": "https://meli.la/2toL7JE",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-23",
+        "nota": "Para o Jaecoo 5 a partir de 2026, todas as versões segundo o anúncio, emborrachada. Ainda com poucas vendas."
+      },
+      {
+        "id": "capa-jaecoo5",
+        "produto": "Capa Automotiva Lycra — Jaecoo 5",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 389",
+        "precoReferenciaData": "23/12/2026",
+        "link": "https://meli.la/1th4VUC",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-23",
+        "nota": "Sob medida para o Jaecoo 5, tecido lycra. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva."
+      }
+    ],
+    "jaecoo-jaecoo-5-prestige": [
+      {
+        "id": "tapete-jaecoo5",
+        "produto": "Tapete de Borracha W8 Linha Premium 3 Peças — Jaecoo 5",
+        "categoria": "tapetes",
+        "precoAPartirDe": "R$ 170",
+        "precoReferenciaData": "23/12/2026",
+        "link": "https://meli.la/1uTAjr1",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-23",
+        "nota": "Sob medida para o Jaecoo 5 (anúncio 2026/2027), borracha reforçada. Vendedor MercadoLíder Platinum. Não é o tapete do Jaecoo 7."
+      },
+      {
+        "id": "capa-chave-jaecoo5",
+        "produto": "Capa de Silicone para Chave — Jaecoo 5",
+        "categoria": "capa-de-chave",
+        "precoAPartirDe": "R$ 78",
+        "precoReferenciaData": "15/12/2026",
+        "link": "https://meli.la/1KW9UdZ",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-15",
+        "nota": "Para a chave do Jaecoo 5 (Comfort e Prestige) — não é a capa de chave do Jaecoo 7. Confira o formato da sua chave antes de comprar; não é universal."
+      },
+      {
+        "id": "porta-malas-jaecoo5",
+        "produto": "Bandeja de Porta-malas ProBag — Jaecoo 5",
+        "categoria": "porta-malas",
+        "precoAPartirDe": "R$ 323",
+        "precoReferenciaData": "23/12/2026",
+        "link": "https://meli.la/2toL7JE",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-23",
+        "nota": "Para o Jaecoo 5 a partir de 2026, todas as versões segundo o anúncio, emborrachada. Ainda com poucas vendas."
+      },
+      {
+        "id": "capa-jaecoo5",
+        "produto": "Capa Automotiva Lycra — Jaecoo 5",
+        "categoria": "capas",
+        "precoAPartirDe": "R$ 389",
+        "precoReferenciaData": "23/12/2026",
+        "link": "https://meli.la/1th4VUC",
+        "wallboxFixo": false,
+        "nivel": "compativel",
+        "nivelDesde": "2026-12-23",
+        "nota": "Sob medida para o Jaecoo 5, tecido lycra. Para garagem coberta: protege de poeira, não é impermeável — não use ao tempo/chuva."
       }
     ],
     "dfm-box-urban": [

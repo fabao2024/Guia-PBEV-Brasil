@@ -9,6 +9,8 @@ import {
 } from '../constants';
 import type { Car } from '../types';
 import { ALL_POWERTRAINS, DEFAULT_MIN_RANGE } from '../types';
+import { MODEL_ACCESSORY_PRODUCTS } from '../utils/affiliateSelection';
+import { toSlug } from '../utils/slug';
 
 describe('CAR_DB data integrity', () => {
   it('lists the Brazilian GS9 Ultra as a REEV with qualified Inmetro range and consumption', () => {
@@ -326,10 +328,10 @@ describe('CAR_DB data integrity', () => {
 });
 
 describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
-  const categories = ['carregador-portatil', 'wallbox-fixo', 'cabo', 'v2l', 'kit-porta-malas', 'tapetes', 'dashcam', 'protecao-eletrica', 'conectividade', 'organizacao', 'protecao-recarga', 'protecao-tela', 'energia-no-carro', 'limpeza', 'suporte-celular', 'capas', 'capa-de-chave'];
+  const categories = ['carregador-portatil', 'wallbox-fixo', 'cabo', 'v2l', 'kit-porta-malas', 'tapetes', 'dashcam', 'protecao-eletrica', 'conectividade', 'organizacao', 'protecao-recarga', 'protecao-tela', 'energia-no-carro', 'limpeza', 'suporte-celular', 'capas', 'capa-de-chave', 'porta-malas', 'tomada-recarga', 'protecao-solar'];
 
   it('has the approved shortlist with unique ids and valid categories', () => {
-    expect(PRODUCT_AFFILIATE_LINKS).toHaveLength(149);
+    expect(PRODUCT_AFFILIATE_LINKS).toHaveLength(173);
     const ids = PRODUCT_AFFILIATE_LINKS.map((p) => p.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const product of PRODUCT_AFFILIATE_LINKS) {
@@ -342,7 +344,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
   it('has price reference and date for every product', () => {
     // Preços conferidos ao vivo em 09/12/2026 (ML) e 10/12/2026 (TAYNIU na
     // Amazon, R$ 1.505,75). A data deve ser uma das sessões de verificação.
-    const verifiedDates = ['09/12/2026', '10/12/2026', '11/12/2026', '12/12/2026', '13/12/2026', '15/12/2026'];
+    const verifiedDates = ['09/12/2026', '10/12/2026', '11/12/2026', '12/12/2026', '13/12/2026', '15/12/2026', '23/12/2026'];
     for (const product of PRODUCT_AFFILIATE_LINKS) {
       expect(product.priceRef, `${product.id}: sem preço de referência`).toMatch(/^R\$ /);
       expect(verifiedDates, `${product.id}: sem data da referência`).toContain(product.priceRefDate);
@@ -412,7 +414,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
       expect(PRODUCT_AFFILIATE_LINKS.find((p) => p.id === id)!.url, `${id}: link Amazon`).toBe(url);
     }
     expect(PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'mfpower-portatil-35kw')).toBeUndefined();
-    expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.url !== '')).toHaveLength(149);
+    expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.url !== '')).toHaveLength(173);
   });
 
   it('uses real listing photos for every product', () => {
@@ -439,7 +441,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
         expect(product.imageUrl, `${product.id}: foto real do anúncio`).toBe(`/images/affiliates/${product.id}.jpg`);
       }
     }
-    expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.imageUrl !== '')).toHaveLength(145);
+    expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.imageUrl !== '')).toHaveLength(169);
   });
 
   it('includes the generic 7 kW portable (no defined brand) instead of a Feyree', () => {
@@ -489,7 +491,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
       expect(product!.imageUrl).toBe(`/images/affiliates/${id}.jpg`);
       expect(product!.note.length, `${id}: sem nota`).toBeGreaterThan(0);
     }
-    expect(PRODUCT_AFFILIATE_LINKS).toHaveLength(149);
+    expect(PRODUCT_AFFILIATE_LINKS).toHaveLength(173);
     const vigomot = PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'vigomot-portatil-7kw')!;
     expect(vigomot.note).toContain('mais vendido');
     expect(vigomot.note).toContain('tomada 20 A');
@@ -538,6 +540,8 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
     expect(compativeis.map((p) => p.id).sort()).toEqual([
       'capa-aion-ut',
       'capa-atto2',
+      'capa-b10',
+      'capa-c10',
       'capa-chave-aion-y',
       'capa-chave-arcfox-t1',
       'capa-chave-atto2',
@@ -558,7 +562,9 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
       'capa-dolphin-plus',
       'capa-ex2',
       'capa-ex30',
+      'capa-ex5-eletrico',
       'capa-haval-h6',
+      'capa-jaecoo5',
       'capa-jaecoo7',
       'capa-king',
       'capa-mg4-urban',
@@ -571,6 +577,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
       'capa-yaris-cross',
       'capa-yuan-plus',
       'capa-yuan-pro',
+      'pelicula-aion-ut',
       'pelicula-aion-v',
       'pelicula-aion-y',
       'pelicula-arcfox-t1',
@@ -584,6 +591,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
       'pelicula-ex5-eletrico',
       'pelicula-ex5-emi',
       'pelicula-gs4-hybrid',
+      'pelicula-haval-h7',
       'pelicula-jaecoo7-elite',
       'pelicula-jaecoo7-luxury-prestige',
       'pelicula-jetour-s06',
@@ -603,19 +611,30 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
       'pelicula-yaris-cross',
       'pelicula-yuan-plus',
       'pelicula-yuan-pro',
+      'porta-malas-atto2',
+      'porta-malas-c10',
+      'porta-malas-jaecoo5',
+      'tapete-atto2',
+      'tapete-b10',
+      'tapete-c10',
       'tapete-corolla-cross-grid',
       'tapete-dolphin-gs-grid',
       'tapete-ex2-grid',
       'tapete-ex5-eletrico',
       'tapete-ex5-emi-grid',
+      'tapete-gs4',
       'tapete-haval-h6-elri',
+      'tapete-haval-h7',
+      'tapete-jaecoo5',
       'tapete-king',
       'tapete-maverick-hybrid',
+      'tapete-mg4-urban',
       'tapete-omoda-5-shs-h',
       'tapete-omoda-e5-eletrico',
       'tapete-ora03',
       'tapete-song-plus',
       'tapete-song-pro',
+      'tapete-spark-euv',
       'tapete-tiggo8-pro-max',
       'tapete-yuan-plus',
       'tapete-yuan-pro',
@@ -624,7 +643,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
     ]);
     expect(
       PRODUCT_AFFILIATE_LINKS.filter((p) => p.nivel === 'recomendado'),
-    ).toHaveLength(64);
+    ).toHaveLength(71);
     for (const product of PRODUCT_AFFILIATE_LINKS) {
       expect(['recomendado', 'compativel'], product.id).toContain(product.nivel);
       // nivelDesde ISO = entrada no catálogo (histórico do repo).
@@ -695,6 +714,51 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
     const v2lMg = PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'v2l-mg')!;
     expect(v2lMg.note).toContain('não cita a norma NBR 14136');
     expect(v2lMg.note).not.toContain('padrão BR garantido');
+  });
+
+  it('leva de 23/12/2026: 24 produtos, pinados só nos modelos do anúncio', () => {
+    const leva = PRODUCT_AFFILIATE_LINKS.filter((p) => p.nivelDesde === '2026-12-23');
+    expect(leva).toHaveLength(24);
+    for (const product of leva) {
+      expect(product.url, product.id).toMatch(/^https:\/\/meli\.la\/\w+$/);
+      expect(product.priceRef, product.id).toMatch(/^R\$ \d+$/);
+      expect(product.priceRefDate, product.id).toBe('23/12/2026');
+    }
+    expect(new Set(PRODUCT_AFFILIATE_LINKS.map((p) => p.url)).size).toBe(PRODUCT_AFFILIATE_LINKS.length);
+    const pins: Record<string, string[]> = {
+      'tapete-atto2': ['byd-atto-2-gl', 'byd-atto-2-gs'],
+      'tapete-jaecoo7': ['jaecoo-jaecoo-7-elite', 'jaecoo-jaecoo-7-luxury', 'jaecoo-jaecoo-7-prestige'],
+      'tapete-ora5': ['gwm-ora-5-bev45', 'gwm-ora-5'],
+      'tapete-aion-ut': ['gac-aion-ut-premium', 'gac-aion-ut-elite'],
+      'tapete-c10': ['leapmotor-c10-bev', 'leapmotor-c10-reev'],
+      'tapete-spark-euv': ['chevrolet-spark-euv'],
+      'tapete-jaecoo5': ['jaecoo-jaecoo-5-comfort', 'jaecoo-jaecoo-5-prestige'],
+      'tapete-gs4': ['gac-gs4-premium', 'gac-gs4-elite'],
+      'tapete-mg4-urban': ['mg-motor-mg4-urban-comfort', 'mg-motor-mg4-urban-luxury', 'mg-motor-mg4-urban-luxury-54kwh'],
+      'tapete-b10': ['leapmotor-b10-bev', 'leapmotor-b10-reev'],
+      'tapete-haval-h7': ['gwm-haval-h7-phev'],
+      'porta-malas-jaecoo7': ['jaecoo-jaecoo-7-elite', 'jaecoo-jaecoo-7-luxury', 'jaecoo-jaecoo-7-prestige'],
+      'porta-malas-atto2': ['byd-atto-2-gl', 'byd-atto-2-gs'],
+      'porta-malas-c10': ['leapmotor-c10-bev', 'leapmotor-c10-reev'],
+      'porta-malas-jaecoo5': ['jaecoo-jaecoo-5-comfort', 'jaecoo-jaecoo-5-prestige'],
+      'capa-c10': ['leapmotor-c10-bev', 'leapmotor-c10-reev'],
+      'capa-b10': ['leapmotor-b10-bev', 'leapmotor-b10-reev'],
+      'capa-jaecoo5': ['jaecoo-jaecoo-5-comfort', 'jaecoo-jaecoo-5-prestige'],
+      'capa-ex5-eletrico': ['geely-ex5-pro', 'geely-ex5-max'],
+      'pelicula-haval-h7': ['gwm-haval-h7-phev'],
+      'pelicula-aion-ut': ['gac-aion-ut-premium', 'gac-aion-ut-elite'],
+    };
+    const carSlugs = new Set(CAR_DB.map((car) => toSlug(car.brand, car.model)));
+    for (const [id, slugs] of Object.entries(pins)) {
+      const found = Object.entries(MODEL_ACCESSORY_PRODUCTS).filter(([, ids]) => ids.includes(id)).map(([slug]) => slug);
+      expect(found.sort(), id).toEqual([...slugs].sort());
+      for (const slug of slugs) expect(carSlugs, `${id}: ${slug} fora do catálogo`).toContain(slug);
+    }
+    // Tomada de 32 A: sempre com eletricista e circuito dedicado.
+    for (const product of leva.filter((p) => p.category === 'tomada-recarga')) {
+      expect(product.note, product.id).toContain('eletricista');
+      expect(product.note, product.id).toContain('circuito dedicado');
+    }
   });
 
   it('leva 1 do mínimo por modelo (15/12/2026): 18 produtos, preço inteiro, avisos', () => {
