@@ -2,6 +2,12 @@
 
 Notas técnicas selecionadas do produto público. Este documento não registra infraestrutura privada, dashboards administrativos, parceiros individuais, credenciais, dados pessoais ou runbooks operacionais.
 
+## 22/12/2026 — Acessórios segmentados por carro
+
+- `/acessorios` ganha "Qual é o seu carro?": mostra primeiro a seleção do modelo (mesma regra da ficha) e, abaixo, os acessórios que não são específicos, com aviso para conferir a compatibilidade; híbridos sem tomada não recebem itens de recarga. A escolha fica na URL (`?carro=`) e é lembrada no navegador; o link "Ver todos os acessórios" da ficha já chega filtrado.
+- Atalhos por categoria (faixa fixa no celular, coluna lateral no desktop), categorias longas recolhidas com "Ver todos" e, no celular, produtos em linha compacta.
+- Medição: novo evento `accessories_car_select`; com carro escolhido, `affiliate_click` passa a levar o modelo também nesta página.
+
 ## 21/12/2026 — Qualificação do formulário de interesse (Fase 1 parceiros)
 
 - Formulário `/interesse` (wallbox e energia solar) ganha campos opcionais de marca e modelo do veículo, pré-preenchidos quando a solicitação parte da ficha de um carro e editáveis; quem ainda não tem veículo marca "Ainda não tenho veículo / pretendo comprar" e envia sem travar (a indicação acompanha a solicitação). Se preencher marca ou modelo, o outro passa a ser exigido. Cidade, tipo de imóvel e prazo já eram obrigatórios e seguem. Limpeza de placas não pede veículo.

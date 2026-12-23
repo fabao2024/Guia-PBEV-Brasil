@@ -815,6 +815,15 @@
     "limitsNotAdvice": "Estimates do not constitute purchase or investment advice."
   },
   "accessories": {
+    "pickerLabel": "Which car do you drive?",
+    "clearCar": "Clear and see the full catalog",
+    "categories": "Categories",
+    "showAll": "See all ({{count}})",
+    "showLess": "Show less",
+    "forCar": "For your {{car}}",
+    "noneForCar": "We have no model-specific accessory for this car yet.",
+    "general": "Other accessories",
+    "generalHint": "Not model-specific: check compatibility in the description before buying.",
     "title": "EV accessories",
     "subtitle": "Chargers, cables and gear we recommend for your EV — curated by Guia PBEV.",
     "from": "from",
