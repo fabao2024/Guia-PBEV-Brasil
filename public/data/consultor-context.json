@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "geradoEm": "2026-12-23T19:08:34.400Z",
+  "geradoEm": "2026-12-23T19:22:00.371Z",
   "databaseUpdatedMonth": "2026-12",
-  "contentHash": "eddfcc2dbb251b9d09df5de2f87701a379c432515f94a00272b36a5c125abfed",
+  "contentHash": "0a63caf1f1e8a4702912d0f862ede9cc2b88c2272c3205c2f7f317acd42879ae",
   "fonte": {
     "catalogo": "PBEV/Inmetro",
     "referenciaCatalogo": "Tabela PBEV 2026_9_DEZ",
@@ -259,6 +259,31 @@
       "portaMalasLitros": 340,
       "garantiaAnos": 5,
       "garantiaBateriaAnos": 8,
+      "fipe": {
+        "codigoFipe": "304011-9",
+        "modeloFipe": "AION UT Premium (Elétrico)",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2027,
+          "valorBrl": 124728
+        },
+        "valorZeroKmBrl": 139990,
+        "historicoMensal": [
+          {
+            "mes": "2026-10",
+            "valorBrl": 126761
+          },
+          {
+            "mes": "2026-11",
+            "valorBrl": 125620
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 124728
+          }
+        ]
+      },
       "estepe": {
         "tipo": "Estepe temporário",
         "fonte": "Autoentusiastas (lançamento no Brasil)"
@@ -287,6 +312,31 @@
       "portaMalasLitros": 340,
       "garantiaAnos": 5,
       "garantiaBateriaAnos": 8,
+      "fipe": {
+        "codigoFipe": "304012-7",
+        "modeloFipe": "AION UT Elite (Elétrico)",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2027,
+          "valorBrl": 140998
+        },
+        "valorZeroKmBrl": 159990,
+        "historicoMensal": [
+          {
+            "mes": "2026-10",
+            "valorBrl": 143297
+          },
+          {
+            "mes": "2026-11",
+            "valorBrl": 142007
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 140998
+          }
+        ]
+      },
       "estepe": {
         "tipo": "Estepe temporário",
         "fonte": "Autoentusiastas (lançamento no Brasil)"
@@ -554,6 +604,31 @@
       "portaMalasLitros": 362,
       "garantiaAnos": 6,
       "garantiaBateriaAnos": 8,
+      "fipe": {
+        "codigoFipe": "096018-7",
+        "modeloFipe": "Ora 05",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2027,
+          "valorBrl": 139809
+        },
+        "valorZeroKmBrl": 165900,
+        "historicoMensal": [
+          {
+            "mes": "2026-10",
+            "valorBrl": 142088
+          },
+          {
+            "mes": "2026-11",
+            "valorBrl": 140809
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 139809
+          }
+        ]
+      },
       "estepe": {
         "tipo": "Estepe temporário",
         "medida": "135/90 R17",
@@ -574,6 +649,37 @@
       "consumoCombustivelKmL": 15.8,
       "consumoEtanolKmL": 10.2,
       "combustivel": "flex",
+      "fipe": {
+        "codigoFipe": "096010-1",
+        "modeloFipe": "Haval H6 ONE 1.5 (Hibrido)",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2027,
+          "valorBrl": 181932
+        },
+        "valorZeroKmBrl": 201697,
+        "historicoMensal": [
+          {
+            "mes": "2026-10",
+            "valorBrl": 184898
+          },
+          {
+            "mes": "2026-11",
+            "valorBrl": 183233
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 181932
+          }
+        ],
+        "anosModeloMaisAntigos": [
+          {
+            "anoModelo": 2025,
+            "valorBrl": 169038
+          }
+        ]
+      },
       "estepe": {
         "tipo": "Sem estepe — kit de reparo",
         "fonte": "Mobiauto",
@@ -791,7 +897,52 @@
       "tempoRecargaDcEstimado": "~45min",
       "consumoCombustivelKmL": 12.5,
       "consumoEtanolKmL": 9.2,
-      "combustivel": "flex"
+      "combustivel": "flex",
+      "fipe": {
+        "codigoFipe": "096003-9",
+        "modeloFipe": "Haval H6 GT 1.5 AWD (Hibrido)",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2027,
+          "valorBrl": 300603
+        },
+        "valorZeroKmBrl": 323423,
+        "historicoMensal": [
+          {
+            "mes": "2026-10",
+            "valorBrl": 300055
+          },
+          {
+            "mes": "2026-11",
+            "valorBrl": 297354
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 300603
+          }
+        ],
+        "anoModeloAnterior": {
+          "anoModelo": 2026,
+          "valorBrl": 277255
+        },
+        "anosModeloMaisAntigos": [
+          {
+            "anoModelo": 2025,
+            "valorBrl": 224879
+          },
+          {
+            "anoModelo": 2024,
+            "valorBrl": 199789
+          },
+          {
+            "anoModelo": 2023,
+            "valorBrl": 191482
+          }
+        ],
+        "retencao1Ano": 0.8572519579621733,
+        "desvalorizacaoAnualObservada": 0.14274804203782665
+      }
     },
     {
       "slug": "gwm-haval-h7-phev",
@@ -816,7 +967,28 @@
       "portaMalasLitros": 586,
       "consumoCombustivelKmL": 11.9,
       "consumoEtanolKmL": 7.7,
-      "combustivel": "flex"
+      "combustivel": "flex",
+      "fipe": {
+        "codigoFipe": "096022-5",
+        "modeloFipe": "Haval H7 1.5 AWD",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2027,
+          "valorBrl": 232254
+        },
+        "valorZeroKmBrl": 261047,
+        "historicoMensal": [
+          {
+            "mes": "2026-11",
+            "valorBrl": 232254
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 232254
+          }
+        ]
+      }
     },
     {
       "slug": "gwm-tank-300",
@@ -911,6 +1083,39 @@
       "portaMalasLitros": 355,
       "garantiaAnos": 3,
       "garantiaBateriaAnos": 8,
+      "fipe": {
+        "codigoFipe": "004560-8",
+        "modeloFipe": "SPARK EUV ACTIV",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2027,
+          "valorBrl": 139026
+        },
+        "valorZeroKmBrl": 150230,
+        "historicoMensal": [
+          {
+            "mes": "2026-11",
+            "valorBrl": 144069
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 139026
+          }
+        ],
+        "anoModeloAnterior": {
+          "anoModelo": 2026,
+          "valorBrl": 133191
+        },
+        "anosModeloMaisAntigos": [
+          {
+            "anoModelo": 2025,
+            "valorBrl": 126844
+          }
+        ],
+        "retencao1Ano": 0.8865805764494442,
+        "desvalorizacaoAnualObservada": 0.11341942355055579
+      },
       "estepe": {
         "tipo": "Sem estepe — kit de reparo",
         "fonte": "Autoentusiastas"
@@ -1162,6 +1367,35 @@
       "portaMalasLitros": 345,
       "garantiaAnos": 5,
       "garantiaBateriaAnos": 8,
+      "fipe": {
+        "codigoFipe": "095009-2",
+        "modeloFipe": "Dolphin Plus (Elétrico)",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2025,
+          "valorBrl": 143418
+        },
+        "valorZeroKmBrl": 181546,
+        "historicoMensal": [
+          {
+            "mes": "2026-10",
+            "valorBrl": 145131
+          },
+          {
+            "mes": "2026-11",
+            "valorBrl": 145150
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 143418
+          }
+        ],
+        "anoModeloAnterior": {
+          "anoModelo": 2024,
+          "valorBrl": 129934
+        }
+      },
       "estepe": {
         "tipo": "Sem estepe — kit de reparo",
         "fonte": "ficha técnica oficial BYD Brasil (rev. 09/07/2026)"
@@ -1190,6 +1424,31 @@
       "portaMalasLitros": 250,
       "garantiaAnos": 6,
       "garantiaBateriaAnos": 8,
+      "fipe": {
+        "codigoFipe": "095019-0",
+        "modeloFipe": "Dolphin SE",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2027,
+          "valorBrl": 147111
+        },
+        "valorZeroKmBrl": 173606,
+        "historicoMensal": [
+          {
+            "mes": "2026-10",
+            "valorBrl": 150300
+          },
+          {
+            "mes": "2026-11",
+            "valorBrl": 155560
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 147111
+          }
+        ]
+      },
       "estepe": {
         "tipo": "Estepe temporário",
         "fonte": "ficha técnica oficial BYD Brasil (2026)"
@@ -1328,6 +1587,37 @@
       "portaMalasLitros": 405,
       "garantiaAnos": 3,
       "garantiaBateriaAnos": 8,
+      "fipe": {
+        "codigoFipe": "305003-3",
+        "modeloFipe": "B10 (Elétrico)",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2027,
+          "valorBrl": 163632
+        },
+        "valorZeroKmBrl": 183220,
+        "historicoMensal": [
+          {
+            "mes": "2026-10",
+            "valorBrl": 166847
+          },
+          {
+            "mes": "2026-11",
+            "valorBrl": 165345
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 163632
+          }
+        ],
+        "anoModeloAnterior": {
+          "anoModelo": 2026,
+          "valorBrl": 158603
+        },
+        "retencao1Ano": 0.8656423971182186,
+        "desvalorizacaoAnualObservada": 0.13435760288178145
+      },
       "estepe": {
         "tipo": "Sem estepe — kit de reparo",
         "fonte": "configurador oficial Leapmotor Brasil; Notícias Automotivas (REEV)"
@@ -1444,6 +1734,33 @@
       "garantiaAnos": 3,
       "garantiaBateriaAnos": 8,
       "foraDeLinha": true,
+      "fipe": {
+        "codigoFipe": "302001-0",
+        "modeloFipe": "E5 FWD (Elétrico)",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2027,
+          "valorBrl": 180521
+        },
+        "valorZeroKmBrl": 209900,
+        "historicoMensal": [
+          {
+            "mes": "2026-11",
+            "valorBrl": 180521
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 180521
+          }
+        ],
+        "anoModeloAnterior": {
+          "anoModelo": 2026,
+          "valorBrl": 170298
+        },
+        "retencao1Ano": 0.8113292043830396,
+        "desvalorizacaoAnualObservada": 0.18867079561696043
+      },
       "estepe": {
         "tipo": "Estepe temporário",
         "medida": "125/80 R17",
@@ -1473,6 +1790,23 @@
       "portaMalasLitros": 372,
       "garantiaAnos": 7,
       "garantiaBateriaAnos": 8,
+      "fipe": {
+        "codigoFipe": "302006-1",
+        "modeloFipe": "E5 Elite FWD",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2027,
+          "valorBrl": 131543
+        },
+        "valorZeroKmBrl": 149993,
+        "historicoMensal": [
+          {
+            "mes": "2026-12",
+            "valorBrl": 131543
+          }
+        ]
+      },
       "estepe": {
         "tipo": "Estepe temporário",
         "medida": "125/80 R17",
@@ -1502,6 +1836,23 @@
       "portaMalasLitros": 372,
       "garantiaAnos": 7,
       "garantiaBateriaAnos": 8,
+      "fipe": {
+        "codigoFipe": "302007-0",
+        "modeloFipe": "E5 Prestige FWD",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2027,
+          "valorBrl": 157498
+        },
+        "valorZeroKmBrl": 179998,
+        "historicoMensal": [
+          {
+            "mes": "2026-12",
+            "valorBrl": 157498
+          }
+        ]
+      },
       "estepe": {
         "tipo": "Estepe temporário",
         "medida": "125/80 R17",
@@ -1569,6 +1920,37 @@
       "portaMalasLitros": 372,
       "consumoCombustivelKmL": 15.1,
       "combustivel": "gasolina",
+      "fipe": {
+        "codigoFipe": "302002-9",
+        "modeloFipe": "5 Luxury 1.5 TB FWD",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2027,
+          "valorBrl": 149357
+        },
+        "valorZeroKmBrl": 165171,
+        "historicoMensal": [
+          {
+            "mes": "2026-10",
+            "valorBrl": 152641
+          },
+          {
+            "mes": "2026-11",
+            "valorBrl": 154120
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 149357
+          }
+        ],
+        "anoModeloAnterior": {
+          "anoModelo": 2026,
+          "valorBrl": 143026
+        },
+        "retencao1Ano": 0.8659268273486266,
+        "desvalorizacaoAnualObservada": 0.13407317265137342
+      },
       "estepe": {
         "tipo": "Sem estepe — kit de reparo",
         "fonte": "Motor Show (avaliação)"
@@ -1589,6 +1971,37 @@
       "portaMalasLitros": 372,
       "consumoCombustivelKmL": 15.1,
       "combustivel": "gasolina",
+      "fipe": {
+        "codigoFipe": "302003-7",
+        "modeloFipe": "5 Prestige 1.5 TB FWD",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2027,
+          "valorBrl": 168188
+        },
+        "valorZeroKmBrl": 184707,
+        "historicoMensal": [
+          {
+            "mes": "2026-10",
+            "valorBrl": 175263
+          },
+          {
+            "mes": "2026-11",
+            "valorBrl": 173685
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 168188
+          }
+        ],
+        "anoModeloAnterior": {
+          "anoModelo": 2026,
+          "valorBrl": 162619
+        },
+        "retencao1Ano": 0.8804160102215942,
+        "desvalorizacaoAnualObservada": 0.11958398977840579
+      },
       "estepe": {
         "tipo": "Sem estepe — kit de reparo",
         "fonte": "Motor Show (avaliação)"
@@ -1726,7 +2139,38 @@
       "tracao": "FWD",
       "portaMalasLitros": 500,
       "consumoCombustivelKmL": 15.1,
-      "combustivel": "gasolina"
+      "combustivel": "gasolina",
+      "fipe": {
+        "codigoFipe": "303002-4",
+        "modeloFipe": "7 Prestige1.5 TB 16v Aut (Híbrido)",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2027,
+          "valorBrl": 233011
+        },
+        "valorZeroKmBrl": 256440,
+        "historicoMensal": [
+          {
+            "mes": "2026-10",
+            "valorBrl": 227258
+          },
+          {
+            "mes": "2026-11",
+            "valorBrl": 235212
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 233011
+          }
+        ],
+        "anoModeloAnterior": {
+          "anoModelo": 2026,
+          "valorBrl": 206029
+        },
+        "retencao1Ano": 0.8034199032912183,
+        "desvalorizacaoAnualObservada": 0.19658009670878174
+      }
     },
     {
       "slug": "geely-ex5-max",
@@ -1751,6 +2195,31 @@
       "portaMalasLitros": 461,
       "garantiaAnos": 5,
       "garantiaBateriaAnos": 8,
+      "fipe": {
+        "codigoFipe": "088004-3",
+        "modeloFipe": "EX5 MAX (Elétrico)",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2026,
+          "valorBrl": 202491
+        },
+        "valorZeroKmBrl": 226617,
+        "historicoMensal": [
+          {
+            "mes": "2026-10",
+            "valorBrl": 203837
+          },
+          {
+            "mes": "2026-11",
+            "valorBrl": 197080
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 202491
+          }
+        ]
+      },
       "estepe": {
         "tipo": "Sem estepe — kit de reparo",
         "fonte": "ficha técnica oficial Geely Brasil"
@@ -1779,6 +2248,31 @@
       "portaMalasLitros": 461,
       "garantiaAnos": 5,
       "garantiaBateriaAnos": 8,
+      "fipe": {
+        "codigoFipe": "088003-5",
+        "modeloFipe": "EX5 PRO (Elétrico)",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2026,
+          "valorBrl": 165214
+        },
+        "valorZeroKmBrl": 197800,
+        "historicoMensal": [
+          {
+            "mes": "2026-10",
+            "valorBrl": 163500
+          },
+          {
+            "mes": "2026-11",
+            "valorBrl": 157777
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 165214
+          }
+        ]
+      },
       "estepe": {
         "tipo": "Sem estepe — kit de reparo",
         "fonte": "ficha técnica oficial Geely Brasil"
@@ -1808,6 +2302,31 @@
       "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 14.6,
       "combustivel": "gasolina",
+      "fipe": {
+        "codigoFipe": "088007-8",
+        "modeloFipe": "EX5 EM-i PRO",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2026,
+          "valorBrl": 164985
+        },
+        "valorZeroKmBrl": 189305,
+        "historicoMensal": [
+          {
+            "mes": "2026-10",
+            "valorBrl": 180357
+          },
+          {
+            "mes": "2026-11",
+            "valorBrl": 178733
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 164985
+          }
+        ]
+      },
       "estepe": {
         "tipo": "Estepe temporário",
         "fonte": "Motor Show (teste rápido)"
@@ -1837,6 +2356,31 @@
       "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 14.6,
       "combustivel": "gasolina",
+      "fipe": {
+        "codigoFipe": "088008-6",
+        "modeloFipe": "EX5 EM-i MAX",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2026,
+          "valorBrl": 202151
+        },
+        "valorZeroKmBrl": 211823,
+        "historicoMensal": [
+          {
+            "mes": "2026-10",
+            "valorBrl": 205317
+          },
+          {
+            "mes": "2026-11",
+            "valorBrl": 201015
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 202151
+          }
+        ]
+      },
       "estepe": {
         "tipo": "Estepe temporário",
         "fonte": "Motor Show (teste rápido)"
@@ -1866,6 +2410,31 @@
       "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 14.8,
       "combustivel": "gasolina",
+      "fipe": {
+        "codigoFipe": "088009-4",
+        "modeloFipe": "EX5 EM-i ULTRA",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2026,
+          "valorBrl": 219065
+        },
+        "valorZeroKmBrl": 235525,
+        "historicoMensal": [
+          {
+            "mes": "2026-10",
+            "valorBrl": 219525
+          },
+          {
+            "mes": "2026-11",
+            "valorBrl": 220682
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 219065
+          }
+        ]
+      },
       "estepe": {
         "tipo": "Estepe temporário",
         "fonte": "Motor Show (teste rápido)"
@@ -1971,6 +2540,43 @@
       "consumoCombustivelKmL": 16,
       "consumoEtanolKmL": 12.1,
       "combustivel": "flex",
+      "fipe": {
+        "codigoFipe": "095013-0",
+        "modeloFipe": "Song Pro GL 1.5 16V Aut. (Hibrido)",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2027,
+          "valorBrl": 167250
+        },
+        "valorZeroKmBrl": 184100,
+        "historicoMensal": [
+          {
+            "mes": "2026-10",
+            "valorBrl": 175245
+          },
+          {
+            "mes": "2026-11",
+            "valorBrl": 171421
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 167250
+          }
+        ],
+        "anoModeloAnterior": {
+          "anoModelo": 2026,
+          "valorBrl": 157534
+        },
+        "anosModeloMaisAntigos": [
+          {
+            "anoModelo": 2025,
+            "valorBrl": 145550
+          }
+        ],
+        "retencao1Ano": 0.8556979902227051,
+        "desvalorizacaoAnualObservada": 0.1443020097772949
+      },
       "estepe": {
         "tipo": "Sem estepe — kit de reparo",
         "fonte": "página oficial BYD Song Pro DM-i Flex"
@@ -1999,6 +2605,43 @@
       "consumoCombustivelKmL": 15.9,
       "consumoEtanolKmL": 11.7,
       "combustivel": "flex",
+      "fipe": {
+        "codigoFipe": "095014-9",
+        "modeloFipe": "Song Pro GS 1.5 16V Aut. (Hibrido)",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2027,
+          "valorBrl": 179045
+        },
+        "valorZeroKmBrl": 200039,
+        "historicoMensal": [
+          {
+            "mes": "2026-10",
+            "valorBrl": 188452
+          },
+          {
+            "mes": "2026-11",
+            "valorBrl": 188800
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 179045
+          }
+        ],
+        "anoModeloAnterior": {
+          "anoModelo": 2026,
+          "valorBrl": 167902
+        },
+        "anosModeloMaisAntigos": [
+          {
+            "anoModelo": 2025,
+            "valorBrl": 153715
+          }
+        ],
+        "retencao1Ano": 0.8393463274661441,
+        "desvalorizacaoAnualObservada": 0.16065367253385587
+      },
       "estepe": {
         "tipo": "Sem estepe — kit de reparo",
         "fonte": "página oficial BYD Song Pro DM-i Flex"
@@ -2044,6 +2687,37 @@
       "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 15.4,
       "combustivel": "gasolina",
+      "fipe": {
+        "codigoFipe": "003518-1",
+        "modeloFipe": "Maverick Lariat Hybrid 2.5 AWD Aut.",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2026,
+          "valorBrl": 208485
+        },
+        "valorZeroKmBrl": 230719,
+        "historicoMensal": [
+          {
+            "mes": "2026-10",
+            "valorBrl": 220792
+          },
+          {
+            "mes": "2026-11",
+            "valorBrl": 214628
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 208485
+          }
+        ],
+        "anoModeloAnterior": {
+          "anoModelo": 2025,
+          "valorBrl": 198807
+        },
+        "retencao1Ano": 0.8616845600058947,
+        "desvalorizacaoAnualObservada": 0.13831543999410534
+      },
       "estepe": {
         "tipo": "Estepe temporário",
         "medida": "T155/70 D17",
@@ -2150,7 +2824,44 @@
       "garantiaAnos": 6,
       "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 12.2,
-      "combustivel": "gasolina"
+      "combustivel": "gasolina",
+      "fipe": {
+        "codigoFipe": "095017-3",
+        "modeloFipe": "Song Plus Premium 1.5 16V Aut. (Hibrido)",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2026,
+          "valorBrl": 231525
+        },
+        "valorZeroKmBrl": 288090,
+        "historicoMensal": [
+          {
+            "mes": "2026-10",
+            "valorBrl": 241569
+          },
+          {
+            "mes": "2026-11",
+            "valorBrl": 234916
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 231525
+          }
+        ],
+        "anoModeloAnterior": {
+          "anoModelo": 2025,
+          "valorBrl": 200283
+        },
+        "anosModeloMaisAntigos": [
+          {
+            "anoModelo": 2024,
+            "valorBrl": 150350
+          }
+        ],
+        "retencao1Ano": 0.6952098302613766,
+        "desvalorizacaoAnualObservada": 0.2
+      }
     },
     {
       "slug": "byd-king-gl",
@@ -2297,6 +3008,31 @@
       "consumoCombustivelKmL": 17.5,
       "consumoEtanolKmL": 12.5,
       "combustivel": "flex",
+      "fipe": {
+        "codigoFipe": "002222-5",
+        "modeloFipe": "Corolla GLi 1.8 16V Aut.",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2026,
+          "valorBrl": 156858
+        },
+        "valorZeroKmBrl": 181586,
+        "historicoMensal": [
+          {
+            "mes": "2026-10",
+            "valorBrl": 158991
+          },
+          {
+            "mes": "2026-11",
+            "valorBrl": 156899
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 156858
+          }
+        ]
+      },
       "estepe": {
         "tipo": "Estepe integral",
         "medida": "205/55 R16",
@@ -2321,6 +3057,59 @@
       "consumoCombustivelKmL": 17.5,
       "consumoEtanolKmL": 12.5,
       "combustivel": "flex",
+      "fipe": {
+        "codigoFipe": "002183-0",
+        "modeloFipe": "Corolla Altis Prem. 1.8 Aut. (Híbrido)",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2026,
+          "valorBrl": 177440
+        },
+        "valorZeroKmBrl": 206628,
+        "historicoMensal": [
+          {
+            "mes": "2026-10",
+            "valorBrl": 183838
+          },
+          {
+            "mes": "2026-11",
+            "valorBrl": 178890
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 177440
+          }
+        ],
+        "anoModeloAnterior": {
+          "anoModelo": 2025,
+          "valorBrl": 169128
+        },
+        "anosModeloMaisAntigos": [
+          {
+            "anoModelo": 2024,
+            "valorBrl": 154193
+          },
+          {
+            "anoModelo": 2023,
+            "valorBrl": 136774
+          },
+          {
+            "anoModelo": 2022,
+            "valorBrl": 127841
+          },
+          {
+            "anoModelo": 2021,
+            "valorBrl": 123817
+          },
+          {
+            "anoModelo": 2020,
+            "valorBrl": 120797
+          }
+        ],
+        "retencao1Ano": 0.8185144317323887,
+        "desvalorizacaoAnualObservada": 0.1814855682676113
+      },
       "estepe": {
         "tipo": "Estepe temporário",
         "medida": "205/55 R16",
@@ -2409,6 +3198,27 @@
       "consumoCombustivelKmL": 15.8,
       "consumoEtanolKmL": 11.7,
       "combustivel": "flex",
+      "fipe": {
+        "codigoFipe": "095024-6",
+        "modeloFipe": "Atto 2 GL 1.5 16V Aut.",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2027,
+          "valorBrl": 143055
+        },
+        "valorZeroKmBrl": 155193,
+        "historicoMensal": [
+          {
+            "mes": "2026-11",
+            "valorBrl": 144793
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 143055
+          }
+        ]
+      },
       "estepe": {
         "tipo": "Sem estepe — kit de reparo",
         "fonte": "ficha técnica oficial BYD Brasil (Atto 2 DM-i Flex)"
@@ -2511,7 +3321,32 @@
       "portaMalasLitros": 470,
       "garantiaAnos": 6,
       "consumoCombustivelKmL": 8,
-      "combustivel": "gasolina"
+      "combustivel": "gasolina",
+      "fipe": {
+        "codigoFipe": "306002-0",
+        "modeloFipe": "B5 GL 4WD",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2027,
+          "valorBrl": 355276
+        },
+        "valorZeroKmBrl": 405000,
+        "historicoMensal": [
+          {
+            "mes": "2026-10",
+            "valorBrl": 361067
+          },
+          {
+            "mes": "2026-11",
+            "valorBrl": 357817
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 355276
+          }
+        ]
+      }
     },
     {
       "slug": "denza-b5-gs",
@@ -2536,7 +3371,38 @@
       "portaMalasLitros": 470,
       "garantiaAnos": 6,
       "consumoCombustivelKmL": 8.4,
-      "combustivel": "gasolina"
+      "combustivel": "gasolina",
+      "fipe": {
+        "codigoFipe": "306001-2",
+        "modeloFipe": "B5 GS 4WD",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2027,
+          "valorBrl": 419581
+        },
+        "valorZeroKmBrl": 470100,
+        "historicoMensal": [
+          {
+            "mes": "2026-10",
+            "valorBrl": 424184
+          },
+          {
+            "mes": "2026-11",
+            "valorBrl": 425092
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 419581
+          }
+        ],
+        "anoModeloAnterior": {
+          "anoModelo": 2026,
+          "valorBrl": 388417
+        },
+        "retencao1Ano": 0.8262433524781961,
+        "desvalorizacaoAnualObservada": 0.17375664752180386
+      }
     },
     {
       "slug": "denza-z9gt-ev",
@@ -3366,6 +4232,37 @@
       "consumoCombustivelKmL": 17.9,
       "consumoEtanolKmL": 13.2,
       "combustivel": "flex",
+      "fipe": {
+        "codigoFipe": "002226-8",
+        "modeloFipe": "YARIS Cross XRX 1.5 16V 5p Aut. (Híbrido)",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2027,
+          "valorBrl": 176030
+        },
+        "valorZeroKmBrl": 184843,
+        "historicoMensal": [
+          {
+            "mes": "2026-10",
+            "valorBrl": 182076
+          },
+          {
+            "mes": "2026-11",
+            "valorBrl": 180437
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 176030
+          }
+        ],
+        "anoModeloAnterior": {
+          "anoModelo": 2026,
+          "valorBrl": 166931
+        },
+        "retencao1Ano": 0.9030961410494311,
+        "desvalorizacaoAnualObservada": 0.09690385895056886
+      },
       "estepe": {
         "tipo": "Estepe temporário",
         "medida": "T155/80 R17",
@@ -3389,7 +4286,42 @@
       "garantiaAnos": 5,
       "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 15.3,
-      "combustivel": "gasolina"
+      "combustivel": "gasolina",
+      "fipe": {
+        "codigoFipe": "002179-2",
+        "modeloFipe": "RAV4 2.5 S 4x4 Aut.",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2026,
+          "valorBrl": 278541
+        },
+        "valorZeroKmBrl": 305632,
+        "historicoMensal": [
+          {
+            "mes": "2026-10",
+            "valorBrl": 288058
+          },
+          {
+            "mes": "2026-11",
+            "valorBrl": 285465
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 278541
+          }
+        ],
+        "anosModeloMaisAntigos": [
+          {
+            "anoModelo": 2020,
+            "valorBrl": 148409
+          },
+          {
+            "anoModelo": 2019,
+            "valorBrl": 133901
+          }
+        ]
+      }
     },
     {
       "slug": "toyota-rav4-sx-hybrid",
@@ -3407,7 +4339,42 @@
       "garantiaAnos": 5,
       "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 15.3,
-      "combustivel": "gasolina"
+      "combustivel": "gasolina",
+      "fipe": {
+        "codigoFipe": "002180-6",
+        "modeloFipe": "RAV4 2.5 SX 4x4 Aut.",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2026,
+          "valorBrl": 311336
+        },
+        "valorZeroKmBrl": 350505,
+        "historicoMensal": [
+          {
+            "mes": "2026-10",
+            "valorBrl": 316411
+          },
+          {
+            "mes": "2026-11",
+            "valorBrl": 313563
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 311336
+          }
+        ],
+        "anosModeloMaisAntigos": [
+          {
+            "anoModelo": 2020,
+            "valorBrl": 159561
+          },
+          {
+            "anoModelo": 2019,
+            "valorBrl": 143561
+          }
+        ]
+      }
     },
     {
       "slug": "honda-cr-v-advanced-hybrid",
@@ -3459,7 +4426,32 @@
       "garantiaAnos": 5,
       "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 18.4,
-      "combustivel": "gasolina"
+      "combustivel": "gasolina",
+      "fipe": {
+        "codigoFipe": "015254-4",
+        "modeloFipe": "KONA Signature GDI 1.6 16V Aut (Hibrido)",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2026,
+          "valorBrl": 177148
+        },
+        "valorZeroKmBrl": 222716,
+        "historicoMensal": [
+          {
+            "mes": "2026-10",
+            "valorBrl": 181586
+          },
+          {
+            "mes": "2026-11",
+            "valorBrl": 180062
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 177148
+          }
+        ]
+      }
     },
     {
       "slug": "caoa-chery-tiggo-7-pro-phev",
@@ -3588,6 +4580,37 @@
       "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 12,
       "combustivel": "gasolina",
+      "fipe": {
+        "codigoFipe": "305002-5",
+        "modeloFipe": "C10 (Híbrido)",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2027,
+          "valorBrl": 195427
+        },
+        "valorZeroKmBrl": 215449,
+        "historicoMensal": [
+          {
+            "mes": "2026-10",
+            "valorBrl": 203072
+          },
+          {
+            "mes": "2026-11",
+            "valorBrl": 201244
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 195427
+          }
+        ],
+        "anoModeloAnterior": {
+          "anoModelo": 2026,
+          "valorBrl": 188391
+        },
+        "retencao1Ano": 0.8744111135349897,
+        "desvalorizacaoAnualObservada": 0.12558888646501032
+      },
       "estepe": {
         "tipo": "Sem estepe — kit de reparo",
         "fonte": "Mobiauto (lançamento no Brasil)"
@@ -3952,7 +4975,38 @@
       "garantiaAnos": 7,
       "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 11.4,
-      "combustivel": "gasolina"
+      "combustivel": "gasolina",
+      "fipe": {
+        "codigoFipe": "307003-4",
+        "modeloFipe": "T2 Advance 1.5 TB 16V Aut. 5p",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2027,
+          "valorBrl": 265282
+        },
+        "valorZeroKmBrl": 286100,
+        "historicoMensal": [
+          {
+            "mes": "2026-10",
+            "valorBrl": 269606
+          },
+          {
+            "mes": "2026-11",
+            "valorBrl": 267179
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 265282
+          }
+        ],
+        "anoModeloAnterior": {
+          "anoModelo": 2026,
+          "valorBrl": 258649
+        },
+        "retencao1Ano": 0.9040510311080042,
+        "desvalorizacaoAnualObservada": 0.09594896889199578
+      }
     },
     {
       "slug": "jetour-t2-premium",
@@ -3978,7 +5032,38 @@
       "garantiaAnos": 7,
       "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 11.4,
-      "combustivel": "gasolina"
+      "combustivel": "gasolina",
+      "fipe": {
+        "codigoFipe": "307004-2",
+        "modeloFipe": "T2 Premium 1.5 TB 16V Aut. 5p",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2027,
+          "valorBrl": 277936
+        },
+        "valorZeroKmBrl": 299897,
+        "historicoMensal": [
+          {
+            "mes": "2026-10",
+            "valorBrl": 284069
+          },
+          {
+            "mes": "2026-11",
+            "valorBrl": 281154
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 277936
+          }
+        ],
+        "anoModeloAnterior": {
+          "anoModelo": 2026,
+          "valorBrl": 266048
+        },
+        "retencao1Ano": 0.8871312483952823,
+        "desvalorizacaoAnualObservada": 0.11286875160471765
+      }
     },
     {
       "slug": "jetour-t2-4x4",
@@ -3997,7 +5082,32 @@
       "garantiaAnos": 7,
       "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 10.5,
-      "combustivel": "gasolina"
+      "combustivel": "gasolina",
+      "fipe": {
+        "codigoFipe": "307007-7",
+        "modeloFipe": "T2 Premium 1.5 TB 16V XWD Aut. 5p",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2027,
+          "valorBrl": 329109
+        },
+        "valorZeroKmBrl": 352539,
+        "historicoMensal": [
+          {
+            "mes": "2026-10",
+            "valorBrl": 320868
+          },
+          {
+            "mes": "2026-11",
+            "valorBrl": 317980
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 329109
+          }
+        ]
+      }
     },
     {
       "slug": "jetour-s08-premium",
@@ -4565,6 +5675,37 @@
       "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 14.1,
       "combustivel": "gasolina",
+      "fipe": {
+        "codigoFipe": "304001-1",
+        "modeloFipe": "GS4 Premium (Híbrido)",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2027,
+          "valorBrl": 170469
+        },
+        "valorZeroKmBrl": 191990,
+        "historicoMensal": [
+          {
+            "mes": "2026-10",
+            "valorBrl": 173248
+          },
+          {
+            "mes": "2026-11",
+            "valorBrl": 171688
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 170469
+          }
+        ],
+        "anoModeloAnterior": {
+          "anoModelo": 2026,
+          "valorBrl": 149200
+        },
+        "retencao1Ano": 0.7771238085316944,
+        "desvalorizacaoAnualObservada": 0.2
+      },
       "estepe": {
         "tipo": "Estepe temporário",
         "fonte": "Autos Segredos (lançamento) e Notícias Automotivas (avaliação)"
@@ -4587,6 +5728,37 @@
       "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 14.1,
       "combustivel": "gasolina",
+      "fipe": {
+        "codigoFipe": "304003-8",
+        "modeloFipe": "GS4 Elite (Híbrido)",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2027,
+          "valorBrl": 183557
+        },
+        "valorZeroKmBrl": 196656,
+        "historicoMensal": [
+          {
+            "mes": "2026-10",
+            "valorBrl": 186549
+          },
+          {
+            "mes": "2026-11",
+            "valorBrl": 184870
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 183557
+          }
+        ],
+        "anoModeloAnterior": {
+          "anoModelo": 2026,
+          "valorBrl": 168947
+        },
+        "retencao1Ano": 0.8590991375803433,
+        "desvalorizacaoAnualObservada": 0.1409008624196567
+      },
       "estepe": {
         "tipo": "Estepe temporário",
         "fonte": "Autos Segredos (lançamento) e Notícias Automotivas (avaliação)"
@@ -4906,6 +6078,31 @@
       "portaMalasLitros": 577,
       "garantiaAnos": 7,
       "garantiaBateriaAnos": 7,
+      "fipe": {
+        "codigoFipe": "076010-2",
+        "modeloFipe": "4 Urban Comfort 43",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2027,
+          "valorBrl": 115732
+        },
+        "valorZeroKmBrl": 138711,
+        "historicoMensal": [
+          {
+            "mes": "2026-10",
+            "valorBrl": 117619
+          },
+          {
+            "mes": "2026-11",
+            "valorBrl": 116560
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 115732
+          }
+        ]
+      },
       "estepe": {
         "tipo": "Sem estepe — kit de reparo",
         "fonte": "ficha técnica oficial MG Motor Brasil"
@@ -4934,6 +6131,31 @@
       "portaMalasLitros": 577,
       "garantiaAnos": 7,
       "garantiaBateriaAnos": 7,
+      "fipe": {
+        "codigoFipe": "076009-9",
+        "modeloFipe": "4 Urban Luxury 43",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2027,
+          "valorBrl": 125048
+        },
+        "valorZeroKmBrl": 144990,
+        "historicoMensal": [
+          {
+            "mes": "2026-10",
+            "valorBrl": 127087
+          },
+          {
+            "mes": "2026-11",
+            "valorBrl": 125943
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 125048
+          }
+        ]
+      },
       "estepe": {
         "tipo": "Sem estepe — kit de reparo",
         "fonte": "ficha técnica oficial MG Motor Brasil"
@@ -4962,6 +6184,31 @@
       "portaMalasLitros": 568,
       "garantiaAnos": 7,
       "garantiaBateriaAnos": 7,
+      "fipe": {
+        "codigoFipe": "076011-0",
+        "modeloFipe": "4 Urban Luxury 54",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2027,
+          "valorBrl": 133107
+        },
+        "valorZeroKmBrl": 154990,
+        "historicoMensal": [
+          {
+            "mes": "2026-10",
+            "valorBrl": 135277
+          },
+          {
+            "mes": "2026-11",
+            "valorBrl": 134059
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 133107
+          }
+        ]
+      },
       "estepe": {
         "tipo": "Sem estepe — kit de reparo",
         "fonte": "ficha técnica oficial MG Motor Brasil"
@@ -5469,6 +6716,27 @@
       "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 15.5,
       "combustivel": "gasolina",
+      "fipe": {
+        "codigoFipe": "303004-0",
+        "modeloFipe": "5 Comfort 1.5 TB 16v Aut 5p",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2027,
+          "valorBrl": 145632
+        },
+        "valorZeroKmBrl": 159993,
+        "historicoMensal": [
+          {
+            "mes": "2026-11",
+            "valorBrl": 145632
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 145632
+          }
+        ]
+      },
       "estepe": {
         "tipo": "Sem estepe — kit de reparo",
         "fonte": "Webmotors (lançamento)"
@@ -5493,6 +6761,27 @@
       "garantiaBateriaAnos": 8,
       "consumoCombustivelKmL": 15.5,
       "combustivel": "gasolina",
+      "fipe": {
+        "codigoFipe": "303005-9",
+        "modeloFipe": "5 Prestige1.5 TB 16v Aut 5p",
+        "fonte": "Tabela FIPE, referência dez/2026, via API Parallelum",
+        "mesReferencia": "dezembro de 2026",
+        "anoModeloAtual": {
+          "anoModelo": 2027,
+          "valorBrl": 169562
+        },
+        "valorZeroKmBrl": 184992,
+        "historicoMensal": [
+          {
+            "mes": "2026-11",
+            "valorBrl": 169562
+          },
+          {
+            "mes": "2026-12",
+            "valorBrl": 169562
+          }
+        ]
+      },
       "estepe": {
         "tipo": "Sem estepe — kit de reparo",
         "fonte": "Webmotors (lançamento)"

@@ -6,7 +6,7 @@ import '../../i18n';
 const miniGs = CAR_DB.find(car => car.model === 'Dolphin Mini GS')!;
 const atto2 = CAR_DB.find(car => car.model === 'Atto 2 GS')!;
 const kwid = CAR_DB.find(car => car.model === 'Kwid E-Tech')!;
-const ora5 = CAR_DB.find(car => car.model === 'Ora 5 BEV58')!;
+const ora5 = CAR_DB.find(car => car.model === 'Ora 5 BEV45')!;
 
 describe('FipeValueBox', () => {
   it('shows current/previous/zero-km values, retention, code and labeled source', () => {
@@ -35,7 +35,7 @@ describe('FipeValueBox', () => {
     expect(screen.getAllByRole('button')).toHaveLength(2);
     expect(screen.getAllByText('R$ 153.201')[0]).toBeInTheDocument();
     expect(screen.getAllByText('R$ 170.833')[0]).toBeInTheDocument();
-    expect(screen.getByText(/Sem ano anterior: TCO usa 9,5/)).toBeInTheDocument();
+    expect(screen.getByText(/Sem base para a taxa de 1 ano: o simulador usa 9,5/)).toBeInTheDocument();
     expect(screen.queryByText(/desvalorização observada/)).not.toBeInTheDocument();
   });
 
@@ -55,8 +55,18 @@ describe('FipeValueBox', () => {
     expect(container).toBeEmptyDOMElement();
   });
 
-  it('renders nothing for the ambiguous Ora 5 mapping', () => {
+  it('renders nothing for the Ora 5 BEV45, sem linha própria na tabela', () => {
     const { container } = render(<FipeValueBox car={ora5} />);
     expect(container).toBeEmptyDOMElement();
+  });
+
+  it('avisa quando o simulador limita a taxa e quando só há um mês', () => {
+    const premium = render(<FipeValueBox car={CAR_DB.find(c => c.model === 'Song Plus Premium')!} />);
+    expect(screen.getByText('-30,5%')).toBeInTheDocument();
+    expect(screen.getByText(/o simulador limita a 20%\/ano/)).toBeInTheDocument();
+    premium.unmount();
+    render(<FipeValueBox car={CAR_DB.find(c => c.model === 'Omoda E5 Elite')!} />);
+    expect(screen.getByText(/Entrou na tabela neste mês/)).toBeInTheDocument();
+    expect(screen.queryByRole('img')).toBeNull();
   });
 });

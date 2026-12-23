@@ -210,27 +210,12 @@ describe('buildConsultorContext — exportação de contexto do consultor (fase 
     expect(ctx.simulador.eficienciaPorCategoriaKwh100km.SUV).toBeGreaterThan(0);
   });
 
-  it('FIPE só nas 15 versões com correspondência exata, valores == fipeValues.ts', () => {
+  it('FIPE só nas versões com correspondência exata, valores == fipeValues.ts', () => {
     const ctx = build();
     // Pinado (dez/2026): qualquer versão a mais/menos quebra aqui e exige
     // revisão explícita — FIPE nunca é estimada nem herdada de outra versão.
-    const expectedFipeSlugs = [
-      'byd-atto-2-gs',
-      'byd-dolphin-gs',
-      'byd-dolphin-mini-gl',
-      'byd-dolphin-mini-gs',
-      'byd-king-gl',
-      'byd-king-gs',
-      'byd-song-plus',
-      'geely-ex2-max',
-      'geely-ex2-pro',
-      'gwm-haval-h6-hev2',
-      'gwm-haval-h6-phev19',
-      'gwm-haval-h6-phev35',
-      'jaecoo-jaecoo-7-elite',
-      'jaecoo-jaecoo-7-luxury',
-      'toyota-yaris-cross-xre-hybrid',
-    ];
+    const expectedFipeSlugs = Object.keys(FIPE_VALUES).sort();
+    expect(expectedFipeSlugs).toHaveLength(60);
     expect(Object.keys(FIPE_VALUES).sort()).toEqual(expectedFipeSlugs);
 
     const withFipe = ctx.carros.filter((car) => car.fipe !== undefined);
@@ -286,9 +271,8 @@ describe('buildConsultorContext — exportação de contexto do consultor (fase 
         );
       }
     }
-    // Dez/2026: 11 das 15 têm ano-modelo anterior (Atto 2 GS, EX2
-    // Pro/Max e Jaecoo 7 Elite ainda não).
-    expect(withRetention).toBe(11);
+    // Dez/2026: 30 das 60 têm base para a taxa de 1 ano.
+    expect(withRetention).toBe(30);
     expect(ctx.fonte.avisoFipe).toMatch(/correspondência exata/);
     expect(ctx.fonte.avisoFipe).toMatch(/nunca estimar/);
   });

@@ -760,7 +760,9 @@
   "fipe": {
     "title": "FIPE Table · reference {{reference}}",
     "vsCatalog": "{{pct}} vs. Guia catalog price",
-    "noPreviousYear": "No previous year: TCO uses 9.5%/year (default).",
+    "noPreviousYear": "No basis for a 1-year rate: the simulator uses 9.5%/year (default).",
+    "firstYearCapped": "observed depreciation over 1 model year; the simulator caps it at {{max}}%/year",
+    "singleMonth": "Added to the table this month. The chart starts at the next reference.",
     "source": "{{source}} · FIPE code {{code}} · reference value",
     "historyPeriod": "over the period",
     "officialLink": "Full history in the FIPE Table ↗",
@@ -776,7 +778,7 @@
     "firstYearDetail": "observed depreciation over 1 model year",
     "oldest": "Zero km → {{year}} model year",
     "oldestDetail": "total gap to the oldest year in the table",
-    "yearsNote": "{{reference}} values for each model year of the same trim. Earlier years may have different equipment."
+    "yearsNote": "{{reference}} values for each model year of the same trim. Earlier years may be a previous generation or have different equipment."
   },
   "market": {
     "title": "Market",

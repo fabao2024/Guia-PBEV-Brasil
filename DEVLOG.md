@@ -6,7 +6,8 @@ Notas técnicas selecionadas do produto público. Este documento não registra i
 
 - O bloco FIPE da ficha passa a listar o zero km e todos os anos-modelo que a tabela publica para a versão, desde 2023 onde existe, com o percentual do zero km e a variação desde outubro.
 - Ao escolher um ano, o gráfico mostra o mês a mês daquele ano. No computador, lista e gráfico ficam lado a lado.
-- A taxa de desvalorização usada no simulador não muda.
+- A FIPE passa de 15 para 60 versões: os modelos dos rankings de emplacamento, geral e por propulsão. Fora, por falta de correspondência exata: Ora 5 BEV45 e Corolla Cross Hybrid.
+- Nas versões novas com ano anterior na tabela, o simulador troca a desvalorização padrão de 9,5%/ano pela observada, limitada a 3–20%/ano.
 - A checagem mensal confere também os anos mais antigos e avisa quando a tabela traz um ano que falta no Guia.
 
 ## 23/12/2026 — Busca de carro em Acessórios

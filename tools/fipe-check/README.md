@@ -38,7 +38,7 @@ node tools/fipe-check/check.mjs [--out <caminho-do-relatorio.md>]
 
 - Pausa de 500 ms entre requisições; 1 retry; em HTTP 429 a rodada
   para e o relatório registra o bloqueio (exit code 1).
-- Duração estimada: ~1 min para as 15 versões mapeadas.
+- Duração estimada: ~5 min para as 60 versões mapeadas (~270 requisições).
 
 ## Rotina mensal proposta
 
@@ -53,14 +53,13 @@ node tools/fipe-check/check.mjs [--out <caminho-do-relatorio.md>]
 
 ## Escopo e correspondência
 
-Só entram versões com correspondência inequívoca entre o catálogo do
-Guia e a versão da tabela. Fora desta leva, por ambiguidade ou
-escopo: GWM Ora 5 BEV45/BEV58 (tabela traz uma única versão
-"Ora 05", sem distinguir bateria), Haval H6 HEV ONE (sem ano-modelo
-2026 — salto 2027 → 2025 impede a retenção de 1 ano), Haval H6 GT,
-Dolphin Plus/SE, Song Plus Premium, Jaecoo 7 Prestige e Yaris Cross
-XRX Hybrid. Novas versões entram pelo mesmo processo: mapear
-marca → modelo → ano na API, pinar nos testes e revisar em PR.
+Entram os modelos dos rankings ABVE (`src/constants/bestSellers.ts`,
+geral e por propulsão) com correspondência inequívoca entre a versão do
+Guia e a da tabela. Fora: GWM Ora 5 BEV45 (a linha "Ora 05" é anterior a
+ele e vale para o BEV58) e Corolla Cross Hybrid (a tabela separa XRV e
+XRX; o Guia tem uma ficha só). Modelo novo em um ranking entra pelo mesmo
+processo: mapear marca → modelo → ano na API, pinar nos testes e revisar
+em PR.
 
 ## Série mensal por ano-modelo
 
@@ -78,4 +77,5 @@ acrescentar o ponto novo sem apagar os anteriores.
 - **TCO**: com retenção observada (ano-modelo anterior ÷ zero km), a
   desvalorização do lado EV usa a taxa observada limitada a
   3–20%/ano, com premissa explícita no simulador. Sem retenção
-  observável, vale a premissa padrão do Guia (9,5%/ano).
+  observável (sem ano anterior, com salto de ano ou sem ano-modelo do ano
+  da referência), vale a premissa padrão do Guia (9,5%/ano).

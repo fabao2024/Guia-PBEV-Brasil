@@ -168,7 +168,8 @@ async function checkEntry(entry) {
     });
   }
 
-  if (entry.previous && fetched['anterior'] && fetched['zero km']) {
+  const referenceYear = Number(String(result.referenceMonth ?? '').match(/\d{4}/)?.[0] ?? 0);
+  if (entry.previous && entry.current.modelYear >= referenceYear && fetched['anterior'] && fetched['zero km']) {
     const retention = fetched['anterior'] / fetched['zero km'];
     result.retentionPct = retention * 100;
     result.observedDepreciationPct = Math.min(20, Math.max(3, (1 - retention) * 100));

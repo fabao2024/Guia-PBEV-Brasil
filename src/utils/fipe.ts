@@ -1,5 +1,5 @@
 import { Car } from '../types';
-import { FIPE_VALUES, FipeEntry, FipeHistoryPoint } from '../constants/fipeValues';
+import { FIPE_REFERENCE_YEAR, FIPE_VALUES, FipeEntry, FipeHistoryPoint } from '../constants/fipeValues';
 import { toSlug } from './slug';
 
 export type { FipeEntry };
@@ -20,11 +20,14 @@ export function getFipeEntryBySlug(slug: string): FipeEntry | undefined {
  * Retenção observada de 1 ano: valor do ano-modelo anterior sobre o
  * valor zero km, ambos da mesma referência FIPE. Só existe quando há
  * ano-modelo imediatamente anterior ao mais recente — sem ele (modelo
- * recém-lançado) retorna null e nenhuma taxa é presumida.
+ * recém-lançado) retorna null e nenhuma taxa é presumida. Também é null
+ * quando a tabela não tem ano-modelo do ano da referência ou mais novo:
+ * o ano anterior já teria dois anos ou mais.
  */
 export function fipeRetention(entry: FipeEntry): number | null {
   if (!entry.previous) return null;
   if (entry.previous.modelYear !== entry.current.modelYear - 1) return null;
+  if (entry.current.modelYear < FIPE_REFERENCE_YEAR) return null;
   if (entry.zeroKm.value <= 0) return null;
   return entry.previous.value / entry.zeroKm.value;
 }

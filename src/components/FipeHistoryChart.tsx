@@ -16,7 +16,14 @@ export function fipeMonthLabel(month: string, locale: string): string {
  */
 export default function FipeHistoryChart({ title, history }: { title: string; history: FipeHistoryPoint[] }) {
   const { t, i18n } = useTranslation();
-  if (history.length < 2) return null;
+  if (history.length < 2) {
+    return (
+      <div>
+        <p className="text-sm font-bold text-pbev-text">{title}</p>
+        <p className="mt-1 text-xs leading-relaxed text-pbev-muted">{t('fipe.singleMonth')}</p>
+      </div>
+    );
+  }
   const locale = i18n?.language?.startsWith('en') ? 'en-US' : 'pt-BR';
   const money = (v: number) => `R$ ${v.toLocaleString(locale)}`;
   const flat = (v: number) => Math.abs(v) < 0.05;
