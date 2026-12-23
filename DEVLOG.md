@@ -8,6 +8,7 @@ Notas técnicas selecionadas do produto público. Este documento não registra i
 - Tapetes para Atto 2, Jaecoo 7, Ora 5, Aion UT, C10, B10, Spark EUV, Jaecoo 5, GS4, MG4 Urban e Haval H7. Capas para C10, B10, Jaecoo 5 e EX5 elétrico. Películas para Haval H7 e Aion UT.
 - Categorias novas: porta-malas sob medida, tomada para recarga (industrial 32 A) e proteção solar.
 - Cada item sob medida aparece só nos modelos que o anúncio declara. Quando o anúncio não separa versões, a nota avisa.
+- Textos do adaptador de 16 A e do mini compressor reescritos para dizer para que servem.
 
 ## 23/12/2026 — Ranking de emplacamentos em arquivo público
 
