@@ -112,6 +112,11 @@ export interface ConsultorCarSummary {
   /** true = suporte confirmado na lista curada; false = fora dela. */
   v2l: boolean;
   tracao?: string;
+  /** Só elétricos com consumo oficial (energyMJkm do PBEV ÷ 3,6 × 100). */
+  consumoEletricoKwh100km?: number;
+  portaMalasLitros?: number;
+  garantiaAnos?: number;
+  garantiaBateriaAnos?: number;
   consumoCombustivelKmL?: number;
   consumoEtanolKmL?: number;
   combustivel?: string;
@@ -297,6 +302,12 @@ function summarizeCar(car: Car): ConsultorCarSummary {
   }
   Object.assign(summary, chargeTimeEstimates(car));
   if (car.traction) summary.tracao = car.traction;
+  if (propulsao === 'BEV' && car.energyMJkm) {
+    summary.consumoEletricoKwh100km = Math.round((car.energyMJkm / 3.6) * 10_000) / 100;
+  }
+  if (car.trunkLiters) summary.portaMalasLitros = car.trunkLiters;
+  if (car.warrantyYears) summary.garantiaAnos = car.warrantyYears;
+  if (car.warrantyBatteryYears) summary.garantiaBateriaAnos = car.warrantyBatteryYears;
   if (car.fuelConsumptionKml != null) summary.consumoCombustivelKmL = car.fuelConsumptionKml;
   if (car.fuelConsumptionKmlEthanol != null) {
     summary.consumoEtanolKmL = car.fuelConsumptionKmlEthanol;

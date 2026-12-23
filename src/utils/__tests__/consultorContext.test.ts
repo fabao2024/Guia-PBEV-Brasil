@@ -336,3 +336,18 @@ describe('buildConsultorContext — exportação de contexto do consultor (fase 
     expect(JSON.stringify(ctx)).not.toContain('undefined');
   });
 });
+
+describe('consumo oficial para o consultor', () => {
+  it('publica kWh/100 km só de elétrico com dado oficial', () => {
+    const bySlug = new Map(build().carros.map((car) => [car.slug, car]));
+    for (const car of CAR_DB) {
+      const summary = bySlug.get(toSlug(car.brand, car.model))!;
+      if ((car.powertrain ?? 'BEV') === 'BEV' && car.energyMJkm) {
+        expect(summary.consumoEletricoKwh100km).toBeCloseTo((car.energyMJkm / 3.6) * 100, 1);
+      } else {
+        expect(summary).not.toHaveProperty('consumoEletricoKwh100km');
+      }
+    }
+    expect(bySlug.get('byd-dolphin-mini-gs')?.consumoEletricoKwh100km).toBe(11.39);
+  });
+});

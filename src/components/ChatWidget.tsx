@@ -11,6 +11,8 @@ import WhatsAppCta from './WhatsAppCta';
 import { useRateLimit } from '../hooks/useRateLimit';
 import { LEAD_CAPTURE_ENABLED } from '../config/leadCapture';
 import { toSlug } from '../utils/slug';
+import { bestSellerRegistrations } from '../constants/bestSellers';
+import { buildSuggestionWhatsAppLink } from '../utils/whatsapp';
 import {
   newConversationId,
   sendConsultorMessage,
@@ -36,7 +38,7 @@ const QUIZ_OPTIONS: Record<number, { pt: string[]; en: string[] }> = {
   2: { pt: ['Até R$150k', 'Até R$250k', 'Até R$400k', 'Sem limite'], en: ['Up to R$150k', 'Up to R$250k', 'Up to R$400k', 'No limit'] },
   3: { pt: ['Em casa à noite', 'No trabalho', 'Só eletroposto público'], en: ['At home overnight', 'At work', 'Public fast chargers only'] },
   4: { pt: ['Compacto/Hatch', 'SUV', 'Sedan', 'Não importa'], en: ['Compact/Hatch', 'SUV', 'Sedan', 'No preference'] },
-  5: { pt: ['Menor preço', 'Maior autonomia', 'Marca conhecida', 'Design/Luxo'], en: ['Lowest price', 'Longest range', 'Well-known brand', 'Design & Luxury'] },
+  5: { pt: ['Menor preço', 'Maior autonomia', 'Mais vendidos', 'Design/Luxo'], en: ['Lowest price', 'Longest range', 'Best sellers', 'Design & Luxury'] },
 };
 
 const QUIZ_QUESTIONS: Record<number, { pt: string; en: string }> = {
@@ -48,56 +50,59 @@ const QUIZ_QUESTIONS: Record<number, { pt: string; en: string }> = {
 };
 
 const QUIZ_INTRO = {
-  pt: 'Ótimo! São apenas 5 perguntas rápidas para encontrar o EV ideal para você.',
-  en: 'Great! Just 5 quick questions to find your ideal EV.',
+  pt: 'Ótimo! São só 5 perguntas para achar os carros que combinam com você.',
+  en: 'Great! Just 5 questions to find cars that suit you.',
 };
 
-const KNOWN_BRANDS = ['BMW', 'Mercedes-Benz', 'Volvo', 'Hyundai', 'Kia', 'Nissan', 'Renault', 'Peugeot', 'Citroen', 'Fiat', 'Chevrolet', 'BYD', 'Mini', 'Audi'];
-
-function buildQuizReason(car: Car, dailyKm: number, budget: number, preferredCats: string[], priority: string, isEn: boolean, charging?: string): string {
-  const pt = powertrainOf(car);
-  const noHomeCharging = charging !== undefined && /público|public|eletroposto|fast charger/i.test(charging);
-  if (pt === 'HEV') return isEn ? `Self-charging hybrid, no plug needed${car.fuelConsumptionKml ? ` (${car.fuelConsumptionKml} km/L city)` : ''}` : `Híbrido sem tomada, sem dependência de recarga${car.fuelConsumptionKml ? ` (${car.fuelConsumptionKml} km/l cidade)` : ''}`;
-  if (noHomeCharging && (pt === 'PHEV' || pt === 'REEV') && (electricRangeOf(car) ?? 0) < dailyKm) return isEn ? `Runs on fuel when you can't charge, electric when you can` : `Roda no combustível quando não dá para carregar e no elétrico quando dá`;
-  if ((pt === 'PHEV' || pt === 'REEV') && (electricRangeOf(car) ?? 0) >= dailyKm) return isEn ? `Electric range covers your daily drive (${electricRangeOf(car)}km)` : `Autonomia elétrica cobre seu trajeto diário (${electricRangeOf(car)}km)`;
-  if ((pt === 'PHEV' || pt === 'REEV') && (combinedRangeOf(car) ?? 0) >= dailyKm * 2) return isEn ? `Combined autonomy adds flexibility beyond the electric mode (${combinedRangeOf(car)}km)` : `A autonomia total combinada amplia o uso além do modo elétrico (${combinedRangeOf(car)} km)`;
-  const electricRange = electricRangeOf(car) ?? 0;
-  if (pt === 'BEV' && electricRange >= dailyKm * 3) return isEn ? `Exceptional PBEV range for your daily use (${electricRange}km)` : `Autonomia PBEV excepcional para seu uso diário (${electricRange} km)`;
-  if (pt === 'BEV' && electricRange >= dailyKm * 2) return isEn ? `Comfortable PBEV range for your daily km (${electricRange}km)` : `Autonomia PBEV confortável para seu uso diário (${electricRange} km)`;
-  if (priority.includes('preço') || priority.includes('price')) return isEn ? 'Best value for money in this selection' : 'Melhor custo-benefício desta seleção';
-  if ((priority.includes('autonomia') || priority.includes('range')) && pt === 'BEV' && electricRange >= 400) return isEn ? 'One of the longest PBEV ranges available' : 'Uma das maiores autonomias PBEV disponíveis';
-  if ((priority.includes('conhecida') || priority.includes('known')) && KNOWN_BRANDS.includes(car.brand)) return isEn ? `Well-known and trusted brand` : `Marca reconhecida e confiável`;
-  if (preferredCats.includes(car.cat)) return isEn ? 'Matches your preferred body style' : 'Categoria exatamente como você prefere';
-  return isEn ? `Well-balanced option within your budget` : `Opção equilibrada dentro do seu orçamento`;
+/** Versões do mesmo modelo não ocupam mais de uma vaga ("EX2 Pro" e "EX2 Max"). */
+function quizFamily(car: Car): string {
+  const tokens = car.model.toLowerCase().split(/\s+/);
+  return `${car.brand} ${/\d/.test(tokens[0]) ? tokens[0] : tokens.slice(0, 2).join(' ')}`;
 }
 
-export function computeQuizResults(answers: string[], lang: string): string {
-  const isEn = lang === 'en';
+const isBestSeller = (car: Car) => bestSellerRegistrations(toSlug(car.brand, car.model)) != null;
 
-  const kmAns = answers[0];
-  const dailyKm = kmAns.includes('60') && (kmAns.startsWith('Até') || kmAns.startsWith('Up to')) ? 40
-    : kmAns.includes('120') ? 90 : 180;
+/** Motivo da indicação: só fato do catálogo, sem adjetivo. */
+function buildQuizReason(car: Car, dailyKm: number, kmAnswer: string, priority: QuizPriority, isEn: boolean, publicOnly: boolean): string {
+  const pt = powertrainOf(car);
+  const electricRange = electricRangeOf(car) ?? 0;
+  const kmLabel = kmAnswer.charAt(0).toLowerCase() + kmAnswer.slice(1);
+  if (pt === 'HEV') return isEn ? `Self-charging hybrid, no plug needed${car.fuelConsumptionKml ? ` (${car.fuelConsumptionKml} km/L city)` : ''}` : `Híbrido sem tomada, sem dependência de recarga${car.fuelConsumptionKml ? ` (${car.fuelConsumptionKml} km/l cidade)` : ''}`;
+  if (pt === 'PHEV' || pt === 'REEV') {
+    if (publicOnly && electricRange < dailyKm) return isEn ? `Runs on fuel when you can't charge, electric when you can` : `Roda no combustível quando não dá para carregar e no elétrico quando dá`;
+    return electricRange >= dailyKm
+      ? (isEn ? `Electric range covers your daily drive (${electricRange} km)` : `Autonomia elétrica cobre seu trajeto diário (${electricRange} km)`)
+      : (isEn ? `Part of your day on electricity, the rest on fuel` : `Parte do dia no elétrico, o resto no combustível`);
+  }
+  if (electricRange < dailyKm * 1.5) return isEn ? `${electricRange} km PBEV: you may need to charge during the day` : `${electricRange} km PBEV: pode exigir recarga durante o dia`;
+  if (priority === 'best-sellers' && isBestSeller(car)) return isEn ? `Among the best-selling models in Brazil` : `Entre os modelos mais vendidos do país`;
+  return isEn ? `${electricRange} km PBEV for ${kmLabel} a day` : `${electricRange} km PBEV para ${kmLabel} por dia`;
+}
 
-  const budgetAns = answers[1];
-  const budget = budgetAns.includes('150') ? 150000
-    : budgetAns.includes('250') ? 250000
-    : budgetAns.includes('400') ? 400000
-    : Infinity;
+type QuizPriority = 'price' | 'range' | 'best-sellers' | 'luxury';
+const QUIZ_PRIORITIES: QuizPriority[] = ['price', 'range', 'best-sellers', 'luxury'];
 
-  const chargingAns = answers[2] ?? '';
-  const publicOnly = /público|public|eletroposto|fast charger/i.test(chargingAns);
-  const homeOrWork = !publicOnly;
+/** Posição da resposta nas opções do passo, em qualquer idioma. */
+function quizOptionIndex(step: number, answer: string): number {
+  const { pt, en } = QUIZ_OPTIONS[step];
+  return Math.max(pt.indexOf(answer), en.indexOf(answer));
+}
 
-  const catAns = answers[3];
-  const catMap: Record<string, string[]> = {
-    'Compacto/Hatch': ['Compacto', 'Urbano'], 'Compact/Hatch': ['Compacto', 'Urbano'],
-    'SUV': ['SUV'], 'Sedan': ['Sedan'], 'Não importa': [], 'No preference': [],
-  };
-  const preferredCats = catMap[catAns] ?? [];
-  const priority = answers[4];
+export function selectQuizCars(answers: string[]): { cars: Car[]; dailyKm: number; priority: QuizPriority; publicOnly: boolean; categoryRelaxed: boolean } {
+  const dailyKm = [40, 90, 180][quizOptionIndex(1, answers[0])] ?? 90;
+  const budget = [150_000, 250_000, 400_000, Infinity][quizOptionIndex(2, answers[1])] ?? Infinity;
+  const publicOnly = quizOptionIndex(3, answers[2]) === 2;
+  const preferredCats = [['Compacto', 'Urbano'], ['SUV'], ['Sedan'], []][quizOptionIndex(4, answers[3])] ?? [];
+  const priority = QUIZ_PRIORITIES[quizOptionIndex(5, answers[4])] ?? 'price';
 
-  const scored = CAR_DB
-    .filter(car => car.price <= budget * 1.1)
+  // Orçamento é teto, e carro fora de linha não é indicação de compra.
+  const affordable = CAR_DB.filter(car => !car.discontinued && car.price <= budget);
+  const inCategory = preferredCats.length > 0
+    ? affordable.filter(car => preferredCats.includes(car.cat))
+    : affordable;
+  const categoryRelaxed = inCategory.length === 0 && affordable.length > 0;
+
+  const scored = (categoryRelaxed ? affordable : inCategory)
     .map(car => {
       let score = 0;
       const pt = powertrainOf(car);
@@ -109,7 +114,7 @@ export function computeQuizResults(answers: string[], lang: string): string {
         if (eRange >= dailyKm) score += 40;
         else if ((car.fuelConsumptionKml ?? 0) >= 14) score += 35;
         else if ((car.fuelConsumptionKml ?? 0) >= 11) score += 25;
-        else if (totalRange >= neededRange) score += 40;
+        else if (totalRange >= neededRange) score += 25;
         else if (totalRange >= dailyKm * 1.5) score += 20;
         else score += 5;
       } else if (pt === 'HEV') {
@@ -130,40 +135,53 @@ export function computeQuizResults(answers: string[], lang: string): string {
         else if (pt === 'HEV') score += 20;
         else if ((car.electricRangeKm ?? 0) >= dailyKm) score += 10;
         else score += 5;
-      } else if (homeOrWork && (pt === 'BEV' || (car.electricRangeKm ?? 0) >= dailyKm)) {
+      } else if (pt === 'BEV' || (car.electricRangeKm ?? 0) >= dailyKm) {
         score += 10;
       }
-      if (car.price <= budget) {
-        score += 25;
-        if (budget !== Infinity) score += Math.round((1 - car.price / budget) * 10);
-      }
-      if (preferredCats.length === 0 || preferredCats.includes(car.cat)) score += 20;
-      if ((priority.includes('preço') || priority.includes('price'))) score += Math.max(0, 15 - Math.round(car.price / 30000));
-      else if (priority.includes('autonomia') || priority.includes('range')) score += Math.min(15, Math.round((electricRangeOf(car) ?? 0) / 30));
-      else if ((priority.includes('conhecida') || priority.includes('known')) && KNOWN_BRANDS.includes(car.brand)) score += 15;
-      else if ((priority.includes('Luxo') || priority.includes('Luxury') || priority.includes('Design')) && car.cat === 'Luxo') score += 15;
+      if (budget !== Infinity) score += Math.round((1 - car.price / budget) * 10);
+      if (priority === 'price') score += Math.max(0, 15 - Math.round(car.price / 30000));
+      else if (priority === 'range') score += Math.min(25, Math.round((electricRangeOf(car) ?? 0) / 20));
+      else if (priority === 'best-sellers' && isBestSeller(car)) score += 25;
+      else if (priority === 'luxury' && car.cat === 'Luxo') score += 25;
       return { car, score };
     })
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 3);
+    .sort((a, b) => b.score - a.score || a.car.price - b.car.price);
 
-  if (scored.length === 0) {
+  const cars: Car[] = [];
+  const families = new Set<string>();
+  for (const { car } of scored) {
+    if (families.has(quizFamily(car))) continue;
+    families.add(quizFamily(car));
+    cars.push(car);
+    if (cars.length === 3) break;
+  }
+  return { cars, dailyKm, priority, publicOnly, categoryRelaxed };
+}
+
+export function computeQuizResults(answers: string[], lang: string): string {
+  const isEn = lang === 'en';
+  const { cars, dailyKm, priority, publicOnly, categoryRelaxed } = selectQuizCars(answers);
+
+  if (cars.length === 0) {
     return isEn
       ? 'No vehicles found within your budget. Try increasing your budget range.'
       : 'Nenhum veículo encontrado dentro do seu orçamento. Tente aumentar a faixa de preço.';
   }
 
+  const relaxed = categoryRelaxed
+    ? (isEn ? 'No car of this type fits your budget, so these are from other segments.\n\n' : 'Não há carro desse tipo no seu orçamento, então estes são de outros segmentos.\n\n')
+    : '';
   const intro = isEn ? '**Your top 3 matches:**\n\n' : '**Os 3 mais adequados para você:**\n\n';
 
-  const items = scored.map(({ car }, i) => {
+  const items = cars.map((car, i) => {
     const price = `R$ ${car.price.toLocaleString('pt-BR')}`;
-    const reason = buildQuizReason(car, dailyKm, budget, preferredCats, priority, isEn, chargingAns);
+    const reason = buildQuizReason(car, dailyKm, answers[0], priority, isEn, publicOnly);
     const pt = powertrainOf(car);
     const metrics = pt === 'HEV'
-      ? `${car.fuelConsumptionKml ? `${car.fuelConsumptionKml} km/L` : 'consumo não informado'}`
+      ? `${car.fuelConsumptionKml ? `${car.fuelConsumptionKml} km/L` : (isEn ? 'consumption not available' : 'consumo não informado')}`
       : pt === 'BEV'
         ? `${electricRangeOf(car) ?? '—'} km PBEV`
-        : `${electricRangeOf(car) ?? '—'} km elétricos${combinedRangeOf(car) ? ` · ${combinedRangeOf(car)} km totais combinados` : ''}${car.fuelConsumptionKml ? ` · ${car.fuelConsumptionKml} km/L` : ''}`;
+        : `${electricRangeOf(car) ?? '—'} km ${isEn ? 'electric' : 'elétricos'}${combinedRangeOf(car) ? ` · ${combinedRangeOf(car)} km ${isEn ? 'combined' : 'totais combinados'}` : ''}${car.fuelConsumptionKml ? ` · ${car.fuelConsumptionKml} km/L` : ''}`;
     return `${i + 1}. **${car.brand} ${car.model}** [${pt}] — ${price} · ${metrics}\n_${reason}_`;
   }).join('\n\n');
 
@@ -171,47 +189,33 @@ export function computeQuizResults(answers: string[], lang: string): string {
     ? '\n\nWould you like to compare any of these models?'
     : '\n\nQuer comparar algum desses modelos?';
 
-  return intro + items + outro;
+  return relaxed + intro + items + outro;
 }
 
-// Suggest EV flow
-interface SuggestEVData {
-  brand: string; model: string; price: string;
-  range: string; category: string; source: string; notes: string;
-}
-const SUGGEST_MARKER = 'SUGGEST_EV_READY:';
-
-function sanitizeSuggestField(value: string): string {
-  return String(value ?? '').replace(/[<>"'&]/g, '').replace(/\n/g, ' ').trim().substring(0, 200);
+// Sugestão de carro fora do catálogo: conversa local, sem IA.
+interface Suggestion {
+  model: string;
+  source: string;
 }
 
-function parseSuggestEV(text: string): { data: SuggestEVData | null; cleanText: string } {
-  const idx = text.indexOf(SUGGEST_MARKER);
-  if (idx === -1) return { data: null, cleanText: text };
-  try {
-    const data = JSON.parse(text.slice(idx + SUGGEST_MARKER.length).trim()) as SuggestEVData;
-    const price = parseFloat(data.price);
-    const range = parseFloat(data.range);
-    if (price > 0 && (price < 30000 || price > 5000000)) return { data: null, cleanText: text };
-    if (range > 0 && (range < 50 || range > 2000)) return { data: null, cleanText: text };
-    return { data, cleanText: text.slice(0, idx).trim() };
-  } catch { return { data: null, cleanText: text }; }
+function cleanSuggestion(value: string): string {
+  return value.replace(/[<>"'&]/g, '').replace(/\s+/g, ' ').trim().slice(0, 200);
 }
 
-function buildIssueURL(data: SuggestEVData): string {
-  const title = `[Sugestão EV] ${sanitizeSuggestField(data.brand)} ${sanitizeSuggestField(data.model)}`;
+export function findSuggestedCar(name: string): Car | null {
+  const wanted = toSlug('', name).replace(/^-+/, '');
+  if (wanted.length < 2) return null;
+  return CAR_DB.find(car => [toSlug(car.brand, car.model), toSlug('', car.model).replace(/^-+/, '')].includes(wanted)) ?? null;
+}
+
+function buildIssueURL({ model, source }: Suggestion): string {
   const body = [
-    `**Marca:** ${sanitizeSuggestField(data.brand)}`,
-    `**Modelo:** ${sanitizeSuggestField(data.model)}`,
-    `**Preço:** R$ ${sanitizeSuggestField(data.price)}`,
-    `**Autonomia:** ${sanitizeSuggestField(data.range)} km`,
-    `**Categoria:** ${sanitizeSuggestField(data.category)}`,
-    `**Fonte:** ${sanitizeSuggestField(data.source)}`,
-    data.notes ? `**Observações:** ${sanitizeSuggestField(data.notes)}` : '',
+    `**Modelo:** ${model}`,
+    `**Fonte:** ${source || 'não informada'}`,
     '',
-    '*Sugestão enviada via Consultor IA — Guia PBEV Brasil*',
-  ].filter(Boolean).join('\n');
-  return `https://github.com/fabao2024/Guia-PBEV-Brasil/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}&labels=sugest%C3%A3o-ev`;
+    '*Sugestão enviada pelo consultor do Guia PBEV Brasil*',
+  ].join('\n');
+  return `https://github.com/fabao2024/Guia-PBEV-Brasil/issues/new?title=${encodeURIComponent(`[Sugestão EV] ${model}`)}&body=${encodeURIComponent(body)}&labels=sugest%C3%A3o-ev`;
 }
 
 
@@ -244,9 +248,9 @@ export function classifyPbevInteraction(text: string): PbevInteractionRoute {
   if (/(limp(?:ar|eza)|lav(?:ar|agem)|higieniza(?:r|[çc][aã]o)).{0,80}(placas?|pain[eé]is?).{0,60}(solar(?:es)?|fotovoltaic[ao]s?)|(placas?|pain[eé]is?).{0,60}(solar(?:es)?|fotovoltaic[ao]s?).{0,80}(limp(?:ar|eza)|lav(?:ar|agem)|higieniza(?:r|[çc][aã]o))/i.test(text)) return { type: 'lead', modality: 'limpeza_sistema_solar' };
   if (/(wallbox|carregador residencial|instalar carregador|instalação de carregador|instalacao de carregador)/i.test(text)) return { type: 'lead', modality: 'wallbox' };
   if (/(energia solar|solar.*recarga|recarga.*solar|financia(r|mento).*(solar|fotovoltaic))/i.test(text)) return { type: 'lead', modality: 'energia_solar_recarga' };
-  if (/(financiamento|financiar|parcela|entrada|taxa zero|leasing|cons[oó]rcio|cr[eé]dito)/i.test(text)) return { type: 'lead', modality: 'financiamento' };
+  if (/(financiamento|financiar|parcela|(?:dar|valor|com|sem|quanto).{0,12}\bentrada\b(?! usb)|taxa zero|leasing|cons[oó]rcio|cr[eé]dito)/i.test(text)) return { type: 'lead', modality: 'financiamento' };
   if (/(frota|cnpj|empresa.*ve[ií]culo|eletrifica[çc][aã]o de frota)/i.test(text)) return { type: 'lead', modality: 'frota' };
-  if (/(comprar|compra|cot(a|ar|acao|ação)|proposta|concession[aá]ria|vendedor|tenho interesse)/i.test(text)) return { type: 'lead', modality: 'compra' };
+  if (/(quero comprar|onde (?:compro|comprar)|\bcota(?:r|cao|ção)\b|proposta|concession[aá]ria|vendedor|tenho interesse)/i.test(text)) return { type: 'lead', modality: 'compra' };
   return { type: 'informational' };
 }
 
@@ -349,7 +353,7 @@ export function extractQueryFilters(query: string, lang: string): QueryFilters {
     'Comercial': isEn ? ['commercial', 'van', 'cargo', 'fleet'] : ['comercial', 'van', 'carga', 'frota'],
   };
   const foundCats = Object.entries(catKws)
-    .filter(([, kws]) => kws.some(kw => lower.includes(kw)))
+    .filter(([, kws]) => kws.some(kw => new RegExp(`(?<![\\p{L}])${kw}s?(?![\\p{L}])`, 'u').test(lower)))
     .map(([cat]) => cat);
   if (foundCats.length > 0) filters.categories = foundCats;
 
@@ -361,8 +365,8 @@ export function extractQueryFilters(query: string, lang: string): QueryFilters {
 
   // Traction
   const tractionKws: Array<[string[], 'FWD' | 'RWD' | 'AWD']> = [
-    [['fwd', 'tração dianteira', 'dianteira', 'front-wheel drive', 'front wheel'], 'FWD'],
-    [['rwd', 'tração traseira', 'traseira', 'rear-wheel drive', 'rear wheel'],     'RWD'],
+    [['fwd', 'tração dianteira', 'front-wheel drive', 'front wheel'], 'FWD'],
+    [['rwd', 'tração traseira', 'rear-wheel drive', 'rear wheel'],     'RWD'],
     [['awd', '4x4', 'tração integral', 'integral', 'all-wheel drive', 'all wheel',
       'quattro', 'xdrive', '4matic', '4motion'], 'AWD'],
   ];
@@ -463,9 +467,11 @@ interface ChatWidgetProps {
   onOpenHandled?: () => void;
   /** Sem o botão flutuante, quando a página já tem o item Consultor. */
   hideLauncher?: boolean;
+  /** Abre o simulador de economia da página. */
+  onOpenSimulator?: () => void;
 }
 
-export default function ChatWidget({ compareBarVisible = false, triggerSuggest = false, onTriggerSuggestHandled, openRequested = false, onOpenHandled, hideLauncher = false }: ChatWidgetProps) {
+export default function ChatWidget({ compareBarVisible = false, triggerSuggest = false, onTriggerSuggestHandled, openRequested = false, onOpenHandled, hideLauncher = false, onOpenSimulator }: ChatWidgetProps) {
   const { t, i18n } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<WidgetMessage[]>([
@@ -477,8 +483,8 @@ export default function ChatWidget({ compareBarVisible = false, triggerSuggest =
   const [quizStep, setQuizStep] = useState(0); // 0 = not in quiz, 1–5 = active step
   const [quizDone, setQuizDone] = useState(false);
   const [quizAnswers, setQuizAnswers] = useState<string[]>([]);
-  const [suggestData, setSuggestData] = useState<SuggestEVData | null>(null);
-  const [suggestIssueURL, setSuggestIssueURL] = useState('');
+  const [suggestStep, setSuggestStep] = useState<'idle' | 'model' | 'source' | 'ready'>('idle');
+  const [suggestion, setSuggestion] = useState<Suggestion>({ model: '', source: '' });
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const conversationIdRef = useRef<string>(newConversationId());
@@ -495,8 +501,7 @@ export default function ChatWidget({ compareBarVisible = false, triggerSuggest =
       setQuizStep(0);
       setQuizDone(false);
       setQuizAnswers([]);
-      setSuggestData(null);
-      setSuggestIssueURL('');
+      setSuggestStep('idle');
     }
   }, [i18n.language, t]);
 
@@ -511,10 +516,8 @@ export default function ChatWidget({ compareBarVisible = false, triggerSuggest =
     if (!triggerSuggest) return;
     setIsOpen(true);
     onTriggerSuggestHandled?.();
-    // Wait for the widget to open, then send the suggest chip message
-    const timer = setTimeout(async () => {
-      await handleChipClick(t('chat.chipSuggestEVMsg'));
-    }, 600);
+    // Espera a janela abrir e começa a conversa de sugestão
+    const timer = setTimeout(startSuggestion, 600);
     return () => clearTimeout(timer);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [triggerSuggest]);
@@ -527,14 +530,68 @@ export default function ChatWidget({ compareBarVisible = false, triggerSuggest =
   }, [isOpen]);
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    // Na abertura, a saudação e as perguntas prontas ficam à vista; a página
+    // atrás do chat nunca rola junto.
+    if (messages.length > 1) {
+      messagesEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
     if (isOpen) {
-      inputRef.current?.focus();
+      inputRef.current?.focus({ preventScroll: true });
     }
   }, [messages, isOpen]);
 
+  const startSuggestion = () => {
+    setChipsVisible(false);
+    setQuizStep(0);
+    setSuggestStep('model');
+    setMessages(prev => [
+      ...prev,
+      { role: 'user', text: t('chat.chipSuggestEVMsg') },
+      { role: 'model', text: t('chat.suggestAskModel') },
+    ]);
+  };
+
+  /** true quando a mensagem é resposta da conversa de sugestão. */
+  const continueSuggestion = (text: string): boolean => {
+    if (suggestStep !== 'model' && suggestStep !== 'source') return false;
+    // Pergunta no meio da sugestão volta para o consultor.
+    if (text.includes('?') && !/https?:\/\//.test(text)) {
+      setSuggestStep('idle');
+      return false;
+    }
+    const answer = cleanSuggestion(text);
+    if (suggestStep === 'model') {
+      const known = findSuggestedCar(answer);
+      setSuggestStep(known ? 'idle' : 'source');
+      setSuggestion({ model: answer, source: '' });
+      setMessages(prev => [...prev, { role: 'user', text: answer }, known
+        ? {
+            role: 'model',
+            text: t('chat.suggestExists', { model: `${known.brand} ${known.model}`, interpolation: { escapeValue: false } }),
+            links: [carLink(known)],
+          }
+        : { role: 'model', text: t('chat.suggestAskSource', { model: answer, interpolation: { escapeValue: false } }) }]);
+      return true;
+    }
+    const source = /^(n[aã]o|no|nope|nenhuma?|none)\b/i.test(answer) ? '' : answer;
+    setSuggestion(prev => ({ ...prev, source }));
+    setSuggestStep('ready');
+    setMessages(prev => [...prev,
+      { role: 'user', text: answer },
+      { role: 'model', text: t('chat.suggestReady', { model: suggestion.model, interpolation: { escapeValue: false } }) },
+    ]);
+    return true;
+  };
+
+  const carLink = (car: Car): ConsultorLink => ({
+    url: `https://guiapbev.cloud/carro/${toSlug(car.brand, car.model)}?utm_source=chat&utm_medium=consultor&utm_content=quiz`,
+    label: t('chat.openCard', { model: car.model, interpolation: { escapeValue: false } }),
+  });
+
   const doSend = async (text: string) => {
     setChipsVisible(false);
+    setSuggestStep(step => (step === 'ready' ? 'idle' : step));
+    if (continueSuggestion(text)) return;
 
     // Rate limiting (cliente; o servidor tem os limites que valem)
     const rateLimitResult = checkRateLimit();
@@ -573,16 +630,11 @@ export default function ChatWidget({ compareBarVisible = false, triggerSuggest =
         conversationId: conversationIdRef.current,
         message: sanitized,
         history,
+        lang: i18n.language,
       });
-      // Suggest EV flow — detect SUGGEST_EV_READY: marker
-      const { data: evData, cleanText } = parseSuggestEV(result.reply);
-      if (evData) {
-        setSuggestData(evData);
-        setSuggestIssueURL(buildIssueURL(evData));
-      }
       setMessages(prev => [...prev, {
         role: 'model',
-        text: evData ? cleanText : result.reply,
+        text: result.reply,
         hasAffiliateLink: result.hasAffiliateLink,
         links: result.links,
       }]);
@@ -618,13 +670,18 @@ export default function ChatWidget({ compareBarVisible = false, triggerSuggest =
     ]);
   };
 
-  const handleChipClick = async (msg: string, startsQuiz = false) => {
+  const handleChipClick = async (chip: { id: string; msg: string }) => {
     if (isLoading) return;
-    if (startsQuiz) {
-      startQuiz(msg);
-    } else {
-      await doSend(msg);
-    }
+    track('chat_chip_click', { chip: chip.id });
+    if (chip.id === 'quiz') startQuiz(chip.msg);
+    else if (chip.id === 'suggest') startSuggestion();
+    else if (chip.id === 'savings' && onOpenSimulator) openSimulator();
+    else await doSend(chip.msg);
+  };
+
+  const openSimulator = () => {
+    setIsOpen(false);
+    onOpenSimulator?.();
   };
 
   const handleQuizOption = (option: string) => {
@@ -638,7 +695,16 @@ export default function ChatWidget({ compareBarVisible = false, triggerSuggest =
       setQuizStep(0);
       setQuizDone(true);
       const result = computeQuizResults(newAnswers, i18n.language);
-      setMessages(prev => [...prev, { role: 'model', text: result }]);
+      const { cars } = selectQuizCars(newAnswers);
+      track('chat_quiz_complete', { results: cars.length });
+      const links = cars.map(carLink);
+      if (cars.length >= 2) {
+        links.push({
+          url: `https://guiapbev.cloud/comparar/${toSlug(cars[0].brand, cars[0].model)}-vs-${toSlug(cars[1].brand, cars[1].model)}?utm_source=chat&utm_medium=consultor&utm_content=quiz`,
+          label: t('chat.compareTop'),
+        });
+      }
+      setMessages(prev => [...prev, { role: 'model', text: result, links }]);
     } else {
       const nextStep = quizStep + 1;
       setQuizStep(nextStep);
@@ -742,6 +808,12 @@ export default function ChatWidget({ compareBarVisible = false, triggerSuggest =
                           href={link.url}
                           target="_blank"
                           rel="noopener noreferrer"
+                          onClick={(event) => {
+                            // O simulador abre aqui mesmo, sem outra aba.
+                            if (!onOpenSimulator || !link.url.includes('abrir=economia')) return;
+                            event.preventDefault();
+                            openSimulator();
+                          }}
                           className="text-xs bg-[#00b4ff]/10 text-[#00b4ff] border border-[#00b4ff]/30 px-2 py-1 rounded-md hover:bg-[#00b4ff]/20 hover:underline break-all"
                         >
                           {link.label ?? link.url}
@@ -762,18 +834,18 @@ export default function ChatWidget({ compareBarVisible = false, triggerSuggest =
 
             {chipsVisible && messages.length === 1 && !isLoading && (
               <div className="flex flex-wrap gap-2 pl-11">
-                {([
-                  { label: t('chat.chipFindEV'), msg: t('chat.chipFindEVMsg'), startsQuiz: true },
-                  { label: t('chat.chipCharger', 'Qual carregador para meu carro?'), msg: t('chat.chipChargerMsg', 'Qual carregador para meu carro?'), startsQuiz: false },
-                  { label: t('chat.chipV2l', 'O que é V2L?'), msg: t('chat.chipV2lMsg', 'O que é V2L? Meu carro tem?'), startsQuiz: false },
-                  { label: t('chat.chipAccessories', 'Acessórios para o meu modelo'), msg: t('chat.chipAccessoriesMsg', 'Quais acessórios você recomenda para o meu modelo?'), startsQuiz: false },
-                  { label: t('chat.chipSimulate'), msg: t('chat.chipSimulateMsg'), startsQuiz: false },
-                  { label: t('chat.chipBestRange'), msg: t('chat.chipBestRangeMsg'), startsQuiz: false },
-                  { label: t('chat.chipSuggestEV'), msg: t('chat.chipSuggestEVMsg'), startsQuiz: false },
-                ] as { label: string; msg: string; startsQuiz: boolean }[]).map((chip) => (
+                {[
+                  { id: 'quiz', label: t('chat.chipFindEV'), msg: t('chat.chipFindEVMsg') },
+                  { id: 'range', label: t('chat.chipBestRange'), msg: t('chat.chipBestRangeMsg') },
+                  { id: 'savings', label: t('chat.chipSimulate'), msg: t('chat.chipSimulateMsg') },
+                  { id: 'charger', label: t('chat.chipCharger'), msg: t('chat.chipChargerMsg') },
+                  { id: 'v2l', label: t('chat.chipV2l'), msg: t('chat.chipV2lMsg') },
+                  { id: 'accessories', label: t('chat.chipAccessories'), msg: t('chat.chipAccessoriesMsg') },
+                  { id: 'suggest', label: t('chat.chipSuggestEV'), msg: t('chat.chipSuggestEVMsg') },
+                ].map((chip) => (
                   <button
-                    key={chip.label}
-                    onClick={() => handleChipClick(chip.msg, chip.startsQuiz)}
+                    key={chip.id}
+                    onClick={() => handleChipClick(chip)}
                     className="text-xs bg-[#00b4ff]/10 hover:bg-[#00b4ff]/20 text-[#00b4ff] border border-[#00b4ff]/30 hover:border-[#00b4ff]/60 rounded-full px-3 py-1.5 transition-all text-left"
                   >
                     {chip.label}
@@ -812,23 +884,27 @@ export default function ChatWidget({ compareBarVisible = false, triggerSuggest =
               </div>
             )}
 
-            {suggestData && !isLoading && messages[messages.length - 1]?.role === 'model' && (
-              <div className="pl-11 space-y-1.5">
-                <a
-                  href={suggestIssueURL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => setSuggestData(null)}
-                  className="flex items-center gap-2 bg-[#00e5a0]/10 border border-[#00e5a0]/30 text-[#00e5a0] px-4 py-2.5 rounded-xl text-xs font-bold hover:bg-[#00e5a0]/20 transition-all w-full justify-center"
-                >
-                  <ExternalLink className="w-3.5 h-3.5" />
-                  {i18n.language === 'en' ? 'Submit suggestion on GitHub' : 'Enviar sugestão no GitHub'}
-                </a>
-                <p className="text-xs text-white/30 ml-1">
-                  {i18n.language === 'en'
-                    ? 'Opens GitHub with pre-filled data. Review before confirming.'
-                    : 'Abre o GitHub com os dados pré-preenchidos. Revise antes de confirmar.'}
-                </p>
+            {suggestStep === 'ready' && !isLoading && (
+              <div className="pl-11 space-y-2">
+                {[
+                  { id: 'whatsapp', url: buildSuggestionWhatsAppLink(suggestion.model, suggestion.source), label: t('chat.suggestWhatsApp') },
+                  { id: 'github', url: buildIssueURL(suggestion), label: t('chat.suggestGitHub') },
+                ].map((option) => (
+                  <a
+                    key={option.id}
+                    href={option.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => track('chat_suggest_send', { channel: option.id })}
+                    className="flex min-h-11 items-center gap-2 bg-[#00e5a0]/10 border border-[#00e5a0]/30 text-[#00e5a0] px-4 py-2.5 rounded-xl text-xs font-bold hover:bg-[#00e5a0]/20 transition-all w-full justify-center"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                    {option.label}
+                  </a>
+                ))}
+                <button type="button" onClick={startSuggestion} className="min-h-11 text-xs text-slate-400 hover:text-white">
+                  {t('chat.suggestAgain')}
+                </button>
               </div>
             )}
 

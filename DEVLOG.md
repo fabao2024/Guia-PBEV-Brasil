@@ -2,6 +2,17 @@
 
 Notas técnicas selecionadas do produto público. Este documento não registra infraestrutura privada, dashboards administrativos, parceiros individuais, credenciais, dados pessoais ou runbooks operacionais.
 
+## 23/12/2026 — Consultor: quiz, perguntas prontas e memória da conversa
+
+- Quiz: "60–120 km" e "mais de 120 km" davam o mesmo resultado. Corrigido. O orçamento vira teto, carro fora de linha sai, o tipo escolhido é respeitado e cada modelo aparece uma vez. "Marca conhecida" vira "Mais vendidos", com base nos emplacamentos.
+- O resultado do quiz traz a ficha dos três carros e a comparação dos dois primeiros. O motivo de cada indicação cita só dado do catálogo.
+- "Simular minha economia" abre o simulador direto. O endereço `/?abrir=economia` faz o mesmo.
+- "Sugerir EV fora do catálogo" volta a funcionar: pergunta modelo e fonte e oferece envio por WhatsApp ou GitHub. Se o carro já existe, mostra a ficha.
+- O consultor recebe a conversa anterior em um formato que ele lê, e o idioma da página.
+- O contexto público do consultor ganha consumo oficial (kWh/100 km), porta-malas e garantia.
+- Ao abrir, o chat mostra a saudação e as perguntas prontas desde o início.
+- Medição: `chat_chip_click`, `chat_quiz_complete` e `chat_suggest_send`.
+
 ## 23/12/2026 — Nova home
 
 - Topo mais curto: busca, filtros e três entradas (escolher um carro, calcular economia, equipar meu carro). No celular, os carros aparecem na primeira tela.
