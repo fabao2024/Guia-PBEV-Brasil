@@ -16,6 +16,7 @@ import {
 } from '../constants';
 import { LEAD_CAPTURE_ENABLED } from '../config/leadCapture';
 import { track } from '../utils/analytics';
+import { carSlug } from '../utils/comparePairs';
 import {
   buildAffiliateUrl,
   selectProductsForCar,
@@ -325,7 +326,7 @@ export default function AffiliateProductBox({
         contexto de Router.
       */}
       <a
-        href="/acessorios"
+        href={`/acessorios/?carro=${carSlug(car)}`}
         className="flex min-h-11 items-center justify-center gap-1.5 text-sm font-bold text-pbev-cyan-soft no-underline transition-colors hover:text-pbev-text"
       >
         {t('accessories.viewAll', 'Ver todos os acessórios')}

@@ -927,7 +927,7 @@ describe('AffiliateProductBox', () => {
     );
     expect(screen.getByRole('link', { name: /ver todos os acessórios/i })).toHaveAttribute(
       'href',
-      '/acessorios',
+      expect.stringMatching(/^\/acessorios\/\?carro=/),
     );
     expect(screen.getByText(AFFILIATE_DISCLOSURE)).toBeInTheDocument();
   });
