@@ -155,6 +155,8 @@
     "bestSellerBadgeTitle": "Emplacamentos da família/modelo {{model}}, somando todas as versões — não é o número desta versão"
   },
   "details": {
+    "simulateShortcut": "Simular economia",
+    "accessoriesShortcut": "Acessórios para este carro",
     "electricPower": "Motor elétrico de tração",
     "combustionPower": "Motor a combustão",
     "combinedPower": "Potência combinada",

@@ -2,6 +2,12 @@
 
 Notas técnicas selecionadas do produto público. Este documento não registra infraestrutura privada, dashboards administrativos, parceiros individuais, credenciais, dados pessoais ou runbooks operacionais.
 
+## 22/12/2026 — Atalhos na ficha do carro
+
+- Logo após os dados principais, a ficha ganha "Simular economia" (abre o simulador com o carro já escolhido) e "Acessórios para este carro" (leva ao box do modelo).
+- Pedido de instalação feito a partir desse simulador abre o formulário de interesse com o veículo preenchido.
+- Medição: eventos `car_simulator_open` e `car_accessories_shortcut`.
+
 ## 22/12/2026 — Acessórios segmentados por carro
 
 - `/acessorios` ganha "Qual é o seu carro?": mostra primeiro a seleção do modelo (mesma regra da ficha) e, abaixo, os acessórios que não são específicos, com aviso para conferir a compatibilidade; híbridos sem tomada não recebem itens de recarga. A escolha fica na URL (`?carro=`) e é lembrada no navegador; o link "Ver todos os acessórios" da ficha já chega filtrado.
