@@ -2,6 +2,10 @@
 
 Notas técnicas selecionadas do produto público. Este documento não registra infraestrutura privada, dashboards administrativos, parceiros individuais, credenciais, dados pessoais ou runbooks operacionais.
 
+## 23/12/2026 — Preço da capa de chave BYD
+
+- A capa de silicone para a chave BYD de 4 botões passa de R$ 44 para R$ 35, conforme o anúncio em 23/12/2026.
+
 ## 23/12/2026 — FIPE com todos os anos-modelo
 
 - O bloco FIPE da ficha passa a listar o zero km e todos os anos-modelo que a tabela publica para a versão, desde 2023 onde existe, com o percentual do zero km e a variação desde outubro.

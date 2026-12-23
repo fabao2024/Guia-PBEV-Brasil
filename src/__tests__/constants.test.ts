@@ -783,7 +783,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
       'capa-ex2': { url: 'https://meli.la/1r9bukm', priceRef: 'R$ 415', nivel: 'compativel', category: 'capas' },
       'capa-corolla-cross': { url: 'https://meli.la/1E7c3J3', priceRef: 'R$ 304', nivel: 'compativel', category: 'capas' },
       'capa-yaris-cross': { url: 'https://meli.la/1S7Y78L', priceRef: 'R$ 465', nivel: 'compativel', category: 'capas' },
-      'capa-chave-byd': { url: 'https://meli.la/1pfa6U1', priceRef: 'R$ 44', nivel: 'recomendado', category: 'capa-de-chave' },
+      'capa-chave-byd': { url: 'https://meli.la/1pfa6U1', priceRef: 'R$ 35', nivel: 'recomendado', category: 'capa-de-chave' },
       'capa-chave-ex2': { url: 'https://meli.la/1btPaTt', priceRef: 'R$ 44', nivel: 'compativel', category: 'capa-de-chave' },
       'capa-chave-toyota': { url: 'https://meli.la/2ZVC478', priceRef: 'R$ 81', nivel: 'recomendado', category: 'capa-de-chave' },
       'capa-chave-ora03': { url: 'https://meli.la/1cbPdH7', priceRef: 'R$ 33', nivel: 'recomendado', category: 'capa-de-chave' },
@@ -795,7 +795,8 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
       expect(product.url, id).toBe(exp.url);
       expect(product.priceRef, id).toBe(exp.priceRef);
       expect(product.priceRef, `${id}: preço inteiro sem centavos`).not.toContain(',');
-      expect(product.priceRefDate, id).toBe('15/12/2026');
+      // Capa de chave BYD reconferida em 23/12: o anúncio baixou de preço.
+      expect(product.priceRefDate, id).toBe(id === 'capa-chave-byd' ? '23/12/2026' : '15/12/2026');
       expect(product.nivel, id).toBe(exp.nivel);
       expect(product.nivelDesde, id).toBe('2026-12-15');
       expect(product.category, id).toBe(exp.category);
