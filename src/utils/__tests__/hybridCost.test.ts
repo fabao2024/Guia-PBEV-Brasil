@@ -141,6 +141,20 @@ describe('calcMonthlyCost — PHEV combinado (α = R/C, premissa do carro)', () 
     const r = calcMonthlyCost(phev, input({ kms: 1000, customKwh100: 20, customKmL: 10, mode: 'fuel' }));
     expect(r.total).toBe(Math.round((1000 / 10) * 6.0));
   });
+  it.each(['HEV', 'PHEV'] as const)('override de km/L em %s não altera o carro de comparação', powertrain => {
+    const car = { ...phev, powertrain, ...(powertrain === 'HEV' ? { electricRangeKm: 0, range: 0 } : {}) };
+    const before = calcMonthlyCost(car, input({ mode: 'fuel' }));
+    const after = calcMonthlyCost(car, input({ mode: 'fuel', customKmL: 20 }));
+    expect(after.comparatorCost).toBe(before.comparatorCost);
+    expect(after.total).toBeLessThan(before.total);
+    expect(after.savings).toBeGreaterThan(0);
+  });
+  it('override de km/L em BEV ajusta o carro de comparação', () => {
+    const bev = base({ powertrain: 'BEV', range: 300, energyMJkm: 0.5 });
+    const r = calcMonthlyCost(bev, input({ kms: 1000, customKmL: 10 }));
+    expect(r.comparatorKmL).toBe(10);
+    expect(r.comparatorCost).toBe(Math.round((1000 / 10) * 6.0));
+  });
   it('carro a gasolina com etanol escolhido usa preço da gasolina', () => {
     const r = calcMonthlyCost(phev, input({ kms: 1500, mode: 'fuel', fuelType: 'ethanol', fuelPrice: 4.0 }));
     // 1500/14 × 6,2 (gasolina) = 664

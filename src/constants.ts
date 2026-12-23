@@ -1853,18 +1853,18 @@ export const CAR_DB: Car[] = [
   },
   {
     model: "330e M Sport", brand: "BMW", price: 465950, range: 61, cat: "Sedan",
-    powertrain: 'PHEV', electricRangeKm: 61, combinedRangeKm: 885, fuelType2: 'gasolina',
+    powertrain: 'PHEV', electricRangeKm: 61, combinedRangeKm: 429, fuelType2: 'gasolina', // C derivado: tanque 40 L + 9,2 km/L Inmetro
     url: "https://www.bmw.com.br/pt/all-models/3-series/bmw-3-series-sedan/bmw-serie-3-seda-plug-in-hibrido.html",
     img: "/car-images/bmw-330e.jpg",
     power: 292, torque: 42.8, traction: 'RWD', battery: 19.5,
     features: [
       "Sedã híbrido plug-in (2.0 + elétrico) — 292 cv / 42,8 kgfm",
       "Bateria 19,5 kWh; autonomia elétrica Inmetro de 61 km",
-      "20,6 km/l cidade (gasolina, Inmetro) no modo sustentação",
+      "9,2 km/l cidade (gasolina, Inmetro) no modo sustentação",
       "Recarga AC 11 kW; tração traseira"
     ],
     energyMJkm: 0.92,
-    fuelConsumptionKml: 20.6,
+    fuelConsumptionKml: 9.2, // 20,6 é km/l equivalente (elétrico) na tabela PBEV
     chargeAC: 11,
     pbeRating: 'A',
     warrantyYears: 2,
@@ -2808,14 +2808,14 @@ weightKg: 2340, trunkLiters: 616,
   },
   {
     model: "Tiggo 9 PHEV", brand: "CAOA Chery", price: 299990, range: 108, cat: "SUV",
-    powertrain: 'PHEV', electricRangeKm: 108, combinedRangeKm: 1200, fuelConsumptionKml: 28, fuelType2: 'gasolina',
+    powertrain: 'PHEV', electricRangeKm: 108, combinedRangeKm: 1200, fuelType2: 'gasolina', // km/l em sustentação pendente: 28/25,3 da ficha são km/l equivalentes
     url: "https://caoachery.com.br/novos/tiggo-9-phev",
     img: "/car-images/caoachery-tiggo9-phev.jpg",
     power: 428, torque: 59.2, traction: 'AWD', battery: 34.5,
     features: [
       "SUV híbrido plug-in de 7 lugares (Super Hybrid) — 428 cv / 59,2 kgfm",
       "Bateria CATL 34,5 kWh; autonomia elétrica PBEV de 108 km; combinada declarada acima de 1.200 km",
-      "28 km/l cidade e 25,3 km/l estrada (gasolina, ficha oficial)",
+      "28 km/le cidade e 25,3 km/le estrada (consumo equivalente, ficha oficial)",
       "Recarga AC 6,6 kW / DC 71 kW (30–80% em ~20 min) e função V2L",
       "10 airbags, MAX DRIVE 2.5 (19 ADAS), multimídia 15,6\" + HUD",
       "Tração integral AWD, rodas 20\" e 0–100 km/h em 7,93 s"

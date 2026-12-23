@@ -75,7 +75,10 @@ export interface MonthlyCostInput {
   categoryKwh100: number;
   categoryCombKmL: number;
   customKwh100?: number | null;
-  /** Override EFETIVO de km/L (já com etanol ajustado, como no simulador). */
+  /**
+   * Override EFETIVO de km/L (já com etanol ajustado, como no simulador).
+   * HEV/PHEV: vale para o próprio carro. BEV: vale para o combustão de comparação.
+   */
   customKmL?: number | null;
   /** PHEV apenas. Default: 'combined'. */
   mode?: HybridMode;
@@ -86,6 +89,8 @@ export interface MonthlyCostResult {
   costFuel: number;
   total: number;
   comparatorCost: number;
+  /** km/L usado no carro combustão de comparação. */
+  comparatorKmL: number;
   savings: number;
   electricKm: number;
   fuelKm: number;
@@ -96,8 +101,10 @@ export interface MonthlyCostResult {
 export function calcMonthlyCost(car: Car, p: MonthlyCostInput): MonthlyCostResult {
   const powertrain = car.powertrain ?? 'BEV';
   const mode: HybridMode = p.mode ?? 'combined';
+  // O ajuste manual de um híbrido descreve o híbrido; aplicá-lo também ao
+  // comparador zeraria a economia.
   const effCombKmL =
-    p.customKmL ?? (p.fuelType === 'ethanol' ? p.categoryCombKmL / ETHANOL_FACTOR : p.categoryCombKmL);
+    (powertrain === 'BEV' ? p.customKmL : null) ?? (p.fuelType === 'ethanol' ? p.categoryCombKmL / ETHANOL_FACTOR : p.categoryCombKmL);
   const comparatorCost = p.kms > 0 && effCombKmL > 0 ? Math.round((p.kms / effCombKmL) * p.fuelPrice) : 0;
 
   const kwh100 = p.customKwh100 ?? electricKwhPer100km(car) ?? p.categoryKwh100;
@@ -145,6 +152,7 @@ export function calcMonthlyCost(car: Car, p: MonthlyCostInput): MonthlyCostResul
     costFuel,
     total,
     comparatorCost,
+    comparatorKmL: effCombKmL,
     savings: comparatorCost - total,
     electricKm,
     fuelKm,

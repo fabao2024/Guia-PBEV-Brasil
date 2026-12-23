@@ -660,6 +660,7 @@ export default function SavingsSimulatorModal({ onClose, initialCars = [], onLea
                                 const costPerKm = kms > 0 ? evCost / kms : 0;
                                 const efficiency = m?.kwh100Used ?? 0;
                                 const combustionKmL = m?.kmLUsed ?? (car ? effectiveCombKmL(car, idx) : 0);
+                                const comparatorKmL = m?.comparatorKmL ?? combustionKmL;
                                 const maxCost = Math.max(gasCost, 1000);
                                 const evHeight = car ? `${(evCost / maxCost) * 100}%` : '5%';
                                 const gasHeight = car ? `${(gasCost / maxCost) * 100}%` : '5%';
@@ -742,7 +743,7 @@ export default function SavingsSimulatorModal({ onClose, initialCars = [], onLea
                                                             <p className="text-sm font-black text-[#00b4ff]">R$ {costPerKm.toFixed(2).replace('.', ',')}/km</p>
                                                         </div>
                                                         <div className="flex-1 bg-white/4 rounded-xl px-2 py-2">
-                                                            <p className="text-[10px] uppercase tracking-widest text-white/30 mb-0.5">{fuelType === 'ethanol' ? 'Etanol' : 'Comb.'} · {combustionKmL.toFixed(1)} km/L</p>
+                                                            <p className="text-[10px] uppercase tracking-widest text-white/30 mb-0.5">{fuelType === 'ethanol' ? 'Etanol' : 'Comb.'} · {comparatorKmL.toFixed(1)} km/L</p>
                                                             <p className="text-sm font-black text-white/60">R$ {(gasCost / kms).toFixed(2).replace('.', ',')}/km</p>
                                                         </div>
                                                     </div>
@@ -799,7 +800,7 @@ export default function SavingsSimulatorModal({ onClose, initialCars = [], onLea
                                                                         {/* Combustão */}
                                                                         <div>
                                                                             <div className="flex justify-between items-center mb-1.5">
-                                                                                <span className="text-white/50 text-[10px]">Combustão <span className="text-white/25">km/L · {fuelType === 'ethanol' ? 'etanol' : 'gasolina'}</span></span>
+                                                                                <span className="text-white/50 text-[10px]">{(car.powertrain ?? 'BEV') === 'BEV' ? 'Combustão (comparação)' : 'Este carro, a combustão'} <span className="text-white/25">km/L · {fuelType === 'ethanol' ? 'etanol' : 'gasolina'}</span></span>
                                                                                 <div className="flex items-center gap-1">
                                                                                     <button className={stepBtn} onClick={() => setCustomCombKmL(v => { const n=[...v]; n[idx]=Math.max(2,Math.round(((n[idx]??officialCombKmL)-0.5)*10)/10); return n; })}>−</button>
                                                                                     <div className={`px-2 py-0.5 rounded-full font-mono text-[11px] flex items-center gap-1 transition-colors ${fuelType === 'ethanol' ? 'bg-pbev-orange/10 border border-pbev-orange/25 text-pbev-orange' : 'bg-[#ff8c52]/10 border border-[#ff8c52]/25 text-[#ff8c52]'}`}>

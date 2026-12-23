@@ -2,6 +2,12 @@
 
 Notas técnicas selecionadas do produto público. Este documento não registra infraestrutura privada, dashboards administrativos, parceiros individuais, credenciais, dados pessoais ou runbooks operacionais.
 
+## 22/12/2026 — Consumo dos híbridos no simulador
+
+- Ajuste manual de km/l em híbridos passa a valer só para o próprio carro; o combustão de comparação mantém a média da categoria. Nos elétricos, o ajuste segue no carro de comparação.
+- BMW 330e: consumo a gasolina corrigido para 9,2 km/l (o valor anterior, 20,6, é km/l equivalente na tabela PBEV) e autonomia combinada recalculada.
+- CAOA Chery Tiggo 9 PHEV: 28 e 25,3 km/l da ficha rotulados como consumo equivalente; sem consumo em sustentação confirmado, o simulador usa a média da categoria.
+
 ## 22/12/2026 — Atalhos na ficha do carro
 
 - Logo após os dados principais, a ficha ganha "Simular economia" (abre o simulador com o carro já escolhido) e "Acessórios para este carro" (leva ao box do modelo).
