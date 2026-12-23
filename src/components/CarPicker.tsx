@@ -142,7 +142,7 @@ export default function CarPicker({ label, cars, value, onChange, excludeSlug }:
           id={listId}
           role="listbox"
           aria-label={label}
-          className="absolute inset-x-0 top-full z-20 mt-2 max-h-80 overflow-y-auto rounded-pbev border border-pbev-border bg-pbev-panel-2 shadow-[0_16px_48px_rgba(0,0,0,0.6)]"
+          className="absolute inset-x-0 top-full z-[25] mt-2 max-h-80 overflow-y-auto rounded-pbev border border-pbev-border bg-pbev-panel-2 shadow-[0_16px_48px_rgba(0,0,0,0.6)]"
         >
           {results.length === 0 ? (
             <li className="px-4 py-3 text-sm text-pbev-muted">

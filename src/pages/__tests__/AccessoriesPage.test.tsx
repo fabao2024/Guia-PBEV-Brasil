@@ -65,6 +65,15 @@ describe('AccessoriesPage por carro', () => {
     expect(names().length).toBeGreaterThan(0);
   });
 
+  it('a lista de carros abre acima das categorias e abaixo do cabeçalho', () => {
+    renderAt('/acessorios/');
+    fireEvent.focus(screen.getByRole('combobox', { name: /qual é o seu carro/i }));
+    const layer = (el: Element) => Number(el.className.match(/(?:^| )z-\[?(\d+)/)![1]);
+    const list = layer(screen.getByRole('listbox'));
+    expect(list).toBeGreaterThan(layer(screen.getByRole('navigation', { name: /categorias/i })));
+    expect(list).toBeLessThan(layer(document.querySelector('nav.top-0')!));
+  });
+
   it('slug desconhecido cai no catálogo', () => {
     renderAt('/acessorios/?carro=nao-existe');
     expect(screen.queryByTestId('accessories-for-car')).toBeNull();

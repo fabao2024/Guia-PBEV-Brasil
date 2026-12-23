@@ -2,6 +2,10 @@
 
 Notas técnicas selecionadas do produto público. Este documento não registra infraestrutura privada, dashboards administrativos, parceiros individuais, credenciais, dados pessoais ou runbooks operacionais.
 
+## 23/12/2026 — Busca de carro em Acessórios
+
+- A lista de carros abria atrás das categorias, no celular e no computador. Agora fica na frente delas e abaixo do cabeçalho.
+
 ## 23/12/2026 — Acessórios para os modelos mais vendidos
 
 - 24 produtos novos no catálogo de acessórios (149 → 173), com preço, vendas, nota e vendedor conferidos no anúncio em 23/12/2026.
