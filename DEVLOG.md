@@ -2,6 +2,11 @@
 
 Notas técnicas selecionadas do produto público. Este documento não registra infraestrutura privada, dashboards administrativos, parceiros individuais, credenciais, dados pessoais ou runbooks operacionais.
 
+## 23/12/2026 — Ranking de emplacamentos em arquivo público
+
+- O ranking mensal que o site já mostra passa a sair também em `/data/market-ranking.json`, com mês, fonte e emplacamentos por modelo. É gerado no build a partir de `src/constants/bestSellers.ts`.
+- Teste novo barra a publicação se o mês de referência e o mês da fonte forem atualizados separadamente.
+
 ## 23/12/2026 — Consultor: quiz, perguntas prontas e memória da conversa
 
 - Quiz: "60–120 km" e "mais de 120 km" davam o mesmo resultado. Corrigido. O orçamento vira teto, carro fora de linha sai, o tipo escolhido é respeitado e cada modelo aparece uma vez. "Marca conhecida" vira "Mais vendidos", com base nos emplacamentos.

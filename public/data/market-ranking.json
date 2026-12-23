@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "month": "2026-11",
+  "source": "ABVE, emplacamentos de novembro/2026",
+  "scope": "Eletrificados leves, por modelo, com todas as versões somadas",
+  "ranking": [
+    {
+      "position": 1,
+      "model": "BYD Dolphin Mini",
+      "registrations": 7963
+    },
+    {
+      "position": 2,
+      "model": "GWM Haval H6",
+      "registrations": 5899
+    },
+    {
+      "position": 3,
+      "model": "BYD Dolphin",
+      "registrations": 4390
+    },
+    {
+      "position": 4,
+      "model": "BYD Atto 2 DM-i",
+      "registrations": 4207
+    },
+    {
+      "position": 5,
+      "model": "Geely EX2",
+      "registrations": 2589
+    },
+    {
+      "position": 6,
+      "model": "Toyota Yaris Cross",
+      "registrations": 2546
+    },
+    {
+      "position": 7,
+      "model": "BYD Song Plus DM-i",
+      "registrations": 2538
+    },
+    {
+      "position": 8,
+      "model": "Jaecoo 7",
+      "registrations": 2085
+    },
+    {
+      "position": 9,
+      "model": "GWM Ora 5",
+      "registrations": 2081
+    },
+    {
+      "position": 10,
+      "model": "BYD King DM-i",
+      "registrations": 2078
+    }
+  ]
+}

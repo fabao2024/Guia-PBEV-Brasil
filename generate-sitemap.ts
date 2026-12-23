@@ -6,6 +6,8 @@
  *  - public/data/consultor-context.json — contexto do consultor de IA no
  *    servidor (catálogo resumido + afiliados pré-computados por slug;
  *    ver src/utils/consultorContext.ts). Versionado como cars.json.
+ *  - public/data/market-ranking.json — ranking mensal de emplacamentos
+ *    (src/constants/bestSellers.ts)
  *
  * Usage: npx tsx generate-sitemap.ts
  */
@@ -19,6 +21,7 @@ import { CATALOG_EVIDENCE } from './src/constants/catalogEvidence';
 import { toSlug } from './src/utils/slug';
 import { comparePath, popularComparePairs } from './src/utils/comparePairs';
 import { buildConsultorContext } from './src/utils/consultorContext';
+import { buildMarketRanking } from './src/utils/marketRanking';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -156,6 +159,11 @@ console.log(
   `✅ consultor-context.json gerado — ${consultorContext.totalCarros} veículos, ` +
   `hash ${consultorContext.contentHash.slice(0, 12)}… → ${consultorPath}`,
 );
+
+// ── Gera public/data/market-ranking.json ────────────────────────────────────
+const marketRanking = buildMarketRanking();
+writeFileSync(resolve(dataDir, 'market-ranking.json'), `${JSON.stringify(marketRanking, null, 2)}\n`, 'utf-8');
+console.log(`✅ market-ranking.json gerado — ${marketRanking.ranking.length} modelos, ${marketRanking.month}`);
 
 // ── Atualiza contagem no README.md automaticamente ────────────────────────────
 

@@ -50,6 +50,7 @@ jobs:
           test -f dist/sitemap.xml
           test -f dist/data/cars.json
           test -f dist/data/consultor-context.json
+          test -f dist/data/market-ranking.json
           test -f dist/CNAME
           test "$(cat dist/CNAME)" = "guiapbev.cloud"
 
