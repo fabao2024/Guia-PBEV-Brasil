@@ -716,6 +716,12 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
     expect(v2lMg.note).not.toContain('padrão BR garantido');
   });
 
+  it('nota pública não traz anotação interna de comissão ou de post', () => {
+    for (const product of PRODUCT_AFFILIATE_LINKS) {
+      expect(product.note, product.id).not.toMatch(/comiss|de post|só em lista/i);
+    }
+  });
+
   it('leva de 23/12/2026: 24 produtos, pinados só nos modelos do anúncio', () => {
     const leva = PRODUCT_AFFILIATE_LINKS.filter((p) => p.nivelDesde === '2026-12-23');
     expect(leva).toHaveLength(24);
