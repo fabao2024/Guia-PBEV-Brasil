@@ -431,7 +431,7 @@ export default function App() {
 
       <div className="relative flex min-h-0 flex-1 flex-col">
         <main className="min-h-0 w-full flex-1 overflow-y-auto scroll-smooth">
-          <div className={`mx-auto w-full max-w-[1600px] px-4 pt-5 md:px-6 md:pt-10 ${compareList.length > 0 ? 'pb-32' : 'pb-7'}`}>
+          <div className={`mx-auto w-full max-w-[1600px] px-4 pt-5 md:px-6 md:pt-10 ${compareList.length > 0 ? 'pb-52 xl:pb-32' : 'pb-24'}`}>
 
           {/* Topo: busca e três intenções, para os carros aparecerem cedo */}
           <section aria-labelledby="home-headline" className="mb-6 flex flex-col gap-5 md:mb-10 xl:flex-row xl:items-stretch xl:gap-14">
@@ -814,7 +814,6 @@ export default function App() {
             onTriggerSuggestHandled={() => setTriggerSuggestChat(false)}
             openRequested={chatRequested}
             onOpenHandled={() => setChatRequested(false)}
-            hideLauncher
             onOpenSimulator={openSimulator}
           />
 

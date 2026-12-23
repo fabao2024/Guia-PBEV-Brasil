@@ -10,6 +10,7 @@ Notas técnicas selecionadas do produto público. Este documento não registra i
 - "Sugerir EV fora do catálogo" volta a funcionar: pergunta modelo e fonte e oferece envio por WhatsApp ou GitHub. Se o carro já existe, mostra a ficha.
 - O consultor recebe a conversa anterior em um formato que ele lê, e o idioma da página.
 - O contexto público do consultor ganha consumo oficial (kWh/100 km), porta-malas e garantia.
+- O botão flutuante do consultor volta ao canto inferior direito da home, no celular e no computador. O item do menu continua.
 - Ao abrir, o chat mostra a saudação e as perguntas prontas desde o início.
 - Medição: `chat_chip_click`, `chat_quiz_complete` e `chat_suggest_send`.
 
