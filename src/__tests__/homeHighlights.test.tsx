@@ -36,12 +36,12 @@ describe('home: destaques e navegação', () => {
     expect(cards()).toHaveLength(listed);
   }, 30_000);
 
-  it('abre o consultor pela navegação, sem botão flutuante', async () => {
+  it('abre o consultor pela navegação e mantém o botão flutuante', async () => {
     renderHome();
     fireEvent.click(screen.getAllByRole('button', { name: 'Consultor' })[0]);
     expect(await screen.findByRole('button', { name: 'Enviar' }, { timeout: 15_000 })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Fechar' }));
-    expect(screen.queryByRole('button', { name: 'Consultor IA' })).not.toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'Consultor IA' })).toBeInTheDocument();
   }, 30_000);
 
   it('oferece as três intenções', () => {
