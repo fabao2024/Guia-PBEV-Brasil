@@ -2,6 +2,13 @@
 
 Notas técnicas selecionadas do produto público. Este documento não registra infraestrutura privada, dashboards administrativos, parceiros individuais, credenciais, dados pessoais ou runbooks operacionais.
 
+## 23/12/2026 — FIPE com todos os anos-modelo
+
+- O bloco FIPE da ficha passa a listar o zero km e todos os anos-modelo que a tabela publica para a versão, desde 2023 onde existe, com o percentual do zero km e a variação desde outubro.
+- Ao escolher um ano, o gráfico mostra o mês a mês daquele ano. No computador, lista e gráfico ficam lado a lado.
+- A taxa de desvalorização usada no simulador não muda.
+- A checagem mensal confere também os anos mais antigos e avisa quando a tabela traz um ano que falta no Guia.
+
 ## 23/12/2026 — Busca de carro em Acessórios
 
 - A lista de carros abria atrás das categorias, no celular e no computador. Agora fica na frente delas e abaixo do cabeçalho.

@@ -1,5 +1,5 @@
 import { Car } from '../types';
-import { FIPE_VALUES, FipeEntry } from '../constants/fipeValues';
+import { FIPE_VALUES, FipeEntry, FipeHistoryPoint } from '../constants/fipeValues';
 import { toSlug } from './slug';
 
 export type { FipeEntry };
@@ -44,4 +44,32 @@ export function fipeObservedAnnualDepreciation(entry: FipeEntry): number | null 
 export function fipeVsCatalogPct(entry: FipeEntry, catalogPrice: number): number | null {
   if (catalogPrice <= 0) return null;
   return (entry.current.value / catalogPrice - 1) * 100;
+}
+
+export interface FipeYearRow {
+  kind: 'zeroKm' | 'modelYear';
+  modelYear: number;
+  value: number;
+  /** Valor sobre o zero km da mesma referência, em %. */
+  pctOfZeroKm: number;
+  history: FipeHistoryPoint[];
+  /** Variação entre o primeiro e o último mês da série, em %. Null com menos de 2 meses. */
+  periodPct: number | null;
+}
+
+/** Zero km e todos os anos-modelo publicados, do mais novo ao mais antigo. */
+export function fipeYearRows(entry: FipeEntry): FipeYearRow[] {
+  const years = [entry.current, ...(entry.previous ? [entry.previous] : []), ...entry.older]
+    .sort((a, b) => b.modelYear - a.modelYear);
+  return [entry.zeroKm, ...years].map(item => {
+    const history = item === entry.current ? entry.history : entry.historyByYear[item.modelYear] ?? [];
+    return {
+      kind: item === entry.zeroKm ? 'zeroKm' : 'modelYear',
+      modelYear: item.modelYear,
+      value: item.value,
+      pctOfZeroKm: (item.value / entry.zeroKm.value) * 100,
+      history,
+      periodPct: history.length > 1 ? (history[history.length - 1].value / history[0].value - 1) * 100 : null,
+    };
+  });
 }

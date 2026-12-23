@@ -7,6 +7,7 @@ import {
   fipeObservedAnnualDepreciation,
   fipeRetention,
   fipeVsCatalogPct,
+  fipeYearRows,
   getFipeEntry,
   getFipeEntryBySlug,
 } from '../fipe';
@@ -144,5 +145,33 @@ describe('fipeVsCatalogPct', () => {
     const car = findCarBySlug('byd-dolphin-mini-gl', CAR_DB)!;
     expect(fipeVsCatalogPct(miniGl, car.price)).toBeCloseTo((110020 / car.price - 1) * 100, 10);
     expect(fipeVsCatalogPct(miniGl, 0)).toBeNull();
+  });
+});
+
+describe('fipeYearRows (todos os anos-modelo)', () => {
+  it('traz zero km e anos em ordem, com série real terminando no valor atual', () => {
+    for (const entry of Object.values(FIPE_VALUES)) {
+      const rows = fipeYearRows(entry);
+      expect(rows).toHaveLength(2 + (entry.previous ? 1 : 0) + entry.older.length);
+      expect(rows[0].kind).toBe('zeroKm');
+      const years = rows.slice(1).map(row => row.modelYear);
+      expect(years).toEqual([...new Set(years)].sort((a, b) => b - a));
+      rows.forEach((row, i) => {
+        expect(row.history.length, `${entry.slug} ${row.modelYear}`).toBeGreaterThanOrEqual(2);
+        expect(row.history.at(-1)).toEqual({ month: '2026-12', value: row.value });
+        if (i > 0) expect(row.value, `${entry.slug} ${row.modelYear}`).toBeLessThan(rows[i - 1].value);
+      });
+      const fuelCode = entry.fuel === 'Elétrico' ? '4' : '6';
+      for (const year of entry.older) expect(year.anoId).toBe(`${year.modelYear}-${fuelCode}`);
+    }
+  });
+
+  it('cobre desde o primeiro ano publicado na tabela', () => {
+    const oldest = (slug: string) => fipeYearRows(FIPE_VALUES[slug]).at(-1)!.modelYear;
+    expect(oldest('byd-song-plus')).toBe(2023);
+    expect(oldest('gwm-haval-h6-hev2')).toBe(2023);
+    expect(oldest('byd-dolphin-gs')).toBe(2024);
+    expect(oldest('byd-dolphin-mini-gl')).toBe(2025);
+    expect(oldest('byd-atto-2-gs')).toBe(2027);
   });
 });

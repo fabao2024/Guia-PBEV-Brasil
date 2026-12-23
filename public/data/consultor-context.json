@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "geradoEm": "2026-12-23T18:35:38.290Z",
+  "geradoEm": "2026-12-23T19:08:34.400Z",
   "databaseUpdatedMonth": "2026-12",
-  "contentHash": "2e6f0a6f1f3d8b9e67144b5d4e2257d2b2ea5e02eae742f66b68d8b8bb694a16",
+  "contentHash": "eddfcc2dbb251b9d09df5de2f87701a379c432515f94a00272b36a5c125abfed",
   "fonte": {
     "catalogo": "PBEV/Inmetro",
     "referenciaCatalogo": "Tabela PBEV 2026_9_DEZ",
@@ -10,7 +10,7 @@
     "avisoAutonomia": "Autonomia PBEV/Inmetro; o uso real varia com condução, clima e carga.",
     "avisoV2l": "v2l=true é suporte confirmado na lista curada do Guia; v2l=false é ausência de confirmação, não prova de ausência do recurso.",
     "avisoTempoRecarga": "tempoRecargaAcEstimado (0→100%) e tempoRecargaDcEstimado (10→80%) são estimativas da ficha, não tempos homologados.",
-    "avisoFipe": "fipe só aparece nas versões com correspondência exata na Tabela FIPE (mais vendidas); campo ausente = sem dado FIPE no Guia, nunca estimar nem usar a FIPE de outra versão. retencao1Ano = ano-modelo anterior ÷ zero km na mesma referência; desvalorizacaoAnualObservada = 1 − retenção, limitada a 3–20%/ano. Sem ano-modelo anterior, retenção e taxa são omitidas. Sempre citar fonte e mês de referência (fipe.fonte/fipe.mesReferencia).",
+    "avisoFipe": "fipe só aparece nas versões com correspondência exata na Tabela FIPE (mais vendidas); campo ausente = sem dado FIPE no Guia, nunca estimar nem usar a FIPE de outra versão. retencao1Ano = ano-modelo anterior ÷ zero km na mesma referência; desvalorizacaoAnualObservada = 1 − retenção, limitada a 3–20%/ano. Sem ano-modelo anterior, retenção e taxa são omitidas. anosModeloMaisAntigos traz o valor de hoje dos outros anos-modelo da mesma versão; ano fora da lista = sem valor na tabela. Sempre citar fonte e mês de referência (fipe.fonte/fipe.mesReferencia).",
     "avisoNivelAfiliado": "nivel=recomendado: preço, vendas e reputação do vendedor comprovados. nivel=compativel: encaixe confirmado para o modelo e preço justo, mas ainda sem histórico de vendas no Guia — ao indicar um compativel, dizer isso e nunca chamá-lo de recomendado ou mais vendido. nivelDesde é a entrada no nível (janela de avaliação de 45/90 dias)."
   },
   "totalCarros": 207,
@@ -153,6 +153,16 @@
           "anoModelo": 2026,
           "valorBrl": 108823
         },
+        "anosModeloMaisAntigos": [
+          {
+            "anoModelo": 2025,
+            "valorBrl": 101757
+          },
+          {
+            "anoModelo": 2024,
+            "valorBrl": 97818
+          }
+        ],
         "retencao1Ano": 0.9014347012143603,
         "desvalorizacaoAnualObservada": 0.09856529878563969
       },
@@ -212,6 +222,12 @@
           "anoModelo": 2026,
           "valorBrl": 104528
         },
+        "anosModeloMaisAntigos": [
+          {
+            "anoModelo": 2025,
+            "valorBrl": 98562
+          }
+        ],
         "retencao1Ano": 0.9012199853429322,
         "desvalorizacaoAnualObservada": 0.09878001465706776
       },
@@ -606,6 +622,20 @@
           "anoModelo": 2026,
           "valorBrl": 192543
         },
+        "anosModeloMaisAntigos": [
+          {
+            "anoModelo": 2025,
+            "valorBrl": 173280
+          },
+          {
+            "anoModelo": 2024,
+            "valorBrl": 163281
+          },
+          {
+            "anoModelo": 2023,
+            "valorBrl": 145500
+          }
+        ],
         "retencao1Ano": 0.8557466666666667,
         "desvalorizacaoAnualObservada": 0.14425333333333334
       },
@@ -665,6 +695,12 @@
           "anoModelo": 2026,
           "valorBrl": 214858
         },
+        "anosModeloMaisAntigos": [
+          {
+            "anoModelo": 2025,
+            "valorBrl": 189780
+          }
+        ],
         "retencao1Ano": 0.8593391913673323,
         "desvalorizacaoAnualObservada": 0.14066080863266772
       },
@@ -724,6 +760,12 @@
           "anoModelo": 2026,
           "valorBrl": 239687
         },
+        "anosModeloMaisAntigos": [
+          {
+            "anoModelo": 2025,
+            "valorBrl": 206789
+          }
+        ],
         "retencao1Ano": 0.8259999035075023,
         "desvalorizacaoAnualObservada": 0.1740000964924977
       }
@@ -925,6 +967,16 @@
           "anoModelo": 2026,
           "valorBrl": 125997
         },
+        "anosModeloMaisAntigos": [
+          {
+            "anoModelo": 2025,
+            "valorBrl": 118955
+          },
+          {
+            "anoModelo": 2024,
+            "valorBrl": 115077
+          }
+        ],
         "retencao1Ano": 0.8534416191392227,
         "desvalorizacaoAnualObservada": 0.14655838086077733
       },
@@ -2052,6 +2104,20 @@
           "anoModelo": 2026,
           "valorBrl": 209028
         },
+        "anosModeloMaisAntigos": [
+          {
+            "anoModelo": 2025,
+            "valorBrl": 172221
+          },
+          {
+            "anoModelo": 2024,
+            "valorBrl": 159095
+          },
+          {
+            "anoModelo": 2023,
+            "valorBrl": 152289
+          }
+        ],
         "retencao1Ano": 0.8381066939315571,
         "desvalorizacaoAnualObservada": 0.16189330606844288
       },
@@ -2136,6 +2202,12 @@
           "anoModelo": 2026,
           "valorBrl": 142596
         },
+        "anosModeloMaisAntigos": [
+          {
+            "anoModelo": 2025,
+            "valorBrl": 130028
+          }
+        ],
         "retencao1Ano": 0.8967737878120873,
         "desvalorizacaoAnualObservada": 0.10322621218791272
       },
@@ -2194,6 +2266,12 @@
           "anoModelo": 2026,
           "valorBrl": 148659
         },
+        "anosModeloMaisAntigos": [
+          {
+            "anoModelo": 2025,
+            "valorBrl": 139242
+          }
+        ],
         "retencao1Ano": 0.8448886337673557,
         "desvalorizacaoAnualObservada": 0.15511136623264432
       },

@@ -20,7 +20,7 @@
  *
  * Limites da fonte: API Parallelum gratuita permite 500 requisições/
  * dia sem autenticação (1.000 com token gratuito). Uma rodada usa
- * ~4 requisições por versão mapeada (anos + atual + anterior + zero
+ * ~5 requisições por versão mapeada (anos + cada ano-modelo + zero
  * km), com pausa entre elas. Em HTTP 429 a rodada para e o relatório
  * registra o bloqueio.
  */
@@ -43,13 +43,13 @@ export function parseFipeValues(source) {
   const referenceLabel = source.match(/FIPE_REFERENCE_LABEL = '([^']+)'/)?.[1] ?? null;
   const referenceMonth = source.match(/REFERENCE_MONTH = '([^']+)'/)?.[1] ?? null;
   const entryPattern =
-    /slug: '([^']+)', brandId: (\d+), modelId: (\d+),\s*\n\s*fipeCode: '([^']+)', fipeModelName: '([^']*)', fuel: '([^']+)',\s*\n\s*referenceMonth: REFERENCE_MONTH,\s*\n\s*current: \{ modelYear: (\d+), anoId: '([^']+)', value: (\d+) \},\s*\n\s*previous: (?:\{ modelYear: (\d+), anoId: '([^']+)', value: (\d+) \}|null),\s*\n\s*zeroKm: \{ modelYear: (\d+), anoId: '([^']+)', value: (\d+) \},/g;
+    /slug: '([^']+)', brandId: (\d+), modelId: (\d+),\s*\n\s*fipeCode: '([^']+)', fipeModelName: '([^']*)', fuel: '([^']+)',\s*\n\s*referenceMonth: REFERENCE_MONTH,\s*\n\s*current: \{ modelYear: (\d+), anoId: '([^']+)', value: (\d+) \},\s*\n\s*previous: (?:\{ modelYear: (\d+), anoId: '([^']+)', value: (\d+) \}|null),\s*\n\s*zeroKm: \{ modelYear: (\d+), anoId: '([^']+)', value: (\d+) \},\s*\n\s*older: \[([^\]]*)\],/g;
   const entries = [];
   for (const match of source.matchAll(entryPattern)) {
     const [, slug, brandId, modelId, fipeCode, fipeModelName, fuel,
       currentYear, currentAnoId, currentValue,
       previousYear, previousAnoId, previousValue,
-      zeroKmYear, zeroKmAnoId, zeroKmValue] = match;
+      zeroKmYear, zeroKmAnoId, zeroKmValue, olderSource] = match;
     entries.push({
       slug,
       brandId: Number(brandId),
@@ -62,6 +62,8 @@ export function parseFipeValues(source) {
         ? { modelYear: Number(previousYear), anoId: previousAnoId, value: Number(previousValue) }
         : null,
       zeroKm: { modelYear: Number(zeroKmYear), anoId: zeroKmAnoId, value: Number(zeroKmValue) },
+      older: [...olderSource.matchAll(/modelYear: (\d+), anoId: '([^']+)', value: (\d+)/g)]
+        .map(([, year, anoId, value]) => ({ modelYear: Number(year), anoId, value: Number(value) })),
     });
   }
   return { referenceLabel, referenceMonth, entries };
@@ -133,9 +135,16 @@ async function checkEntry(entry) {
     );
   }
 
+  const storedYears = new Set([entry.current, entry.previous, ...entry.older].filter(Boolean).map((y) => y.modelYear));
+  const missingYears = modelYears.filter((year) => year < entry.current.modelYear && !storedYears.has(year));
+  if (missingYears.length > 0) {
+    result.alerts.push(`ano-modelo publicado na tabela e fora do Guia: ${missingYears.join(', ')} — incluir em older`);
+  }
+
   const slots = [
     ['atual', entry.current],
     ...(entry.previous ? [['anterior', entry.previous]] : []),
+    ...entry.older.map((year) => [String(year.modelYear), year]),
     ['zero km', entry.zeroKm],
   ];
   const fetched = {};
