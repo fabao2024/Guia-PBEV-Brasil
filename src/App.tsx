@@ -102,7 +102,9 @@ export default function App() {
     const rawSource = params.get('origem') || 'interest_page';
     const source = rawSource.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 80) || 'interest_page';
     setLeadSource(source);
-    setLeadCar(null);
+    // Vindo da ficha, o formulário chega com o veículo preenchido.
+    const carParam = params.get('carro');
+    setLeadCar(carParam ? findCarBySlug(carParam, CAR_DB) ?? null : null);
     setLeadInitialInterest(interest);
     setLeadModalOpen(true);
     track('lead_funnel_open', { source, interest });

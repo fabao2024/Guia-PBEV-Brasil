@@ -155,6 +155,8 @@
     "bestSellerBadgeTitle": "Registrations for the {{model}} family/model, all trims combined — not this trim's number"
   },
   "details": {
+    "simulateShortcut": "Simulate savings",
+    "accessoriesShortcut": "Accessories for this car",
     "electricPower": "Electric traction motor",
     "combustionPower": "Combustion engine",
     "combinedPower": "Combined system power",

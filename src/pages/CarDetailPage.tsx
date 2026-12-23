@@ -1,4 +1,4 @@
-import { useMemo, useState, useEffect } from 'react';
+import { useMemo, useState, useEffect, lazy, Suspense } from 'react';
 import { useParams, Link, useNavigate, useLocation } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
@@ -8,7 +8,7 @@ import { comparePath } from '../utils/comparePairs';
 import { useJsonLd } from '../hooks/useJsonLd';
 import {
   BatteryCharging, Zap, CheckCircle2, ArrowLeft, ArrowUpRight,
-  Scale, Heart, Share2, ChevronDown, Award, Shield, Check
+  Scale, Heart, Share2, ChevronDown, Award, Shield, Check, Calculator, PlugZap
 } from 'lucide-react';
 import { IPVA_BY_STATE } from '../constants/ipvaByState';
 import IpvaEstimate from '../components/IpvaEstimate';
@@ -21,11 +21,15 @@ import { resolveCarImageUrl } from '../utils/imageUrl';
 import { hasDimensions, dimensionProperties } from '../utils/dimensions';
 import { carMetaDescription, combinedRangeOf, powertrainLabel, powertrainOf, primaryCarMetric } from '../utils/powertrain';
 import DimensionsSpec from '../components/DimensionsSpec';
-import AffiliateProductBox from '../components/AffiliateProductBox';
+import AffiliateProductBox, { selectProductsForCar } from '../components/AffiliateProductBox';
+import { LEAD_CAPTURE_ENABLED } from '../config/leadCapture';
+import type { LeadInterest } from '../types';
 import SpareTireSpec from '../components/SpareTireSpec';
 import DataEvidence from '../components/DataEvidence';
 import MotorPowerDetails from '../components/MotorPowerDetails';
 import { powerLabelKey, powerProperties } from '../utils/power';
+
+const SavingsSimulatorModal = lazy(() => import('../components/SavingsSimulatorModal'));
 
 const TRACTION_LABEL_KEY: Record<string, string> = {
   AWD: 'card.tractionAWD',
@@ -83,6 +87,8 @@ export default function CarDetailPage({
 
   const [selectedState, setSelectedState] = useSelectedState();
   const [copied, setCopied] = useState(false);
+  // Guarda o carro em que o simulador foi aberto: ao trocar de ficha, fecha.
+  const [simulatorSlug, setSimulatorSlug] = useState<string | null>(null);
 
   // Track page view
   useEffect(() => {
@@ -380,6 +386,34 @@ export default function CarDetailPage({
                 ))}
               </dl>
 
+              {/* Atalhos: simulador e acessórios, sem precisar rolar a ficha */}
+              <div className="mt-4 flex flex-col gap-2.5 sm:flex-row">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSimulatorSlug(slug ?? null);
+                    track('car_simulator_open', { vehicle: `${car.brand} ${car.model}` });
+                  }}
+                  className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-pbev-sm border border-pbev-cyan bg-pbev-cyan/10 px-3 text-sm font-black text-pbev-cyan-soft transition-colors hover:bg-pbev-cyan/20"
+                >
+                  <Calculator className="h-4 w-4" aria-hidden="true" />
+                  {t('details.simulateShortcut', 'Simular economia')}
+                </button>
+                {selectProductsForCar(car).length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      track('car_accessories_shortcut', { vehicle: `${car.brand} ${car.model}` });
+                      document.getElementById('car-accessories')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }}
+                    className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-pbev-sm border border-pbev-border bg-white/[0.03] px-3 text-sm font-bold text-pbev-text transition-colors hover:border-pbev-cyan/40"
+                  >
+                    <PlugZap className="h-4 w-4" aria-hidden="true" />
+                    {t('details.accessoriesShortcut', 'Acessórios para este carro')}
+                  </button>
+                )}
+              </div>
+
               <div className="mt-4">
                 <DataEvidence compact />
               </div>
@@ -570,7 +604,9 @@ export default function CarDetailPage({
               <Shield className="h-4 w-4" aria-hidden="true" />
               {t('details.insuranceBtn')} <ArrowUpRight className="h-3.5 w-3.5 opacity-60" aria-hidden="true" />
             </a>
-            <AffiliateProductBox car={car} placement="vehicle-page" />
+            <div id="car-accessories" className="scroll-mt-24">
+              <AffiliateProductBox car={car} placement="vehicle-page" />
+            </div>
             <p className="text-center text-xs text-pbev-faint">
               ℹ️ {t('details.notASeller')}
             </p>
@@ -625,6 +661,22 @@ export default function CarDetailPage({
             </button>
           </div>
         </main>
+
+        {simulatorSlug !== null && simulatorSlug === slug && (
+          <Suspense fallback={null}>
+            <SavingsSimulatorModal
+              initialCars={[car]}
+              onClose={() => setSimulatorSlug(null)}
+              onLeadRequest={LEAD_CAPTURE_ENABLED
+                ? (interest: LeadInterest) => {
+                    const vehicle = `${car.brand} ${car.model}`;
+                    track('lead_cta_click', { source: 'simulator_result', interest, vehicle });
+                    navigate(`/interesse/?servico=${interest}&origem=simulator_result&carro=${toSlug(car.brand, car.model)}`);
+                  }
+                : undefined}
+            />
+          </Suspense>
+        )}
       </div>
     </>
   );
