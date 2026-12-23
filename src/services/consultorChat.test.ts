@@ -48,13 +48,24 @@ describe('sendConsultorMessage — contrato POST /api/consultor/chat', () => {
     expect(payload.conversation_id).toBe(CONVERSATION_ID);
     expect(payload.message).toBe('Qual carregador?');
     expect(payload.history).toHaveLength(8);
-    expect(payload.history[0]).toEqual({ role: 'user', text: 'mensagem 4' });
-    expect(payload.history[7]).toEqual({ role: 'model', text: 'mensagem 11' });
+    expect(payload.history[0]).toEqual({ role: 'user', content: 'mensagem 4' });
+    expect(payload.history[7]).toEqual({ role: 'assistant', content: 'mensagem 11' });
 
     expect(result.reply).toContain('Dolphin Mini');
     expect(result.hasAffiliateLink).toBe(true);
     expect(result.fallback).toBe(false);
     expect(result.links).toEqual([{ url: 'https://example.com/produto', label: 'Produto' }]);
+  });
+
+  it('pede inglês pela URL, sem mudar o corpo aceito pelo servidor', async () => {
+    const fetchMock = vi.fn(async () => jsonResponse({ reply: 'Hi' }));
+    await sendConsultorMessage(
+      { conversationId: CONVERSATION_ID, message: 'hi', history: [], lang: 'en' },
+      fetchMock as unknown as typeof fetch,
+    );
+    const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+    expect(url).toBe(`${CONSULTOR_CHAT_URL}?lang=en`);
+    expect(Object.keys(JSON.parse(String(init.body))).sort()).toEqual(['conversation_id', 'history', 'message']);
   });
 
   it('resposta mínima (só reply) assume has_affiliate_link/fallback falsos', async () => {

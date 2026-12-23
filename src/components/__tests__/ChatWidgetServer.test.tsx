@@ -26,7 +26,7 @@ async function openWidget(user: ReturnType<typeof userEvent.setup>) {
 }
 
 async function sendMessage(user: ReturnType<typeof userEvent.setup>, text: string) {
-  const input = screen.getByPlaceholderText(/autonomia real do Dolphin/i);
+  const input = screen.getByPlaceholderText(/autonomia do Dolphin/i);
   await user.type(input, text);
   await user.keyboard('{Enter}');
 }
@@ -50,7 +50,7 @@ describe('ChatWidget — consultor no servidor (fase 3)', () => {
       screen.getByText('Assistente de IA — confira preços e autonomia na ficha do modelo.'),
     ).toBeInTheDocument();
     // Quiz sem IA e WhatsApp continuam.
-    expect(screen.getByText(/Me ajude a escolher um EV/i)).toBeInTheDocument();
+    expect(screen.getByText(/Me ajude a escolher um carro/i)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /continuar no whatsapp/i })).toBeInTheDocument();
   });
 

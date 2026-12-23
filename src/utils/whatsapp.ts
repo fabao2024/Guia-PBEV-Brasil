@@ -22,3 +22,10 @@ export function buildWhatsAppLink(options: Partial<WhatsAppLinkOptions> = {}): s
   url.searchParams.set('text', getWhatsAppPrefillMessage({ audience, placement: options.placement }));
   return url.toString();
 }
+
+/** Sugestão de carro fora do catálogo, com o texto já preenchido. */
+export function buildSuggestionWhatsAppLink(model: string, source: string): string {
+  const url = new URL(`https://wa.me/${WHATSAPP_NUMBER}`);
+  url.searchParams.set('text', `Quero sugerir um carro para o catálogo do Guia PBEV: ${model}.${source ? ` Fonte: ${source}` : ''}`);
+  return url.toString();
+}

@@ -343,16 +343,16 @@
     }
   },
   "chat": {
-    "welcome": "Olá! Sou seu especialista em carros elétricos. Tenho acesso a todos os dados da tabela PBEV do INMETRO. Pergunte-me sobre comparativos, autonomia ou preços!",
+    "welcome": "Olá! Respondo com os dados do catálogo do Guia PBEV: autonomia, consumo, preço, recarga e acessórios. O que você quer saber?",
     "rateLimit": "Você está enviando mensagens muito rápido. Aguarde {{seconds}} segundos.",
     "headerTitle": "Consultor Guia PBEV",
     "headerSubtitle": "Assistente de IA",
-    "placeholder": "Ex: Qual a autonomia real do Dolphin?",
+    "placeholder": "Ex: Qual a autonomia do Dolphin?",
     "toggleLabel": "Consultor IA",
-    "chipFindEV": "🔍 Me ajude a escolher um EV",
+    "chipFindEV": "🔍 Me ajude a escolher um carro",
     "chipSimulate": "💰 Simular minha economia",
     "chipBestRange": "⚡ Quais têm mais autonomia?",
-    "chipFindEVMsg": "Quero ajuda para escolher o EV ideal para mim",
+    "chipFindEVMsg": "Quero ajuda para escolher o carro ideal para mim",
     "chipSimulateMsg": "Como posso calcular minha economia ao trocar para um elétrico?",
     "chipBestRangeMsg": "Quais são os EVs com maior autonomia disponíveis no Brasil?",
     "chipSuggestEV": "💡 Sugerir EV fora do catálogo",
@@ -365,7 +365,16 @@
     "chipV2l": "O que é V2L?",
     "chipV2lMsg": "O que é V2L? Meu carro tem?",
     "chipAccessories": "Acessórios para o meu modelo",
-    "chipAccessoriesMsg": "Quais acessórios você recomenda para o meu modelo?"
+    "chipAccessoriesMsg": "Quais acessórios você recomenda para o meu modelo?",
+    "suggestAskModel": "Boa! Qual é a marca e o modelo que você quer sugerir?",
+    "suggestAskSource": "Anotei **{{model}}**. Tem um link ou fonte, como o site da marca ou uma notícia? Se não tiver, responda \"não\".",
+    "suggestExists": "O **{{model}}** já está no catálogo. Veja a ficha abaixo. Se for outra versão, toque em \"Sugerir\" de novo e escreva o nome completo.",
+    "suggestReady": "Pronto! Escolha como enviar a sugestão de **{{model}}**. Nada é enviado antes de você confirmar.",
+    "suggestWhatsApp": "Enviar pelo WhatsApp",
+    "suggestGitHub": "Enviar pelo GitHub (exige conta)",
+    "suggestAgain": "💡 Sugerir outro carro",
+    "openCard": "Ficha do {{model}}",
+    "compareTop": "Comparar os 2 primeiros"
   },
   "empty": {
     "noFavorites": "Nenhum favorito encontrado",

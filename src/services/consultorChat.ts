@@ -4,7 +4,8 @@
  * Contrato público mínimo:
  *   POST https://bot.guiapbev.cloud/api/consultor/chat
  *   { conversation_id: UUID, message: string,
- *     history: [{ role: 'user' | 'model', text: string }] }  // últimas 8
+ *     history: [{ role: 'user' | 'assistant', content: string }] }  // últimas 8
+ *   ?lang=en pede a resposta em inglês
  *   → { reply: string, has_affiliate_link?: boolean, fallback?: boolean,
  *       links?: [{ url: string, label?: string }] }
  *
@@ -146,6 +147,7 @@ export async function sendConsultorMessage(
     conversationId: string;
     message: string;
     history: ConsultorHistoryMessage[];
+    lang?: string;
   },
   fetchImpl: typeof fetch = fetch,
 ): Promise<ConsultorChatResult> {
@@ -153,7 +155,7 @@ export async function sendConsultorMessage(
   const timeout = setTimeout(() => controller.abort(), CONSULTOR_TIMEOUT_MS);
   let response: Response;
   try {
-    response = await fetchImpl(CONSULTOR_CHAT_URL, {
+    response = await fetchImpl(input.lang === 'en' ? `${CONSULTOR_CHAT_URL}?lang=en` : CONSULTOR_CHAT_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -162,7 +164,11 @@ export async function sendConsultorMessage(
         history: input.history
           .filter((entry) => entry.text.trim().length > 0)
           .slice(-CONSULTOR_HISTORY_LIMIT)
-          .map((entry) => ({ role: entry.role, text: entry.text })),
+          .map((entry) => ({
+            role: entry.role === 'model' ? 'assistant' : 'user',
+            // Limite do servidor por item: acima dele a mensagem toda seria recusada.
+            content: entry.text.slice(0, 4000),
+          })),
       }),
       signal: controller.signal,
     });

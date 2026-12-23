@@ -110,6 +110,13 @@ export default function App() {
     track('lead_funnel_open', { source, interest });
   }, [location.pathname, location.search]);
 
+  // Link do consultor para o simulador: /?abrir=economia.
+  useEffect(() => {
+    if (location.pathname !== '/' || new URLSearchParams(location.search).get('abrir') !== 'economia') return;
+    setIsSimulatorModalOpen(true);
+    navigate('/', { replace: true });
+  }, [location.pathname, location.search, navigate]);
+
   const closeLeadModal = () => {
     setLeadModalOpen(false);
     if (isLeadCapturePath(location.pathname)) navigate('/', { replace: true });
@@ -808,6 +815,7 @@ export default function App() {
             openRequested={chatRequested}
             onOpenHandled={() => setChatRequested(false)}
             hideLauncher
+            onOpenSimulator={openSimulator}
           />
 
           {LEAD_CAPTURE_ENABLED && (

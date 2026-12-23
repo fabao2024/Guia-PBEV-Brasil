@@ -343,16 +343,16 @@
     }
   },
   "chat": {
-    "welcome": "Hello! I'm your electric car specialist. I have access to all PBEV data from INMETRO. Ask me about comparisons, range, or prices!",
+    "welcome": "Hi! I answer with data from the Guia PBEV catalog: range, consumption, price, charging and accessories. What would you like to know?",
     "rateLimit": "You're sending messages too fast. Please wait {{seconds}} seconds.",
     "headerTitle": "Guia PBEV Consultant",
     "headerSubtitle": "AI assistant",
-    "placeholder": "E.g.: What is the real range of the Dolphin?",
+    "placeholder": "E.g.: What is the range of the Dolphin?",
     "toggleLabel": "AI Consultant",
-    "chipFindEV": "🔍 Help me choose an EV",
+    "chipFindEV": "🔍 Help me choose a car",
     "chipSimulate": "💰 Simulate my savings",
     "chipBestRange": "⚡ Which have the best range?",
-    "chipFindEVMsg": "I want help choosing the ideal EV for me",
+    "chipFindEVMsg": "I want help choosing the right car for me",
     "chipSimulateMsg": "How can I calculate my savings by switching to an electric car?",
     "chipBestRangeMsg": "Which EVs have the longest range available in Brazil?",
     "chipSuggestEV": "💡 Suggest EV not in catalog",
@@ -365,7 +365,16 @@
     "chipV2l": "What is V2L?",
     "chipV2lMsg": "What is V2L? Does my car have it?",
     "chipAccessories": "Accessories for my model",
-    "chipAccessoriesMsg": "Which accessories do you recommend for my model?"
+    "chipAccessoriesMsg": "Which accessories do you recommend for my model?",
+    "suggestAskModel": "Great! Which brand and model would you like to suggest?",
+    "suggestAskSource": "Got it: **{{model}}**. Do you have a link or source, such as the brand website or a news story? If not, answer \"no\".",
+    "suggestExists": "**{{model}}** is already in the catalog. See its page below. If you mean another version, tap \"Suggest\" again and type the full name.",
+    "suggestReady": "Done! Choose how to send your suggestion of **{{model}}**. Nothing is sent until you confirm.",
+    "suggestWhatsApp": "Send via WhatsApp",
+    "suggestGitHub": "Send via GitHub (account required)",
+    "suggestAgain": "💡 Suggest another car",
+    "openCard": "{{model}} page",
+    "compareTop": "Compare the top 2"
   },
   "empty": {
     "noFavorites": "No favorites found",
