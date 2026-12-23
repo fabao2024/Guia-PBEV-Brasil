@@ -1020,7 +1020,7 @@ describe('CAR_DB indicative prices per official manufacturer sites', () => {
   });
 
   it('Lote C hybrids should match official Brazilian sources (set/2026)', () => {
-    // PBEV table (parsed jan/2026 rev01 PDF): 330e 20,6 km/l / 0,92 MJ/km /
+    // PBEV table (parsed jan/2026 rev01 PDF): 330e 9,2 km/l (20,6 é km/l equivalente) / 0,92 MJ/km /
     // 61 km; NX450h+ 14,5 / 0,61 / 56 km; RX500h 10,8; UX 17,3; NX350h 15,7;
     // Outlander 11,6 / 0,77 / 58 km; Cayenne PHEV 3.0 7,7 / 1,04 / 52 km;
     // RR Sport PHEV 7,5 / 1,12 / 71 km. Prices from official brand pages.
@@ -1029,7 +1029,7 @@ describe('CAR_DB indicative prices per official manufacturer sites', () => {
     expect(bmw330e.price).toBe(465950);
     expect(bmw330e.range).toBe(61);
     expect(bmw330e.energyMJkm).toBeCloseTo(0.92, 5);
-    expect(bmw330e.fuelConsumptionKml).toBe(20.6);
+    expect(bmw330e.fuelConsumptionKml).toBe(9.2);
     expect(byModel('UX 300h').fuelConsumptionKml).toBe(17.3);
     expect(byModel('NX 350h Dynamic').fuelConsumptionKml).toBe(15.7);
     expect(byModel('RX 500h F-Sport').fuelConsumptionKml).toBe(10.8);
