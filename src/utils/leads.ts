@@ -1,5 +1,6 @@
 import { LeadFormData } from '../types';
 import { getFirstTouchAttribution } from './attribution';
+import { SubmitError } from './contactForm';
 
 export interface SubmitLeadResponse {
   status: 'needs_review';
@@ -29,7 +30,7 @@ export async function submitLead(
 
   if (!response.ok) {
     const detail = await response.text().catch(() => '');
-    throw new Error(`Falha ao enviar lead: ${response.status} ${detail}`.trim());
+    throw new SubmitError(`Falha ao enviar lead: ${response.status} ${detail}`.trim(), response.status);
   }
 
   const payload: unknown = await response.json();

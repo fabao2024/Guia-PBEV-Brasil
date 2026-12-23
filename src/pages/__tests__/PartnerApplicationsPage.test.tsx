@@ -4,6 +4,7 @@ import { HelmetProvider } from 'react-helmet-async';
 import { MemoryRouter } from 'react-router-dom';
 import PartnerApplicationsPage from '../PartnerApplicationsPage';
 import { track } from '../../utils/analytics';
+import { SubmitError } from '../../utils/contactForm';
 
 vi.mock('../../utils/partnerApplications', () => ({
   submitPartnerApplication: vi.fn().mockResolvedValue({ status: 'submitted', application_id: 9 }),
@@ -176,5 +177,36 @@ describe('PartnerApplicationsPage', () => {
     expect(track).toHaveBeenCalledWith('partner_submit_attempt', expect.objectContaining({ category_count: 3 }));
     expect(track).toHaveBeenCalledWith('partner_submit_success', expect.objectContaining({ category_count: 3 }));
     expect(await screen.findByText(/candidatura recebida/i)).toBeInTheDocument();
+  });
+
+  it('pede o DDD e não mostra o erro técnico da API', async () => {
+    const user = userEvent.setup();
+    vi.mocked(submitPartnerApplication).mockRejectedValueOnce(
+      new SubmitError('Falha ao enviar candidatura: 500 {"detail":"trace"}', 500),
+    );
+    render(
+      <MemoryRouter>
+        <PartnerApplicationsPage />
+      </MemoryRouter>,
+    );
+
+    fireEvent.change(screen.getByLabelText(/nome da empresa/i), { target: { value: 'Wallbox Teste Ltda' } });
+    fireEvent.change(screen.getByLabelText(/sites ou redes sociais/i), { target: { value: 'https://wallbox.example.com' } });
+    fireEvent.change(screen.getByLabelText(/nome do responsável/i), { target: { value: 'Maria Parceira' } });
+    fireEvent.change(screen.getByLabelText(/email profissional/i), { target: { value: 'maria@wallbox.example.com' } });
+    fireEvent.change(screen.getByLabelText(/whatsapp comercial/i), { target: { value: '98888-7777' } });
+    fireEvent.change(screen.getByLabelText(/cidade sede/i), { target: { value: 'Jundiaí' } });
+    await user.selectOptions(screen.getByLabelText(/uf principal/i), 'SP');
+    await user.click(screen.getByRole('checkbox', { name: /^wallbox \/ instalação$/i }));
+    await user.click(screen.getByLabelText(/pessoa física/i));
+    await user.click(screen.getByLabelText(/aceito os termos do piloto gratuito/i));
+    await user.click(screen.getByRole('button', { name: /enviar candidatura/i }));
+    expect(submitPartnerApplication).not.toHaveBeenCalled();
+    expect(screen.getByRole('alert')).toHaveTextContent(/inclua o ddd/i);
+
+    fireEvent.change(screen.getByLabelText(/whatsapp comercial/i), { target: { value: '(11) 98888-7777' } });
+    await user.click(screen.getByRole('button', { name: /enviar candidatura/i }));
+    await waitFor(() => expect(submitPartnerApplication).toHaveBeenCalledTimes(1));
+    expect(await screen.findByRole('alert')).toHaveTextContent('Não foi possível enviar agora. Tente novamente em instantes.');
   });
 });

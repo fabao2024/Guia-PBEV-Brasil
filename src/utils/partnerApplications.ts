@@ -1,5 +1,6 @@
 import { PartnerApplicationFormData } from '../types';
 import { getFirstTouchAttribution } from './attribution';
+import { SubmitError } from './contactForm';
 
 export interface SubmitPartnerApplicationResponse {
   status: string;
@@ -22,7 +23,7 @@ export async function submitPartnerApplication(
 
   if (!response.ok) {
     const detail = await response.text().catch(() => '');
-    throw new Error(`Falha ao enviar candidatura: ${response.status} ${detail}`.trim());
+    throw new SubmitError(`Falha ao enviar candidatura: ${response.status} ${detail}`.trim(), response.status);
   }
 
   const payload: unknown = await response.json();

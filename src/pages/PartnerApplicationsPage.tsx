@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import { PartnerApplicationFormData } from '../types';
 import { track } from '../utils/analytics';
 import { attributionEventProps, getFirstTouchAttribution } from '../utils/attribution';
+import { hasAreaCode, PHONE_MESSAGE, submitErrorMessage } from '../utils/contactForm';
 import { submitPartnerApplication } from '../utils/partnerApplications';
 import WhatsAppCta from '../components/WhatsAppCta';
 
@@ -113,6 +114,7 @@ export default function PartnerApplicationsPage() {
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
     setError('');
+    if (!hasAreaCode(form.whatsapp)) return rejectForm('invalid_whatsapp', PHONE_MESSAGE);
     if (!form.serviceCategories.length) return rejectForm('missing_category', 'Selecione pelo menos uma categoria de atuação.');
     if (!form.servesPf && !form.servesPj) return rejectForm('missing_audience', 'Informe se atende pessoa física, CNPJ/frota ou ambos.');
     if (!form.lgpdAcceptance) return rejectForm('missing_consent', 'É necessário aceitar as regras de LGPD e uso dos dados.');
@@ -141,7 +143,7 @@ export default function PartnerApplicationsPage() {
       setForm(createInitialForm());
     } catch (err) {
       track('partner_submit_error', { ...conversionProps, reason: 'api_error' });
-      setError(err instanceof Error ? err.message : 'Não foi possível enviar a candidatura.');
+      setError(submitErrorMessage(err));
     } finally {
       setSubmitting(false);
     }
