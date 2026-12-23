@@ -174,3 +174,12 @@ describe('links do consultor — rótulos distintos, sem duplicar, sem URL crua'
     ]);
   });
 });
+
+describe('stripRawLinkUrls(): pontuação', () => {
+  it('não deixa dois-pontos órfão no lugar do endereço', () => {
+    const url = 'https://guiapbev.cloud/?abrir=economia';
+    const links = [{ label: 'Abrir simulador de economia', url, kind: 'simulador' }] as Parameters<typeof stripRawLinkUrls>[1];
+    expect(stripRawLinkUrls(`Use o simulador de economia: ${url}. Ele considera seu estado.`, links))
+      .toBe('Use o simulador de economia. Ele considera seu estado.');
+  });
+});
