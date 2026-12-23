@@ -17,8 +17,7 @@ it('shows IPVA only after opening a vehicle, not on the home grid or a home UF s
   expect(screen.queryByRole('combobox', { name: /Selecione o Estado/ })).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole('button', { name: 'Ver ficha: Toyota Corolla Cross Hybrid' }));
   // A ficha é carregada por React.lazy; aguardar o chunk, não apenas um render.
-  expect(await screen.findByText(/IPVA · SP · 2026/, {}, { timeout: 10000 })).toBeInTheDocument();
-  expect(screen.getByText(/Isenção estimada — confirme na Sefaz/)).toBeInTheDocument();
-  expect(screen.getByText(/IPVA · SP · 2026 · 0%/)).toBeInTheDocument();
+  expect(await screen.findByText(/IPVA · SP · 2027/, {}, { timeout: 10000 })).toBeInTheDocument();
+  expect(screen.getByText(/Previsão: 1%/)).toBeInTheDocument();
   expect(screen.getByRole('combobox', { name: /Selecione o Estado/ })).toBeInTheDocument();
 }, 15000);

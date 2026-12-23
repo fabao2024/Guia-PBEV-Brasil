@@ -161,6 +161,42 @@ export function resolveAnpColumns(headers = []) {
   return columns;
 }
 
+const ANP_MONTHS = ['janeiro', 'fevereiro', 'marco', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+
+/**
+ * Recurso mensal mais recente de gasolina e etanol. O nome do arquivo muda entre
+ * meses (ex.: "07-dados-abertos-precos-gasolina-etanol.csv", "11-gasolina-etanol.csv"),
+ * então a competência vem do rótulo e o link só precisa citar os dois produtos.
+ */
+export function discoverAnpMonthlyResource(html, baseUrl) {
+  const candidates = [...String(html).matchAll(/<a\b[^>]*href=["']([^"']*gasolina-etanol[^"'\/]*)["'][^>]*>([\s\S]*?)<\/a>/gi)]
+    .map(match => {
+      const label = textFromHtml(match[2]);
+      const date = normalizeColumn(label).match(/([a-z]+)\s+de\s+(20\d{2})/);
+      const month = date ? ANP_MONTHS.indexOf(date[1]) + 1 : 0;
+      return month > 0 ? { url: new URL(match[1], baseUrl).href, label, month, year: Number(date[2]) } : null;
+    })
+    .filter(Boolean)
+    .sort((a, b) => (b.year * 12 + b.month) - (a.year * 12 + a.month));
+  if (!candidates.length) throw new Error('CSV mensal de gasolina e etanol não identificado na página oficial da ANP');
+  const latest = candidates[0];
+  const parsed = new URL(latest.url);
+  if (parsed.protocol !== 'https:' || parsed.hostname !== 'www.gov.br' || !parsed.pathname.startsWith('/anp/')) {
+    throw new Error('URL do recurso ANP fora do host oficial');
+  }
+  return latest;
+}
+
+/** Meses de defasagem da competência da fonte em relação à data da checagem. */
+export function monthsBehind(sourceDate, checkedAt) {
+  const parse = value => {
+    const match = String(value).match(/^(\d{4})-(\d{2})/);
+    if (!match) throw new Error('Data inválida para calcular defasagem');
+    return Number(match[1]) * 12 + Number(match[2]);
+  };
+  return parse(checkedAt) - parse(sourceDate);
+}
+
 export function classifyLinkResponse(httpStatus) {
   if (httpStatus === 403 || httpStatus === 405 || httpStatus === 429) {
     return { status: 'blocked', verifiable: false };

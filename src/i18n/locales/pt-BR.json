@@ -527,7 +527,7 @@
     "seeResults": "Ver {{count}} Resultados"
   },
   "ipva": {
-    "title": "IPVA 2026",
+    "title": "IPVA 2027",
     "selectState": "Selecione o Estado",
     "annualIpva": "IPVA anual estimado",
     "exempt": "Isento",
@@ -541,6 +541,8 @@
     },
     "technicalSources": "Fontes técnicas da versão",
     "technicalScope": "Aplicação: {{scope}}",
+    "expected": "Previsão: {{rate}} ({{amount}}) — confirme na Sefaz",
+    "expectedNote": "Calendário legal de SP para {{year}}. Depende do teto de valor desse ano, que ainda não temos confirmado.",
     "estimatedExemption": "Isenção estimada — confirme na Sefaz",
     "missing": "Dados pendentes",
     "fields": {
@@ -555,7 +557,7 @@
       "fuel": "SP: híbrido somente a gasolina ou diesel não se enquadra no benefício etanol/flex.",
       "technical": "Falta comprovar: etanol/flex, motor elétrico ≥40 kW, ≥150 V e regeneração.",
       "technicalFail": "Os dados técnicos informados não atendem a todos os requisitos do benefício híbrido de SP.",
-      "threshold": "Acima do teto do benefício em 2026.",
+      "threshold": "Acima do teto do benefício.",
       "eligible": "Requisitos atendidos e dentro do teto. Isenção só vale após confirmação na Sefaz.",
       "futureCeiling": "Teto anual futuro ainda não cadastrado: imposto não calculado. Não presumimos nem o benefício nem a cobrança integral.",
       "classification": "Classificação fiscal pendente: a categoria comercial do catálogo não distingue caminhão, ônibus, cabine simples ou demais veículos.",

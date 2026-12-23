@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CAR_DB } from '../constants';
 import { Car } from '../types';
-import { resolveIpva, spHybridRate, IPVA_REFERENCE_YEAR } from '../utils/ipva';
+import { expectedSpBenefit, resolveIpva, spHybridRate, IPVA_REFERENCE_YEAR } from '../utils/ipva';
 import { calcTCO } from '../utils/tco';
 import { IPVA_BY_STATE } from '../constants/ipvaByState';
 import { TAX_PROFILES } from '../constants/taxProfiles';
@@ -11,9 +11,10 @@ const hybrid: Car = {
   ...car, powertrain: 'HEV', fuelType2: 'flex',
   taxProfile: { spClass: 'general', electricMotorKw: 40, voltageV: 150, regenerativeBraking: true, sourceUrl: 'https://example.com/specs' },
 };
+const y2026 = { year: 2026 };
 const params = { kms: 1500, gasPrice: 6, gasolinePrice: 6, blendedKwhPrice: 1, fuelType: 'gasoline' as const, selectedState: 'SP' };
 
-describe('SP IPVA rules (2026 reference)', () => {
+describe('SP IPVA rules (2027 reference)', () => {
   it('uses 4% for a passenger BEV, including legacy missing powertrain', () => {
     expect(resolveIpva(car, 'SP')).toMatchObject({ rate: 0.04, amount: 8000, reason: 'bev' });
     expect(resolveIpva({ ...car, powertrain: undefined }, 'SP').rate).toBe(0.04);
@@ -34,9 +35,21 @@ describe('SP IPVA rules (2026 reference)', () => {
     }
   });
   it('applies the inclusive 2026 ceiling and does not freeze it for later years', () => {
-    expect(resolveIpva({ ...hybrid, price: 261154.45 }, 'SP')).toMatchObject({ rate: 0, amount: 0, reason: 'eligible', status: 'estimate' });
-    expect(resolveIpva({ ...hybrid, price: 261154.46 }, 'SP')).toMatchObject({ rate: 0.04, reason: 'threshold' });
+    expect(resolveIpva({ ...hybrid, price: 261154.45 }, 'SP', y2026)).toMatchObject({ rate: 0, amount: 0, reason: 'eligible', status: 'estimate' });
+    expect(resolveIpva({ ...hybrid, price: 261154.46 }, 'SP', y2026)).toMatchObject({ rate: 0.04, reason: 'threshold' });
     expect(resolveIpva(hybrid, 'SP', { year: 2027 })).toMatchObject({ rate: null, amount: null, status: 'conditional', reason: 'futureCeiling', benefitRate: 0.01 });
+  });
+  it('without the 2027 ceiling, only rules out values clearly above the last official one', () => {
+    expect(resolveIpva({ ...hybrid, price: 280000 }, 'SP')).toMatchObject({ rate: null, reason: 'futureCeiling' });
+    expect(resolveIpva({ ...hybrid, price: 290000 }, 'SP')).toMatchObject({ rate: 0.04, reason: 'threshold' });
+    expect(resolveIpva({ ...hybrid, price: 290000 }, 'SP', { year: 2028 })).toMatchObject({ rate: null, reason: 'futureCeiling' });
+  });
+  it('exposes the statutory 2027 rate as an expectation, never as a confirmed assessment', () => {
+    expect(expectedSpBenefit(hybrid, 'SP')).toEqual({ rate: 0.01, amount: 2000 });
+    expect(expectedSpBenefit({ ...hybrid, price: 270000 }, 'SP')).toBeNull();
+    expect(expectedSpBenefit({ ...hybrid, taxProfile: undefined }, 'SP')).toBeNull();
+    expect(expectedSpBenefit(car, 'SP')).toBeNull();
+    expect(expectedSpBenefit(hybrid, 'RJ')).toBeNull();
   });
   it('uses the statutory calendar, not ownership-year indexes', () => {
     expect([2025, 2026, 2027, 2028, 2029, 2030].map(spHybridRate)).toEqual([0, 0, 0.01, 0.02, 0.03, 0.04]);
@@ -60,7 +73,8 @@ describe('SP IPVA rules (2026 reference)', () => {
   it.each(['Corolla GLi Hybrid', 'Corolla Altis Hybrid', 'Corolla Cross Hybrid', 'Yaris Cross XRE Hybrid', 'Yaris Cross XRX Hybrid', 'Haval H6 PHEV19', 'Haval H7 PHEV', 'CS55 PHEV'])('recognizes sourced 2026 eligibility for %s', model => {
     const entry = CAR_DB.find(c => c.model === model)!;
     expect(entry).toBeDefined();
-    expect(resolveIpva(entry, 'SP')).toMatchObject({ rate: 0, amount: 0, reason: 'eligible' });
+    expect(resolveIpva(entry, 'SP', y2026)).toMatchObject({ rate: 0, amount: 0, reason: 'eligible' });
+    expect(expectedSpBenefit(entry, 'SP')?.rate).toBe(0.01);
     expect(entry.taxProfile?.sourceUrl).toMatch(/^https:\/\//);
   });
   it.each(['Haval H6 PHEV35', 'Haval H6 GT', 'Tank 300'])('does not exempt %s above the estimated ceiling', model => {
@@ -75,10 +89,10 @@ describe('SP IPVA rules (2026 reference)', () => {
     expect(resolveIpva(wey, 'SP')).toMatchObject({ rate: 0.04, reason: 'fuel' });
   });
   it('covers every catalog model without granting exemption on missing evidence', () => {
-    expect(IPVA_REFERENCE_YEAR).toBe(2026);
+    expect(IPVA_REFERENCE_YEAR).toBe(2027);
     for (const entry of CAR_DB) {
       const result = resolveIpva(entry, 'SP');
-      expect(result.year).toBe(2026);
+      expect(result.year).toBe(2027);
       if (result.rate === 0) expect(entry.taxProfile?.sourceUrl).toBeTruthy();
       if (entry.cat === 'Comercial' && !entry.taxProfile) expect(result.amount).toBeNull();
     }
@@ -103,7 +117,7 @@ describe('catalog × UF coverage', () => {
     for (const entry of CAR_DB) {
       const result = resolveIpva(entry, state.abbr);
       expect(result.state).toBe(state.abbr);
-      expect(result.year).toBe(2026);
+      expect(result.year).toBe(2027);
       if (state.abbr !== 'SP') {
         expect(result.status).toBe('unavailable');
         expect(result.rate).toBeNull();
@@ -115,11 +129,11 @@ describe('catalog × UF coverage', () => {
 
 describe('IPVA in TCO', () => {
   it('does not round a base above the legal ceiling into exemption', () => {
-    const result = calcTCO({ ...hybrid, price: 261154.46 }, params);
+    const result = calcTCO({ ...hybrid, price: 261154.46 }, { ...params, startYear: 2026 });
     expect(result.years[0].ipvaEstimate).toMatchObject({ rate: 0.04, reason: 'threshold', baseValue: 261154.46 });
   });
   it('keeps the 2026 exemption separate from future unconfirmed ceilings', () => {
-    const result = calcTCO(hybrid, { ...params, projectIpvaBenefit: false });
+    const result = calcTCO(hybrid, { ...params, startYear: 2026, projectIpvaBenefit: false });
     expect(result.years.map(y => y.calendarYear)).toEqual([2026, 2027, 2028, 2029]);
     expect(result.years[0].ipvaEV).toBe(0);
     expect(result.years[1].ipvaEV).toBeNull();

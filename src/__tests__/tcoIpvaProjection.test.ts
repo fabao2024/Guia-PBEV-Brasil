@@ -13,13 +13,13 @@ describe('annual IPVA projections in TCO', () => {
     const result = calcTCO(car, params);
     expect(result.ipvaProjected).toBe(true);
     expect(result.ipvaIncluded).toBe(true);
-    expect(result.years.map(year => year.ipvaEstimate.rate)).toEqual([0, null, null, null]);
-    expect(result.years.map(year => year.ipvaProjection?.rate ?? year.ipvaEstimate.rate)).toEqual([0, 0.01, 0.02, 0.03]);
+    expect(result.years.map(year => year.ipvaEstimate.rate)).toEqual([null, null, null, 0.04]);
+    expect(result.years.map(year => year.ipvaProjection?.rate ?? year.ipvaEstimate.rate)).toEqual([0.01, 0.02, 0.03, 0.04]);
     for (const [index, year] of result.years.entries()) {
-      expect(year.calendarYear).toBe(2026 + index);
+      expect(year.calendarYear).toBe(2027 + index);
       // Base do IPVA segue a taxa de desvalorização efetiva (FIPE nos
       // modelos mapeados, premissa padrão nos demais).
-      expect(year.ipvaEV).toBe(Math.round(car.price * (1 - result.evDepreciationRate * index) * index / 100));
+      expect(year.ipvaEV).toBe(Math.round(car.price * (1 - result.evDepreciationRate * index) * (index + 1) / 100));
       expect(year.totalEV).toBe(year.energyEV + year.insuranceEV + year.maintEV + year.ipvaEV!);
       expect(year.totalComb).toBe(year.energyComb + year.insuranceComb + year.maintComb + year.ipvaComb!);
       expect(year.savingsEV).toBe(year.totalComb - year.totalEV);
@@ -35,8 +35,9 @@ describe('annual IPVA projections in TCO', () => {
     const result = calcTCO(corolla, { ...params, projectIpvaBenefit: false });
     expect(result.ipvaProjected).toBe(false);
     expect(result.ipvaIncluded).toBe(false);
-    expect(result.years.map(year => year.ipvaEV)).toEqual([0, null, null, null]);
-    expect(result.years.slice(1).every(year => year.ipvaComb === null)).toBe(true);
+    expect(result.years.slice(0, 3).map(year => year.ipvaEV)).toEqual([null, null, null]);
+    expect(result.years[3].ipvaEstimate.rate).toBe(0.04);
+    expect(result.years.slice(0, 3).every(year => year.ipvaComb === null)).toBe(true);
   });
 
   it('uses calendar years and ends the benefit from 2030', () => {

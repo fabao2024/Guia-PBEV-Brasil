@@ -3,7 +3,7 @@
  * Fonte oficial: página e CSVs mensais da ANP em gov.br/anp.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
-import { createMaintenanceResult, fetchWithRetry, resolveAnpColumns } from './maintenance-core.mjs';
+import { createMaintenanceResult, discoverAnpMonthlyResource, fetchWithRetry, monthsBehind, resolveAnpColumns } from './maintenance-core.mjs';
 import { collectorResultPath, writeCollectorResult } from './maintenance-io.mjs';
 import { PROVENANCE_FILE, updateDatasetProvenance } from './provenance-registry.mjs';
 import { runFile } from './security-utils.mjs';
@@ -13,42 +13,8 @@ const LANDING_URL = 'https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abe
 const TARGET_FILE = 'src/constants/fuelPricesByState.ts';
 const dryRun = process.env.MAINTENANCE_DRY_RUN === '1';
 const STATES = ['AC','AL','AM','AP','BA','CE','DF','ES','GO','MA','MG','MS','MT','PA','PB','PE','PI','PR','RJ','RN','RO','RR','RS','SC','SE','SP','TO'];
-const MONTHS = new Map([
-  ['janeiro', 1], ['fevereiro', 2], ['março', 3], ['marco', 3], ['abril', 4],
-  ['maio', 5], ['junho', 6], ['julho', 7], ['agosto', 8], ['setembro', 9],
-  ['outubro', 10], ['novembro', 11], ['dezembro', 12],
-]);
-
-function cleanHtml(value) {
-  return String(value).replace(/<[^>]+>/g, ' ').replace(/&nbsp;/gi, ' ').replace(/&amp;/gi, '&').replace(/\s+/g, ' ').trim();
-}
-
-function discoverLatestMonthlyCsv(html) {
-  const candidates = [...String(html).matchAll(/<a\b[^>]*href=["']([^"']+dados-abertos-precos-gasolina-etanol\.csv)["'][^>]*>([\s\S]*?)<\/a>/gi)]
-    .map(match => {
-      const label = cleanHtml(match[2]);
-      const dateMatch = label.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().match(/([a-z]+)\s+de\s+(20\d{2})/);
-      const month = dateMatch ? MONTHS.get(dateMatch[1]) : null;
-      const year = dateMatch ? Number(dateMatch[2]) : null;
-      return month && year ? {
-        url: new URL(match[1], LANDING_URL).href,
-        label,
-        month,
-        year,
-        order: year * 100 + month,
-      } : null;
-    })
-    .filter(Boolean)
-    .sort((a, b) => b.order - a.order);
-
-  if (!candidates.length) throw new Error('CSV mensal de gasolina e etanol não identificado na página oficial da ANP');
-  const latest = candidates[0];
-  const parsed = new URL(latest.url);
-  if (parsed.protocol !== 'https:' || parsed.hostname !== 'www.gov.br' || !parsed.pathname.startsWith('/anp/')) {
-    throw new Error('URL do recurso ANP fora do host oficial');
-  }
-  return latest;
-}
+// A ANP publica cada mês no início do seguinte; acima disso, a fonte está vencida.
+const MAX_MONTHS_BEHIND = 2;
 
 function parseCsvLine(line, separator) {
   const values = [];
@@ -174,7 +140,7 @@ async function collect() {
   const current = readCurrentPrices();
   const landingResponse = await fetchWithRetry(LANDING_URL, { headers: { Accept: 'text/html', 'User-Agent': 'GuiaPBEV-Bot/2.0' } });
   if (!landingResponse.ok) throw new Error(`Página oficial ANP retornou HTTP ${landingResponse.status}`);
-  const resource = discoverLatestMonthlyCsv(await landingResponse.text());
+  const resource = discoverAnpMonthlyResource(await landingResponse.text(), LANDING_URL);
 
   const csvResponse = await fetchWithRetry(resource.url, { headers: { Accept: 'text/csv', 'User-Agent': 'GuiaPBEV-Bot/2.0' } });
   if (!csvResponse.ok) throw new Error(`CSV ANP retornou HTTP ${csvResponse.status}`);
@@ -216,9 +182,13 @@ async function collect() {
     prUrl = publishPr(title, body, `data/anp-prices-${period}`);
   }
 
+  const lag = monthsBehind(sourceUpdatedAt, checkedAt);
+  const stale = lag > MAX_MONTHS_BEHIND;
   return createMaintenanceResult({
     source: SOURCE,
-    status: changedStates.length ? 'changed' : 'unchanged',
+    // Fonte defasada nunca conta como verificada, mesmo sem diferença de valores.
+    status: stale ? 'partial' : changedStates.length ? 'changed' : 'unchanged',
+    error: stale ? `Fonte ANP defasada em ${lag} meses (${resource.label}); verificar novos arquivos na página oficial` : null,
     checkedAt,
     sourceUpdatedAt,
     repositoryReference: current.reference,

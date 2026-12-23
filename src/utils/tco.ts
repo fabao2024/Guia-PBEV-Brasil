@@ -1,5 +1,5 @@
 import { Car } from '../types';
-import { IPVA_REFERENCE_YEAR, resolveIpva, IpvaEstimate } from './ipva';
+import { IPVA_REFERENCE_YEAR, SP_CEILING_YEAR, resolveIpva, IpvaEstimate } from './ipva';
 import {
   ETHANOL_FACTOR,
   calcMonthlyCost,
@@ -123,10 +123,10 @@ export function calcTCO(car: Car, params: TCOParams): TCOResult {
     // Preservar centavos na comparação com o teto: arredondar só o imposto/exibição.
     baseValue: depreciatedValue(car.price, evDeprAnnual, i + 1),
   }));
-  // Só projetar continuidade para um modelo já enquadrado pelos dados de referência.
+  // Só projetar continuidade para um modelo enquadrado no último exercício com teto oficial.
   // Não congelar o teto de 2026, nem inventar enquadramento para modelos pendentes/acima dele.
   const canProjectBenefit = params.projectIpvaBenefit !== false
-    && resolveIpva(car, params.selectedState).reason === 'eligible';
+    && resolveIpva(car, params.selectedState, { year: SP_CEILING_YEAR }).reason === 'eligible';
   const ipvaScenario = ipvaEstimates.some(estimate => estimate.status === 'conditional');
 
   const annualKms = params.kms * 12;

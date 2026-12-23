@@ -20,15 +20,15 @@ it('recomputes the selected UF and labels partial TCO without zero IPVA', () => 
   expect(screen.queryByText(/Elegibilidade não determinada/)).not.toBeInTheDocument();
   goToResult();
   fireEvent.click(screen.getByRole('button', { name: 'Custo Total 4 Anos' }));
-  expect(screen.getByText(/Isenção estimada — confirme na Sefaz/)).toBeInTheDocument();
+  expect(screen.getByText(/Previsão: 1%/)).toBeInTheDocument();
   goToUsage();
   fireEvent.change(screen.getByRole('combobox', { name: 'Selecione o Estado' }), { target: { value: 'MG' } });
   goToResult();
   expect(screen.getByText('Cálculo indisponível')).toBeInTheDocument();
   expect(screen.getByText(/TCO parcial — IPVA indisponível/)).toBeInTheDocument();
   const table = () => screen.getByRole('table');
-  expect(within(table()).getByRole('columnheader', { name: '2026' })).toBeInTheDocument();
-  expect(within(table()).getByRole('columnheader', { name: '2029' })).toBeInTheDocument();
+  expect(within(table()).getByRole('columnheader', { name: '2027' })).toBeInTheDocument();
+  expect(within(table()).getByRole('columnheader', { name: '2030' })).toBeInTheDocument();
   expect(within(table()).getAllByText('—')).toHaveLength(10);
   goToUsage();
   fireEvent.change(screen.getByRole('combobox', { name: 'Selecione o Estado' }), { target: { value: 'SP' } });
@@ -36,10 +36,10 @@ it('recomputes the selected UF and labels partial TCO without zero IPVA', () => 
   expect(screen.queryByText(/TCO parcial — IPVA indisponível/)).not.toBeInTheDocument();
   expect(screen.getByText('TCO — projeção condicional')).toBeInTheDocument();
   expect(within(table()).queryByText('—')).not.toBeInTheDocument();
-  for (const rate of ['0%', '1%*', '2%*', '3%*']) expect(within(table()).getByText(rate)).toBeInTheDocument();
-  expect(within(table()).getByText('1%*').closest('td')).toHaveTextContent('2.046');
-  expect(within(table()).getByText('2%*').closest('td')).toHaveTextContent('3.663');
-  expect(within(table()).getByText('3%*').closest('td')).toHaveTextContent('4.850');
+  for (const rate of ['1%*', '2%*', '3%*']) expect(within(table()).getByText(rate)).toBeInTheDocument();
+  expect(within(table()).getByText('1%*').closest('td')).toHaveTextContent('2.261');
+  expect(within(table()).getByText('2%*').closest('td')).toHaveTextContent('4.093');
+  expect(within(table()).getByText('3%*').closest('td')).toHaveTextContent('5.495');
   goToUsage();
   fireEvent.click(screen.getByRole('checkbox', { name: 'Projetar continuidade do benefício de IPVA' }));
   goToResult();
@@ -58,7 +58,7 @@ it('recomputes projections when switching between an eligible, pending and gasol
   fireEvent.change(picker, { target: { value: 'Song Pro GL' } });
   expect(screen.queryByText('TCO — projeção condicional')).not.toBeInTheDocument();
   expect(within(screen.getByRole('table')).queryByText('1%*')).not.toBeInTheDocument();
-  expect(within(screen.getByRole('table')).getAllByText('—')).toHaveLength(10);
+  expect(within(screen.getByRole('table')).getAllByText('—')).toHaveLength(8);
   fireEvent.change(picker, { target: { value: 'Civic Advanced Hybrid' } });
   expect(within(screen.getByRole('table')).getAllByText('4%')).toHaveLength(8);
   expect(within(screen.getByRole('table')).queryByText('—')).not.toBeInTheDocument();
@@ -88,8 +88,8 @@ it.each([['MG', 10, true], ['SP', 0, true], ['SP', 8, false]] as const)('exports
     expect(texts.some(text => text.includes('TCO PARCIAL'))).toBe(dashes > 0);
     if (state === 'SP' && project) {
       expect(texts.some(text => text.includes('TCO CONDICIONAL'))).toBe(true);
-      for (const rate of ['0%', '1%*', '2%*', '3%*']) expect(texts.some(text => text.includes(rate))).toBe(true);
-      for (const amount of ['2.046', '3.663', '4.850']) expect(texts).toContain(amount);
+      for (const rate of ['1%*', '2%*', '3%*']) expect(texts.some(text => text.includes(rate))).toBe(true);
+      for (const amount of ['2.261', '4.093', '5.495', '6.467']) expect(texts).toContain(amount);
       expect(texts.some(text => text.includes('teto futuro não confirmado'))).toBe(true);
     }
     expect(texts.some(text => text.includes('Sem benefícios pessoais'))).toBe(true);

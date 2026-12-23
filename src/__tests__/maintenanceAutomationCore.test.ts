@@ -8,9 +8,11 @@ import {
   classifyLinkResponse,
   createMaintenanceResult,
   deriveOverallStatus,
+  discoverAnpMonthlyResource,
   discoverPbevEdition,
   fetchWithRetry,
   maintenancePeriodMarker,
+  monthsBehind,
   parseCollectorPayload,
   resolveAnpColumns,
 } from '../../.github/scripts/maintenance-core.mjs';
@@ -104,6 +106,24 @@ describe('maintenance automation core', () => {
       status: 'unavailable',
       verifiable: false,
     });
+  });
+
+  it('finds the latest ANP month even when the file naming changes', () => {
+    const base = 'https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/serie';
+    const dir = 'https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/shpc/dsan/2026/';
+    const html = `
+      <a href="${dir}07-dados-abertos-precos-gasolina-etanol.csv">Julho de 2026</a>
+      <a href="${dir}11-gasolina-etanol.csv"><span>Novembro de 2026</span></a>
+      <a href="${dir}09-dados-abertos-precos-2026-09-gasolina-etanol.csv">Setembro de 2026</a>
+      <a href="${dir}03-dados-abertos-precos-gasolina-etanol.csv">Março de 2026</a>
+      <a href="${dir}12-diesel-gnv.csv">Dezembro de 2026</a>`;
+    expect(discoverAnpMonthlyResource(html, base)).toEqual({ url: `${dir}11-gasolina-etanol.csv`, label: 'Novembro de 2026', month: 11, year: 2026 });
+    expect(() => discoverAnpMonthlyResource('<a href="https://example.com/anp/11-gasolina-etanol.csv">Novembro de 2026</a>', base)).toThrow('host oficial');
+  });
+
+  it('measures how many months the source is behind the check', () => {
+    expect(monthsBehind('2026-07-31', '2026-12-04T18:00:00Z')).toBe(5);
+    expect(monthsBehind('2026-11-30', '2027-01-01T12:00:00Z')).toBe(2);
   });
 
   it('accepts the current ANP monthly CSV column names', () => {

@@ -527,7 +527,7 @@
     "seeResults": "See {{count}} Results"
   },
   "ipva": {
-    "title": "IPVA 2026 (Vehicle Tax)",
+    "title": "IPVA 2027 (Vehicle Tax)",
     "selectState": "Select State",
     "annualIpva": "Estimated annual IPVA",
     "exempt": "Exempt",
@@ -541,6 +541,8 @@
     },
     "technicalSources": "Version-specific technical sources",
     "technicalScope": "Applies to: {{scope}}",
+    "expected": "Expected: {{rate}} ({{amount}}) — confirm with Sefaz",
+    "expectedNote": "SP statutory schedule for {{year}}. Depends on that year's price ceiling, which we have not confirmed yet.",
     "estimatedExemption": "Estimated exemption — confirm with Sefaz",
     "missing": "Missing evidence",
     "fields": {
@@ -555,7 +557,7 @@
       "fuel": "SP: gasoline-only or diesel hybrids do not qualify for the ethanol/flex benefit.",
       "technical": "Still to prove: ethanol/flex, electric motor ≥40 kW, ≥150 V and regenerative braking.",
       "technicalFail": "Available technical data do not meet all SP hybrid benefit requirements.",
-      "threshold": "Above the benefit ceiling in 2026.",
+      "threshold": "Above the benefit ceiling.",
       "eligible": "Requirements met and within the ceiling. Exemption only applies after Sefaz confirmation.",
       "futureCeiling": "Future annual ceiling not yet recorded: tax not calculated. Neither the benefit nor full taxation is assumed.",
       "classification": "Fiscal class pending: the catalog's commercial category does not distinguish trucks, buses, single-cab pickups and other vehicles.",

@@ -14,6 +14,12 @@ Notas técnicas selecionadas do produto público. Este documento não registra i
 - Atalhos por categoria (faixa fixa no celular, coluna lateral no desktop), categorias longas recolhidas com "Ver todos" e, no celular, produtos em linha compacta.
 - Medição: novo evento `accessories_car_select`; com carro escolhido, `affiliate_click` passa a levar o modelo também nesta página.
 
+## 22/12/2026 — IPVA 2027 e coleta de combustíveis
+
+- IPVA de SP passa ao exercício 2027. Híbridos flex que se enquadravam em 2026 mostram a previsão de 1% do calendário legal, marcada como dependente do teto de 2027, ainda não confirmado. O TCO começa em 2027.
+- Sem o novo teto, só valores mais de 10% acima do teto de 2026 são tratados como fora do benefício.
+- A coleta mensal da ANP volta a encontrar os arquivos publicados com nomes diferentes. Fonte com mais de 2 meses de defasagem passa a aparecer como pendência, não como verificada.
+
 ## 21/12/2026 — Qualificação do formulário de interesse (Fase 1 parceiros)
 
 - Formulário `/interesse` (wallbox e energia solar) ganha campos opcionais de marca e modelo do veículo, pré-preenchidos quando a solicitação parte da ficha de um carro e editáveis; quem ainda não tem veículo marca "Ainda não tenho veículo / pretendo comprar" e envia sem travar (a indicação acompanha a solicitação). Se preencher marca ou modelo, o outro passa a ser exigido. Cidade, tipo de imóvel e prazo já eram obrigatórios e seguem. Limpeza de placas não pede veículo.
