@@ -36,12 +36,12 @@ Operações administrativas, dados pessoais, regras de matching, credenciais, in
 
 O cadastro de parceiros para wallbox, energia solar e limpeza de sistemas solares em SP segue regras visíveis na própria landing `/parceiros/`:
 
-- limite gratuito único exibido e aceito na própria landing: 1 lead qualificado e aceito, sem custo, por parceiro, independentemente da origem ou campanha;
-- Wallbox PF: R$ 100 por lead aceito após o piloto;
-- Wallbox PJ: R$ 150 por lead aceito após o piloto;
-- energia solar integrada à recarga PF/PJ: R$ 250 por lead aceito após o piloto;
-- limpeza de sistema de placa solar PF/PJ: R$ 35 por lead aceito após o piloto;
-- nenhum lead adicional antes de nova proposta, contrato, estrutura jurídica e fiscal adequadas, forma de pagamento e aceite formal;
+- pagamento somente por lead qualificado e aceito, sem lead gratuito para novos cadastros desde 26/12/2026; quem aceitou os termos anteriores mantém o que foi combinado;
+- Wallbox PF: R$ 100 por lead aceito;
+- Wallbox PJ: R$ 150 por lead aceito;
+- energia solar integrada à recarga PF/PJ: R$ 250 por lead aceito;
+- limpeza de sistema de placa solar PF/PJ: R$ 35 por lead aceito;
+- nenhum lead antes de homologação, proposta, contrato, estrutura jurídica e fiscal adequadas, forma de pagamento e aceite formal;
 - sem promessa de volume ou conversão;
 - compartilhamento de contato somente após consentimento e revisão humana.
 

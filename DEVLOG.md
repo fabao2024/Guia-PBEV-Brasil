@@ -8,6 +8,12 @@ Notas técnicas selecionadas do produto público. Este documento não registra i
 - Entra como Compatível em avaliação: ainda sem histórico de vendas no Guia nem garantia comprovada no anúncio — não é Recomendado e não substitui o MF Power recomendado do box das fichas.
 - Wallbox fixo sempre junto ao CTA de instalação.
 
+## 26/12/2026 — Fim do lead gratuito para novos parceiros
+
+- `/parceiros/` deixa de oferecer 1 lead sem custo. Novos cadastros pagam só pelo lead que aceitarem, pelos preços que já estavam publicados.
+- O formulário envia a versão de termos `2026-12-26-parceiros-cpl-v1`. Quem aceitou uma versão anterior mantém as condições dela.
+- Continua valendo: nenhum lead antes de homologação, contrato e concordância formal, e nenhum contato sem consentimento do consumidor.
+
 ## 26/12/2026 — Carregador portátil Feyree 32 A no catálogo
 
 - Novo item em Acessórios: portátil Feyree 32 A (~7 kW, Tipo 2, display, plugue industrial + adaptador e bolsa), R$ 1.318 no Mercado Livre em 26/12/2026.
