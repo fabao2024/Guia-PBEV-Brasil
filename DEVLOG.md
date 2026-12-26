@@ -2,6 +2,12 @@
 
 Notas técnicas selecionadas do produto público. Este documento não registra infraestrutura privada, dashboards administrativos, parceiros individuais, credenciais, dados pessoais ou runbooks operacionais.
 
+## 26/12/2026 — Carregador portátil Feyree 32 A no catálogo
+
+- Novo item em Acessórios: portátil Feyree 32 A (~7 kW, Tipo 2, display, plugue industrial + adaptador e bolsa), R$ 1.318 no Mercado Livre em 26/12/2026.
+- Entra como Compatível em avaliação: ainda sem histórico de vendas no Guia nem garantia comprovada no anúncio — não é Recomendado e não substitui os portáteis recomendados do box das fichas.
+- É carregador portátil, não wallbox fixo: em prédio vale o aviso de recarga fixa (IT 41).
+
 ## 23/12/2026 — Preço da capa de chave BYD
 
 - A capa de silicone para a chave BYD de 4 botões passa de R$ 44 para R$ 35, conforme o anúncio em 23/12/2026.
