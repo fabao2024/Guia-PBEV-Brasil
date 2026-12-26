@@ -56,26 +56,26 @@ describe('PartnerApplicationsPage', () => {
     expect(screen.getByRole('heading', { name: /o que chega antes do primeiro contato/i })).toBeInTheDocument();
     expect(screen.getByText(/serviço, cidade, perfil, imóvel, prazo e preferência de contato/i)).toBeInTheDocument();
     expect(screen.getByText(/sem montar campanha, formulário e triagem do zero/i)).toBeInTheDocument();
-    expect(screen.getByText(/limitado a 1 lead qualificado e aceito por parceiro, sem custo/i)).toBeInTheDocument();
-    expect(screen.getByText(/o primeiro lead qualificado e aceito não tem custo/i)).toBeInTheDocument();
-    expect(screen.queryByText(/2 leads/i)).not.toBeInTheDocument();
+    expect(screen.getByText(/você revisa cada oportunidade e só paga pelas que aceitar/i)).toBeInTheDocument();
+    expect(screen.getByText(/você só paga pelo lead que aceitar/i)).toBeInTheDocument();
+    expect(document.body.textContent).not.toMatch(/gratuit|grátis|sem custo|piloto/i);
     expect(screen.getByText(/wallbox pf/i)).toHaveTextContent(/r\$\s*100/i);
     expect(screen.getByText(/wallbox pj/i)).toHaveTextContent(/r\$\s*150/i);
     expect(screen.getByText(/energia solar pf\/pj/i)).toHaveTextContent(/r\$\s*250/i);
     expect(screen.getByText(/limpeza de sistema solar pf\/pj/i)).toHaveTextContent(/r\$\s*35/i);
-    expect(screen.getByText(/nenhum lead adicional será encaminhado antes da formalização/i)).toBeInTheDocument();
+    expect(screen.getByText(/^nenhum lead será encaminhado antes da formalização/i)).toBeInTheDocument();
     expect(screen.getAllByText(/estrutura jurídica e fiscal adequadas/i).length).toBeGreaterThanOrEqual(2);
     expect(screen.getByRole('link', { name: /falar com a guia pelo whatsapp/i })).toHaveAttribute(
       'href',
       expect.stringContaining('https://wa.me/551133958879'),
     );
-    const cta = screen.getByRole('link', { name: /quero testar o piloto gratuito/i });
+    const cta = screen.getByRole('link', { name: /quero ser parceiro/i });
     expect(cta).toHaveAttribute('href', '#formulario-parceiro');
     await userEvent.click(cta);
     expect(track).toHaveBeenCalledWith('partner_cta_click', expect.objectContaining({ placement: 'hero' }));
 
     const form = screen.getByRole('form', { name: /candidatura de parceiro/i });
-    const pricing = screen.getByRole('heading', { name: /condições previstas após o piloto/i });
+    const pricing = screen.getByRole('heading', { name: /preço por lead aceito/i });
     const details = screen.getByRole('heading', { name: /como funciona/i });
     expect(form.compareDocumentPosition(pricing) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(form.compareDocumentPosition(details) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
@@ -92,7 +92,7 @@ describe('PartnerApplicationsPage', () => {
     }));
   });
 
-  it('uses the one-lead contract for campaigns that previously offered two leads', async () => {
+  it('uses the paid contract even for campaigns that previously offered free leads', async () => {
     const user = userEvent.setup();
     window.sessionStorage.clear();
     window.history.replaceState(
@@ -107,8 +107,8 @@ describe('PartnerApplicationsPage', () => {
       </MemoryRouter>,
     );
 
-    expect(screen.getByText(/limitado a 1 lead qualificado e aceito por parceiro, sem custo/i)).toBeInTheDocument();
-    expect(screen.getByText(/o primeiro lead qualificado e aceito não tem custo/i)).toBeInTheDocument();
+    expect(screen.getByText(/você revisa cada oportunidade e só paga pelas que aceitar/i)).toBeInTheDocument();
+    expect(screen.getByText(/você só paga pelo lead que aceitar/i)).toBeInTheDocument();
     expect(screen.queryByText(/os primeiros 2 leads aceitos são gratuitos/i)).not.toBeInTheDocument();
 
     fireEvent.change(screen.getByLabelText(/nome da empresa/i), { target: { value: 'Empresa Rodada Um Lead' } });
@@ -119,13 +119,13 @@ describe('PartnerApplicationsPage', () => {
     fireEvent.change(screen.getByLabelText(/cidade sede/i), { target: { value: 'São Paulo' } });
     await user.click(screen.getByRole('checkbox', { name: /^wallbox \/ instalação$/i }));
     await user.click(screen.getByLabelText(/pessoa física/i));
-    await user.click(screen.getByLabelText(/aceito os termos do piloto gratuito/i));
+    await user.click(screen.getByLabelText(/aceito os termos comerciais/i));
     await user.click(screen.getByRole('button', { name: /enviar candidatura/i }));
 
     await waitFor(() => expect(submitPartnerApplication).toHaveBeenCalledTimes(1));
     expect(submitPartnerApplication).toHaveBeenCalledWith(expect.objectContaining({
-      termsVersion: '2026-08-14-pilot-one-lead-v2',
-      freePilotLeadLimit: 1,
+      termsVersion: '2026-12-26-parceiros-cpl-v1',
+      freePilotLeadLimit: 0,
     }));
   });
 
@@ -150,7 +150,7 @@ describe('PartnerApplicationsPage', () => {
     await user.click(screen.getByRole('checkbox', { name: /^limpeza de sistema de placa solar$/i }));
     await user.click(screen.getByLabelText(/pessoa física/i));
     await user.click(screen.getByLabelText(/^atende cnpj\/frota$/i));
-    await user.click(screen.getByLabelText(/aceito os termos do piloto gratuito/i));
+    await user.click(screen.getByLabelText(/aceito os termos comerciais/i));
     await user.click(screen.getByRole('button', { name: /enviar candidatura/i }));
 
     await waitFor(() => expect(submitPartnerApplication).toHaveBeenCalledTimes(1));
@@ -161,15 +161,15 @@ describe('PartnerApplicationsPage', () => {
       state: 'SP',
       serviceCategories: ['wallbox', 'energia_solar_recarga', 'limpeza_sistema_solar'],
       coverageStates: ['SP'],
-      commercialModelInterest: 'piloto_gratuito_com_cpl_futuro',
-      acceptablePriceRange: 'Piloto gratuito; CPL futuro conforme modalidade',
+      commercialModelInterest: 'cpl_por_lead_aceito',
+      acceptablePriceRange: 'CPL por lead aceito, conforme modalidade',
       leadPriceByModality: {
-        wallbox: 'PF R$ 100; PJ R$ 150 por lead aceito após o piloto',
-        energia_solar_recarga: 'PF/PJ R$ 250 por lead aceito após o piloto',
-        limpeza_sistema_solar: 'PF/PJ R$ 35 por lead aceito após o piloto',
+        wallbox: 'PF R$ 100; PJ R$ 150 por lead aceito',
+        energia_solar_recarga: 'PF/PJ R$ 250 por lead aceito',
+        limpeza_sistema_solar: 'PF/PJ R$ 35 por lead aceito',
       },
-      termsVersion: '2026-08-14-pilot-one-lead-v2',
-      freePilotLeadLimit: 1,
+      termsVersion: '2026-12-26-parceiros-cpl-v1',
+      freePilotLeadLimit: 0,
       matchCodes: expect.arrayContaining(['uf_exact', 'serves_pf', 'serves_pj_fleet', 'home_charging', 'solar_cross_sell', 'solar_cleaning']),
       lgpdAcceptance: true,
     }));
@@ -199,7 +199,7 @@ describe('PartnerApplicationsPage', () => {
     await user.selectOptions(screen.getByLabelText(/uf principal/i), 'SP');
     await user.click(screen.getByRole('checkbox', { name: /^wallbox \/ instalação$/i }));
     await user.click(screen.getByLabelText(/pessoa física/i));
-    await user.click(screen.getByLabelText(/aceito os termos do piloto gratuito/i));
+    await user.click(screen.getByLabelText(/aceito os termos comerciais/i));
     await user.click(screen.getByRole('button', { name: /enviar candidatura/i }));
     expect(submitPartnerApplication).not.toHaveBeenCalled();
     expect(screen.getByRole('alert')).toHaveTextContent(/inclua o ddd/i);

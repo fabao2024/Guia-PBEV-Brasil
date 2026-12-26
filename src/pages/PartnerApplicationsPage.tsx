@@ -17,9 +17,9 @@ const SERVICE_CATEGORIES = [
 
 const STATES = ['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO'];
 
-const PILOT_CONTRACT = {
-  termsVersion: '2026-08-14-pilot-one-lead-v2',
-  freePilotLeadLimit: 1,
+const PARTNER_CONTRACT = {
+  termsVersion: '2026-12-26-parceiros-cpl-v1',
+  freePilotLeadLimit: 0,
 } as const;
 
 function createInitialForm(): PartnerApplicationFormData {
@@ -29,8 +29,8 @@ function createInitialForm(): PartnerApplicationFormData {
     servesPf: false, servesPj: false, servesRemote: false, evExperience: '', brandsSupported: '',
     monthlyCapacity: '', slaHours: '', crmTool: '', preferredDeliveryChannel: '',
     commercialModelInterest: '', acceptablePriceRange: '', leadPriceByModality: {}, matchCodes: [],
-    notes: '', lgpdAcceptance: false, termsVersion: PILOT_CONTRACT.termsVersion,
-    freePilotLeadLimit: PILOT_CONTRACT.freePilotLeadLimit,
+    notes: '', lgpdAcceptance: false, termsVersion: PARTNER_CONTRACT.termsVersion,
+    freePilotLeadLimit: PARTNER_CONTRACT.freePilotLeadLimit,
   };
 }
 
@@ -40,7 +40,7 @@ const cardClass = 'rounded-3xl border border-white/10 bg-white/[0.035] p-5 md:p-
 
 function PartnerPageHead() {
   const title = 'Programa de Parceiros | Guia PBEV Brasil';
-  const description = 'Receba oportunidades qualificadas por serviço, região e momento de decisão no piloto Guia PBEV de wallbox, energia solar e limpeza de placas em São Paulo.';
+  const description = 'Receba oportunidades qualificadas por serviço, região e momento de decisão no Guia PBEV: wallbox, energia solar e limpeza de placas em São Paulo.';
   const canonicalUrl = 'https://guiapbev.cloud/parceiros/';
   return (
     <Helmet>
@@ -122,15 +122,15 @@ export default function PartnerApplicationsPage() {
     const submission: PartnerApplicationFormData = {
       ...form,
       coverageStates: [form.state],
-      commercialModelInterest: 'piloto_gratuito_com_cpl_futuro',
-      acceptablePriceRange: 'Piloto gratuito; CPL futuro conforme modalidade',
+      commercialModelInterest: 'cpl_por_lead_aceito',
+      acceptablePriceRange: 'CPL por lead aceito, conforme modalidade',
       leadPriceByModality: {
-        wallbox: 'PF R$ 100; PJ R$ 150 por lead aceito após o piloto',
-        energia_solar_recarga: 'PF/PJ R$ 250 por lead aceito após o piloto',
-        limpeza_sistema_solar: 'PF/PJ R$ 35 por lead aceito após o piloto',
+        wallbox: 'PF R$ 100; PJ R$ 150 por lead aceito',
+        energia_solar_recarga: 'PF/PJ R$ 250 por lead aceito',
+        limpeza_sistema_solar: 'PF/PJ R$ 35 por lead aceito',
       },
-      termsVersion: PILOT_CONTRACT.termsVersion,
-      freePilotLeadLimit: PILOT_CONTRACT.freePilotLeadLimit,
+      termsVersion: PARTNER_CONTRACT.termsVersion,
+      freePilotLeadLimit: PARTNER_CONTRACT.freePilotLeadLimit,
       matchCodes: deriveMatchCodes(form),
     };
     const conversionProps = { ...campaignProps, category_count: submission.serviceCategories.length, state: submission.state };
@@ -157,7 +157,7 @@ export default function PartnerApplicationsPage() {
           <CheckCircle2 className="h-12 w-12 text-[#00b4ff] mb-4" />
           <p className="text-xs font-black uppercase tracking-[0.24em] text-[#00b4ff]">Candidatura recebida</p>
           <h1 className="text-3xl md:text-4xl font-black mt-2">Sua empresa entrou na avaliação humana.</h1>
-          <p className="text-white/65 mt-4">Candidatura #{submittedId}. Agora validaremos cobertura, operação e aderência ao piloto gratuito. O cadastro não garante aprovação nem volume de leads.</p>
+          <p className="text-white/65 mt-4">Candidatura #{submittedId}. Agora validaremos cobertura, operação e aderência ao programa. O cadastro não garante aprovação nem volume de leads.</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <button onClick={() => setSubmittedId(null)} className="rounded-xl bg-[#00b4ff] px-5 py-3 font-black text-black">Enviar outra candidatura</button>
             <Link to="/" className="rounded-xl border border-white/10 px-5 py-3 font-bold text-white/80">Voltar ao Guia</Link>
@@ -177,10 +177,10 @@ export default function PartnerApplicationsPage() {
           <div className="relative max-w-4xl">
             <p className="text-xs font-black uppercase tracking-[0.24em] text-[#00b4ff]">Programa de parceiros</p>
             <h1 className="text-4xl md:text-6xl font-black mt-3 leading-[0.96]">Receba oportunidades qualificadas por serviço, região e momento de decisão.</h1>
-            <p className="text-white/75 mt-5 max-w-3xl text-lg leading-relaxed">O Guia atrai a demanda e organiza a qualificação antes do primeiro contato. As oportunidades surgem de consumidores que pesquisam veículos, calculam TCO e avaliam infraestrutura de recarga. O piloto gratuito, sujeito à cobertura operacional, é limitado a 1 lead qualificado e aceito por parceiro, sem custo, conforme disponibilidade.</p>
+            <p className="text-white/75 mt-5 max-w-3xl text-lg leading-relaxed">O Guia atrai a demanda e organiza a qualificação antes do primeiro contato. As oportunidades surgem de consumidores que pesquisam veículos, calculam TCO e avaliam infraestrutura de recarga. Você revisa cada oportunidade e só paga pelas que aceitar.</p>
             <p className="mt-4 max-w-3xl text-sm font-bold text-[#37f29b]">Aquisição apoiada pelo catálogo de BEVs homologados, comparador e simuladores de TCO, economia e recarga do Guia PBEV.</p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <a href="#formulario-parceiro" onClick={() => track('partner_cta_click', { ...campaignProps, placement: 'hero' })} className="rounded-xl bg-[#00b4ff] px-5 py-3 font-black text-black">Quero testar o piloto gratuito</a>
+              <a href="#formulario-parceiro" onClick={() => track('partner_cta_click', { ...campaignProps, placement: 'hero' })} className="rounded-xl bg-[#00b4ff] px-5 py-3 font-black text-black">Quero ser parceiro</a>
               <a href="#como-funciona" className="rounded-xl border border-white/10 bg-white/5 px-5 py-3 font-bold text-white/85">Ver como funciona</a>
               <WhatsAppCta
                 audience="partner"
@@ -190,7 +190,7 @@ export default function PartnerApplicationsPage() {
             </div>
             <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               <div className="rounded-2xl border border-white/10 bg-black/20 p-4"><strong className="text-2xl text-[#37f29b]">Guia</strong><p className="mt-1 text-sm text-white/60">catálogo, comparador e simuladores</p></div>
-              <div className="rounded-2xl border border-white/10 bg-black/20 p-4"><strong className="text-2xl text-[#37f29b]">1</strong><p className="mt-1 text-sm text-white/60">lead qualificado e aceito sem custo</p></div>
+              <div className="rounded-2xl border border-white/10 bg-black/20 p-4"><strong className="text-2xl text-[#37f29b]">Por lead</strong><p className="mt-1 text-sm text-white/60">pagamento só pelo que você aceitar</p></div>
               <div className="rounded-2xl border border-white/10 bg-black/20 p-4"><strong className="text-2xl text-[#37f29b]">0</strong><p className="mt-1 text-sm text-white/60">lead enviado sem revisão humana</p></div>
               <div className="rounded-2xl border border-white/10 bg-black/20 p-4"><strong className="text-2xl text-[#37f29b]">LGPD</strong><p className="mt-1 text-sm text-white/60">uso limitado ao interesse informado</p></div>
             </div>
@@ -253,34 +253,34 @@ export default function PartnerApplicationsPage() {
 
           <details className="rounded-2xl border border-white/10 bg-black/20 p-4 text-sm text-white/70">
             <summary className="cursor-pointer font-black text-white">Termos comerciais e uso dos dados</summary>
-            <p className="mt-3 leading-relaxed">O piloto é limitado a 1 lead qualificado e aceito, sem custo. A eventual continuidade usa os preços informados nesta página e exige nova proposta, contrato, estrutura jurídica e fiscal adequadas, forma de pagamento e concordância formal. Nenhum lead adicional será encaminhado antes dessa formalização. Dados recebidos devem ser usados somente para o interesse consentido, conforme a LGPD.</p>
+            <p className="mt-3 leading-relaxed">Cada lead qualificado é cobrado somente se a sua empresa aceitar, pelos preços informados nesta página. O início exige homologação, proposta, contrato, estrutura jurídica e fiscal adequadas, forma de pagamento e concordância formal. Nenhum lead será encaminhado antes dessa formalização. Dados recebidos devem ser usados somente para o interesse consentido, conforme a LGPD.</p>
           </details>
-          <label className="flex gap-3 rounded-2xl border border-[#00b4ff]/20 bg-[#00b4ff]/5 p-4 text-sm leading-relaxed text-white/85"><input required type="checkbox" checked={form.lgpdAcceptance} onChange={e => updateField('lgpdAcceptance', e.target.checked)} className="mt-1" /><span>Aceito os termos do piloto gratuito e as regras de uso dos dados descritas acima.</span></label>
+          <label className="flex gap-3 rounded-2xl border border-[#00b4ff]/20 bg-[#00b4ff]/5 p-4 text-sm leading-relaxed text-white/85"><input required type="checkbox" checked={form.lgpdAcceptance} onChange={e => updateField('lgpdAcceptance', e.target.checked)} className="mt-1" /><span>Aceito os termos comerciais e as regras de uso dos dados descritas acima.</span></label>
           {error && <p role="alert" className="rounded-xl border border-red-400/30 bg-red-500/10 p-3 text-sm text-red-200">{error}</p>}
           <button disabled={submitting} className="inline-flex items-center gap-2 rounded-xl bg-[#00b4ff] px-6 py-3 font-black text-black disabled:opacity-60"><Send className="h-4 w-4" /> {submitting ? 'Enviando...' : 'Enviar candidatura'}</button>
         </form>
 
-        <section className={`${cardClass} mb-8`} aria-labelledby="precos-pos-piloto">
-          <div className="flex items-center gap-3"><Handshake className="h-7 w-7 text-[#37f29b]" /><h2 id="precos-pos-piloto" className="text-2xl font-black">Condições previstas após o piloto</h2></div>
-          <p className="mt-3 text-white/65">O primeiro lead qualificado e aceito não tem custo. Os valores abaixo só passam a valer após nova proposta, contrato, definição de estrutura jurídica e fiscal adequadas, forma de pagamento e concordância formal.</p>
+        <section className={`${cardClass} mb-8`} aria-labelledby="precos-por-lead">
+          <div className="flex items-center gap-3"><Handshake className="h-7 w-7 text-[#37f29b]" /><h2 id="precos-por-lead" className="text-2xl font-black">Preço por lead aceito</h2></div>
+          <p className="mt-3 text-white/65">Você só paga pelo lead que aceitar. Os valores abaixo passam a valer após homologação, proposta, contrato, definição de estrutura jurídica e fiscal adequadas, forma de pagamento e concordância formal.</p>
           <div className="mt-5 grid gap-3 md:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-2xl border border-white/10 bg-black/20 p-4"><strong className="text-white">Wallbox PF · R$ 100</strong><p className="mt-1 text-sm text-white/55">por lead qualificado e aceito após o piloto</p></div>
-            <div className="rounded-2xl border border-white/10 bg-black/20 p-4"><strong className="text-white">Wallbox PJ · R$ 150</strong><p className="mt-1 text-sm text-white/55">por lead qualificado e aceito após o piloto</p></div>
-            <div className="rounded-2xl border border-white/10 bg-black/20 p-4"><strong className="text-white">Energia solar PF/PJ · R$ 250</strong><p className="mt-1 text-sm text-white/55">por lead qualificado e aceito após o piloto</p></div>
-            <div className="rounded-2xl border border-white/10 bg-black/20 p-4"><strong className="text-white">Limpeza de sistema solar PF/PJ · R$ 35</strong><p className="mt-1 text-sm text-white/55">por lead qualificado e aceito após o piloto</p></div>
+            <div className="rounded-2xl border border-white/10 bg-black/20 p-4"><strong className="text-white">Wallbox PF · R$ 100</strong><p className="mt-1 text-sm text-white/55">por lead qualificado e aceito</p></div>
+            <div className="rounded-2xl border border-white/10 bg-black/20 p-4"><strong className="text-white">Wallbox PJ · R$ 150</strong><p className="mt-1 text-sm text-white/55">por lead qualificado e aceito</p></div>
+            <div className="rounded-2xl border border-white/10 bg-black/20 p-4"><strong className="text-white">Energia solar PF/PJ · R$ 250</strong><p className="mt-1 text-sm text-white/55">por lead qualificado e aceito</p></div>
+            <div className="rounded-2xl border border-white/10 bg-black/20 p-4"><strong className="text-white">Limpeza de sistema solar PF/PJ · R$ 35</strong><p className="mt-1 text-sm text-white/55">por lead qualificado e aceito</p></div>
           </div>
-          <p className="mt-4 text-sm font-bold text-[#37f29b]">Nenhum lead adicional será encaminhado antes da formalização da continuidade.</p>
+          <p className="mt-4 text-sm font-bold text-[#37f29b]">Nenhum lead será encaminhado antes da formalização.</p>
         </section>
 
         <section id="como-funciona" className="grid gap-5 lg:grid-cols-3 mb-8 scroll-mt-8">
           <article className={cardClass}><Handshake className="h-7 w-7 text-[#00b4ff] mb-3" /><h2 className="text-2xl font-black">Como funciona</h2><p className="mt-3 text-white/65">A candidatura passa por revisão humana. Os detalhes operacionais são confirmados antes da homologação e cada oportunidade tem trilha de auditoria.</p></article>
           <article className={cardClass}><Target className="h-7 w-7 text-[#37f29b] mb-3" /><h2 className="text-2xl font-black">Oferta controlada</h2><p className="mt-3 text-white/65">O parceiro recebe somente modalidades e regiões aprovadas. Não há promessa de volume antes de medir demanda real.</p></article>
-          <article className={cardClass}><ShieldCheck className="h-7 w-7 text-[#00b4ff] mb-3" /><h2 className="text-2xl font-black">Dados protegidos</h2><p className="mt-3 text-white/65">Nenhum contato é compartilhado sem consentimento, qualificação e revisão. Leads inválidos, duplicados ou fora da cobertura podem ser recusados e não contam no limite.</p></article>
+          <article className={cardClass}><ShieldCheck className="h-7 w-7 text-[#00b4ff] mb-3" /><h2 className="text-2xl font-black">Dados protegidos</h2><p className="mt-3 text-white/65">Nenhum contato é compartilhado sem consentimento, qualificação e revisão. Leads inválidos, duplicados ou fora da cobertura podem ser recusados e não são cobrados.</p></article>
         </section>
 
         <section className={`${cardClass} mb-8`}>
           <div className="flex items-center gap-3"><Building2 className="h-7 w-7 text-[#00b4ff]" /><h2 className="text-2xl font-black">Categorias em formação</h2></div>
-          <p className="mt-3 text-white/65">Wallbox e energia solar participam do piloto gratuito em SP. O cadastro também está aberto para limpeza de sistemas solares, com encaminhamento sujeito à cobertura operacional. Seguro EV, financiamento, compra de veículos, frotas e documentação permanecem em formação. A operação começa manual, limitada a 1 lead qualificado e aceito por parceiro, sem custo e sem promessa de volume ou conversão.</p>
+          <p className="mt-3 text-white/65">Wallbox e energia solar já recebem pedidos em SP. O cadastro também está aberto para limpeza de sistemas solares, com encaminhamento sujeito à cobertura operacional. Seguro EV, financiamento, compra de veículos, frotas e documentação permanecem em formação. A operação é manual, com pagamento por lead aceito e sem promessa de volume ou conversão.</p>
         </section>
       </div>
     </main>

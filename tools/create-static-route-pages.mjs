@@ -10,7 +10,7 @@ const routes = [
   {
     path: 'parceiros',
     title: 'Programa de Parceiros | Guia PBEV Brasil',
-    description: 'Receba oportunidades qualificadas por serviço, região e momento de decisão no piloto Guia PBEV de wallbox, energia solar e limpeza de placas em São Paulo.',
+    description: 'Receba oportunidades qualificadas por serviço, região e momento de decisão no Guia PBEV: wallbox, energia solar e limpeza de placas em São Paulo.',
     canonicalUrl: 'https://guiapbev.cloud/parceiros/',
   },
   {

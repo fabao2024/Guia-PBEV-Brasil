@@ -24,18 +24,18 @@ const application: PartnerApplicationFormData = {
   slaHours: '4',
   crmTool: '',
   preferredDeliveryChannel: '',
-  commercialModelInterest: 'piloto_gratuito_com_cpl_futuro',
-  acceptablePriceRange: 'Piloto gratuito; CPL futuro conforme modalidade',
+  commercialModelInterest: 'cpl_por_lead_aceito',
+  acceptablePriceRange: 'CPL por lead aceito, conforme modalidade',
   leadPriceByModality: {
-    wallbox: 'PF R$ 100; PJ R$ 150 por lead aceito após o piloto',
-    energia_solar_recarga: 'PF/PJ R$ 250 por lead aceito após o piloto',
-    limpeza_sistema_solar: 'PF/PJ R$ 35 por lead aceito após o piloto',
+    wallbox: 'PF R$ 100; PJ R$ 150 por lead aceito',
+    energia_solar_recarga: 'PF/PJ R$ 250 por lead aceito',
+    limpeza_sistema_solar: 'PF/PJ R$ 35 por lead aceito',
   },
   matchCodes: ['uf_exact', 'city_priority', 'home_charging', 'fast_sla_4h'],
   notes: 'Teste de candidatura.',
   lgpdAcceptance: true,
-  termsVersion: '2026-08-14-pilot-one-lead-v2',
-  freePilotLeadLimit: 1,
+  termsVersion: '2026-12-26-parceiros-cpl-v1',
+  freePilotLeadLimit: 0,
 };
 
 describe('submitPartnerApplication()', () => {
