@@ -331,7 +331,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
   const categories = ['carregador-portatil', 'wallbox-fixo', 'cabo', 'v2l', 'kit-porta-malas', 'tapetes', 'dashcam', 'protecao-eletrica', 'conectividade', 'organizacao', 'protecao-recarga', 'protecao-tela', 'energia-no-carro', 'limpeza', 'suporte-celular', 'capas', 'capa-de-chave', 'porta-malas', 'tomada-recarga', 'protecao-solar'];
 
   it('has the approved shortlist with unique ids and valid categories', () => {
-    expect(PRODUCT_AFFILIATE_LINKS).toHaveLength(173);
+    expect(PRODUCT_AFFILIATE_LINKS).toHaveLength(174);
     const ids = PRODUCT_AFFILIATE_LINKS.map((p) => p.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const product of PRODUCT_AFFILIATE_LINKS) {
@@ -344,7 +344,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
   it('has price reference and date for every product', () => {
     // Preços conferidos ao vivo em 09/12/2026 (ML) e 10/12/2026 (TAYNIU na
     // Amazon, R$ 1.505,75). A data deve ser uma das sessões de verificação.
-    const verifiedDates = ['09/12/2026', '10/12/2026', '11/12/2026', '12/12/2026', '13/12/2026', '15/12/2026', '23/12/2026'];
+    const verifiedDates = ['09/12/2026', '10/12/2026', '11/12/2026', '12/12/2026', '13/12/2026', '15/12/2026', '23/12/2026', '26/12/2026'];
     for (const product of PRODUCT_AFFILIATE_LINKS) {
       expect(product.priceRef, `${product.id}: sem preço de referência`).toMatch(/^R\$ /);
       expect(verifiedDates, `${product.id}: sem data da referência`).toContain(product.priceRefDate);
@@ -414,7 +414,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
       expect(PRODUCT_AFFILIATE_LINKS.find((p) => p.id === id)!.url, `${id}: link Amazon`).toBe(url);
     }
     expect(PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'mfpower-portatil-35kw')).toBeUndefined();
-    expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.url !== '')).toHaveLength(173);
+    expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.url !== '')).toHaveLength(174);
   });
 
   it('uses real listing photos for every product', () => {
@@ -441,7 +441,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
         expect(product.imageUrl, `${product.id}: foto real do anúncio`).toBe(`/images/affiliates/${product.id}.jpg`);
       }
     }
-    expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.imageUrl !== '')).toHaveLength(169);
+    expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.imageUrl !== '')).toHaveLength(170);
   });
 
   it('includes the generic 7 kW portable (no defined brand) instead of a Feyree', () => {
@@ -452,8 +452,22 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
     // A Feyree 3,5 kW saiu da shortlist em 10/12/2026 (decisão de Fabio:
     // troca pela VEDO 3,5 kW — o link enviado para a Feyree resolvia
     // para o VEDO, ASIN B0HFSFG972).
+    // 26/12/2026: Fabio mandou adicionar outro produto, o portátil
+    // Feyree 32 A do ML (link meli.la/2aSFx58, R$ 1.318 informado por
+    // ele) — distinto dos anúncios de 10/12. Entra como 'compativel':
+    // sem vendas/garantia comprovadas, não é Recomendado.
     const feyree = PRODUCT_AFFILIATE_LINKS.filter((p) => p.id.startsWith('feyree-'));
-    expect(feyree).toEqual([]);
+    expect(feyree).toHaveLength(1);
+    expect(feyree[0]).toMatchObject({
+      id: 'feyree-portatil-32a',
+      category: 'carregador-portatil',
+      priceRef: 'R$ 1.318',
+      priceRefDate: '26/12/2026',
+      url: 'https://meli.la/2aSFx58',
+      fixedWallbox: false,
+      nivel: 'compativel',
+      nivelDesde: '2026-12-26',
+    });
     const generic = PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'generico-portatil-7kw')!;
     expect(generic.category).toBe('carregador-portatil');
     expect(generic.fixedWallbox).toBe(false);
@@ -491,7 +505,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
       expect(product!.imageUrl).toBe(`/images/affiliates/${id}.jpg`);
       expect(product!.note.length, `${id}: sem nota`).toBeGreaterThan(0);
     }
-    expect(PRODUCT_AFFILIATE_LINKS).toHaveLength(173);
+    expect(PRODUCT_AFFILIATE_LINKS).toHaveLength(174);
     const vigomot = PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'vigomot-portatil-7kw')!;
     expect(vigomot.note).toContain('mais vendido');
     expect(vigomot.note).toContain('tomada 20 A');
@@ -577,6 +591,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
       'capa-yaris-cross',
       'capa-yuan-plus',
       'capa-yuan-pro',
+      'feyree-portatil-32a',
       'pelicula-aion-ut',
       'pelicula-aion-v',
       'pelicula-aion-y',
