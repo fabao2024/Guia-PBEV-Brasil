@@ -17,8 +17,15 @@ const SERVICE_CATEGORIES = [
 
 const STATES = ['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO'];
 
+const LEAD_PRICES = [
+  ['Wallbox PF', 'R$ 100', 'R$ 50'],
+  ['Wallbox PJ', 'R$ 150', 'R$ 75'],
+  ['Energia solar PF/PJ', 'R$ 250', 'R$ 125'],
+  ['Limpeza de sistema solar PF/PJ', 'R$ 35', 'R$ 18'],
+] as const;
+
 const PARTNER_CONTRACT = {
-  termsVersion: '2026-12-26-parceiros-cpl-v1',
+  termsVersion: '2026-12-26-parceiros-cpl-v2',
   freePilotLeadLimit: 0,
 } as const;
 
@@ -125,9 +132,9 @@ export default function PartnerApplicationsPage() {
       commercialModelInterest: 'cpl_por_lead_aceito',
       acceptablePriceRange: 'CPL por lead aceito, conforme modalidade',
       leadPriceByModality: {
-        wallbox: 'PF R$ 100; PJ R$ 150 por lead aceito',
-        energia_solar_recarga: 'PF/PJ R$ 250 por lead aceito',
-        limpeza_sistema_solar: 'PF/PJ R$ 35 por lead aceito',
+        wallbox: 'Exclusivo PF R$ 100, PJ R$ 150; compartilhado PF R$ 50, PJ R$ 75',
+        energia_solar_recarga: 'PF/PJ: exclusivo R$ 250; compartilhado R$ 125',
+        limpeza_sistema_solar: 'PF/PJ: exclusivo R$ 35; compartilhado R$ 18',
       },
       termsVersion: PARTNER_CONTRACT.termsVersion,
       freePilotLeadLimit: PARTNER_CONTRACT.freePilotLeadLimit,
@@ -253,7 +260,7 @@ export default function PartnerApplicationsPage() {
 
           <details className="rounded-2xl border border-white/10 bg-black/20 p-4 text-sm text-white/70">
             <summary className="cursor-pointer font-black text-white">Termos comerciais e uso dos dados</summary>
-            <p className="mt-3 leading-relaxed">Cada lead qualificado é cobrado somente se a sua empresa aceitar, pelos preços informados nesta página. O início exige homologação, proposta, contrato, estrutura jurídica e fiscal adequadas, forma de pagamento e concordância formal. Nenhum lead será encaminhado antes dessa formalização. Dados recebidos devem ser usados somente para o interesse consentido, conforme a LGPD.</p>
+            <p className="mt-3 leading-relaxed">Cada lead qualificado é cobrado somente se a sua empresa aceitar, pelos preços informados nesta página: cheio quando o cliente pede contato exclusivo, reduzido quando ele autoriza até dois parceiros. O início exige homologação, proposta, contrato, estrutura jurídica e fiscal adequadas, forma de pagamento e concordância formal. Nenhum lead será encaminhado antes dessa formalização. Dados recebidos devem ser usados somente para o interesse consentido, conforme a LGPD.</p>
           </details>
           <label className="flex gap-3 rounded-2xl border border-[#00b4ff]/20 bg-[#00b4ff]/5 p-4 text-sm leading-relaxed text-white/85"><input required type="checkbox" checked={form.lgpdAcceptance} onChange={e => updateField('lgpdAcceptance', e.target.checked)} className="mt-1" /><span>Aceito os termos comerciais e as regras de uso dos dados descritas acima.</span></label>
           {error && <p role="alert" className="rounded-xl border border-red-400/30 bg-red-500/10 p-3 text-sm text-red-200">{error}</p>}
@@ -264,11 +271,15 @@ export default function PartnerApplicationsPage() {
           <div className="flex items-center gap-3"><Handshake className="h-7 w-7 text-[#37f29b]" /><h2 id="precos-por-lead" className="text-2xl font-black">Preço por lead aceito</h2></div>
           <p className="mt-3 text-white/65">Você só paga pelo lead que aceitar. Os valores abaixo passam a valer após homologação, proposta, contrato, definição de estrutura jurídica e fiscal adequadas, forma de pagamento e concordância formal.</p>
           <div className="mt-5 grid gap-3 md:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-2xl border border-white/10 bg-black/20 p-4"><strong className="text-white">Wallbox PF · R$ 100</strong><p className="mt-1 text-sm text-white/55">por lead qualificado e aceito</p></div>
-            <div className="rounded-2xl border border-white/10 bg-black/20 p-4"><strong className="text-white">Wallbox PJ · R$ 150</strong><p className="mt-1 text-sm text-white/55">por lead qualificado e aceito</p></div>
-            <div className="rounded-2xl border border-white/10 bg-black/20 p-4"><strong className="text-white">Energia solar PF/PJ · R$ 250</strong><p className="mt-1 text-sm text-white/55">por lead qualificado e aceito</p></div>
-            <div className="rounded-2xl border border-white/10 bg-black/20 p-4"><strong className="text-white">Limpeza de sistema solar PF/PJ · R$ 35</strong><p className="mt-1 text-sm text-white/55">por lead qualificado e aceito</p></div>
+            {LEAD_PRICES.map(([service, exclusive, shared]) => (
+              <div key={service} className="rounded-2xl border border-white/10 bg-black/20 p-4">
+                <strong className="text-white">{service}</strong>
+                <p className="mt-2 text-sm text-white/75">Exclusivo: <strong className="text-white">{exclusive}</strong></p>
+                <p className="mt-1 text-sm text-white/75">Compartilhado: <strong className="text-[#37f29b]">{shared}</strong></p>
+              </div>
+            ))}
           </div>
+          <p className="mt-4 text-sm text-white/65">Quem define o formato é o cliente, no pedido: contato exclusivo, enviado a um só parceiro, ou compartilhado com até dois, para comparar orçamentos. O formato e o preço aparecem na oferta, antes de você aceitar.</p>
           <p className="mt-4 text-sm font-bold text-[#37f29b]">Nenhum lead será encaminhado antes da formalização.</p>
         </section>
 

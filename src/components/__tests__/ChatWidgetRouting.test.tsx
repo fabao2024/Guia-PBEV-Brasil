@@ -23,7 +23,7 @@ describe('ChatWidget routing', () => {
     const wallbox = buildPbevRedirectResponse({ type: 'lead', modality: 'wallbox' }, 'pt-BR', true);
     expect(wallbox).toContain('/interesse?servico=wallbox&origem=chat');
     expect(wallbox).toContain('consentimento explícito');
-    expect(wallbox).toContain('parceiro selecionado');
+    expect(wallbox).toContain('a um ou até dois parceiros, como você escolher');
 
     const cleaning = buildPbevRedirectResponse({ type: 'lead', modality: 'limpeza_sistema_solar' }, 'pt-BR', true);
     expect(cleaning).toContain('/interesse?servico=limpeza_sistema_solar&origem=chat');

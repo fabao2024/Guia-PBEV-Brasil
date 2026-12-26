@@ -14,7 +14,21 @@ interface LeadCaptureModalProps {
   onClose: () => void;
 }
 
-const PILOT_CONSENT_TEXT_VERSION = 'pilot-v3-2026-07-15';
+// Cada opção tem o próprio texto de consentimento; a versão enviada registra a escolha.
+const PARTNER_CHOICES = [
+  {
+    version: 'pilot-v4-ate-2-2026-12-26',
+    label: 'Até 2 parceiros',
+    hint: 'Você recebe até dois contatos e compara os orçamentos.',
+    sharing: 'compartilhá-los com até dois parceiros indicados pela plataforma que atendam à minha região e ao serviço solicitado, para que eu compare orçamentos',
+  },
+  {
+    version: 'pilot-v4-exclusivo-2026-12-26',
+    label: 'Só 1 parceiro',
+    hint: 'Contato exclusivo: apenas um parceiro recebe seus dados.',
+    sharing: 'compartilhá-los com um parceiro indicado pela plataforma que atenda à minha região e ao serviço solicitado',
+  },
+] as const;
 const PILOT_CITIES = [
   "Santa Bárbara d'Oeste", 'Americana', 'Nova Odessa', 'Sumaré', 'Piracicaba', 'Hortolândia',
   'Limeira', 'Paulínia', 'Iracemápolis', 'Monte Mor', 'Cordeirópolis', 'Rio das Pedras',
@@ -46,7 +60,7 @@ const INITIAL_FORM: LeadFormData = {
     preferred_contact: '',
   },
   consentAccepted: false,
-  consentTextVersion: PILOT_CONSENT_TEXT_VERSION,
+  consentTextVersion: '',
   message: '',
 };
 
@@ -102,6 +116,8 @@ export default function LeadCaptureModal({ isOpen, selectedCar, source, initialI
       : form.message,
   }), [form, noVehicleYet]);
 
+  const partnerChoice = PARTNER_CHOICES.find(choice => choice.version === form.consentTextVersion);
+
   if (!isOpen) return null;
 
   const markFormStarted = () => {
@@ -114,6 +130,13 @@ export default function LeadCaptureModal({ isOpen, selectedCar, source, initialI
     markFormStarted();
     validationReportedRef.current = false;
     setForm(prev => ({ ...prev, [field]: value }));
+  };
+
+  // Trocar a opção troca o texto autorizado, então a autorização volta a ficar em aberto.
+  const choosePartners = (version: LeadFormData['consentTextVersion']) => {
+    markFormStarted();
+    validationReportedRef.current = false;
+    setForm(prev => ({ ...prev, consentTextVersion: version, consentAccepted: false }));
   };
 
   const updateQualification = (field: string, value: string) => {
@@ -162,6 +185,7 @@ export default function LeadCaptureModal({ isOpen, selectedCar, source, initialI
       track('lead_submit', {
         source,
         interest: hydratedForm.interest,
+        partners: partnerChoice?.label ?? '',
       });
     } catch (error) {
       setSubmitError(submitErrorMessage(error));
@@ -201,10 +225,10 @@ export default function LeadCaptureModal({ isOpen, selectedCar, source, initialI
           <p className="text-xs font-black uppercase tracking-[0.28em] text-[#00b4ff] mb-2">Piloto Guia PBEV Brasil</p>
           <h2 id="lead-form-title" className="text-2xl md:text-3xl font-black leading-tight">Solicitar energia solar, wallbox ou limpeza de placas</h2>
           <p className="mt-2 text-sm text-white/65">
-            O Guia qualifica sua solicitação e, após revisão humana, pode encaminhá-la a um parceiro compatível com a região e o serviço solicitado.
+            O Guia qualifica sua solicitação e, após revisão humana, pode encaminhá-la a parceiros compatíveis com a região e o serviço. Você escolhe se quer um ou até dois contatos.
           </p>
           <p className="mt-2 text-xs font-semibold text-[#37f29b]">
-            O parceiro selecionado receberá serviço, veículo (se informado), cidade, perfil, imóvel, prazo e preferência de contato antes de falar com você.
+            Cada parceiro selecionado receberá serviço, veículo (se informado), cidade, perfil, imóvel, prazo e preferência de contato antes de falar com você.
           </p>
           <div className="mt-4 flex flex-col gap-2 rounded-2xl border border-[#37f29b]/20 bg-[#37f29b]/5 p-3 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-xs text-white/60">Prefere conversar antes de preencher? A equipe atende manualmente.</p>
@@ -351,14 +375,26 @@ export default function LeadCaptureModal({ isOpen, selectedCar, source, initialI
             <textarea value={form.message} onChange={e => updateField('message', e.target.value)} className={`${inputClass} min-h-20`} placeholder="Ex: garagem coberta, rede trifásica, rodo 60 km por dia" />
           </label>
 
-          <label className="md:col-span-2 flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 p-4 text-sm font-semibold text-white/80">
+          <fieldset className="md:col-span-2">
+            <legend className="mb-2 text-sm font-bold text-white/80">Quantos parceiros podem falar com você?</legend>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {PARTNER_CHOICES.map(choice => (
+                <label key={choice.version} className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 text-sm transition ${form.consentTextVersion === choice.version ? 'border-[#00b4ff] bg-[#00b4ff]/10' : 'border-white/10 bg-white/5 hover:border-white/25'}`}>
+                  <input required type="radio" name="partnerChoice" value={choice.version} checked={form.consentTextVersion === choice.version} onChange={() => choosePartners(choice.version)} className="mt-1 h-4 w-4 accent-[#00b4ff]" />
+                  <span><strong className="block text-white">{choice.label}</strong><span className="text-white/60">{choice.hint}</span></span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          {partnerChoice && <label className="md:col-span-2 flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 p-4 text-sm font-semibold text-white/80">
             <input required name="consentAccepted" type="checkbox" checked={form.consentAccepted} onChange={e => updateField('consentAccepted', e.target.checked)} className="mt-1 h-4 w-4 accent-[#00b4ff]" />
             <span>
-              Autorizo o Guia PBEV Brasil a utilizar os dados informados para qualificar esta solicitação e, após análise, compartilhá-los com um parceiro indicado pela plataforma que atenda à minha região e ao serviço solicitado. Li a{' '}
+              Autorizo o Guia PBEV Brasil a utilizar os dados informados para qualificar esta solicitação e, após análise, {partnerChoice.sharing}. Li a{' '}
               <a href={`${import.meta.env.BASE_URL}privacy.html`} target="_blank" rel="noopener noreferrer" className="text-[#00b4ff] underline">Política de Privacidade</a>{' '}
               e entendo que o envio não garante proposta, preço ou contratação.
             </span>
-          </label>
+          </label>}
 
           {validationError && (
             <div role="alert" className="md:col-span-2 rounded-xl border border-amber-400/30 bg-amber-400/10 p-3 text-sm font-semibold text-amber-100">

@@ -27,14 +27,14 @@ const application: PartnerApplicationFormData = {
   commercialModelInterest: 'cpl_por_lead_aceito',
   acceptablePriceRange: 'CPL por lead aceito, conforme modalidade',
   leadPriceByModality: {
-    wallbox: 'PF R$ 100; PJ R$ 150 por lead aceito',
-    energia_solar_recarga: 'PF/PJ R$ 250 por lead aceito',
-    limpeza_sistema_solar: 'PF/PJ R$ 35 por lead aceito',
+    wallbox: 'Exclusivo PF R$ 100, PJ R$ 150; compartilhado PF R$ 50, PJ R$ 75',
+    energia_solar_recarga: 'PF/PJ: exclusivo R$ 250; compartilhado R$ 125',
+    limpeza_sistema_solar: 'PF/PJ: exclusivo R$ 35; compartilhado R$ 18',
   },
   matchCodes: ['uf_exact', 'city_priority', 'home_charging', 'fast_sla_4h'],
   notes: 'Teste de candidatura.',
   lgpdAcceptance: true,
-  termsVersion: '2026-12-26-parceiros-cpl-v1',
+  termsVersion: '2026-12-26-parceiros-cpl-v2',
   freePilotLeadLimit: 0,
 };
 

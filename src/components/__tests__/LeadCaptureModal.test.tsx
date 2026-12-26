@@ -46,7 +46,7 @@ describe('LeadCaptureModal', () => {
 
     expect(screen.getByRole('heading', { name: /solicitar energia solar, wallbox ou limpeza de placas/i })).toBeInTheDocument();
     expect(screen.queryByText(/E\.R SOLAR/i)).not.toBeInTheDocument();
-    expect(screen.getByText(/parceiro indicado pela plataforma que atenda à minha região/i)).toBeInTheDocument();
+    expect(screen.queryByLabelText(/autorizo o guia pbev brasil/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/informado antes do compartilhamento/i)).not.toBeInTheDocument();
     expect(screen.queryByLabelText(/financiamento do equipamento ou projeto/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/seguro ev/i)).not.toBeInTheDocument();
@@ -55,7 +55,7 @@ describe('LeadCaptureModal', () => {
       expect.stringContaining('https://wa.me/551133958879'),
     );
     expect(screen.getByLabelText(/serviço desejado/i)).toHaveDisplayValue(/wallbox/i);
-    expect(screen.getByText(/o parceiro selecionado receberá.*serviço.*prazo.*preferência de contato/i)).toBeInTheDocument();
+    expect(screen.getByText(/cada parceiro selecionado receberá.*serviço.*prazo.*preferência de contato/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/como prefere o primeiro contato/i)).toHaveAttribute('aria-describedby', 'preferred-contact-help');
     expect(screen.getByText(/evitar contato no canal ou horário errado/i)).toBeInTheDocument();
 
@@ -81,6 +81,16 @@ describe('LeadCaptureModal', () => {
     });
 
     await user.selectOptions(screen.getByLabelText(/como prefere o primeiro contato/i), 'whatsapp_primeiro');
+    await user.click(screen.getByRole('button', { name: /solicitar contato/i }));
+    expect(submitLead).not.toHaveBeenCalled();
+    expect(track).toHaveBeenCalledWith('lead_form_validation_error', {
+      source: 'vehicle_detail',
+      interest: 'wallbox',
+      field: 'partnerChoice',
+    });
+
+    await user.click(screen.getByRole('radio', { name: /só 1 parceiro/i }));
+    expect(screen.getByLabelText(/autorizo.*com um parceiro indicado pela plataforma que atenda à minha região/i)).not.toBeChecked();
     await user.click(screen.getByRole('button', { name: /solicitar contato/i }));
     expect(submitLead).not.toHaveBeenCalled();
     expect(track).toHaveBeenCalledWith('lead_form_validation_error', {
@@ -115,7 +125,7 @@ describe('LeadCaptureModal', () => {
           preferred_contact: 'whatsapp_primeiro',
         },
         consentAccepted: true,
-        consentTextVersion: 'pilot-v3-2026-07-15',
+        consentTextVersion: 'pilot-v4-exclusivo-2026-12-26',
       }),
       'vehicle_detail',
       expect.any(String),
@@ -129,7 +139,26 @@ describe('LeadCaptureModal', () => {
     expect(track).toHaveBeenCalledWith('lead_submit', {
       source: 'vehicle_detail',
       interest: 'wallbox',
+      partners: 'Só 1 parceiro',
     });
+  });
+
+  it('troca o texto do consentimento conforme a escolha e pede a autorização de novo', async () => {
+    const user = userEvent.setup();
+    render(<LeadCaptureModal isOpen selectedCar={null} source="interest_page" initialInterest="wallbox" onClose={vi.fn()} />);
+
+    const shared = screen.getByRole('radio', { name: /até 2 parceiros/i });
+    const exclusive = screen.getByRole('radio', { name: /só 1 parceiro/i });
+    expect(shared).not.toBeChecked();
+    expect(exclusive).not.toBeChecked();
+
+    await user.click(shared);
+    await user.click(screen.getByLabelText(/autorizo.*com até dois parceiros indicados.*compare orçamentos/i));
+    expect(screen.getByLabelText(/autorizo o guia pbev brasil/i)).toBeChecked();
+
+    await user.click(exclusive);
+    expect(screen.getByLabelText(/autorizo.*com um parceiro indicado/i)).not.toBeChecked();
+    expect(screen.queryByText(/até dois parceiros indicados/i)).not.toBeInTheDocument();
   });
 
   it('offers solar-panel cleaning with system-size qualification across the active coverage', async () => {
@@ -156,6 +185,7 @@ describe('LeadCaptureModal', () => {
     await user.selectOptions(screen.getByLabelText(/prazo para contratar/i), '30_dias');
     await user.selectOptions(screen.getByLabelText(/quantidade aproximada de placas/i), '21_50_placas');
     await user.selectOptions(screen.getByLabelText(/como prefere o primeiro contato/i), 'ligacao_tarde');
+    await user.click(screen.getByRole('radio', { name: /até 2 parceiros/i }));
     await user.click(screen.getByLabelText(/autorizo o guia pbev brasil/i));
     await user.click(screen.getByRole('button', { name: /solicitar contato/i }));
 
@@ -172,6 +202,7 @@ describe('LeadCaptureModal', () => {
           preferred_contact: 'ligacao_tarde',
         },
         consentAccepted: true,
+        consentTextVersion: 'pilot-v4-ate-2-2026-12-26',
       }),
       'catalog_banner_cleaning',
       expect.any(String),
@@ -199,6 +230,7 @@ describe('LeadCaptureModal', () => {
     await user.click(screen.getByLabelText(/ainda não tenho veículo/i));
     expect(screen.getByLabelText(/marca do veículo/i)).toBeDisabled();
     expect(screen.getByLabelText(/modelo do veículo/i)).toBeDisabled();
+    await user.click(screen.getByRole('radio', { name: /até 2 parceiros/i }));
     await user.click(screen.getByLabelText(/autorizo o guia pbev brasil/i));
     await user.click(screen.getByRole('button', { name: /solicitar contato/i }));
 
@@ -216,6 +248,7 @@ describe('LeadCaptureModal', () => {
     expect(track).toHaveBeenCalledWith('lead_submit', {
       source: 'interest_page',
       interest: 'energia_solar_recarga',
+      partners: 'Até 2 parceiros',
     });
   });
 
@@ -238,6 +271,7 @@ describe('LeadCaptureModal', () => {
     await user.selectOptions(screen.getByLabelText(/prazo para contratar/i), 'imediato');
     await user.selectOptions(screen.getByLabelText(/necessidade de recarga/i), 'equipamento_instalacao');
     await user.selectOptions(screen.getByLabelText(/como prefere o primeiro contato/i), 'whatsapp_primeiro');
+    await user.click(screen.getByRole('radio', { name: /até 2 parceiros/i }));
     await user.click(screen.getByLabelText(/autorizo o guia pbev brasil/i));
 
     await user.type(screen.getByLabelText(/marca do veículo/i), 'BYD');
@@ -273,6 +307,7 @@ describe('LeadCaptureModal', () => {
     await user.selectOptions(screen.getByLabelText(/prazo para contratar/i), '30_dias');
     await user.selectOptions(screen.getByLabelText(/necessidade de recarga/i), 'equipamento_instalacao');
     await user.selectOptions(screen.getByLabelText(/como prefere o primeiro contato/i), 'whatsapp_primeiro');
+    await user.click(screen.getByRole('radio', { name: /até 2 parceiros/i }));
     await user.click(screen.getByLabelText(/autorizo o guia pbev brasil/i));
     await user.click(screen.getByRole('button', { name: /solicitar contato/i }));
 
