@@ -279,8 +279,8 @@ export function buildPbevRedirectResponse(
           : 'limpeza de placas solares';
       const url = `https://guiapbev.cloud/interesse?servico=${route.modality}&origem=chat`;
       return isEn
-        ? `The current pilot supports ${label}. Complete the qualification and explicit consent form so Guia PBEV can review the request before routing it to the selected partner: ${url}`
-        : `O piloto atual atende ${label}. Preencha a qualificação e o consentimento explícito para o Guia PBEV revisar a solicitação antes do encaminhamento ao parceiro selecionado: ${url}`;
+        ? `The current pilot supports ${label}. Complete the qualification and explicit consent form so Guia PBEV can review the request before routing it to one or up to two partners, as you choose: ${url}`
+        : `O piloto atual atende ${label}. Preencha a qualificação e o consentimento explícito para o Guia PBEV revisar a solicitação antes do encaminhamento, a um ou até dois parceiros, como você escolher: ${url}`;
     }
     if (route.modality === 'financiamento') {
       return isEn

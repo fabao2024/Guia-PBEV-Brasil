@@ -19,7 +19,7 @@ const lead: LeadFormData = {
     preferred_contact: 'whatsapp_primeiro',
   },
   consentAccepted: true,
-  consentTextVersion: 'pilot-v3-2026-07-15',
+  consentTextVersion: 'pilot-v4-exclusivo-2026-12-26',
   message: 'Tenho garagem e rodo 60 km/dia',
 };
 

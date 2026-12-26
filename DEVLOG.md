@@ -2,6 +2,13 @@
 
 Notas técnicas selecionadas do produto público. Este documento não registra infraestrutura privada, dashboards administrativos, parceiros individuais, credenciais, dados pessoais ou runbooks operacionais.
 
+## 26/12/2026 — Cliente escolhe um ou até dois parceiros
+
+- O formulário de energia solar, wallbox e limpeza pergunta quantos parceiros podem fazer contato. Nenhuma opção vem marcada.
+- Cada opção tem o próprio texto de consentimento (`pilot-v4-exclusivo-2026-12-26` e `pilot-v4-ate-2-2026-12-26`), publicado na Política de Privacidade. Trocar a opção pede a autorização de novo.
+- `/parceiros/` mostra o preço exclusivo e o compartilhado; termos `2026-12-26-parceiros-cpl-v2`.
+- Pedidos enviados antes desta versão continuam limitados a um parceiro.
+
 ## 26/12/2026 — Wallbox Intelar 32 A no catálogo
 
 - Novo item em Acessórios: wallbox fixo Intelar 32 A (~7 kW, RFID e app no telefone conforme a foto do anúncio; o display em 16 A da foto é ajuste de corrente), R$ 1.785 no Mercado Livre em 26/12/2026.

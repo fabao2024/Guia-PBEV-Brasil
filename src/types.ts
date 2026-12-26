@@ -136,7 +136,8 @@ export interface LeadFormData {
   vehicleBrand?: string;
   qualificationData: LeadQualificationData;
   consentAccepted: boolean;
-  consentTextVersion: 'pilot-v3-2026-07-15';
+  /** Vazio até a pessoa escolher quantos parceiros podem receber o contato. */
+  consentTextVersion: '' | 'pilot-v4-exclusivo-2026-12-26' | 'pilot-v4-ate-2-2026-12-26';
   message: string;
 }
 

@@ -59,10 +59,13 @@ describe('PartnerApplicationsPage', () => {
     expect(screen.getByText(/você revisa cada oportunidade e só paga pelas que aceitar/i)).toBeInTheDocument();
     expect(screen.getByText(/você só paga pelo lead que aceitar/i)).toBeInTheDocument();
     expect(document.body.textContent).not.toMatch(/gratuit|grátis|sem custo|piloto/i);
-    expect(screen.getByText(/wallbox pf/i)).toHaveTextContent(/r\$\s*100/i);
-    expect(screen.getByText(/wallbox pj/i)).toHaveTextContent(/r\$\s*150/i);
-    expect(screen.getByText(/energia solar pf\/pj/i)).toHaveTextContent(/r\$\s*250/i);
-    expect(screen.getByText(/limpeza de sistema solar pf\/pj/i)).toHaveTextContent(/r\$\s*35/i);
+    for (const [service, exclusive, shared] of [
+      [/^wallbox pf$/i, 'R$ 100', 'R$ 50'], [/^wallbox pj$/i, 'R$ 150', 'R$ 75'],
+      [/^energia solar pf\/pj$/i, 'R$ 250', 'R$ 125'], [/^limpeza de sistema solar pf\/pj$/i, 'R$ 35', 'R$ 18'],
+    ] as const) {
+      expect(screen.getByText(service).parentElement).toHaveTextContent(`Exclusivo: ${exclusive}Compartilhado: ${shared}`);
+    }
+    expect(screen.getByText(/quem define o formato é o cliente/i)).toBeInTheDocument();
     expect(screen.getByText(/^nenhum lead será encaminhado antes da formalização/i)).toBeInTheDocument();
     expect(screen.getAllByText(/estrutura jurídica e fiscal adequadas/i).length).toBeGreaterThanOrEqual(2);
     expect(screen.getByRole('link', { name: /falar com a guia pelo whatsapp/i })).toHaveAttribute(
@@ -124,7 +127,7 @@ describe('PartnerApplicationsPage', () => {
 
     await waitFor(() => expect(submitPartnerApplication).toHaveBeenCalledTimes(1));
     expect(submitPartnerApplication).toHaveBeenCalledWith(expect.objectContaining({
-      termsVersion: '2026-12-26-parceiros-cpl-v1',
+      termsVersion: '2026-12-26-parceiros-cpl-v2',
       freePilotLeadLimit: 0,
     }));
   });
@@ -164,11 +167,11 @@ describe('PartnerApplicationsPage', () => {
       commercialModelInterest: 'cpl_por_lead_aceito',
       acceptablePriceRange: 'CPL por lead aceito, conforme modalidade',
       leadPriceByModality: {
-        wallbox: 'PF R$ 100; PJ R$ 150 por lead aceito',
-        energia_solar_recarga: 'PF/PJ R$ 250 por lead aceito',
-        limpeza_sistema_solar: 'PF/PJ R$ 35 por lead aceito',
+        wallbox: 'Exclusivo PF R$ 100, PJ R$ 150; compartilhado PF R$ 50, PJ R$ 75',
+        energia_solar_recarga: 'PF/PJ: exclusivo R$ 250; compartilhado R$ 125',
+        limpeza_sistema_solar: 'PF/PJ: exclusivo R$ 35; compartilhado R$ 18',
       },
-      termsVersion: '2026-12-26-parceiros-cpl-v1',
+      termsVersion: '2026-12-26-parceiros-cpl-v2',
       freePilotLeadLimit: 0,
       matchCodes: expect.arrayContaining(['uf_exact', 'serves_pf', 'serves_pj_fleet', 'home_charging', 'solar_cross_sell', 'solar_cleaning']),
       lgpdAcceptance: true,
