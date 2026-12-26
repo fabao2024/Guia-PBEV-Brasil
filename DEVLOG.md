@@ -1,5 +1,9 @@
 # Guia PBEV Brasil · Devlog público
 
+## 2026-12-26 — Posicionamento: quem orça é o parceiro
+
+- Card "Vai carregar em casa?" (PT/EN): texto trocado de "Peça orçamento..." para deixar claro que o Guia conecta/redireciona para parceiros homologados e quem faz o orçamento é o parceiro (correção de Fabio, 26/12/2026). Sem mudança de fluxo/formulário.
+
 Notas técnicas selecionadas do produto público. Este documento não registra infraestrutura privada, dashboards administrativos, parceiros individuais, credenciais, dados pessoais ou runbooks operacionais.
 
 ## 26/12/2026 — Cliente escolhe um ou até dois parceiros
