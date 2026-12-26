@@ -49,7 +49,7 @@ describe('tools/price-check — janela dos Compatíveis (45/90 dias)', () => {
   it('plugue Ora 5 entra na janela desde 2026-12-11 (marcos 45/90)', () => {
     const products = readProducts();
     const at45 = compativelWindow(products, '2027-01-25') as WindowEntry[];
-    expect(at45).toHaveLength(103);
+    expect(at45).toHaveLength(104);
     expect(at45[0]).toMatchObject({
       id: 'v2l-gwm-ora5',
       nivelDesde: '2026-12-11',
@@ -57,7 +57,7 @@ describe('tools/price-check — janela dos Compatíveis (45/90 dias)', () => {
       status: 'leitura-45',
     });
     const at90 = compativelWindow(products, '2027-03-11') as WindowEntry[];
-    expect(at90).toHaveLength(103);
+    expect(at90).toHaveLength(104);
     expect(at90[0]).toMatchObject({ dias: 90, status: 'vencida-90' });
     // Levas de 15/12/2026: 17 Compatíveis novos entram na janela juntos
     // (6 dos 20 produtos + 11 da leva 1 + 15 da sessão A/Ora 5 +

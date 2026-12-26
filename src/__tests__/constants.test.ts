@@ -331,7 +331,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
   const categories = ['carregador-portatil', 'wallbox-fixo', 'cabo', 'v2l', 'kit-porta-malas', 'tapetes', 'dashcam', 'protecao-eletrica', 'conectividade', 'organizacao', 'protecao-recarga', 'protecao-tela', 'energia-no-carro', 'limpeza', 'suporte-celular', 'capas', 'capa-de-chave', 'porta-malas', 'tomada-recarga', 'protecao-solar'];
 
   it('has the approved shortlist with unique ids and valid categories', () => {
-    expect(PRODUCT_AFFILIATE_LINKS).toHaveLength(174);
+    expect(PRODUCT_AFFILIATE_LINKS).toHaveLength(175);
     const ids = PRODUCT_AFFILIATE_LINKS.map((p) => p.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const product of PRODUCT_AFFILIATE_LINKS) {
@@ -357,7 +357,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
 
   it('marks fixed wallboxes so the install CTA rule can be enforced', () => {
     const wallboxes = PRODUCT_AFFILIATE_LINKS.filter((p) => p.fixedWallbox);
-    expect(wallboxes.map((p) => p.id).sort()).toEqual(['enelx-waybox-t2', 'intelbras-home-74kw', 'livoltek-atom-22kw', 'mfpower-wallbox-7kw', 'neocharge-nc22b-22kw', 'tramontina-wallbox-74kw', 'weg-wemob-parking-g2-22kw', 'weg-wemob-wall-g2']);
+    expect(wallboxes.map((p) => p.id).sort()).toEqual(['enelx-waybox-t2', 'intelar-wallbox-32a', 'intelbras-home-74kw', 'livoltek-atom-22kw', 'mfpower-wallbox-7kw', 'neocharge-nc22b-22kw', 'tramontina-wallbox-74kw', 'weg-wemob-parking-g2-22kw', 'weg-wemob-wall-g2']);
     for (const wallbox of wallboxes) {
       expect(wallbox.category).toBe('wallbox-fixo');
     }
@@ -414,7 +414,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
       expect(PRODUCT_AFFILIATE_LINKS.find((p) => p.id === id)!.url, `${id}: link Amazon`).toBe(url);
     }
     expect(PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'mfpower-portatil-35kw')).toBeUndefined();
-    expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.url !== '')).toHaveLength(174);
+    expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.url !== '')).toHaveLength(175);
   });
 
   it('uses real listing photos for every product', () => {
@@ -441,7 +441,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
         expect(product.imageUrl, `${product.id}: foto real do anúncio`).toBe(`/images/affiliates/${product.id}.jpg`);
       }
     }
-    expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.imageUrl !== '')).toHaveLength(170);
+    expect(PRODUCT_AFFILIATE_LINKS.filter((p) => p.imageUrl !== '')).toHaveLength(171);
   });
 
   it('includes the generic 7 kW portable (no defined brand) instead of a Feyree', () => {
@@ -477,6 +477,20 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
     expect(generic.priceRefDate).toBe('10/12/2026');
     expect(generic.url).toBe('https://link.amazon/B07iifYQO');
     expect(generic.imageUrl).toBe('/images/affiliates/generico-portatil-7kw.jpg');
+    // 26/12/2026: wallbox Intelar 32 A (~7 kW) informado por Fabio
+    // (link meli.la/2ZkPuDC, R$ 1.785, foto do anúncio com RFID/app e
+    // display em 16 A = ajuste de corrente). Marca da foto é Intelar,
+    // não Feyree. Entra como 'compativel': sem vendas/garantia
+    // comprovadas, não é Recomendado nem substitui o MF Power no box.
+    expect(PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'intelar-wallbox-32a')).toMatchObject({
+      category: 'wallbox-fixo',
+      priceRef: 'R$ 1.785',
+      priceRefDate: '26/12/2026',
+      url: 'https://meli.la/2ZkPuDC',
+      fixedWallbox: true,
+      nivel: 'compativel',
+      nivelDesde: '2026-12-26',
+    });
   });
 
   it('includes the seven remaining products of the revised shortlist', () => {
@@ -505,7 +519,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
       expect(product!.imageUrl).toBe(`/images/affiliates/${id}.jpg`);
       expect(product!.note.length, `${id}: sem nota`).toBeGreaterThan(0);
     }
-    expect(PRODUCT_AFFILIATE_LINKS).toHaveLength(174);
+    expect(PRODUCT_AFFILIATE_LINKS).toHaveLength(175);
     const vigomot = PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'vigomot-portatil-7kw')!;
     expect(vigomot.note).toContain('mais vendido');
     expect(vigomot.note).toContain('tomada 20 A');
@@ -592,6 +606,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
       'capa-yuan-plus',
       'capa-yuan-pro',
       'feyree-portatil-32a',
+      'intelar-wallbox-32a',
       'pelicula-aion-ut',
       'pelicula-aion-v',
       'pelicula-aion-y',
