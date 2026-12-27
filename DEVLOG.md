@@ -2,6 +2,11 @@
 
 Notas técnicas selecionadas do produto público. Este documento não registra infraestrutura privada, dashboards administrativos, parceiros individuais, credenciais, dados pessoais ou runbooks operacionais.
 
+## 27/12/2026 — Comparativos entre categorias com rota direta
+
+- Os confrontos Geely EX2 Pro × BYD Dolphin Mini GS e GWM Ora 5 BEV45 × BYD Dolphin GS, de categorias diferentes, ganham página estática própria de comparativo direto (nos dois sentidos), respondendo HTTP 200 em vez de cair no fallback da SPA.
+- A geração estática mantém os pares da mesma categoria e soma uma lista explícita de pares entre categorias ligados de conteúdo publicado/agendado.
+
 ## 26/12/2026 — Cliente escolhe um ou até dois parceiros
 
 - O formulário de energia solar, wallbox e limpeza pergunta quantos parceiros podem fazer contato. Nenhuma opção vem marcada.
