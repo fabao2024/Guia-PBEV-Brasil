@@ -225,7 +225,10 @@ for (const car of allCars) {
 
 console.log(`Created static car pages: ${allCars.length} routes under /carro/`);
 
-// Pre-render direct comparison routes for same-category catalog cars. The app
+// Pre-render direct comparison routes for same-category catalog cars, plus
+// explicit cross-category pairs linked from published/scheduled content
+// (Instagram queue comparatives), which otherwise fall into the SPA 404
+// fallback instead of answering HTTP 200. The app
 // owns the interactive comparison, but GitHub Pages needs a physical
 // /comparar/<a>-vs-<b>/index.html for shared links and social crawlers to
 // receive HTTP 200 plus the CompareDetailPage metadata contract instead of
@@ -244,11 +247,34 @@ for (const car of carsData.cars) {
   carsByCategory.get(category).push(car);
 }
 
-let comparisonRouteCount = 0;
+const extraComparisonPairs = [
+  ["geely-ex2-pro", "byd-dolphin-mini-gs"],
+  ["gwm-ora-5-bev45", "byd-dolphin-gs"],
+];
+const carsBySlug = new Map(carsData.cars.map((car) => [String(car.slug), car]));
+const comparisonPairs = [];
+const seenComparisonPairs = new Set();
+function addComparisonPair(carA, carB) {
+  if (!carA || !carB || carA.slug === carB.slug) return;
+  const key = carA.slug + "-vs-" + carB.slug;
+  if (seenComparisonPairs.has(key)) return;
+  seenComparisonPairs.add(key);
+  comparisonPairs.push([carA, carB]);
+}
 for (const categoryCars of carsByCategory.values()) {
   for (const carA of categoryCars) {
-    for (const carB of categoryCars) {
-      if (carA.slug === carB.slug) continue;
+    for (const carB of categoryCars) addComparisonPair(carA, carB);
+  }
+}
+for (const [slugA, slugB] of extraComparisonPairs) {
+  addComparisonPair(carsBySlug.get(slugA), carsBySlug.get(slugB));
+  addComparisonPair(carsBySlug.get(slugB), carsBySlug.get(slugA));
+}
+
+let comparisonRouteCount = 0;
+for (const [carA, carB] of comparisonPairs) {
+  {
+    {
 
       const slugA = String(carA.slug);
       const slugB = String(carB.slug);
@@ -279,4 +305,4 @@ for (const categoryCars of carsByCategory.values()) {
   }
 }
 
-console.log(`Created static comparison pages: ${comparisonRouteCount} same-category routes under /comparar/`);
+console.log(`Created static comparison pages: ${comparisonRouteCount} routes under /comparar/`);

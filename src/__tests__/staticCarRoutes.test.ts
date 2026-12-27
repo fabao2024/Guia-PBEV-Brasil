@@ -215,7 +215,7 @@ describe('static car route pages', () => {
     expect(html).not.toMatch(/331 cv|207 cv|184 cv combinados/);
   });
 
-  it('pre-renders direct comparison routes only for same-category cars', () => {
+  it('pre-renders same-category comparisons and explicit cross-category queue pairs', () => {
     const comparisonHtml = runTool(
       fixtureCars,
       'byd-dolphin-gs',
@@ -237,6 +237,10 @@ describe('static car route pages', () => {
       'comparar/byd-dolphin-gs-vs-renault-kwid-e-tech/index.html',
     );
     expect(crossCategoryHtml).toBeNull();
+
+    const toolSource = readFileSync(TOOL_PATH, "utf8");
+    expect(toolSource).toContain('geely-ex2-pro');
+    expect(toolSource).toContain('gwm-ora-5-bev45');
   });
 });
 
