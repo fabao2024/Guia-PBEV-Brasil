@@ -1,4 +1,4 @@
-import { describe, expect, it, beforeEach } from 'vitest';
+import { describe, expect, it, beforeEach, afterEach, vi } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { HelmetProvider } from 'react-helmet-async';
@@ -6,6 +6,22 @@ import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import ComparePage from '../ComparePage';
 import CompareDetailPage from '../CompareDetailPage';
 import i18n from '../../i18n';
+
+function mockMobileViewport(isMobile: boolean) {
+  Object.defineProperty(window, 'matchMedia', {
+    writable: true,
+    value: vi.fn((query: string) => ({
+      matches: query === '(max-width: 767px)' ? isMobile : false,
+      media: query,
+      onchange: null,
+      addListener: () => {},
+      removeListener: () => {},
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      dispatchEvent: () => false,
+    })),
+  });
+}
 
 function LocationProbe() {
   const location = useLocation();
@@ -15,6 +31,11 @@ function LocationProbe() {
 describe('ComparePage (/comparar)', () => {
   beforeEach(async () => {
     await i18n.changeLanguage('pt-BR');
+    mockMobileViewport(false);
+  });
+
+  afterEach(() => {
+    mockMobileViewport(false);
   });
 
   const renderPage = () =>
@@ -94,5 +115,69 @@ describe('ComparePage (/comparar)', () => {
     await user.type(second, 'Dolphin Mini GS');
     const secondList = screen.getByRole('listbox', { name: /segundo carro/i });
     expect(within(secondList).queryByRole('button', { name: /BYD Dolphin Mini GS/i })).not.toBeInTheDocument();
+  });
+
+  it('no desktop permite adicionar um terceiro carro, evita duplicatas e navega com 3 slugs', async () => {
+    const user = userEvent.setup();
+    renderPage();
+
+    const first = screen.getByRole('combobox', { name: /primeiro carro/i });
+    await user.click(first);
+    await user.type(first, 'Dolphin Mini GS');
+    await user.click(
+      within(screen.getByRole('listbox', { name: /primeiro carro/i }))
+        .getByRole('button', { name: /BYD Dolphin Mini GS/i }),
+    );
+
+    const second = screen.getByRole('combobox', { name: /segundo carro/i });
+    await user.click(second);
+    await user.type(second, 'Kwid E-Tech');
+    await user.click(
+      within(screen.getByRole('listbox', { name: /segundo carro/i }))
+        .getByRole('button', { name: /Renault Kwid E-Tech/i }),
+    );
+
+    await user.click(screen.getByRole('button', { name: /adicionar 3º carro/i }));
+    // Terceiro seletor vazio não bloqueia comparar os dois já escolhidos.
+    const compareButton = screen.getByRole('button', { name: /comparar agora/i });
+    expect(compareButton).toBeEnabled();
+
+    const third = screen.getByRole('combobox', { name: /terceiro carro/i });
+    await user.click(third);
+    await user.type(third, 'Dolphin');
+    const thirdList = screen.getByRole('listbox', { name: /terceiro carro/i });
+    expect(within(thirdList).queryByRole('button', { name: /BYD Dolphin Mini GS/i })).not.toBeInTheDocument();
+    await user.click(within(thirdList).getByRole('button', { name: /BYD Dolphin GS/i }));
+
+    // Não permite adicionar um quarto carro.
+    expect(screen.queryByRole('button', { name: /adicionar 4º carro/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /adicionar 3º carro/i })).not.toBeInTheDocument();
+
+    await user.click(compareButton);
+    expect(screen.getByTestId('location')).toHaveTextContent(
+      '/comparar/byd-dolphin-mini-gs-vs-renault-kwid-e-tech-vs-byd-dolphin-gs',
+    );
+  });
+
+  it('no desktop permite remover o 3º slot e voltar à comparação de 2 carros', async () => {
+    const user = userEvent.setup();
+    renderPage();
+
+    await user.click(screen.getByRole('button', { name: /adicionar 3º carro/i }));
+    expect(screen.getByRole('combobox', { name: /terceiro carro/i })).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /remover 3º carro/i }));
+    expect(screen.queryByRole('combobox', { name: /terceiro carro/i })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /adicionar 3º carro/i })).toBeInTheDocument();
+  });
+
+  it('no mobile preserva o fluxo atual com apenas dois carros e sem botão de 3º carro', () => {
+    mockMobileViewport(true);
+    renderPage();
+
+    expect(screen.getByRole('combobox', { name: /primeiro carro/i })).toBeInTheDocument();
+    expect(screen.getByRole('combobox', { name: /segundo carro/i })).toBeInTheDocument();
+    expect(screen.queryByRole('combobox', { name: /terceiro carro/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /adicionar 3º carro/i })).not.toBeInTheDocument();
   });
 });

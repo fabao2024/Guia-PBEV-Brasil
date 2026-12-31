@@ -2,8 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { CAR_DB } from '../constants';
 import {
   carSlug,
+  compareCarsPath,
+  compareCarsSlug,
   comparePath,
+  MAX_COMPARE_CARS_DESKTOP,
   parseComparePairSlug,
+  parseCompareSlugs,
   popularComparePairs,
   rivalFor,
 } from '../utils/comparePairs';
@@ -65,5 +69,50 @@ describe('comparePairs', () => {
     const first = popularComparePairs(CAR_DB, 12).map(({ a, b }) => comparePath(a, b));
     const second = popularComparePairs(CAR_DB, 12).map(({ a, b }) => comparePath(a, b));
     expect(second).toEqual(first);
+  });
+
+  it('monta e resolve URL de comparação com até 3 carros no formato -vs-', () => {
+    const a = CAR_DB.find((c) => carSlug(c) === 'byd-dolphin-mini-gs')!;
+    const b = CAR_DB.find((c) => carSlug(c) === 'renault-kwid-e-tech')!;
+    const c = CAR_DB.find((c) => carSlug(c) === 'byd-dolphin-gs')!;
+
+    expect(MAX_COMPARE_CARS_DESKTOP).toBe(3);
+    expect(compareCarsSlug([a, b])).toBe('byd-dolphin-mini-gs-vs-renault-kwid-e-tech');
+    expect(compareCarsPath([a, b])).toBe(comparePath(a, b));
+    expect(compareCarsPath([a, b, c])).toBe(
+      '/comparar/byd-dolphin-mini-gs-vs-renault-kwid-e-tech-vs-byd-dolphin-gs',
+    );
+
+    const parsedTwo = parseCompareSlugs('byd-dolphin-mini-gs-vs-renault-kwid-e-tech', CAR_DB);
+    expect(parsedTwo?.map(carSlug)).toEqual(['byd-dolphin-mini-gs', 'renault-kwid-e-tech']);
+
+    const parsedThree = parseCompareSlugs(
+      'byd-dolphin-mini-gs-vs-renault-kwid-e-tech-vs-byd-dolphin-gs',
+      CAR_DB,
+    );
+    expect(parsedThree?.map(carSlug)).toEqual([
+      'byd-dolphin-mini-gs',
+      'renault-kwid-e-tech',
+      'byd-dolphin-gs',
+    ]);
+  });
+
+  it('rejeita mais de 3 carros, duplicatas ou slugs inválidos em parseCompareSlugs', () => {
+    const slugs = [
+      'byd-dolphin-mini-gs',
+      'renault-kwid-e-tech',
+      'byd-dolphin-gs',
+      'byd-dolphin-mini-gl',
+    ];
+    expect(parseCompareSlugs(slugs.join('-vs-'), CAR_DB)).toBeUndefined();
+    expect(
+      parseCompareSlugs('byd-dolphin-mini-gs-vs-renault-kwid-e-tech-vs-byd-dolphin-mini-gs', CAR_DB),
+    ).toBeUndefined();
+    expect(
+      parseCompareSlugs('byd-dolphin-mini-gs-vs-nao-existe-vs-byd-dolphin-gs', CAR_DB),
+    ).toBeUndefined();
+    expect(
+      parseCompareSlugs('byd-dolphin-mini-gs-vs-renault-kwid-e-tech-vs-byd-dolphin-gs', CAR_DB, 2),
+    ).toBeUndefined();
   });
 });

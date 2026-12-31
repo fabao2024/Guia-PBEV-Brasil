@@ -4,10 +4,14 @@ import { findCarBySlug, toSlug } from './slug';
 /**
  * Confrontos de comparação (/comparar).
  *
- * A URL canônica de um confronto é /comparar/<slugA>-vs-<slugB>. A rota
+ * A URL canônica de um confronto é /comparar/<slugA>-vs-<slugB> (e no desktop
+ * suporta até 3 carros: /comparar/<slugA>-vs-<slugB>-vs-<slugC>). A rota
  * legada /comparar/<slugA>/<slugB> continua resolvendo no app, mas links
  * internos, canonical e sitemap usam o formato "-vs-".
  */
+
+export const MAX_COMPARE_CARS_DESKTOP = 3;
+export const MAX_COMPARE_CARS_MOBILE = 2;
 
 export function carSlug(car: Car): string {
   return toSlug(car.brand, car.model);
@@ -21,6 +25,62 @@ export function comparePath(a: Car, b: Car): string {
   return `/comparar/${comparePairSlug(a, b)}`;
 }
 
+export function compareCarsSlug(cars: Car[]): string {
+  return cars.map(carSlug).join('-vs-');
+}
+
+export function compareCarsPath(cars: Car[]): string {
+  return `/comparar/${compareCarsSlug(cars)}`;
+}
+
+/**
+ * Resolve "<slugA>-vs-<slugB>[-vs-<slugC>]" para 2 até `maxCars` carros
+ * distintos do catálogo. Slugs podem conter "-vs-" no nome do modelo, então
+ * cada ocorrência do marcador é testada recursivamente até todos os lados
+ * existirem no catálogo.
+ */
+export function parseCompareSlugs(
+  raw: string,
+  cars: Car[],
+  maxCars = MAX_COMPARE_CARS_DESKTOP,
+): Car[] | undefined {
+  const marker = '-vs-';
+  const max = Math.max(2, maxCars);
+
+  const solve = (segment: string, picked: Car[], seen: Set<string>): Car[] | undefined => {
+    if (picked.length >= max) return undefined;
+
+    if (picked.length >= 1) {
+      const last = findCarBySlug(segment, cars);
+      if (last) {
+        const lastSlug = carSlug(last);
+        if (!seen.has(lastSlug)) return [...picked, last];
+      }
+    }
+
+    if (picked.length + 1 >= max) return undefined;
+
+    let index = segment.indexOf(marker);
+    while (index !== -1) {
+      const head = findCarBySlug(segment.slice(0, index), cars);
+      if (head) {
+        const headSlug = carSlug(head);
+        if (!seen.has(headSlug)) {
+          seen.add(headSlug);
+          const resolved = solve(segment.slice(index + marker.length), [...picked, head], seen);
+          if (resolved) return resolved;
+          seen.delete(headSlug);
+        }
+      }
+      index = segment.indexOf(marker, index + 1);
+    }
+
+    return undefined;
+  };
+
+  return solve(raw, [], new Set());
+}
+
 /**
  * Resolve "<slugA>-vs-<slugB>" para os dois carros. Slugs podem conter
  * "-vs-" no meio do nome do modelo, então cada ocorrência é testada até
@@ -30,15 +90,9 @@ export function parseComparePairSlug(
   pair: string,
   cars: Car[],
 ): { a: Car; b: Car } | undefined {
-  const marker = '-vs-';
-  let index = pair.indexOf(marker);
-  while (index !== -1) {
-    const a = findCarBySlug(pair.slice(0, index), cars);
-    const b = findCarBySlug(pair.slice(index + marker.length), cars);
-    if (a && b && carSlug(a) !== carSlug(b)) return { a, b };
-    index = pair.indexOf(marker, index + 1);
-  }
-  return undefined;
+  const parsed = parseCompareSlugs(pair, cars, 2);
+  if (!parsed || parsed.length !== 2) return undefined;
+  return { a: parsed[0], b: parsed[1] };
 }
 
 /**

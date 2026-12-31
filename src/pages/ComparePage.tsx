@@ -2,11 +2,17 @@ import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, Scale, Zap } from 'lucide-react';
+import { ArrowLeft, Plus, Scale, X, Zap } from 'lucide-react';
 import type { Car } from '../types';
 import { CAR_DB } from '../constants';
 import CarPicker from '../components/CarPicker';
-import { carSlug, comparePath, popularComparePairs } from '../utils/comparePairs';
+import { useIsMobile } from '../hooks/useIsMobile';
+import {
+  carSlug,
+  compareCarsPath,
+  comparePath,
+  popularComparePairs,
+} from '../utils/comparePairs';
 import { resolveCarImageUrl } from '../utils/imageUrl';
 import { track } from '../utils/analytics';
 
@@ -17,24 +23,42 @@ import { track } from '../utils/analytics';
 export default function ComparePage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const isMobile = useIsMobile();
   const [carA, setCarA] = useState<Car | null>(null);
   const [carB, setCarB] = useState<Car | null>(null);
+  const [carC, setCarC] = useState<Car | null>(null);
+  const [showThirdCar, setShowThirdCar] = useState(false);
+
+  const thirdSlotVisible = !isMobile && showThirdCar;
+
+  const selectedCars = useMemo(() => {
+    if (!carA || !carB) return [];
+    const list = [carA, carB];
+    if (thirdSlotVisible && carC) list.push(carC);
+    return list;
+  }, [carA, carB, carC, thirdSlotVisible]);
 
   const popular = useMemo(() => popularComparePairs(CAR_DB, 12), []);
-  const canCompare = Boolean(carA && carB && carSlug(carA) !== carSlug(carB));
+  const canCompare =
+    selectedCars.length >= 2 && new Set(selectedCars.map(carSlug)).size === selectedCars.length;
 
   const title = `${t('comparePage.title')} | Guia PBEV Brasil`;
   const description = t('comparePage.metaDescription');
   const canonicalUrl = 'https://guiapbev.cloud/comparar/';
 
   const startCompare = () => {
-    if (!carA || !carB) return;
+    if (!canCompare) return;
     track('compare_start', {
-      model: `${carA.brand} ${carA.model} vs ${carB.brand} ${carB.model}`,
+      model: selectedCars.map((car) => `${car.brand} ${car.model}`).join(' vs '),
       source: 'compare_page',
-      selected_count: 2,
+      selected_count: selectedCars.length,
     });
-    navigate(comparePath(carA, carB));
+    navigate(compareCarsPath(selectedCars));
+  };
+
+  const removeThirdSlot = () => {
+    setCarC(null);
+    setShowThirdCar(false);
   };
 
   return (
@@ -88,16 +112,25 @@ export default function ComparePage() {
 
           {/* Seletores */}
           <section
-            aria-label={t('comparePage.pickerSection')}
+            aria-label={isMobile ? t('comparePage.pickerSection') : t('comparePage.pickerSectionThree')}
             className="mb-12 rounded-pbev-lg border border-pbev-border bg-pbev-panel p-4 md:p-6"
           >
-            <div className="grid items-end gap-4 md:grid-cols-[1fr_auto_1fr]">
+            <div
+              className={`grid items-end gap-4 ${
+                thirdSlotVisible
+                  ? 'md:grid-cols-[1fr_auto_1fr_auto_1fr]'
+                  : 'md:grid-cols-[1fr_auto_1fr]'
+              }`}
+            >
               <CarPicker
                 label={t('comparePage.firstCar')}
                 cars={CAR_DB}
                 value={carA}
                 onChange={setCarA}
-                excludeSlug={carB ? carSlug(carB) : undefined}
+                excludeSlugs={[
+                  ...(carB ? [carSlug(carB)] : []),
+                  ...(thirdSlotVisible && carC ? [carSlug(carC)] : []),
+                ]}
               />
               <span
                 aria-hidden="true"
@@ -110,18 +143,63 @@ export default function ComparePage() {
                 cars={CAR_DB}
                 value={carB}
                 onChange={setCarB}
-                excludeSlug={carA ? carSlug(carA) : undefined}
+                excludeSlugs={[
+                  ...(carA ? [carSlug(carA)] : []),
+                  ...(thirdSlotVisible && carC ? [carSlug(carC)] : []),
+                ]}
               />
+              {thirdSlotVisible && (
+                <>
+                  <span
+                    aria-hidden="true"
+                    className="hidden h-11 w-11 items-center justify-center rounded-full border border-pbev-cyan/40 font-display text-sm font-black text-pbev-cyan md:flex"
+                  >
+                    vs
+                  </span>
+                  <CarPicker
+                    label={t('comparePage.thirdCar')}
+                    cars={CAR_DB}
+                    value={carC}
+                    onChange={setCarC}
+                    excludeSlugs={[
+                      ...(carA ? [carSlug(carA)] : []),
+                      ...(carB ? [carSlug(carB)] : []),
+                    ]}
+                  />
+                </>
+              )}
             </div>
-            <button
-              type="button"
-              onClick={startCompare}
-              disabled={!canCompare}
-              className="mt-5 flex min-h-12 w-full items-center justify-center gap-2 rounded-pbev bg-pbev-cyan px-6 text-sm font-black text-black transition-opacity disabled:cursor-not-allowed disabled:opacity-40 md:w-auto"
-            >
-              <Scale className="h-4 w-4" aria-hidden="true" />
-              {t('comparePage.compareButton')}
-            </button>
+            <div className="mt-5 flex flex-col gap-3 md:flex-row md:items-center">
+              <button
+                type="button"
+                onClick={startCompare}
+                disabled={!canCompare}
+                className="flex min-h-12 w-full items-center justify-center gap-2 rounded-pbev bg-pbev-cyan px-6 text-sm font-black text-black transition-opacity disabled:cursor-not-allowed disabled:opacity-40 md:w-auto"
+              >
+                <Scale className="h-4 w-4" aria-hidden="true" />
+                {t('comparePage.compareButton')}
+              </button>
+              {!isMobile && !showThirdCar && (
+                <button
+                  type="button"
+                  onClick={() => setShowThirdCar(true)}
+                  className="hidden min-h-12 items-center justify-center gap-2 rounded-pbev border border-pbev-cyan/40 bg-pbev-cyan/10 px-5 text-sm font-bold text-pbev-cyan-soft transition-colors hover:bg-pbev-cyan/20 md:inline-flex"
+                >
+                  <Plus className="h-4 w-4" aria-hidden="true" />
+                  {t('comparePage.addThirdCar')}
+                </button>
+              )}
+              {thirdSlotVisible && (
+                <button
+                  type="button"
+                  onClick={removeThirdSlot}
+                  className="hidden min-h-12 items-center justify-center gap-2 rounded-pbev border border-pbev-border px-5 text-sm font-semibold text-pbev-muted transition-colors hover:border-pbev-cyan/40 hover:text-pbev-text md:inline-flex"
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
+                  {t('comparePage.removeThirdCar')}
+                </button>
+              )}
+            </div>
             {!canCompare && (
               <p className="mt-3 text-xs text-pbev-faint">{t('comparePage.pickHint')}</p>
             )}

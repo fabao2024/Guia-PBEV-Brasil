@@ -12,6 +12,8 @@ interface CarPickerProps {
   onChange: (car: Car | null) => void;
   /** Slug que não pode ser escolhido (o outro lado do confronto). */
   excludeSlug?: string;
+  /** Slugs adicionais que não podem ser escolhidos (ex.: comparação com 3 carros). */
+  excludeSlugs?: string[];
 }
 
 const MAX_RESULTS = 8;
@@ -27,7 +29,14 @@ function normalize(value: string): string {
  * Seletor de veículo com busca (autocomplete por marca/modelo) usado na
  * página /comparar e na troca de lado do confronto.
  */
-export default function CarPicker({ label, cars, value, onChange, excludeSlug }: CarPickerProps) {
+export default function CarPicker({
+  label,
+  cars,
+  value,
+  onChange,
+  excludeSlug,
+  excludeSlugs,
+}: CarPickerProps) {
   const { t } = useTranslation();
   const inputId = useId();
   const listId = useId();
@@ -36,16 +45,22 @@ export default function CarPicker({ label, cars, value, onChange, excludeSlug }:
   const [highlight, setHighlight] = useState(0);
   const blurTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  const excluded = useMemo(() => {
+    const set = new Set(excludeSlugs ?? []);
+    if (excludeSlug) set.add(excludeSlug);
+    return set;
+  }, [excludeSlug, excludeSlugs]);
+
   const results = useMemo(() => {
     const q = normalize(query.trim());
-    const pool = cars.filter((car) => carSlug(car) !== excludeSlug);
+    const pool = cars.filter((car) => !excluded.has(carSlug(car)));
     const matched = q
       ? pool.filter((car) => normalize(`${car.brand} ${car.model}`).includes(q))
       : pool;
     return [...matched]
       .sort((a, b) => a.price - b.price || `${a.brand} ${a.model}`.localeCompare(`${b.brand} ${b.model}`))
       .slice(0, MAX_RESULTS);
-  }, [cars, excludeSlug, query]);
+  }, [cars, excluded, query]);
 
   const choose = (car: Car) => {
     onChange(car);

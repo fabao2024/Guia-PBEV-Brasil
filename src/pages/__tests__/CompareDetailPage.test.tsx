@@ -1,19 +1,47 @@
-import { describe, expect, it, beforeEach } from 'vitest';
+import { describe, expect, it, beforeEach, afterEach, vi } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { HelmetProvider } from 'react-helmet-async';
-import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import CompareDetailPage from '../CompareDetailPage';
 import i18n from '../../i18n';
+
+function LocationProbe() {
+  const location = useLocation();
+  return <p data-testid="location">{location.pathname}</p>;
+}
+
+function mockMobileViewport(isMobile: boolean) {
+  Object.defineProperty(window, 'matchMedia', {
+    writable: true,
+    value: vi.fn((query: string) => ({
+      matches: query === '(max-width: 767px)' ? isMobile : false,
+      media: query,
+      onchange: null,
+      addListener: () => {},
+      removeListener: () => {},
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      dispatchEvent: () => false,
+    })),
+  });
+}
 
 describe('CompareDetailPage (/comparar/:a-vs-:b)', () => {
   beforeEach(async () => {
     await i18n.changeLanguage('pt-BR');
+    mockMobileViewport(false);
+  });
+
+  afterEach(() => {
+    mockMobileViewport(false);
   });
 
   const renderAt = (entry: string) =>
     render(
       <HelmetProvider>
         <MemoryRouter initialEntries={[entry]}>
+          <LocationProbe />
           <Routes>
             <Route path="/comparar/:pair" element={<CompareDetailPage />} />
             <Route path="/comparar/:slugA/:slugB" element={<CompareDetailPage />} />
@@ -132,5 +160,68 @@ describe('CompareDetailPage (/comparar/:a-vs-:b)', () => {
     for (const href of moreLinks) {
       expect(href).toMatch(/^\/comparar\/byd-dolphin-mini-gs-vs-[a-z0-9-]+$/);
     }
+  });
+
+  it('no desktop permite adicionar um 3º carro a uma comparação de 2 carros', async () => {
+    const user = userEvent.setup();
+    renderAt('/comparar/byd-dolphin-mini-gs-vs-renault-kwid-e-tech');
+
+    await user.click(screen.getByRole('button', { name: /adicionar 3º carro/i }));
+    const thirdPicker = screen.getByRole('combobox', { name: /terceiro carro|adicionar terceiro carro/i });
+    await user.click(thirdPicker);
+    await user.type(thirdPicker, 'Dolphin');
+    const list = screen.getByRole('listbox', { name: /terceiro carro|adicionar terceiro carro/i });
+    expect(within(list).queryByRole('button', { name: /BYD Dolphin Mini GS/i })).not.toBeInTheDocument();
+    await user.click(within(list).getByRole('button', { name: /BYD Dolphin GS/i }));
+
+    expect(screen.getByTestId('location')).toHaveTextContent(
+      '/comparar/byd-dolphin-mini-gs-vs-renault-kwid-e-tech-vs-byd-dolphin-gs',
+    );
+    expect(screen.getByRole('heading', { level: 1, name: /BYD Dolphin Mini GS vs Renault Kwid E-Tech vs BYD Dolphin GS/i })).toBeInTheDocument();
+    expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      'https://guiapbev.cloud/comparar/byd-dolphin-mini-gs-vs-renault-kwid-e-tech-vs-byd-dolphin-gs',
+    );
+    const table = screen.getByRole('table');
+    expect(within(table).getAllByRole('columnheader')).toHaveLength(4);
+  });
+
+  it('no desktop permite remover um dos 3 carros e voltar para URL de 2 carros', async () => {
+    const user = userEvent.setup();
+    renderAt('/comparar/byd-dolphin-mini-gs-vs-renault-kwid-e-tech-vs-byd-dolphin-gs');
+
+    expect(screen.getByRole('heading', { level: 1, name: /Dolphin Mini GS vs Renault Kwid E-Tech vs BYD Dolphin GS/i })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /remover BYD Dolphin GS|limpar seleção de BYD Dolphin GS/i }));
+
+    expect(screen.getByTestId('location')).toHaveTextContent(
+      '/comparar/byd-dolphin-mini-gs-vs-renault-kwid-e-tech',
+    );
+    expect(screen.getByRole('heading', { level: 1, name: /Dolphin Mini GS vs Renault Kwid E-Tech$/i })).toBeInTheDocument();
+    const table = screen.getByRole('table');
+    expect(within(table).getAllByRole('columnheader')).toHaveLength(3);
+  });
+
+  it('no mobile não exibe opção de 3º carro e mantém visualização de 2 colunas', () => {
+    mockMobileViewport(true);
+    renderAt('/comparar/byd-dolphin-mini-gs-vs-renault-kwid-e-tech');
+
+    expect(screen.queryByRole('button', { name: /adicionar 3º carro/i })).not.toBeInTheDocument();
+    expect(within(screen.getByRole('table')).getAllByRole('columnheader')).toHaveLength(3);
+  });
+
+  it('no mobile, link de 3 carros preserva visualização de 2 modelos com aviso claro', () => {
+    mockMobileViewport(true);
+    renderAt('/comparar/byd-dolphin-mini-gs-vs-renault-kwid-e-tech-vs-byd-dolphin-gs');
+
+    expect(screen.getByRole('heading', { level: 1, name: /BYD Dolphin Mini GS vs Renault Kwid E-Tech$/i })).toBeInTheDocument();
+    expect(within(screen.getByRole('table')).getAllByRole('columnheader')).toHaveLength(3);
+    expect(screen.getByText(/no celular, a comparação exibe dois modelos por vez/i)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /adicionar 3º carro/i })).not.toBeInTheDocument();
+  });
+
+  it('rejeita comparação com 4 carros mostrando estado não encontrado', () => {
+    renderAt('/comparar/byd-dolphin-mini-gs-vs-renault-kwid-e-tech-vs-byd-dolphin-gs-vs-byd-dolphin-mini-gl');
+
+    expect(screen.getByRole('heading', { name: /comparativo não encontrado/i })).toBeInTheDocument();
   });
 });
