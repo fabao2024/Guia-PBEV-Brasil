@@ -50,7 +50,7 @@ describe('MethodologyPage', () => {
     expect(screen.getByText(/2,5% do valor depreciado/i)).toBeInTheDocument();
     expect(screen.getByText(/1,3× maior/i)).toBeInTheDocument();
     expect(screen.getByText(/bateria × 0,93/i)).toBeInTheDocument();
-    expect(screen.getByText(/Teto de referência 2026: R\$ 261\.154,45/i)).toBeInTheDocument();
+    expect(screen.getByText(/Teto de 2027: R\$ 273\.732,36/i)).toBeInTheDocument();
     expect(screen.getByText(/Demais UFs pendentes de auditoria/i)).toBeInTheDocument();
     expect(screen.getByText(/TCO parcial — IPVA indisponível/i)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Portaria SRE 94/ })).toHaveAttribute('href', expect.stringContaining('fazenda.sp.gov.br'));
@@ -74,7 +74,7 @@ describe('MethodologyPage', () => {
 
     expect(screen.getByRole('heading', { level: 1, name: /calculation methodology/i })).toBeInTheDocument();
     expect(screen.getByText(/9\.5% per year/i)).toBeInTheDocument();
-    expect(screen.getByText(/2026 reference ceiling: R\$ 261,154.45/i)).toBeInTheDocument();
+    expect(screen.getByText(/2027 ceiling: R\$ 273,732\.36/i)).toBeInTheDocument();
     expect(screen.getByText(/Other states await audit/i)).toBeInTheDocument();
     expect(screen.getByText(/Partial TCO — IPVA is unavailable/i)).toBeInTheDocument();
     expect(screen.getByText(/battery × 0\.93/i)).toBeInTheDocument();

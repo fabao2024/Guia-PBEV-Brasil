@@ -12,13 +12,13 @@ describe('consultant state data', () => {
     expect(summary).toContain('SP (São Paulo)');
     expect(summary).toContain('40 kW');
     expect(summary).toContain('150 V');
-    expect(summary).toContain('261.154,45');
+    expect(summary).toContain('273.732,36 em 2027');
     expect(summary).toContain('Não extrapole o teto');
     expect(summary).toContain('Pendência não significa inelegibilidade');
     expect(summary).not.toContain('descreva somente o cenário sem benefício');
   });
   it('shares sourced model eligibility and does not invent a rate for a pending model', () => {
-    expect(buildCarTaxSummary(CAR_DB.find(car => car.model === 'Yaris Cross XRE Hybrid')!)).toContain('previsão de 1%, condicionada ao teto');
+    expect(buildCarTaxSummary(CAR_DB.find(car => car.model === 'Yaris Cross XRE Hybrid')!)).toContain('1% estimados');
     const pending = buildCarTaxSummary(CAR_DB.find(car => car.model === 'Song Pro GL')!);
     expect(pending).toContain('alíquota não determinada');
     expect(pending).toContain('120 kW');

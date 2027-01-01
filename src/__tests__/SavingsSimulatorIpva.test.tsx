@@ -20,7 +20,7 @@ it('recomputes the selected UF and labels partial TCO without zero IPVA', () => 
   expect(screen.queryByText(/Elegibilidade não determinada/)).not.toBeInTheDocument();
   goToResult();
   fireEvent.click(screen.getByRole('button', { name: 'Custo Total 4 Anos' }));
-  expect(screen.getByText(/Previsão: 1%/)).toBeInTheDocument();
+  expect(screen.getByText(/Alíquota reduzida estimada/)).toBeInTheDocument();
   goToUsage();
   fireEvent.change(screen.getByRole('combobox', { name: 'Selecione o Estado' }), { target: { value: 'MG' } });
   goToResult();
@@ -36,15 +36,15 @@ it('recomputes the selected UF and labels partial TCO without zero IPVA', () => 
   expect(screen.queryByText(/TCO parcial — IPVA indisponível/)).not.toBeInTheDocument();
   expect(screen.getByText('TCO — projeção condicional')).toBeInTheDocument();
   expect(within(table()).queryByText('—')).not.toBeInTheDocument();
-  for (const rate of ['1%*', '2%*', '3%*']) expect(within(table()).getByText(rate)).toBeInTheDocument();
-  expect(within(table()).getByText('1%*').closest('td')).toHaveTextContent('2.261');
+  for (const rate of ['1%', '2%*', '3%*']) expect(within(table()).getByText(rate)).toBeInTheDocument();
+  expect(within(table()).getByText('1%').closest('td')).toHaveTextContent('2.261');
   expect(within(table()).getByText('2%*').closest('td')).toHaveTextContent('4.093');
   expect(within(table()).getByText('3%*').closest('td')).toHaveTextContent('5.495');
   goToUsage();
   fireEvent.click(screen.getByRole('checkbox', { name: 'Projetar continuidade do benefício de IPVA' }));
   goToResult();
   expect(screen.getByText(/TCO parcial — IPVA indisponível/)).toBeInTheDocument();
-  expect(within(table()).getAllByText('—')).toHaveLength(8);
+  expect(within(table()).getAllByText('—')).toHaveLength(6);
   fireEvent.click(screen.getByRole('button', { name: 'Economia Mensal/Anual' }));
   expect(screen.queryAllByText(/IPVA/)).toHaveLength(0);
   expect(screen.queryByText(/Elegibilidade não determinada/)).not.toBeInTheDocument();
@@ -57,7 +57,7 @@ it('recomputes projections when switching between an eligible, pending and gasol
   const picker = screen.getAllByRole('combobox').find(select => (select as HTMLSelectElement).value === car.model)!;
   fireEvent.change(picker, { target: { value: 'Song Pro GL' } });
   expect(screen.queryByText('TCO — projeção condicional')).not.toBeInTheDocument();
-  expect(within(screen.getByRole('table')).queryByText('1%*')).not.toBeInTheDocument();
+  expect(within(screen.getByRole('table')).queryByText(/^1%/)).not.toBeInTheDocument();
   expect(within(screen.getByRole('table')).getAllByText('—')).toHaveLength(8);
   fireEvent.change(picker, { target: { value: 'Civic Advanced Hybrid' } });
   expect(within(screen.getByRole('table')).getAllByText('4%')).toHaveLength(8);
@@ -66,7 +66,7 @@ it('recomputes projections when switching between an eligible, pending and gasol
   expect(within(screen.getByRole('table')).getByText('3%*')).toBeInTheDocument();
 });
 
-it.each([['MG', 10, true], ['SP', 0, true], ['SP', 8, false]] as const)('exports matching amounts and rates for %s (%i missing cells; projection %s)', (state, dashes, project) => {
+it.each([['MG', 10, true], ['SP', 0, true], ['SP', 6, false]] as const)('exports matching amounts and rates for %s (%i missing cells; projection %s)', (state, dashes, project) => {
   localStorage.setItem('selectedState', state);
   const fillText = vi.fn();
   const context = { fillRect: vi.fn(), fill: vi.fn(), roundRect: vi.fn(), strokeRect: vi.fn(), fillText, createLinearGradient: () => ({ addColorStop: vi.fn() }) };
@@ -88,7 +88,7 @@ it.each([['MG', 10, true], ['SP', 0, true], ['SP', 8, false]] as const)('exports
     expect(texts.some(text => text.includes('TCO PARCIAL'))).toBe(dashes > 0);
     if (state === 'SP' && project) {
       expect(texts.some(text => text.includes('TCO CONDICIONAL'))).toBe(true);
-      for (const rate of ['1%*', '2%*', '3%*']) expect(texts.some(text => text.includes(rate))).toBe(true);
+      for (const rate of ['1%', '2%*', '3%*']) expect(texts.some(text => text.includes(rate))).toBe(true);
       for (const amount of ['2.261', '4.093', '5.495', '6.467']) expect(texts).toContain(amount);
       expect(texts.some(text => text.includes('teto futuro não confirmado'))).toBe(true);
     }
