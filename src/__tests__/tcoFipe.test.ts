@@ -13,12 +13,12 @@ describe('TCO depreciation from FIPE', () => {
   it('uses the observed FIPE rate when retention exists (Dolphin Mini GS)', () => {
     const car = byModel('Dolphin Mini GS');
     const expectedRate = fipeObservedAnnualDepreciation(getFipeEntry(car)!)!;
-    expect(expectedRate).toBeCloseTo(1 - 108823 / 120722, 10);
+    expect(expectedRate).toBeCloseTo(1 - 108499 / 120987, 10);
 
     const result = calcTCO(car, params);
     expect(result.evDepreciationSource).toBe('fipe');
     expect(result.evDepreciationRate).toBe(expectedRate);
-    expect(result.fipeReferenceLabel).toBe('dez/2026');
+    expect(result.fipeReferenceLabel).toBe('jan/2027');
 
     // evValue, insurance, IPVA base and residual all follow the same rate.
     for (const [index, year] of result.years.entries()) {
@@ -40,7 +40,7 @@ describe('TCO depreciation from FIPE', () => {
     const car = byModel('Haval H6 PHEV35');
     const result = calcTCO(car, params);
     expect(result.evDepreciationSource).toBe('fipe');
-    expect(result.evDepreciationRate).toBeCloseTo(1 - 239687 / 290178, 10);
+    expect(result.evDepreciationRate).toBeCloseTo(1 - 246813 / 286720, 10);
     expect(result.evDepreciationRate).toBeGreaterThan(EV_DEPR_ANNUAL);
     expect(result.residualValueEV).toBeLessThan(
       Math.round(car.price * (1 - EV_DEPR_ANNUAL * 4)),

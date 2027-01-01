@@ -78,7 +78,7 @@ const PINNED: Record<string, { brandId: number; modelId: number; fipeCode: strin
   'mg-motor-mg4-urban-luxury-54kwh': { brandId: 167, modelId: 12103, fipeCode: '076011-0' },
 };
 
-describe('FIPE mapping (dez/2026)', () => {
+describe('FIPE mapping (jan/2027)', () => {
   it('pins exactly the mapped versions', () => {
     expect(Object.keys(FIPE_VALUES).sort()).toEqual(Object.keys(PINNED).sort());
     for (const [slug, pinned] of Object.entries(PINNED)) {
@@ -87,9 +87,9 @@ describe('FIPE mapping (dez/2026)', () => {
       expect(entry.brandId).toBe(pinned.brandId);
       expect(entry.modelId).toBe(pinned.modelId);
       expect(entry.fipeCode).toBe(pinned.fipeCode);
-      expect(entry.referenceMonth).toBe('dezembro de 2026');
+      expect(entry.referenceMonth).toBe('janeiro de 2027');
     }
-    expect(FIPE_REFERENCE_LABEL).toBe('dez/2026');
+    expect(FIPE_REFERENCE_LABEL).toBe('jan/2027');
     expect(FIPE_SOURCE_LABEL).toContain('Tabela FIPE');
     expect(FIPE_SOURCE_LABEL).toContain('API Parallelum');
   });
@@ -104,7 +104,7 @@ describe('FIPE mapping (dez/2026)', () => {
   });
 
   it('keeps ambiguous or out-of-scope versions unmapped', () => {
-    // Ora 05 da tabela é o BEV58; o BEV45 (dez/2026) não tem linha própria.
+    // Ora 5 da tabela é o BEV58; o BEV45 (dez/2026) não tem linha própria.
     expect(getFipeEntryBySlug('gwm-ora-5-bev45')).toBeUndefined();
     // A tabela separa XRV e XRX; o Guia tem uma ficha só.
     expect(getFipeEntryBySlug('toyota-corolla-cross-hybrid')).toBeUndefined();
@@ -129,11 +129,11 @@ describe('FIPE mapping (dez/2026)', () => {
 describe('fipeRetention / observed depreciation', () => {
   it('computes retention as previous model year over zero km', () => {
     const miniGs = FIPE_VALUES['byd-dolphin-mini-gs'];
-    expect(fipeRetention(miniGs)).toBeCloseTo(108823 / 120722, 10);
-    expect(fipeObservedAnnualDepreciation(miniGs)).toBeCloseTo(1 - 108823 / 120722, 10);
+    expect(fipeRetention(miniGs)).toBeCloseTo(108499 / 120987, 10);
+    expect(fipeObservedAnnualDepreciation(miniGs)).toBeCloseTo(1 - 108499 / 120987, 10);
 
     const phev35 = FIPE_VALUES['gwm-haval-h6-phev35'];
-    expect(fipeObservedAnnualDepreciation(phev35)).toBeCloseTo(1 - 239687 / 290178, 10);
+    expect(fipeObservedAnnualDepreciation(phev35)).toBeCloseTo(1 - 246813 / 286720, 10);
   });
 
   it('returns null without a previous model year (no invented rate)', () => {
@@ -147,7 +147,7 @@ describe('fipeRetention / observed depreciation', () => {
   it('returns null when the previous year is not immediately before', () => {
     const gap: FipeEntry = {
       ...FIPE_VALUES['byd-dolphin-mini-gs'],
-      previous: { modelYear: 2025, anoId: '2025-4', value: 101757 },
+      previous: { modelYear: 2025, anoId: '2025-4', value: 101472 },
     };
     expect(fipeRetention(gap)).toBeNull();
     expect(fipeObservedAnnualDepreciation(gap)).toBeNull();
@@ -168,11 +168,11 @@ describe('fipeRetention / observed depreciation', () => {
     expect(fipeObservedAnnualDepreciation(steepDepreciation)).toBe(FIPE_DEPR_MAX);
   });
 
-  it('só Song Plus Premium e GS4 Premium passam do teto de 20%/ano', () => {
+  it('só GS4 Premium passa do teto de 20%/ano (Song Plus Premium sem ano-modelo 2027)', () => {
     const clamped = Object.values(FIPE_VALUES)
       .filter(entry => (fipeRetention(entry) ?? 1) < 1 - FIPE_DEPR_MAX)
       .map(entry => entry.slug);
-    expect(clamped.sort()).toEqual(['byd-song-plus-premium', 'gac-gs4-premium']);
+    expect(clamped.sort()).toEqual(['gac-gs4-premium']);
   });
 
   it('sem ano-modelo do ano da referência, não há taxa de 1 ano (Dolphin Plus)', () => {
@@ -200,7 +200,7 @@ describe('fipeVsCatalogPct', () => {
   it('compares current model-year value with the catalog price', () => {
     const miniGl = FIPE_VALUES['byd-dolphin-mini-gl'];
     const car = findCarBySlug('byd-dolphin-mini-gl', CAR_DB)!;
-    expect(fipeVsCatalogPct(miniGl, car.price)).toBeCloseTo((110020 / car.price - 1) * 100, 10);
+    expect(fipeVsCatalogPct(miniGl, car.price)).toBeCloseTo((110639 / car.price - 1) * 100, 10);
     expect(fipeVsCatalogPct(miniGl, 0)).toBeNull();
   });
 });
@@ -215,7 +215,7 @@ describe('fipeYearRows (todos os anos-modelo)', () => {
       expect(years).toEqual([...new Set(years)].sort((a, b) => b - a));
       rows.forEach((row, i) => {
         expect(row.history.length, `${entry.slug} ${row.modelYear}`).toBeGreaterThanOrEqual(1);
-        expect(row.history.at(-1)).toEqual({ month: '2026-12', value: row.value });
+        expect(row.history.at(-1)).toEqual({ month: '2027-01', value: row.value });
         if (i > 0) expect(row.value, `${entry.slug} ${row.modelYear}`).toBeLessThan(rows[i - 1].value);
       });
       const fuelCode = entry.fuel === 'Elétrico' ? '4' : '6';

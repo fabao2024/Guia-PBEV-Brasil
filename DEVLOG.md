@@ -13,6 +13,12 @@ Notas técnicas selecionadas do produto público. Este documento não registra i
 - Híbridos flex dentro do teto e dos requisitos mostram "Alíquota reduzida estimada", com 1% e o valor em reais. A palavra "isenção" fica só para alíquota zero.
 - Continua sendo estimativa pelo preço do catálogo, não lançamento da Sefaz. O teto de 2028 em diante não é presumido.
 
+## 01/01/2027 — FIPE referência janeiro de 2027
+
+- Valores da Tabela FIPE das 60 versões mapeadas atualizados para a referência jan/2027 (via API Parallelum, fonte rotulada na UI), com o ponto de jan/2027 acrescentado à série mensal de cada ano-modelo e zero km.
+- Geely EX5 EM-i (Max, Pro e Ultra) ganhou ano-modelo 2027 na tabela: passa a ter retenção observada de 1 ano no TCO.
+- A linha do GWM Ora 5 na tabela agora se chama "Ora 5 BEV58" (segue valendo só para o BEV58; BEV45 sem linha própria).
+
 ## 27/12/2026 — Comparativos entre categorias com rota direta
 
 - Os confrontos Geely EX2 Pro × BYD Dolphin Mini GS e GWM Ora 5 BEV45 × BYD Dolphin GS, de categorias diferentes, ganham página estática própria de comparativo direto (nos dois sentidos), respondendo HTTP 200 em vez de cair no fallback da SPA.
