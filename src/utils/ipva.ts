@@ -3,18 +3,19 @@ import { Car, powertrainOf } from '../types';
 /** Exercício explícito: não mudar silenciosamente com o relógio do navegador. */
 export const IPVA_REFERENCE_YEAR = 2027;
 /** Último exercício com teto oficial do benefício cadastrado; atualizar junto com SP_CEILINGS. */
-export const SP_CEILING_YEAR = 2026;
-export const SP_IPVA_REVIEWED = '22/12/2026';
+export const SP_CEILING_YEAR = 2027;
+export const SP_IPVA_REVIEWED = '01/01/2027';
 export const SP_IPVA_SOURCES = [
   { label: 'Lei 13.296/2008, arts. 7–13', url: 'https://www.al.sp.gov.br/repositorio/legislacao/lei/2008/lei-13296-23.12.2008.html' },
   { label: 'Lei 18.065/2024', url: 'https://www.al.sp.gov.br/repositorio/legislacao/lei/2024/lei-18065-18.12.2024.html' },
   { label: 'Portaria SRE 94/2024, arts. 1–4', url: 'https://legislacao.fazenda.sp.gov.br/Paginas/Portaria-SRE-94-de-2024.aspx' },
   { label: 'Sefaz-SP / SIPET — requisitos e teto', url: 'https://www3.fazenda.sp.gov.br/SIPET/ServicosInstrucao/Instrucao/321' },
+  { label: 'Sefaz-SP — alíquota e teto de 2027', url: 'https://www.sfp.sp.gov.br/sefaz/noticias/veiculos_hibridos_e_a_hidrogenio_terao_aliquota_reduzida_de_ipva_em_2027' },
   { label: 'Sefaz-SP — pagamento IPVA 2026', url: 'https://portal.fazenda.sp.gov.br/Noticias/Paginas/ipva2026placas890fev.aspx' },
 ];
 
 // Não estender o teto atual a exercícios futuros nem usar depreciação como teto legal.
-const SP_CEILINGS: Readonly<Record<number, number>> = { 2025: 250000, 2026: 261154.45 };
+const SP_CEILINGS: Readonly<Record<number, number>> = { 2025: 250000, 2026: 261154.45, 2027: 273732.36 };
 // O teto é corrigido pelo IPCA. No exercício logo após o último teto oficial, valor
 // mais de 10% acima dele fica fora do benefício sem precisar presumir o novo número.
 const NEXT_CEILING_MARGIN = 1.10;

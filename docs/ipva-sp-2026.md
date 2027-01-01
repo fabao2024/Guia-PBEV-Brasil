@@ -2,6 +2,10 @@
 
 Escopo: triagem dos 74 híbridos HEV/PHEV/REEV do catálogo e extração de evidências técnicas brasileiras dos 16 flex. **Não é auditoria concluída das 27 UFs**, laudo de homologação ou confirmação individual de benefício. Os 58 híbridos a gasolina não satisfazem o requisito etanol/flex; duas picapes da categoria comercial continuam sem classe fiscal comprovada. O combustível do Wey 07 foi preenchido como gasolina após consulta ao manual brasileiro, p. 366.
 
+## Teto oficial de 2027 · 01/01/2027
+
+A [Sefaz-SP publicou em 24/12/2026](https://www.sfp.sp.gov.br/sefaz/noticias/veiculos_hibridos_e_a_hidrogenio_terao_aliquota_reduzida_de_ipva_em_2027) o teto de **R$ 273.732,36** e a alíquota de **1%** para 2027, com os mesmos requisitos técnicos. `SP_CEILINGS` e `SP_CEILING_YEAR` passam a 2027, e as versões enquadradas saem de previsão para estimativa. O teto de 2028 segue desconhecido.
+
 ## Atualização para o exercício 2027 · 22/12/2026
 
 O exercício de referência passou a 2027. Pelo calendário da Lei 18.065/2024, híbridos elegíveis pagam 1%. O teto de valor de 2027, corrigido pelo IPCA, não foi localizado até esta data: `SP_CEILING_YEAR` segue em 2026. As versões enquadradas em 2026 mostram a previsão de 1%, sem tratá-la como enquadramento confirmado. Só valores mais de 10% acima do teto de 2026 são tratados como fora do benefício. Quando o teto oficial sair, cadastrar em `SP_CEILINGS` e avançar `SP_CEILING_YEAR`.

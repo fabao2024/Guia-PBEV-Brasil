@@ -20,10 +20,12 @@ it('shows pending eligibility without a determined rate or amount', () => {
   expect(screen.getByRole('link', { name: /Portaria SRE/ })).toHaveAttribute('href', expect.stringContaining('fazenda.sp.gov.br'));
 });
 
-it('shows the expected statutory rate and the technical evidence for the selected version', () => {
+it('shows the reduced 2027 rate, never as an exemption, and the technical evidence for the selected version', () => {
   render(<IpvaEstimate car={hybrid} state="SP" />);
-  expect(screen.getByText('IPVA · SP · 2027')).toBeInTheDocument();
-  expect(screen.getByText('Previsão: 1% (R$ 2.261) — confirme na Sefaz')).toBeInTheDocument();
+  expect(screen.getByText('IPVA · SP · 2027 · 1%')).toBeInTheDocument();
+  expect(screen.getByText('Alíquota reduzida estimada — confirme na Sefaz')).toBeInTheDocument();
+  expect(screen.getByText('R$ 2.261')).toBeInTheDocument();
+  expect(screen.queryByText(/Isenção estimada/)).not.toBeInTheDocument();
   // Veredito fundido: sem a linha duplicada de status.
   expect(screen.queryByText(/Elegibilidade não determinada/)).not.toBeInTheDocument();
   // Leis/fontes/calendário no expansível, fechado por padrão.

@@ -13,7 +13,7 @@ describe('annual IPVA projections in TCO', () => {
     const result = calcTCO(car, params);
     expect(result.ipvaProjected).toBe(true);
     expect(result.ipvaIncluded).toBe(true);
-    expect(result.years.map(year => year.ipvaEstimate.rate)).toEqual([null, null, null, 0.04]);
+    expect(result.years.map(year => year.ipvaEstimate.rate)).toEqual([0.01, null, null, 0.04]);
     expect(result.years.map(year => year.ipvaProjection?.rate ?? year.ipvaEstimate.rate)).toEqual([0.01, 0.02, 0.03, 0.04]);
     for (const [index, year] of result.years.entries()) {
       expect(year.calendarYear).toBe(2027 + index);
@@ -28,16 +28,16 @@ describe('annual IPVA projections in TCO', () => {
     expect(result.totalSavings4y).toBe(result.totalComb4y - result.totalEV4y);
     expect(result.costPerKmEV).toBe(result.totalEV4y / (params.kms * 12 * 4));
     // A projection must not mutate or replace the strict fiscal assessment.
-    expect(resolveIpva(car, 'SP', { year: 2027 }).rate).toBeNull();
+    expect(resolveIpva(car, 'SP', { year: 2028 }).rate).toBeNull();
   });
 
   it('allows strict partial TCO without projecting an unknown ceiling', () => {
     const result = calcTCO(corolla, { ...params, projectIpvaBenefit: false });
     expect(result.ipvaProjected).toBe(false);
     expect(result.ipvaIncluded).toBe(false);
-    expect(result.years.slice(0, 3).map(year => year.ipvaEV)).toEqual([null, null, null]);
+    expect(result.years.slice(0, 3).map(year => year.ipvaEV)).toEqual([1948, null, null]);
     expect(result.years[3].ipvaEstimate.rate).toBe(0.04);
-    expect(result.years.slice(0, 3).every(year => year.ipvaComb === null)).toBe(true);
+    expect(result.years.slice(1, 3).every(year => year.ipvaComb === null)).toBe(true);
   });
 
   it('uses calendar years and ends the benefit from 2030', () => {
@@ -47,11 +47,17 @@ describe('annual IPVA projections in TCO', () => {
     expect(result.years.map(year => !!year.ipvaProjection)).toEqual([true, true, false, false]);
   });
 
-  it.each(['Song Pro GL', 'Atto 2 GS', 'Haval H6 HEV2', 'Haval H6 PHEV35', 'Tank 300'])('does not invent continued eligibility for %s', model => {
+  it.each(['Song Pro GL', 'Atto 2 GS', 'Haval H6 HEV2', 'Haval H6 PHEV35'])('does not invent continued eligibility for %s', model => {
     const result = calcTCO(CAR_DB.find(car => car.model === model)!, params);
     expect(result.ipvaProjected).toBe(false);
     expect(result.years.every(year => year.ipvaProjection === null)).toBe(true);
     expect(result.years[1].ipvaEV).toBeNull();
+  });
+
+  it('keeps 4% for Tank 300 in 2028, still clearly above the 2027 ceiling after depreciation', () => {
+    const result = calcTCO(CAR_DB.find(car => car.model === 'Tank 300')!, params);
+    expect(result.ipvaProjected).toBe(false);
+    expect(result.years[1].ipvaEstimate).toMatchObject({ rate: 0.04, reason: 'threshold' });
   });
 
   it.each([...IPVA_BY_STATE.filter(state => state.abbr !== 'SP').map(state => state.abbr), 'invalid'])('never inherits SP projections in %s', selectedState => {
