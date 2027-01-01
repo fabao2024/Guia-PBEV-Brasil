@@ -23,10 +23,10 @@
     },
     "anp": {
       "sourceType": "official_regulator",
-      "sourceUrl": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/shpc/dsan/2026/07-dados-abertos-precos-gasolina-etanol.csv",
-      "reference": "Julho de 2026",
-      "sourceUpdatedAt": "2026-07-31",
-      "verifiedAt": "2026-08-01"
+      "sourceUrl": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/shpc/dsan/2026/11-gasolina-etanol.csv",
+      "reference": "Novembro de 2026",
+      "sourceUpdatedAt": "2026-11-30",
+      "verifiedAt": "2027-01-01"
     },
     "aneel": {
       "sourceType": "official_regulator",
