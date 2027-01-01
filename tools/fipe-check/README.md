@@ -4,7 +4,7 @@ Coleta assistida mensal dos valores da Tabela FIPE das versões mais
 vendidas exibidas na ficha e usadas na desvalorização do TCO.
 Os valores são versionados em `src/constants/fipeValues.ts`, com mês
 de referência e fonte rotulados na UI ("Tabela FIPE, referência
-dez/2026, via API Parallelum"). Nada muda no ar sem aprovação do
+jan/2027, via API Parallelum"). Nada muda no ar sem aprovação do
 mantenedor (PR + merge).
 
 ## Fonte e limites

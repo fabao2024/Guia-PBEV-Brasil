@@ -5,23 +5,23 @@ import { CAR_DB } from '../constants';
 import { toSlug } from '../utils/slug';
 
 describe('série mensal FIPE', () => {
-  it('todas as versões têm série real até dez/2026 terminando no valor atual', () => {
+  it('todas as versões têm série real até jan/2027 terminando no valor atual', () => {
     const entries = Object.values(FIPE_VALUES);
     expect(entries).toHaveLength(60);
     for (const entry of entries) {
-      // Omoda E5 Elite e Prestige entraram na tabela em dez/2026.
-      const single = ['omoda-omoda-e5-elite', 'omoda-omoda-e5-prestige'].includes(entry.slug);
+      // EX5 EM-i ganhou ano-modelo 2027 em jan/2027: série do ano atual recomeça.
+      const single = ['geely-ex5-em-i-max', 'geely-ex5-em-i-pro', 'geely-ex5-em-i-ultra'].includes(entry.slug);
       expect(entry.history.length, entry.slug).toBeGreaterThanOrEqual(single ? 1 : 2);
       const months = entry.history.map(p => p.month);
       expect(months).toEqual([...months].sort());
-      expect(months[months.length - 1]).toBe('2026-12');
+      expect(months[months.length - 1]).toBe('2027-01');
       expect(entry.history[entry.history.length - 1].value).toBe(entry.current.value);
       for (const point of entry.history) expect(point.value).toBeGreaterThan(0);
     }
   });
 
-  it('Atto 2 GS sem valor em out/2026 fica com 2 pontos, sem interpolar', () => {
-    expect(FIPE_VALUES['byd-atto-2-gs'].history.map(p => p.month)).toEqual(['2026-11', '2026-12']);
+  it('Atto 2 GS sem valor em out/2026 segue sem interpolar', () => {
+    expect(FIPE_VALUES['byd-atto-2-gs'].history.map(p => p.month)).toEqual(['2026-11', '2026-12', '2027-01']);
   });
 });
 

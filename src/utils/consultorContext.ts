@@ -24,7 +24,7 @@
  *   'compativel' de recomendado/mais vendido. `nivelDesde` é a data ISO
  *   de entrada no nível (janela de avaliação de 45/90 dias).
  * - `fipe` só aparece nas versões com correspondência exata em
- *   src/constants/fipeValues.ts (modelos dos rankings, referência dez/2026);
+ *   src/constants/fipeValues.ts (modelos dos rankings, referência jan/2027);
  *   sem correspondência, o campo é omitido — nunca estimado nem herdado
  *   de outra versão. `retencao1Ano`/`desvalorizacaoAnualObservada` só
  *   existem quando há ano-modelo anterior (src/utils/fipe.ts).
@@ -76,7 +76,7 @@ export interface ConsultorFipeSummary {
   /** Anos-modelo mais antigos da mesma versão; omitido quando não há. */
   anosModeloMaisAntigos?: { anoModelo: number; valorBrl: number }[];
   valorZeroKmBrl: number;
-  /** Série mensal real (mês/valor) do ano-modelo atual, out–dez/2026. */
+  /** Série mensal real (mês/valor) do ano-modelo atual, out/2026–jan/2027. */
   historicoMensal?: { mes: string; valorBrl: number }[];
   /**
    * Retenção observada de 1 ano (fração 0–1): ano-modelo anterior ÷

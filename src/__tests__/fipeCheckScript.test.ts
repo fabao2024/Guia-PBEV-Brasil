@@ -10,8 +10,8 @@ describe('tools/fipe-check parser', () => {
       'utf8',
     );
     const parsed = parseFipeValues(source);
-    expect(parsed.referenceLabel).toBe('dez/2026');
-    expect(parsed.referenceMonth).toBe('dezembro de 2026');
+    expect(parsed.referenceLabel).toBe('jan/2027');
+    expect(parsed.referenceMonth).toBe('janeiro de 2027');
     expect(parsed.entries).toHaveLength(Object.keys(FIPE_VALUES).length);
     for (const entry of parsed.entries) {
       const stored = FIPE_VALUES[entry.slug];
