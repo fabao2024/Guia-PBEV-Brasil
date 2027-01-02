@@ -2,6 +2,11 @@
 
 Notas técnicas selecionadas do produto público. Este documento não registra infraestrutura privada, dashboards administrativos, parceiros individuais, credenciais, dados pessoais ou runbooks operacionais.
 
+## 02/01/2027 — Bandeja de porta-malas do Jaecoo 7 com outro anúncio
+
+- O anúncio anterior subiu de R$ 301 para R$ 425. O site passa a apontar para outro anúncio da mesma bandeja Carbag, a R$ 284, com foto atualizada.
+- Com nota 4,2 no anúncio, o item passa de Recomendado para Compatível. A ressalva sobre o material aparece na descrição.
+
 ## 01/01/2027 — Teto oficial do IPVA de São Paulo para 2027
 
 - A Sefaz-SP fixou em R$ 273.732,36 o valor máximo do híbrido com alíquota reduzida em 2027. O site deixa de tratar esse teto como pendente.
