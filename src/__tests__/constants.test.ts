@@ -344,7 +344,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
   it('has price reference and date for every product', () => {
     // Preços conferidos ao vivo em 09/12/2026 (ML) e 10/12/2026 (TAYNIU na
     // Amazon, R$ 1.505,75). A data deve ser uma das sessões de verificação.
-    const verifiedDates = ['09/12/2026', '10/12/2026', '11/12/2026', '12/12/2026', '13/12/2026', '15/12/2026', '23/12/2026', '26/12/2026'];
+    const verifiedDates = ['09/12/2026', '10/12/2026', '11/12/2026', '12/12/2026', '13/12/2026', '15/12/2026', '23/12/2026', '26/12/2026', '02/01/2027'];
     for (const product of PRODUCT_AFFILIATE_LINKS) {
       expect(product.priceRef, `${product.id}: sem preço de referência`).toMatch(/^R\$ /);
       expect(verifiedDates, `${product.id}: sem data da referência`).toContain(product.priceRefDate);
@@ -644,6 +644,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
       'porta-malas-atto2',
       'porta-malas-c10',
       'porta-malas-jaecoo5',
+      'porta-malas-jaecoo7',
       'tapete-atto2',
       'tapete-b10',
       'tapete-c10',
@@ -673,7 +674,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
     ]);
     expect(
       PRODUCT_AFFILIATE_LINKS.filter((p) => p.nivel === 'recomendado'),
-    ).toHaveLength(71);
+    ).toHaveLength(70);
     for (const product of PRODUCT_AFFILIATE_LINKS) {
       expect(['recomendado', 'compativel'], product.id).toContain(product.nivel);
       // nivelDesde ISO = entrada no catálogo (histórico do repo).
@@ -752,9 +753,13 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
     }
   });
 
-  it('leva de 23/12/2026: 24 produtos, pinados só nos modelos do anúncio', () => {
+  it('leva de 23/12/2026: 23 produtos no anúncio original, pinados só nos modelos do anúncio', () => {
     const leva = PRODUCT_AFFILIATE_LINKS.filter((p) => p.nivelDesde === '2026-12-23');
-    expect(leva).toHaveLength(24);
+    // A bandeja do Jaecoo 7 trocou de anúncio em 02/01/2027 (nota 4,2: Compatível).
+    expect(leva).toHaveLength(23);
+    expect(PRODUCT_AFFILIATE_LINKS.find((p) => p.id === 'porta-malas-jaecoo7')).toMatchObject({
+      url: 'https://meli.la/1E9o2D6', priceRef: 'R$ 284', priceRefDate: '02/01/2027', nivel: 'compativel', nivelDesde: '2027-01-02',
+    });
     for (const product of leva) {
       expect(product.url, product.id).toMatch(/^https:\/\/meli\.la\/\w+$/);
       expect(product.priceRef, product.id).toMatch(/^R\$ \d+$/);
