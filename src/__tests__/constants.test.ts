@@ -678,7 +678,7 @@ describe('PRODUCT_AFFILIATE_LINKS (afiliados de eletromobilidade)', () => {
     for (const product of PRODUCT_AFFILIATE_LINKS) {
       expect(['recomendado', 'compativel'], product.id).toContain(product.nivel);
       // nivelDesde ISO = entrada no catálogo (histórico do repo).
-      expect(product.nivelDesde, product.id).toMatch(/^2026-12-\d{2}$/);
+      expect(product.nivelDesde, product.id).toMatch(/^(2026-12|2027-01)-\d{2}$/);
     }
     const byId = (id: string) => PRODUCT_AFFILIATE_LINKS.find((p) => p.id === id)!;
     expect(byId('v2l-gwm-ora5').nivelDesde).toBe('2026-12-11');
