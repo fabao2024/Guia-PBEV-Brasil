@@ -2,6 +2,10 @@
 
 Notas técnicas selecionadas do produto público. Este documento não registra infraestrutura privada, dashboards administrativos, parceiros individuais, credenciais, dados pessoais ou runbooks operacionais.
 
+## 02/01/2027 — Preços de combustível de novembro de 2026
+
+- Gasolina e etanol dos 27 estados atualizados com a média de revenda da ANP de novembro de 2026 (antes, julho).
+
 ## 02/01/2027 — Bandeja de porta-malas do Jaecoo 7 com outro anúncio
 
 - O anúncio anterior subiu de R$ 301 para R$ 425. O site passa a apontar para outro anúncio da mesma bandeja Carbag, a R$ 284, com foto atualizada.
